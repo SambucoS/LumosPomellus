@@ -11,7 +11,7 @@ Due fonti, entrambe pubbliche e senza account:
 Input : un CSV con le colonne cella_id, lat_centro, lon_centro
         (va bene processed/luce_celle.csv, prodotto da luce_lucciole.py).
 Output (nella cartella di output):
-  copertura_suolo.csv   una riga per cella (WorldCover)
+  copertura_suolo.csv   una riga per cella (WorldCover): pct_* = le 11 classi, g_* = i 7 gruppi comuni
   perdita_alberi.csv    una riga per cella e anno (Hansen)
                         pct_chioma_2000 = quota della cella con chioma >= soglia nel 2000 (il punto di partenza)
                         pct_persa_anno / pct_persa_cumulata = quota della cella dove la chioma e' stata persa
@@ -152,9 +152,9 @@ def conta_alberi(sub, soglia):
 # ----------------------------------------------------------------------------
 def riga_wc(cella_id, intorno, conteggi, stato):
     r = {"cella_id": cella_id, "fonte": FONTE_WC, "anno_riferimento": ANNO_WC, "intorno_celle": intorno}
-    nomi = list(CLASSI_WC.values()) + list(GRUPPI)
     if conteggi is None:
-        r.update({"n_pixel": np.nan, "pct_nodata": np.nan, **{f"pct_{n}": np.nan for n in nomi}, "stato": stato})
+        r.update({"n_pixel": np.nan, "pct_nodata": np.nan, **{f"pct_{n}": np.nan for n in CLASSI_WC.values()},
+                  **{f"g_{n}": np.nan for n in GRUPPI}, "stato": stato})
         return r
     totale = int(conteggi.sum())
     valido = totale - int(conteggi[0])               # 0 = nessun dato
@@ -163,7 +163,7 @@ def riga_wc(cella_id, intorno, conteggi, stato):
     for cod, nome in CLASSI_WC.items():
         r[f"pct_{nome}"] = round(100 * conteggi[cod] / valido, 2) if valido else np.nan
     for g, codici in GRUPPI.items():
-        r[f"pct_{g}"] = round(100 * sum(int(conteggi[c]) for c in codici) / valido, 2) if valido else np.nan
+        r[f"g_{g}"] = round(100 * sum(int(conteggi[c]) for c in codici) / valido, 2) if valido else np.nan
     r["stato"] = "ok" if valido else "nessun_dato"
     return r
 

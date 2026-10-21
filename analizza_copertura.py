@@ -39,6 +39,8 @@ def main():
     o = o[o["cella_id"].notna() & (o["coord_stato"] == "ok") & (o["zona"] != "altro")]
     suolo = pd.read_csv(c / "copertura_suolo.csv")
     alberi = pd.read_csv(c / "perdita_alberi.csv")
+    if "g_bosco" not in suolo.columns:
+        raise SystemExit("copertura_suolo.csv e' nel vecchio formato: esegui prima python correggi_copertura.py")
 
     # ---------------------------------------------------------------- 1. controlli
     titolo("1. Controlli")
@@ -49,19 +51,21 @@ def main():
     print(f"Somma delle 11 classi: min {somma.min():.1f}, max {somma.max():.1f} (deve essere 100)")
     print("Righe Hansen:", len(alberi), "| celle:", alberi["cella_id"].nunique(), "| stati:", alberi["stato"].value_counts().to_dict())
     mancanti = set(o["cella_id"]) - set(suolo["cella_id"])
-    print("Celle delle osservazioni senza riga di copertura:", len(mancanti))
+    print("Celle delle osservazioni senza riga di copertura:", len(mancanti),
+          "(attese: sono le celle scartate da celle_perimetro.py per errori gravi di posizione; le escludo da qui in poi)")
+    o = o[~o["cella_id"].isin(mancanti)]
 
     # ---------------------------------------------------------------- 2. dove si vedono le lucciole
     titolo("2. Com'e' fatto il posto dove sono state viste le lucciole (media sulle osservazioni, %)")
-    x = o.merge(suolo[suolo["stato"] == "ok"][["cella_id"] + [f"pct_{g}" for g in GRUPPI]], on="cella_id")
-    print(x.groupby("zona")[[f"pct_{g}" for g in GRUPPI]].mean().round(1).rename(columns=lambda s: s[4:]).to_string())
+    x = o.merge(suolo[suolo["stato"] == "ok"][["cella_id"] + [f"g_{g}" for g in GRUPPI]], on="cella_id")
+    print(x.groupby("zona")[[f"g_{g}" for g in GRUPPI]].mean().round(1).rename(columns=lambda s: s[2:]).to_string())
     print("\nOsservazioni per zona:", x["zona"].value_counts().to_dict())
-    prev = x[[f"pct_{g}" for g in GRUPPI]].idxmax(axis=1).str[4:]
+    prev = x[[f"g_{g}" for g in GRUPPI]].idxmax(axis=1).str[2:]
     print("\nGruppo prevalente nella cella (quota delle osservazioni, %):")
     print((pd.crosstab(x["zona"], prev.rename("gruppo"), normalize="index") * 100).round(1).to_string())
     for soglia in (50, 80):
         print(f"\nOsservazioni in celle con piu' di {soglia}% di urbano:",
-              (x.groupby("zona")["pct_urbano"].apply(lambda s: (s > soglia).mean() * 100)).round(1).to_dict(), "%")
+              (x.groupby("zona")["g_urbano"].apply(lambda s: (s > soglia).mean() * 100)).round(1).to_dict(), "%")
 
     # ---------------------------------------------------------------- 3. alberi persi
     titolo("3. Alberi persi (Hansen), anni " + f"{int(alberi['anno'].min())}-{int(alberi['anno'].max())}")
@@ -71,6 +75,7 @@ def main():
         print(f"{z}: {len(g)} celle | con chioma nel 2000 (>= soglia) su almeno il 10% della cella: {(g['pct_chioma_2000'] >= 10).mean() * 100:.0f}%"
               f" | con perdita cumulata > 0: {(g['pct_persa_cumulata'] > 0).mean() * 100:.0f}%"
               f" | > 5%: {(g['pct_persa_cumulata'] > 5).mean() * 100:.0f}% | > 20%: {(g['pct_persa_cumulata'] > 20).mean() * 100:.0f}%")
+    print("Nota: 'perdita > 0' conta anche una sola cella-pixel persa (circa 0,4% della cella): le soglie 5% e 20% sono piu' significative.")
     print("\nCelle con perdita nell'anno (numero), per anno:")
     print(ok[ok["pct_persa_anno"] > 0].groupby("anno").size().to_string())
 
