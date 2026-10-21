@@ -1,0 +1,6 @@
+raw/gbif/*.zip
+raw/blackmarble/
+processed/
+processed_prova/
+__pycache__/
+.DS_Store

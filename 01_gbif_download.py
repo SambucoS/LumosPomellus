@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://api.gbif.org/v1"
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "raw" / "gbif"
 
 # Richiesta identica a quella fatta a mano (chiave 0036638-260928105237408).
