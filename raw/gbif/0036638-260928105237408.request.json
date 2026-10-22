@@ -1,0 +1,16 @@
+{
+  "type": "OCCURRENCE",
+  "format": "DWCA",
+  "checklistKey": "7ddf754f-d193-4cc9-b351-99906754a03b",
+  "predicate": {"type": "in", "key": "TAXON_KEY", "values": ["BRN"],
+                "checklistKey": "7ddf754f-d193-4cc9-b351-99906754a03b"},
+  "verbatimExtensions": [
+    "http://rs.tdwg.org/dwc/terms/MeasurementOrFact",
+    "http://rs.gbif.org/terms/1.0/Reference",
+    "http://rs.tdwg.org/dwc/terms/Identification",
+    "http://rs.tdwg.org/dwc/terms/ResourceRelationship",
+    "http://rs.iobis.org/obis/terms/ExtendedMeasurementOrFact"
+  ],
+  "interpretedExtensions": [],
+  "_nota": "Richiesta del download 0036638-260928105237408 (DOI 10.15468/dl.bw64y2), letta da https://api.gbif.org/v1/occurrence/download/0036638-260928105237408. BRN = famiglia Lampyridae nel Catalogue of Life."
+}

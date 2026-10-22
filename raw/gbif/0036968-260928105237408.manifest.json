@@ -1,0 +1,26 @@
+{
+  "fonte": "GBIF occurrence cube (servizio SQL): sforzo di osservazione, insetti",
+  "chiave_download": "0036968-260928105237408",
+  "doi": "10.15468/dl.yavv3s",
+  "citazione": "GBIF.org (20 October 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.yavv3s",
+  "licenza_download": "CC BY-NC 4.0",
+  "data_richiesta": "2026-10-20T15:07:13.016+00:00",
+  "data_completamento": "2026-10-20T15:41:04.687+00:00",
+  "data_acquisizione_locale": "2026-10-20T15:52:40+00:00",
+  "modalita_richiesta": "SQL generato dall'interfaccia Occurrence cube di gbif.org e corretto (scripts/sql/02_gbif_cube_sforzo_insetti.sql); scaricato con scripts/01_gbif_download.py fetch",
+  "tassonomia": {
+    "descrizione": "Catalogue of Life; 'H6' = classe Insecta"
+  },
+  "filtri": "SELECT\n  occurrence.kingdom kingdom,\n  occurrence.kingdomkey kingdomkey,\n  occurrence.phylum phylum,\n  occurrence.phylumkey phylumkey,\n  occurrence.class class,\n  occurrence.classkey classkey,\n  \"year\",\n  GBIF_MGRSCODE(1000, decimallatitude, decimallongitude, COALESCE(coordinateuncertaintyinmeters, 1000)) mgrscellcode,\n    SUM(COUNT(*)) OVER (\n      PARTITION BY occurrence.kingdomkey, GBIF_MGRSCODE(1000, decimallatitude, decimallongitude, COALESCE(coordinateuncertaintyinmeters, 1000)), \"year\") kingdomcount,\n    SUM(COUNT(*)) OVER (\n      PARTITION BY occurrence.phylumkey, GBIF_MGRSCODE(1000, decimallatitude, decimallongitude, COALESCE(coordinateuncertaintyinmeters, 1000)), \"year\") phylumcount,\n  COUNT(*) occurrences,\n  MIN(GBIF_TEMPORALUNCERTAINTY(eventdate, eventtime)) mintemporaluncertainty,\n  MIN(COALESCE(coordinateuncertaintyinmeters, 1000)) mincoordinateuncertaintyinmeters\nFROM\n  occurrence\nWHERE\n  occurrence.occurrencestatus IN ('PRESENT')\n  AND ARRAYS_OVERLAP(occurrence.taxonkeys, ARRAY('H6'))\n  AND (occurrence.countrycode IN ('US', 'CA') OR occurrence.continent IN ('EUROPE'))\n  AND (occurrence.\"year\" >= 1990 AND occurrence.\"year\" <= 2025)\n  AND occurrence.hasgeospatialissues = FALSE\n  AND NOT GBIF_STRINGARRAYCONTAINS(occurrence.taxonomicissue, 'TAXON_MATCH_FUZZY', TRUE)\n  AND (occurrence.distancefromcentroidinmeters >= 2000.0 OR occurrence.distancefromcentroidinmeters IS NULL)\n  AND NOT occurrence.basisofrecord IN ('FOSSIL_SPECIMEN', 'LIVING_SPECIMEN')\n  AND (occurrence.classkey IS NOT NULL AND occurrence.\"year\" IS NOT NULL AND occurrence.hascoordinate = TRUE)\nGROUP BY\n  occurrence.kingdom,\n  occurrence.kingdomkey,\n  occurrence.phylum,\n  occurrence.phylumkey,\n  occurrence.class,\n  occurrence.classkey,\n  occurrence.\"year\",\n  GBIF_MGRSCODE(1000, decimallatitude, decimallongitude, COALESCE(coordinateuncertaintyinmeters, 1000))",
+  "formato": "SQL_TSV_ZIP",
+  "contenuto": "un file TSV: una riga per combinazione classe x anno x cella MGRS da 1 km, con il numero di occorrenze",
+  "numero_righe": 21369165,
+  "nota_numero_righe": "il campo totalRecords di GBIF conta le righe del cubo, non le occorrenze; le occorrenze sommate sono 222.200.143",
+  "numero_dataset": 13468,
+  "file": "raw/gbif/0036968-260928105237408.zip",
+  "dimensione_byte": 517472538,
+  "dimensione_estratto_byte": 1475301660,
+  "sha256": "94d52546b3689654b24ddb5991ddd0f29a1951177a44ccc881d310a22fddb53c",
+  "link_originale": "https://api.gbif.org/v1/occurrence/download/request/0036968-260928105237408.zip",
+  "tentativi_precedenti": "download 10.15468/dl.m4fwvr: 0 righe per un errore nel filtro geografico (AND al posto di OR tra paese e continente)"
+}

@@ -1,6 +1,10 @@
-pandas
-numpy
-h5py
-requests
-openpyxl
-rasterio
+# Librerie Python del progetto (installare con: pip install -r requirements.txt)
+duckdb>=1.1        # lettura e pulizia dei file grandi (Waterbase, WQP, GBIF)
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+openpyxl>=3.1      # file Excel (allegati EEA, Firefly Watch)
+inflate64>=1.0     # decompressione Deflate64 del file delle misure di Waterbase
+requests>=2.31     # download (LAADS, WorldCover, Hansen)
+h5py>=3.9          # file HDF5 di NASA Black Marble (script 20)
+rasterio>=1.3      # tessere GeoTIFF di WorldCover e Hansen (script 22)

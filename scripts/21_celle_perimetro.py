@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Prepara la lista delle celle del perimetro di lavoro (di default: USA ed Europa)
-per copertura_celle.py.
+per scripts/22_copertura_suolo.py.
 
 Una cella entra nella lista se contiene almeno un'osservazione "buona":
   - nel perimetro (paese USA, oppure continente EUROPE secondo GBIF);
@@ -10,8 +10,8 @@ Una cella entra nella lista se contiene almeno un'osservazione "buona":
     (COUNTRY_COORDINATE_MISMATCH, COORDINATE_INVALID, COORDINATE_OUT_OF_RANGE).
 
 Uso:
-  python celle_perimetro.py
-  python celle_perimetro.py --paesi US --continenti EUROPE --output processed/celle_usa_europa.csv
+  python scripts/21_celle_perimetro.py
+  python scripts/21_celle_perimetro.py --paesi US --continenti EUROPE --output processed/celle_usa_europa.csv
 """
 import argparse
 
@@ -52,7 +52,7 @@ def main():
     out["zona"] = out["cella_id"].map(cella_zona)
     out.to_csv(a.output, index=False)
     print(f"Scritto {a.output}: {len(out)} celle", out["zona"].value_counts().to_dict())
-    print("Ora: python copertura_celle.py --celle", a.output, "--solo-controllo")
+    print("Ora: python scripts/22_copertura_suolo.py --celle", a.output, "--solo-controllo")
 
 
 if __name__ == "__main__":

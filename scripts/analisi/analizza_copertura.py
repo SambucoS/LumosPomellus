@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Primo sguardo ai risultati di copertura_celle.py: controlli di qualita' e prime tabelle descrittive.
+Primo sguardo ai risultati di scripts/22_copertura_suolo.py: controlli di qualita' e prime tabelle descrittive.
 
 Legge (nella cartella `processed`):
   osservazioni.csv, copertura_suolo.csv, perdita_alberi.csv   (luce_celle.csv e' facoltativo)
 
 Uso:
-  python analizza_copertura.py
-  python analizza_copertura.py > report_copertura.txt
+  python scripts/analisi/analizza_copertura.py
+  python scripts/analisi/analizza_copertura.py > report_copertura.txt
 
 Attenzione: sono tutte celle in cui e' stata vista almeno una lucciola. Le tabelle dicono DOVE sono state
 viste, non dove le lucciole "preferiscono" stare: per quello servirebbero anche celle senza osservazioni.
@@ -40,7 +40,7 @@ def main():
     suolo = pd.read_csv(c / "copertura_suolo.csv")
     alberi = pd.read_csv(c / "perdita_alberi.csv")
     if "g_bosco" not in suolo.columns:
-        raise SystemExit("copertura_suolo.csv e' nel vecchio formato: esegui prima python correggi_copertura.py")
+        raise SystemExit("copertura_suolo.csv e' nel vecchio formato: esegui prima python scripts/strumenti/correggi_copertura.py")
 
     # ---------------------------------------------------------------- 1. controlli
     titolo("1. Controlli")
@@ -52,7 +52,7 @@ def main():
     print("Righe Hansen:", len(alberi), "| celle:", alberi["cella_id"].nunique(), "| stati:", alberi["stato"].value_counts().to_dict())
     mancanti = set(o["cella_id"]) - set(suolo["cella_id"])
     print("Celle delle osservazioni senza riga di copertura:", len(mancanti),
-          "(attese: sono le celle scartate da celle_perimetro.py per errori gravi di posizione; le escludo da qui in poi)")
+          "(attese: sono le celle scartate da scripts/21_celle_perimetro.py per errori gravi di posizione; le escludo da qui in poi)")
     o = o[~o["cella_id"].isin(mancanti)]
 
     # ---------------------------------------------------------------- 2. dove si vedono le lucciole

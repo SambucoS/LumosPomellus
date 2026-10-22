@@ -1,0 +1,99 @@
+# LumosPomellus — Lucciole e pressioni ambientali
+
+Progetto di Data Management Systems: presenza delle lucciole (famiglia Lampyridae)
+negli **USA** e in **Europa** e relazione con inquinamento luminoso, pesticidi e uso del suolo,
+modellata con MongoDB e Neo4j.
+
+- Periodo di analisi: **2012–2023** (valutazione A, solo dati reali), con un'estensione **2001–2023**
+  (valutazione B, integrazione dichiarata). Vedi `docs/Nota_periodo_di_studio.pdf`.
+- Il Canada è stato escluso il 22/10/2026 per mancanza di dati: vedi `docs/decisioni_aperte.md` (D3)
+  e `archivio/canada/`.
+- `docs/Proposta_progetto_lucciole.pdf` è la versione del 20/10/2026, precedente alle decisioni D1–D3
+  (perimetro USA e Canada, periodo 1990–2025): da aggiornare.
+
+## Struttura
+
+```
+LumosPomellus/
+├── README.md               questo file
+├── requirements.txt        librerie Python (pip install -r requirements.txt)
+├── Dockerfile              ambiente riproducibile (vedi in fondo)
+├── lumos.env.esempio       modello per il token NASA: copiarlo in lumos.env (escluso da Git)
+├── docs/                   proposta, nota sul periodo, guide, registro delle decisioni
+├── scripts/                script numerati nell'ordine di esecuzione
+│   ├── comune.py           funzioni condivise (download, sha256, manifest)
+│   ├── sql/                query SQL inviate a GBIF (occurrence cube)
+│   ├── 01–09               lucciole, sforzo di osservazione, pesticidi (acquisizione e pulizia)
+│   ├── 20–22               luce notturna e copertura del suolo nel punto di ogni osservazione
+│   ├── strumenti/          correzioni e controlli una tantum
+│   └── analisi/            prime analisi descrittive
+├── notebooks/              esplorazione dei dati (non necessari per rigenerare il dataset)
+├── raw/                    dati grezzi, MAI modificati a mano (su GitHub solo i manifest)
+├── processed/              dati puliti, rigenerati dagli script (su GitHub solo report e corrispondenze)
+└── archivio/canada/        fonti acquisite e poi escluse, con la loro documentazione
+```
+
+Regole:
+- tutto ciò che sta in `processed/` deve poter essere ricreato eseguendo gli script a partire da `raw/`;
+- ogni fonte in `raw/` ha un manifest (URL o DOI, data di acquisizione, sha256);
+- i dati non vanno su GitHub (troppo grandi): ci vanno gli script e i manifest, che bastano a ricostruirli
+  e a verificare che siano identici (`.gitignore` è già impostato);
+- le credenziali (GBIF, token NASA) stanno in variabili d'ambiente o in `lumos.env`, mai nei file del repository.
+
+## Fonti acquisite
+
+| Fonte | Chiave / DOI / manifest | Data | Record |
+|---|---|---|---|
+| GBIF, occorrenze Lampyridae (mondo) | 0036638-260928105237408 / 10.15468/dl.bw64y2 | 2026-10-20 | 254.425 (USA 56.879, Europa 94.755) |
+| GBIF, cube sforzo di osservazione (Insecta, celle MGRS 1 km × anno) | 0036968-260928105237408 / 10.15468/dl.yavv3s | 2026-10-20 | 21.369.165 righe (222,2 milioni di osservazioni) |
+| Firefly Watch 2008–2016 e 2018–2023 (USA) | raw/fireflywatch/manifest.json | 2026-10-20 | ~25.000 + ~16.500 rilievi |
+| EEA Waterbase – Water Quality ICM 2026 (CC BY 4.0) | raw/waterbase/manifest.json | 2026-10-20 | 96,6 M misure; 37,9 M di pesticidi dopo la pulizia |
+| USGS, uso agricolo stimato di pesticidi per contea 1992–2019 (pubblico dominio) | raw/usgs_pesticidi/manifest.json | 2026-10-20 | ~9,5 M righe composto × contea × anno |
+| Water Quality Portal, pesticidi nelle acque USA 1990–2025 (servizio WQX 2.2) | raw/wqp/manifest.json | 2026-10-21 | 21,6 M misure, 85.537 stazioni; 19,7 M misure di pesticidi dopo la pulizia |
+| NASA Black Marble VNP46A4 (luce notturna annuale, 500 m), solo nei pixel delle osservazioni | script 20 (manifest da aggiungere) | ott. 2026 (da registrare) | — |
+| ESA WorldCover 2021 (10 m) e Hansen Global Forest Change v1.12 (30 m) | script 22 (manifest da aggiungere) | ott. 2026 (da registrare) | — |
+
+Archiviata: Canadian Water Monitoring Program for Pesticides (archivio/canada/raw/cwmpp/manifest.json).
+
+Citazioni GBIF:
+- GBIF.org (20 October 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.bw64y2
+- GBIF.org (20 October 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.yavv3s
+
+Licenza complessiva dei download GBIF: CC BY-NC 4.0. Firefly Watch: licenza non indicata dalla fonte, uso didattico con citazione.
+
+## Come riprodurre
+
+Tutti i comandi si lanciano dalla cartella principale del progetto.
+
+1. Installare le librerie: `pip install -r requirements.txt`
+2. Download GBIF delle lucciole, in uno di questi modi:
+   - scaricare lo stesso file dal DOI e metterlo in `raw/gbif/`, poi verificarlo:
+     `python scripts/01_gbif_download.py verifica 0036638-260928105237408`
+   - oppure scaricarlo con lo script: `python scripts/01_gbif_download.py fetch 0036638-260928105237408`
+   - oppure rifare la richiesta da zero (dati aggiornati, quindi non identici):
+     impostare `GBIF_USER`, `GBIF_PASSWORD`, `GBIF_EMAIL` ed eseguire
+     `python scripts/01_gbif_download.py request`
+3. Cube dello sforzo: `python scripts/01_gbif_download.py fetch 0036968-260928105237408`
+4. Firefly Watch: `python scripts/03_fireflywatch_download.py` (verifica: `... verifica`)
+5. Waterbase: `python scripts/04_waterbase_download.py`, poi `python scripts/05_waterbase_pesticidi.py`
+6. USGS per contea: `python scripts/06_usgs_pesticidi_contee.py` (2013–2019: download manuale dai DOI, vedi lo script)
+7. Water Quality Portal: `python scripts/07_wqp_ricognizione.py` (conteggi), poi `python scripts/08_wqp_download.py`
+   (alcune ore; si può interrompere e riprendere)
+8. Pulizia WQP: `python scripts/09_wqp_pesticidi.py` (richiede il passo 5)
+9. Luce notturna nel punto di ogni osservazione (token NASA in `LAADS_TOKEN`, vedi `lumos.env.esempio`):
+   `python scripts/20_luce_blackmarble.py --input raw/gbif/0036638-260928105237408.zip --cartella-output processed --solo-controllo`,
+   poi lo stesso comando senza `--solo-controllo`
+10. Celle del perimetro: `python scripts/21_celle_perimetro.py`
+11. Copertura del suolo e perdita di alberi: `python scripts/22_copertura_suolo.py --celle processed/celle_usa_europa.csv`
+12. Prime analisi: `python scripts/analisi/analizza_copertura.py`
+13. Esplorare i dati: `notebooks/01_esplora_gbif.ipynb`
+
+Con Docker (stesse librerie per tutti):
+```
+docker build -t lumos .
+docker run --rm -v "$PWD":/app --env-file lumos.env lumos scripts/20_luce_blackmarble.py --help
+```
+
+## Lavoro in corso
+
+Vedi `docs/decisioni_aperte.md`: in particolare il punto 9 (collegare luce e suolo alle celle H3 su tutta l'area).

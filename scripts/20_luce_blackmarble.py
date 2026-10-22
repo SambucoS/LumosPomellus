@@ -18,9 +18,9 @@ Cosa fa, in ordine:
   5. scrive le tabelle nella cartella di output
 
 Uso tipico:
-  python luce_lucciole.py --input osservazioni.csv --token IL_TUO_TOKEN
+  python scripts/20_luce_blackmarble.py --input osservazioni.csv --token IL_TUO_TOKEN
 Prima di scaricare, per vedere quante tessere e quanti GB servono:
-  python luce_lucciole.py --input osservazioni.csv --solo-controllo
+  python scripts/20_luce_blackmarble.py --input osservazioni.csv --solo-controllo
 
 Dipendenze: pip install pandas numpy h5py requests openpyxl
 """

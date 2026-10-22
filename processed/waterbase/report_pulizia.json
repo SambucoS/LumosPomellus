@@ -1,0 +1,163 @@
+{
+  "fonte": "EEA Waterbase - Water Quality ICM, 2026",
+  "anni": [
+    1990,
+    2025
+  ],
+  "sostanze": {
+    "totale": 302,
+    "insetticidi": 109,
+    "per_uso": {
+      "Herbicide": 104,
+      "Insecticide": 93,
+      "Fungicide": 58,
+      "Metabolite": 22,
+      "Insecticide, Acaricide": 5,
+      "Insecticide, Veterinary substance": 3,
+      "Insecticide, Biocide": 2,
+      "Nematicide, Insecticide, Fumigant": 1,
+      "Insecticide, Acaricide, Molluscicide": 1,
+      "Nematicide, Insecticide": 1,
+      "Herbicicde": 1,
+      "Bactericide, Fungicide, Veterinary substance": 1,
+      "Algistat, Herbicide, Biocide, Antifoulant": 1,
+      "Acaricide": 1,
+      "Nematicide": 1,
+      "Biocide, insecticide": 1,
+      "Herbicide, Metabolite": 1,
+      "Molluscicide": 1,
+      "Insecticide, Metabolite": 1,
+      "Insecticide, Herbicide, Fungicide, Molluscicide": 1,
+      "Fungicide, Metabolite": 1,
+      "Insecticide, Acaricide, Nematicide": 1
+    }
+  },
+  "stazioni": {
+    "totale": 88914,
+    "con_coordinate": 69821,
+    "usate_nei_pesticidi": 35449
+  },
+  "misure_singole": {
+    "righe_totali_file": 96597294,
+    "righe_pesticidi": 40861558,
+    "esiti": {
+      "ok": 37908352,
+      "matrice diversa da acqua": 2936254,
+      "valore mancante (stato osservazione)": 15698,
+      "fuori periodo": 1225,
+      "unita di misura non convertibile": 29
+    },
+    "finali": {
+      "misure": 37908352,
+      "sotto_loq": 35658367,
+      "anomale_eea": 125819,
+      "stazione_senza_coordinate": 9318475,
+      "stazioni": 31432,
+      "sostanze": 298,
+      "paesi": 34,
+      "anno_min": 1990,
+      "anno_max": 2025
+    },
+    "per_categoria_acqua": {
+      "RW": 21576068,
+      "GW": 14041719,
+      "LW": 1517593,
+      "TW": 425229,
+      "CW": 347435,
+      "TeW": 308
+    },
+    "per_paese": {
+      "FR": 24794514,
+      "IT": 7170652,
+      "NL": 1208893,
+      "CZ": 969919,
+      "DE": 630022,
+      "BE": 563050,
+      "DK": 458345,
+      "SK": 309519,
+      "PL": 266886,
+      "RS": 216622,
+      "AT": 198649,
+      "HU": 197930,
+      "IE": 158679,
+      "HR": 143482,
+      "EE": 91499,
+      "CY": 88442,
+      "BG": 81096,
+      "SI": 76396,
+      "LT": 67407,
+      "LV": 60323,
+      "FI": 42003,
+      "PT": 32356,
+      "CH": 27446,
+      "SE": 25525,
+      "ME": 11839,
+      "MT": 6874,
+      "ES": 2903,
+      "BA": 2604,
+      "NO": 2221,
+      "LU": 1990,
+      "EL": 90,
+      "IS": 84,
+      "RO": 79,
+      "MK": 13
+    },
+    "per_decennio": {
+      "1990s": 183043,
+      "2000s": 3511266,
+      "2010s": 16199235,
+      "2020s": 18014808
+    }
+  },
+  "medie_annuali": {
+    "righe_totali_file": 6450192,
+    "esiti_righe_pesticidi": {
+      "matrice diversa da acqua": 1054185,
+      "ok": 928874,
+      "valore assente": 10744,
+      "fuori periodo": 359
+    },
+    "finali": {
+      "righe": 928874,
+      "campioni_rappresentati": 6868976,
+      "stazioni": 11562,
+      "paesi": 32
+    },
+    "per_paese": {
+      "FR": 249806,
+      "CZ": 179122,
+      "ES": 159274,
+      "AT": 93458,
+      "IT": 91203,
+      "DE": 70368,
+      "BE": 19603,
+      "RS": 14746,
+      "PL": 9842,
+      "NL": 8691,
+      "SK": 6313,
+      "IE": 5825,
+      "CY": 3320,
+      "RO": 3292,
+      "HR": 2830,
+      "FI": 2600,
+      "LT": 2412,
+      "EL": 1491,
+      "HU": 1142,
+      "SE": 793,
+      "EE": 506,
+      "LV": 486,
+      "BA": 441,
+      "LU": 303,
+      "BG": 296,
+      "MT": 238,
+      "PT": 206,
+      "CH": 128,
+      "NO": 79,
+      "IS": 42,
+      "SI": 13,
+      "MK": 5
+    }
+  },
+  "sovrapposizione_singole_medie": 393521,
+  "durata_minuti": 3.1
+}

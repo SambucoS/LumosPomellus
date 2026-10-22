@@ -9,7 +9,7 @@ Due fonti, entrambe pubbliche e senza account:
     e anno in cui sono stati persi.
 
 Input : un CSV con le colonne cella_id, lat_centro, lon_centro
-        (va bene processed/luce_celle.csv, prodotto da luce_lucciole.py).
+        (va bene processed/luce_celle.csv, prodotto da scripts/20_luce_blackmarble.py).
 Output (nella cartella di output):
   copertura_suolo.csv   una riga per cella (WorldCover): pct_* = le 11 classi, g_* = i 7 gruppi comuni
   perdita_alberi.csv    una riga per cella e anno (Hansen)
@@ -20,8 +20,8 @@ Output (nella cartella di output):
   2021 (fonti, anni e definizioni diverse): serve come base per misurare la perdita.
 
 Uso tipico:
-  python copertura_celle.py --celle processed/luce_celle.csv --solo-controllo   # quanti file e GB
-  python copertura_celle.py --celle processed/luce_celle.csv --elimina-tif
+  python scripts/22_copertura_suolo.py --celle processed/luce_celle.csv --solo-controllo   # quanti file e GB
+  python scripts/22_copertura_suolo.py --celle processed/luce_celle.csv --elimina-tif
 
 Se si interrompe, rilanciando lo stesso comando riprende dai file mancanti.
 Dipendenze: pip install pandas numpy requests rasterio

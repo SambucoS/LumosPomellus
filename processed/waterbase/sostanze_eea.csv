@@ -1,0 +1,303 @@
+codice,nome,uso,approvata_ue,approvata_fino_a,aa_eqs_ug_l,mac_eqs_ug_l,insetticida
+CAS_634-66-2,"1,2,3,4-tetrachlorophene",Metabolite,,,0.32,,False
+CAS_106-93-4,"1,2-dibromoethane",Insecticide,False,,0.002,0.02,True
+CAS_95-50-1,"1,2-dichlorobenzene",Insecticide,False,,0.5,63.0,True
+CAS_78-87-5,"1,2-dichloropropane","Nematicide, Insecticide, Fumigant",False,,10.0,,True
+CAS_542-75-6,"1,3-dichloropropene",Insecticide,False,,2.0,2.0,True
+CAS_106-46-7,"1,4-dichlorobenzene",Insecticide,False,,0.5,70.0,True
+CAS_288-88-0,"1H-1,2,4-triazole",Metabolite,,,,,False
+CAS_50-31-7,"2,3,6-trichlorobenzoic acid",Herbicide,False,,,,False
+CAS_93-76-5,"2,4,5-T",Herbicide,False,2003-12-31,0.1,20.0,False
+CAS_94-82-6,"2,4-DB",Herbicide,True,2032-10-31,,,False
+CAS_94-75-7,"2,4-dichlorophenoxyacetic acid, 2-4 D",Herbicide,True,2030-12-31,0.1,1.0,False
+CAS_2008-58-4,"2,6-dichlorobenzamide",Metabolite,,,78.0,780.0,False
+CAS_16672-87-0,2-chloroethylphosphonic acid,Herbicide,True,2039-01-31,,,False
+CAS_1668-54-8,2-methyl-4-amino-6-methoxy-s-triazine,Metabolite,,,,,False
+CAS_16655-82-6,3-hydroxycarbofuran,Metabolite,,,,,False
+CAS_122-88-3,4-chlorophenoxyacetic acid (CPA 4),Herbicide,False,,,,False
+CAS_30560-19-1,Acephate,Insecticide,False,,,,True
+CAS_160430-64-8,Acetamiprid,Insecticide,True,2033-02-28,0.0074,0.16,True
+CAS_34256-82-1,Acetochlor,Herbicide,False,,0.4,,False
+CAS_74070-46-5,Aclonifen,Herbicide,True,2026-10-31,0.12,0.12,False
+CAS_15972-60-8,Alachlor,Herbicide,False,2007-06-18,0.3,0.7,False
+CAS_1646-87-3,Aldicarb sulfoxide,Metabolite,False,,,,False
+CAS_1646-88-4,Aldoxycarb,Metabolite,,,,,False
+CAS_309-00-2,Aldrin,Insecticide,False,2004-04-29,,,True
+CAS_959-98-8,Alpha-Endosulfan,Insecticide,False,,0.005,0.005,True
+CAS_319-84-6,Alpha-HCH,Insecticide,,,0.02,0.04,True
+CAS_834-12-8,Ametryn,Herbicide,False,2003-12-31,0.1,,False
+CAS_1066-51-9,Aminomethylphosphonic acid (AMPA),Metabolite,,,250.0,,False
+CAS_61-82-5,Aminotriazole,Herbicide,False,2016-06-30,0.08,,False
+CAS_348635-87-0,Amisulbrom,Fungicide,True,2026-09-15,,,False
+CAS_3337-71-1,Asulam,Herbicide,False,,,,False
+CAS_1912-24-9,Atrazine,Herbicide,False,2007-12-31,0.6,2.0,False
+CAS_2642-71-9,Azinphos-ethyl,Insecticide,False,,0.00011,0.0011,True
+CAS_86-50-0,Azinphos-methyl,"Insecticide, Acaricide, Molluscicide",False,2007-01-01 00:00:00,0.001,0.0028,True
+CAS_131860-33-8,Azoxystrobin,Fungicide,True,2027-05-31 00:00:00,0.2,0.55,False
+CAS_3813-05-6,Benazolin,Herbicide,False,,,,False
+CAS_22781-23-3,Bendiocarb,Insecticide,False,,,,True
+CAS_1861-40-1,Benfluralin,Herbicide,False,2023-02-12,,,False
+CAS_83055-99-6,Bensulfuron-methyl,Herbicide,True,2026-08-15,,,False
+CAS_25057-89-0,Bentazone,Herbicide,True,2027-10-31 00:00:00,0.1,45.0,False
+CAS_95-16-9,Benzosulfonazole,Metabolite,,,2.0,,False
+CAS_33213-65-9,Beta-Endosulfan,Insecticide,,,,,True
+CAS_319-85-7,Beta-HCH,Insecticide,,,0.02,0.04,True
+CAS_42576-02-3,Bifenox,Herbicide,True,2027-03-31,0.012,0.04,False
+CAS_108-60-1,Bis(2-chloro-1-methylethyl) ether,"Nematicide, Insecticide",False,,10.0,,True
+CAS_111-44-4,Bis(2-chloroethyl)ether,Insecticide,False,,,,True
+CAS_55179-31-2,Bitertanol,Fungicide,False,2013-08-29,,,False
+CAS_314-40-9,Bromacil,Herbicide,False,,0.6,,False
+CAS_74-83-9,Bromomethane,Insecticide,,,,,True
+CAS_18181-80-1,Bromopropylate,Acaricide,False,,,,False
+CAS_1689-84-5,Bromoxynil,Herbicide,False,,0.5,,False
+CAS_1689-99-2,Bromoxynil octanoate,Herbicide,,,,,False
+CAS_116255-48-2,Bromuconazole,Fungicide,True,2027-04-30,0.015,,False
+CAS_52-51-7,Bronopol,"Bactericide, Fungicide, Veterinary substance",False,,0.3,,False
+CAS_41483-43-6,Bupirimate,Fungicide,True,2027-01-31,,,False
+CAS_69327-76-0,Buprofezin,Insecticide,True,2025-12-15,,,True
+CAS_3766-60-7,Buturon,Herbicide,,,,,False
+CAS_95465-99-9,Cadusafos,Insecticide,False,,,,True
+CAS_133-06-2,Captan,Fungicide,True,2039-10-31,0.34,0.34,False
+CAS_10605-21-7,Carbendazim,Metabolite,False,2014-11-30,0.15,0.6,False
+CAS_16118-49-3,Carbetamide,Herbicide,False,2021-05-31,,,False
+CAS_1563-66-2,Carbofuran,Insecticide,False,,,,True
+CAS_786-19-6,Carbophenothion,Insecticide,False,,,,True
+CAS_57-74-9,Chlordane,Insecticide,False,2004-04-29,0.002,,True
+CAS_143-50-0,Chlordecone (Kepone),Insecticide,False,,5e-06,,True
+CAS_470-90-6,Chlorfenvinphos,Insecticide,False,2003-12-31,0.1,0.3,True
+CAS_1698-60-8,Chloridazon,Herbicide,False,2018-12-31,0.1,20.0,False
+CAS_999-81-5,Chlormequat chloride,Herbicicde,True,2027-02-28,,,False
+CAS_1897-45-6,Chlorothalonil,Fungicide,False,2019-05-20,0.035,1.2,False
+CAS_1418095-02-9,Chlorothalonil ESA (VIS-01),Metabolite,,,,,False
+CAS_1982-47-4,Chloroxuron,Herbicide,False,,,,False
+CAS_101-21-3,Chlorpropham,Herbicide,False,2019-07-08 00:00:00,0.8,4.3,False
+CAS_2921-88-2,Chlorpyrifos,Insecticide,False,2020-01-16,0.03,0.1,True
+CAS_5598-13-0,Chlorpyrifos-methyl,Insecticide,False,2020-01-16,0.03,,True
+CAS_64902-72-3,Chlorsulfuron,Herbicide,False,2019-12-31,,,False
+CAS_1918-13-4,Chlorthiamid,Herbicide,False,,,,False
+CAS_15545-48-9,Chlortoluron,Herbicide,True,2026-08-15,0.04,0.23,False
+CAS_1702-17-6,Clopyralid,Herbicide,True,2036-09-30,70.0,300.0,False
+CAS_210880-92-5,Clothianidin,Insecticide,False,2019-01-31,0.0083,,True
+CAS_56-72-4,Coumaphos,"Insecticide, Biocide",False,,0.001,0.01,True
+CAS_21725-46-2,Cyanazine,Herbicide,False,,,,False
+CAS_120116-88-3,Cyazofamid,Fungicide,True,2036-07-31,0.13,,False
+CAS_28159-98-0,Cybutryne,"Algistat, Herbicide, Biocide, Antifoulant",False,,0.0025,0.016,False
+CAS_52315-07-8,Cypermethrin,Insecticide,True,2029-01-31,8e-05,0.0006,True
+CAS_94361-06-5,Cyproconazole,Fungicide,False,2021-05-31,,,False
+CAS_121552-61-2,Cyprodinil,Fungicide,True,2025-03-15,0.026,3.3,False
+CAS_66215-27-8,Cyromazine,Insecticide,False,2019-12-31,,,True
+CAS_75-99-0,Dalapon,Herbicide,False,,,,False
+CAS_789-02-6,"DDT, o,p'",Insecticide,False,2004-04-29,,,True
+CAS_50-29-3,"DDT, p,p'",Insecticide,False,2004-04-29,0.01,,True
+CAS_3397-62-4,Deisopropyldeethylatrazine,Herbicide,,,,,False
+CAS_319-86-8,Delta-HCH,Insecticide,,,0.02,0.04,True
+CAS_52918-63-5,Deltamethrin,Insecticide,True,2026-08-15,3.1e-06,0.00031,True
+CAS_298-03-3,Demeton-O,Insecticide,,,0.1,,True
+CAS_8065-48-3,Demeton-O and Demeton-S (mixture),Insecticide,False,,0.05,,True
+CAS_126-75-0,Demeton-S,"Insecticide, Acaricide",False,,0.1,,True
+CAS_919-86-8,Demeton-S-methyl,Insecticide,False,,0.05,,True
+CAS_17040-19-6,Demeton-S-methylsulfon,Insecticide,False,,0.1,,True
+CAS_6190-65-4,Desethylatrazine,Metabolite,,,0.2,,False
+CAS_30125-63-4,Desethylterbuthylazine,Metabolite,,,0.1,0.1,False
+CAS_1007-28-9,Desisopropylatrazine,Metabolite,,,,,False
+CAS_13684-56-5,Desmedipham,Herbicide,False,2019-07-01,1.0,15.0,False
+CAS_1014-69-3,Desmetryn,Herbicide,False,,,,False
+CAS_333-41-5,Diazinon,Insecticide,False,,0.01,0.02,True
+CAS_1918-00-9,Dicamba,Herbicide,True,2027-03-31,,,False
+CAS_1194-65-6,Dichlobenil,Herbicide,False,,,,False
+CAS_120-36-5,"Dichlorprop (2,4-DP)",Herbicide,False,2003-12-31,0.1,200.0,False
+CAS_15165-67-0,Dichlorprop-P,Herbicide,True,2026-10-31,1.0,0.76,False
+CAS_62-73-7,Dichlorvos,Insecticide,False,2008-12-06,0.0006,0.0007,True
+CAS_115-32-2,Dicofol,Insecticide,False,2010-03-30,0.0013,,True
+CAS_60-57-1,Dieldrin,Insecticide,False,2004-04-29,,,True
+CAS_119446-68-3,Difenoconazole,Fungicide,True,2026-03-15,0.36,,False
+CAS_83164-33-4,Diflufenican,Herbicide,True,2026-01-15,0.01,,False
+CAS_50563-36-5,Dimethachlor,Herbicide,True,2026-10-15,0.09,,False
+CAS_205939-58-8,Dimethenamid ESA,Metabolite,,,,,False
+CAS_380412-59-9,Dimethenamid OA,Metabolite,,,,,False
+CAS_60-51-5,Dimethoate,Insecticide,False,2019-06-30,0.02,0.2,True
+CAS_110488-70-5,Dimethomorph,Fungicide,True,2025-02-15,,,False
+CAS_149961-52-4,Dimoxystrobin,Fungicide,False,2023-07-31 00:00:00,0.032,,False
+CAS_534-52-1,Dinitro-o-cresol (DNOC),Insecticide,False,,,,True
+CAS_88-85-7,Dinoseb,Herbicide,False,,,,False
+CAS_122-39-4,Diphenylamine,Fungicide,False,,1.6,31.0,False
+CAS_298-04-4,Disulfoton,"Insecticide, Acaricide",False,,0.004,,True
+CAS_330-54-1,Diuron,Herbicide,False,2020-09-30,0.2,1.8,False
+CAS_115-29-7,Endosulfan,Insecticide,False,2007-06-02,0.005,0.01,True
+CAS_72-20-8,Endrin,Insecticide,False,2004-04-29,,,True
+CAS_133855-98-8,Epoxiconazole,Fungicide,False,2020-04-30,0.18,0.24,False
+CAS_6108-10-7,Epsilon-HCH,Insecticide,,,0.02,0.02,True
+CAS_135410-20-7,Ethanimidamide,Insecticide,True,2033-02-28,0.0074,0.16,True
+CAS_29973-13-5,Ethiofencarb,Fungicide,False,,,,False
+CAS_563-12-2,Ethion,Insecticide,False,,,,True
+CAS_23947-60-6,Ethirimol,Fungicide,False,,,,False
+CAS_26225-79-6,Ethofumesate,Herbicide,True,2031-10-31,6.4,50.0,False
+CAS_80844-07-1,Etofenprox,Insecticide,True,2027-03-31,,,True
+CAS_131807-57-3,Famoxadone,Fungicide,False,2021-09-09 00:00:00,0.0085,,False
+CAS_161326-34-7,Fenamidone,Fungicide,False,,,,False
+CAS_22224-92-6,Fenamiphos,Nematicide,False,2020-09-23 00:00:00,0.012,0.027,False
+CAS_120928-09-8,Fenazaquin,Insecticide,True,2026-08-31,,,True
+CAS_114369-43-6,Fenbuconazole,Fungicide,False,,,,False
+CAS_13356-08-6,Fenbutatin oxide,Insecticide,False,2014-06-02,,,True
+CAS_126833-17-8,Fenhexamid,Fungicide,True,2030-12-31,,,False
+CAS_122-14-5,Fenitrothion,Insecticide,False,2008-11-25,0.0009,0.002,True
+CAS_93-72-1,Fenoprop,Herbicide,False,,,,False
+CAS_95617-09-7,Fenoxaprop,Herbicide,False,,,,False
+CAS_67564-91-4,Fenpropimorph,Fungicide,False,2019-04-30,0.02,20.0,False
+CAS_134098-61-6,Fenpyroximate,Insecticide,True,2026-06-15,,,True
+CAS_55-38-9,Fenthion,Insecticide,False,,0.0002,0.002,True
+CAS_120068-37-3,Fipronil,"Insecticide, Biocide",False,,0.00077,,True
+CAS_79241-46-6,Fluazifop-P-butyl,Herbicide,True,2026-05-31,,,False
+CAS_70124-77-5,Flucythrinate,Insecticide,False,,,,True
+CAS_201668-32-8,Flufenacet ESA,Metabolite,,,760.0,980.0,False
+CAS_136426-54-5,Fluquinconazole,Fungicide,False,2021-12-31,,,False
+CAS_81406-37-3,Fluroxypyr-meptyl,Herbicide,True,2027-02-15,,,False
+CAS_96525-23-4,Flurtamone,Herbicide,False,,0.2,1.0,False
+CAS_85509-19-9,Flusilazole,Fungicide,False,,,,False
+CAS_76674-21-0,Flutriafol,Fungicide,False,,31.0,31.0,False
+CAS_907204-31-3,Fluxapyroxad,Fungicide,True,2025-05-31,,,False
+CAS_133-07-3,Folpet,Fungicide,True,2039-10-31,,,False
+CAS_72178-02-0,Fomesafen,Herbicide,False,,,,False
+CAS_2540-82-1,Formothion,Insecticide,False,,,,True
+CAS_57646-30-7,Furalaxyl,Fungicide,False,,,,False
+CAS_121776-33-8,Furilazole,Herbicide,,,,,False
+CAS_58-89-9,gamma-HCH (Lindane),Insecticide,False,2002-12-20,0.01,0.04,True
+CAS_1071-83-6,Glyphosate,Herbicide,True,2033-12-15,15.0,197.0,False
+CAS_76-44-8,Heptachlor,Insecticide,False,2004-04-29,,,True
+EEA_33-50-1,Heptachlor and heptachlor epoxide,Insecticide,False,,2e-07,0.0003,True
+CAS_1024-57-3,Heptachlor epoxide,Metabolite,False,2004-04-29,,,False
+CAS_23560-59-0,Heptenophos,Insecticide,False,,0.0002,0.02,True
+CAS_118-74-1,Hexachlorobenzene,Fungicide,False,2004-04-29,0.01,0.05,False
+CAS_608-73-1,Hexachlorocyclohexane,Insecticide,False,2004-04-29,0.02,0.04,True
+CAS_51235-04-2,Hexazinone,Herbicide,False,,0.048,,False
+CAS_74-90-8,Hydrogen cyanide,"Biocide, insecticide",False,,1.0,,False
+CAS_2163-68-0,Hydroxyatrazine,Metabolite,,,,,False
+CAS_2599-11-3,Hydroxysimazine,Metabolite,,,,,False
+CAS_66753-07-9,Hydroxyterbuthylazine,"Herbicide, Metabolite",,,,,False
+CAS_35554-44-0,Imazalil,Fungicide,True,2027-05-31,0.8,,False
+CAS_182636-13-1,Imazamox,Herbicide,True,2027-06-30,,,False
+CAS_138261-41-3,Imidacloprid,Insecticide,False,2020-12-01,0.0083,0.1,True
+CAS_18181-70-9,Iodofenphos,Insecticide,False,,,,True
+CAS_185119-76-0,Iodosulfuron-methyl,Herbicide,,,,,False
+CAS_1689-83-4,Ioxynil,Herbicide,False,2015-02-28,,,False
+CAS_125225-28-7,Ipconazole,Fungicide,False,2023-05-31,0.044,,False
+CAS_36734-19-7,Iprodione,Fungicide,False,2017-10-31,0.35,,False
+CAS_297-78-9,Isobenzane,Insecticide,,,,,True
+CAS_465-73-6,Isodrin,Insecticide,,,,,True
+CAS_34123-59-6,Isoproturon,Herbicide,False,2015-12-31,0.3,1.0,False
+CAS_141112-29-0,Isoxaflutole,Herbicide,True,2034-07-31,,,False
+CAS_143390-89-0,Kresoxim-methyl,Fungicide,True,2027-05-31,,,False
+CAS_2164-08-1,Lenacil,Herbicide,True,2025-08-15,,,False
+CAS_330-55-2,Linuron,Herbicide,False,2017-07-31,0.05,0.29,False
+CAS_121-75-5,Malathion,Insecticide,True,2026-07-31,0.0008,0.003,True
+CAS_123-33-1,Maleinhydrazid,Herbicide,True,2032-10-31,,,False
+CAS_94-74-6,MCPA,Herbicide,True,2026-08-15,0.01,1.5,False
+CAS_94-81-5,MCPB,Herbicide,True,2026-08-15,0.1,,False
+CAS_7085-19-0,Mecoprop,Herbicide,False,2017-01-31,0.1,40.0,False
+CAS_16484-77-8,Mecoprop-P (MCPP-P),Herbicide,True,2025-05-15,0.1,16.0,False
+CAS_1417782-03-6,Mefentrifluconazole,Fungicide,True,2029-03-20,1.6,,False
+CAS_139968-49-3,Metaflumizone,"Insecticide, Veterinary substance",False,2024-12-31 00:00:00,0.065,,True
+CAS_57837-19-1,Metalaxyl,Fungicide,True,2026-09-30,,,False
+CAS_70630-17-0,Metalaxyl-M,Fungicide,True,2035-05-31,,,False
+CAS_108-62-3,Metaldehyde,Molluscicide,True,2026-08-31,60.6,,False
+CAS_41394-05-2,Metamitron,Herbicide,True,2026-11-30,32.0,,False
+CAS_67129-08-2,Metazachlor,Herbicide,True,2026-10-31,0.008,0.048,False
+CAS_125116-23-6,Metconazole,Fungicide,True,2031-08-31,0.029,,False
+CAS_18691-97-9,Methabenzthiazuron,Herbicide,False,,1.8,,False
+CAS_10265-92-6,Methamidophos,Insecticide,False,2008-06-30,0.1,,True
+CAS_950-37-8,Methidathion,Insecticide,False,,,,True
+CAS_2032-65-7,Methiocarb,Insecticide,False,2019-10-03,0.002,0.77,True
+CAS_16752-77-5,Methomyl,Insecticide,False,2019-08-31,,,True
+CAS_72-43-5,Methoxychlor,Insecticide,False,,0.005,,True
+CAS_51218-45-2,Metolachlor,Herbicide,False,2003-12-31,0.07,0.3,False
+CAS_139528-85-1,Metosulam,Herbicide,False,2021-04-30,,,False
+CAS_21087-64-9,Metribuzin,Herbicide,True,2025-05-24,0.058,0.87,False
+CAS_74223-64-6,Metsulfuronmethyl,Herbicide,True,2026-08-31,0.01,0.03,False
+CAS_7786-34-7,Mevinphos,"Insecticide, Acaricide",False,,1.7e-05,0.0017,True
+CAS_2385-85-5,Mirex,Insecticide,False,,,,True
+CAS_2212-67-1,Molinate,Herbicide,False,2014-07-31,,,False
+CAS_1746-81-2,Monolinuron,Herbicide,False,,0.1,0.15,False
+CAS_88671-89-0,Myclobutanil,Fungicide,False,2021-05-31,,,False
+CAS_3984-14-3,"N,N-dimethylsulfamide",Metabolite,,,,,False
+CAS_555-37-3,Neburon,Herbicide,False,,,,False
+CAS_111991-09-4,Nicosulfuron,Herbicide,True,2027-03-31,0.0087,0.23,False
+CAS_1836-75-5,Nitrophen,Herbicide,,,,,False
+CAS_25154-52-3,Nonylphenol,Fungicide,False,,0.3,2.0,False
+CAS_9016-45-9,Nonylphenol ethoxylate,Fungicide,False,,,,False
+CAS_53-19-0,"o,p'-DDD","Insecticide, Metabolite",False,,6.25,,True
+CAS_3424-82-6,"o,p'-DDE",Insecticide,,,,,True
+CAS_1113-02-6,Omethoate,Insecticide,False,2003-12-31,0.0008,0.22,True
+CAS_19666-30-9,Oxadiazon,Herbicide,False,2018-12-31,0.088,,False
+CAS_72-54-8,"p,p'-DDD",Insecticide,,,,,True
+CAS_72-55-9,"p,p'-DDE",Insecticide,,,,,True
+CAS_56-38-2,Parathion,Insecticide,False,2003-07-09,0.0002,0.004,True
+CAS_298-00-0,Parathion-methyl,Insecticide,False,2005-03-10,0.005,,True
+CAS_66246-88-6,Penconazole,Fungicide,True,2026-10-15,1.7,,False
+CAS_40487-42-1,Pendimethalin,Herbicide,True,2027-01-15,0.02,0.3,False
+CAS_87-86-5,Pentachlorophenol,"Insecticide, Herbicide, Fungicide, Molluscicide",False,,0.4,1.0,True
+CAS_52645-53-1,Permethrin-cis+trans,Insecticide,False,,0.001,0.01,True
+CAS_106700-29-2,Pethoxamid,Herbicide,True,2033-11-30,0.12,0.12,False
+CAS_2310-17-0,Phosalone,Insecticide,False,,0.1,,True
+CAS_38260-54-7,Phosphorothioic acid,Insecticide,False,,0.004,,True
+CAS_14816-18-3,Phoxim,"Insecticide, Veterinary substance",False,,0.008,,True
+CAS_137641-05-5,Picolinafen,Herbicide,True,2031-06-30 00:00:00,0.007,,False
+CAS_23103-98-2,Pirimicarb,Insecticide,True,2026-10-31,0.09,1.8,True
+CAS_23505-41-1,Pirimiphos-ethyl,Insecticide,False,,,,True
+CAS_29232-93-7,Pirimiphos-methyl,"Insecticide, Acaricide",True,2025-06-15 00:00:00,0.0005,0.0016,True
+CAS_86209-51-0,Primisulfuron-methyl,Herbicide,False,2022-07-31,,,False
+CAS_67747-09-5,Prochloraz,Fungicide,False,2021-12-31,0.161,,False
+CAS_32809-16-8,Procymidone,Fungicide,False,2008-06-30,,,False
+CAS_1610-18-0,Prometon,Herbicide,,,1.0,,False
+CAS_7287-19-6,Prometryn,Herbicide,False,2003-12-31,0.2,,False
+CAS_709-98-8,Propanil,Herbicide,False,,0.1,2.0,False
+CAS_139-40-2,Propazine,Herbicide,False,,0.25,,False
+CAS_31218-83-4,Propetamphos,Insecticide,False,,,,True
+CAS_60207-90-1,Propiconazole,Fungicide,False,2018-12-19,1.0,,False
+CAS_114-26-1,Propoxur,Insecticide,False,,0.01,,True
+CAS_23950-58-5,Propyzamide,Herbicide,True,2025-06-30,,,False
+CAS_94125-34-5,Prosulfuron,Herbicide,True,2026-06-15,,,False
+CAS_178928-70-6,Prothioconazole,Fungicide,True,2025-08-15,,,False
+CAS_13457-18-6,Pyrazophos,Insecticide,False,,,,True
+CAS_96489-71-3,Pyridaben,"Insecticide, Acaricide",True,2026-07-31 00:00:00,0.00094,0.0012,True
+CAS_55512-33-9,Pyridate,Herbicide,True,2030-12-31,,,False
+CAS_53112-28-0,Pyrimethanil,Fungicide,True,2025-03-15,,,False
+CAS_124495-18-7,Quinoxyfen,Fungicide,False,2018-12-27,0.15,2.7,False
+CAS_82-68-8,Quintozene,Fungicide,False,,0.4,,False
+CAS_100646-51-3,Quizalofop-P-ethyl,Herbicide,True,2027-02-28,,,False
+CAS_7286-69-3,Sebuthylazine,Herbicide,,,0.01,,False
+CAS_26259-45-0,Secbumeton,Herbicide,False,,,,False
+CAS_122-34-9,Simazine,Herbicide,False,2005-09-10,1.0,4.0,False
+CAS_141776-32-1,Sulfosulfuron,Herbicide,True,2030-12-31,0.05,,False
+CAS_107534-96-3,Tebuconazole,Fungicide,True,2026-08-15,0.24,,False
+CAS_112410-23-8,Tebufenozide,Insecticide,True,2027-01-31,,,True
+CAS_13071-79-9,Terbufos,Insecticide,False,,,,True
+CAS_33693-04-8,Terbumeton,Herbicide,False,,,,False
+CAS_5915-41-3,Terbuthylazine,Herbicide,True,2027-05-31,0.032,0.1,False
+CAS_886-50-0,Terbutryn,Herbicide,False,2002-11-20,0.065,0.34,False
+CAS_112281-77-3,Tetraconazole,Fungicide,True,2027-03-31,1.9,,False
+CAS_2227-13-6,Tetrasul,Insecticide,False,,,,True
+CAS_148-79-8,Thiabendazole,Fungicide,True,2032-03-31,1.2,,False
+CAS_111988-49-9,Thiacloprid,Insecticide,False,2020-02-03,0.0083,0.01,True
+CAS_153719-23-4,Thiamethoxam,Insecticide,False,2019-04-30,0.0083,1.4,True
+CAS_28249-77-6,Thiobencarb,Herbicide,False,,,,False
+CAS_137-26-8,Thiram,Fungicide,False,2018-10-30,,,False
+CAS_36756-79-3,Tiocarbazil,Herbicide,False,,,,False
+CAS_57018-04-9,Tolclofos methyl,Fungicide,True,2034-08-31 00:00:00,1.2,7.1,False
+EEA_32-02-0,Total cyclodiene pesticides (aldrin + dieldrin + endrin + isodrin),Insecticide,False,,0.01,,True
+EEA_32-03-1,"Total DDT (DDT, p,p' + DDT, o,p' + DDE, p,p' + DDD, p,p')",Insecticide,False,,0.025,,True
+CAS_8001-35-2,Toxaphene,Insecticide,,,,,True
+CAS_87820-88-0,Tralkoxydim,Herbicide,False,2019-04-30,,,False
+CAS_39765-80-5,trans-Nonachlor,Insecticide,,,,,True
+CAS_43121-43-3,Triadimefon,"Fungicide, Metabolite",False,,,,False
+CAS_2303-17-5,Tri-allate,Herbicide,True,2027-03-31,0.67,,False
+CAS_82097-50-5,Triasulfuron,Herbicide,False,2015-12-31,,,False
+CAS_24017-47-8,Triazophos,"Insecticide, Acaricide, Nematicide",False,,0.0001,0.002,True
+CAS_72459-58-6,Triazoxide,Fungicide,False,,,,False
+CAS_52-68-6,Trichlorfon,"Insecticide, Veterinary substance",False,,0.001,,True
+CAS_76-03-9,Trichloroacetic acid,Metabolite,,,,,False
+CAS_1912-26-1,Trietazine,Herbicide,False,,,,False
+CAS_68694-11-1,Triflumizole,Fungicide,False,,,,False
+CAS_1582-09-8,Trifluralin,Herbicide,False,2010-06-25,0.03,,False
+CAS_131983-72-7,Triticonazole,Fungicide,True,2027-01-31,1.0,,False
+CAS_50471-44-8,Vinclozolin,Fungicide,False,,,,False
+CAS_137-30-4,Ziram,Fungicide,True,2027-01-31,,,False
