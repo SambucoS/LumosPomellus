@@ -1,0 +1,2545 @@
+{
+  "fonte": "Water Quality Portal (USGS, EPA, National Water Quality Monitoring Council) - servizio WQX 2.2",
+  "data_acquisizione": "2026-10-21T08:57:29+00:00",
+  "pagina_origine": "https://www.waterqualitydata.us",
+  "licenza": "dati pubblici del governo USA; citazione richiesta (National Water Quality Monitoring Council)",
+  "filtri": {
+    "characteristicType": "Organics, Pesticide",
+    "sampleMedia": "Water",
+    "countrycode": "US",
+    "anni": "1990-2025"
+  },
+  "citazione": "National Water Quality Monitoring Council (2026). Water Quality Portal. https://doi.org/10.5066/P9QRKUVJ (accesso 2026-10-21)",
+  "note": "Servizio legacy WQX 2.2: non include i dati USGS (NWIS) aggiunti dopo l'11 marzo 2024.",
+  "file": [
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A02&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "AK",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/AK.zip",
+      "dimensione_byte": 27589,
+      "sha256": "654cbf69634e0091520371d345d6003d68b2406752e165c54e84d1e39d811195"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A01&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "AL",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/AL.zip",
+      "dimensione_byte": 54293,
+      "sha256": "cb2038c8daa3cc55213586d8544f45d5f0b672675a87c2a451a22fc72d871b00"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A05&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "AR",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/AR.zip",
+      "dimensione_byte": 30532,
+      "sha256": "4e37d9e83cf9a970622555460f28000b72d82329cede6f16ae9e1ea683d5cc41"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A04&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "AZ",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/AZ.zip",
+      "dimensione_byte": 178677,
+      "sha256": "5d540335dad8e9bb06a943c670814f5e2f4ff4b0dbcbdb8251abbb85453b8e51"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A06&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "CA",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/CA.zip",
+      "dimensione_byte": 275880,
+      "sha256": "3c0da7f968f17100554cb2394529b3d766aaeb9ac854afebf13871203eb7c912"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A08&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "CO",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/CO.zip",
+      "dimensione_byte": 51016,
+      "sha256": "166234a2f195a5c14cf334453aac2fa51ed5c8b399dfc76b24955bc84cc1bd5d"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A09&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "CT",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/CT.zip",
+      "dimensione_byte": 19811,
+      "sha256": "d38a5d02a7024384ee88aa04f3db1ecb9ac8782c988717d359f2095bf7ff674e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A11&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "DC",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/DC.zip",
+      "dimensione_byte": 3305,
+      "sha256": "af20462559b1e0437e9618373d72c8ab7fa0786ab761d718aeac625fb5a1fafe"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A10&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "DE",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/DE.zip",
+      "dimensione_byte": 10735,
+      "sha256": "fc5bba3157c79e7605a6ae15474626894cca5d4bc440e2fa21adc6c81dffcca3"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A12&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "FL",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/FL.zip",
+      "dimensione_byte": 224626,
+      "sha256": "7b064da13a0c951a15a699326c8d7a0b5c9d3da14f3626e2e3d1c4bdeed028e2"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A13&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "GA",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/GA.zip",
+      "dimensione_byte": 48794,
+      "sha256": "559e555399b130b046a777a8d9185ae987ff6f7e3cd2ff75ae016a6287a950bc"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A15&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "HI",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/HI.zip",
+      "dimensione_byte": 13001,
+      "sha256": "96416c29f2dc3c720aec1daf1d1b465ed0693a69379c4a91b25696d497b650f5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A19&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "IA",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/IA.zip",
+      "dimensione_byte": 154706,
+      "sha256": "ca0a7973aedc1e96193ef4cc9865df4db146a08f47ef68f979ff9f0c5030c7ad"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A16&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "ID",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/ID.zip",
+      "dimensione_byte": 83628,
+      "sha256": "358f10a97af52bb40d3d3bdf4437f82ba1372ab30a2d9be5afb89bfec90041ce"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A17&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "IL",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/IL.zip",
+      "dimensione_byte": 74985,
+      "sha256": "1fbbb0d755f32b644f399994930a1d44acbb0b51278ae957fb8b234d828d4125"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A18&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "IN",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/IN.zip",
+      "dimensione_byte": 66157,
+      "sha256": "aaa6f5d8e9c1933055cb071b18465e2c2c35fec85c41fe057404543f0792faac"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A20&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "KS",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/KS.zip",
+      "dimensione_byte": 66019,
+      "sha256": "0f1c13b07fcda39fa468ac24030c55c18cc4dc6f63bed4636d2d0510504acc67"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A21&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "KY",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/KY.zip",
+      "dimensione_byte": 25755,
+      "sha256": "869b436347be5c59a6b311d4ef0897261f2ac7518ac16530fbee51344a1727e4"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A22&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "LA",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/LA.zip",
+      "dimensione_byte": 89504,
+      "sha256": "a2268c3972b3542ae4bd3486f2d111fb242385fdb44fad07cc1d5caf356166a9"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A25&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "MA",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/MA.zip",
+      "dimensione_byte": 19587,
+      "sha256": "6e6ccbafcfc8ce33bd26634ae991d1520d3a4238a97d4079bcc3be16486dc491"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A24&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "MD",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/MD.zip",
+      "dimensione_byte": 42748,
+      "sha256": "e4a0617d5cb78f3353c44175d9c8b480abff993ac5921745a9409ac58a0ec656"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A23&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "ME",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/ME.zip",
+      "dimensione_byte": 6045,
+      "sha256": "04fd07571effada634868e6dee4cb44f963900d6a70b8ccc16b2d31260c712cd"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A26&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "MI",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/MI.zip",
+      "dimensione_byte": 33478,
+      "sha256": "6d1c8920ae8a84d74c9561f237224c352231660c3e925442ada299bed4e20e1e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A27&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "MN",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/MN.zip",
+      "dimensione_byte": 190359,
+      "sha256": "9976b36a6436a9ed7b5f3f554fedc7862a9f9115a2cc442836be5e61c431ea0e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A29&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "MO",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/MO.zip",
+      "dimensione_byte": 78350,
+      "sha256": "f8d5c37c1245b477e339ffb463641f174e4d0041f48bcfba6a666522b98ef331"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A28&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "MS",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/MS.zip",
+      "dimensione_byte": 16514,
+      "sha256": "c2a185b60eca8243a75ae12320d27997809e430054fdc5f923837408e8d9975f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A30&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "MT",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/MT.zip",
+      "dimensione_byte": 17592,
+      "sha256": "ed3a5551fc999196d1a1a678c16f96eee663fa5208b1ac7d6b6abee686537d51"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A37&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "NC",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/NC.zip",
+      "dimensione_byte": 51775,
+      "sha256": "179bb7f84f1ce07b3bcfcde1e6970717848c4723a28fe41677713ae1ec7228bd"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A38&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "ND",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/ND.zip",
+      "dimensione_byte": 30678,
+      "sha256": "9aa90af34461883aab92a5a53a1d3fdc23047eb551062ae2a0b5a1a700419abc"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A31&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "NE",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/NE.zip",
+      "dimensione_byte": 92673,
+      "sha256": "63fdef259f16a43fc86907c5d2664d54ea605a8667f4f07ce42e75aa2b465055"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A33&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "NH",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/NH.zip",
+      "dimensione_byte": 6801,
+      "sha256": "761b942c471c477e1c3150622d07f4020164e7341e3d345f5e52a23ae0889130"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A34&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "NJ",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/NJ.zip",
+      "dimensione_byte": 81376,
+      "sha256": "ed7e82cdb4fcd04eb3d40e9f0a95ef530e556e0c57d0f0a0e519635cb44fda02"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A35&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "NM",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/NM.zip",
+      "dimensione_byte": 59714,
+      "sha256": "15c0d66261dce2295cee2916355e52c7d36cf21723af04c7176071481c19b4fb"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A32&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "NV",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/NV.zip",
+      "dimensione_byte": 39819,
+      "sha256": "cfcf625e26f7493162dccce486231223a822eddf41721b70f5b8f02fa1cab27f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A36&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "NY",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/NY.zip",
+      "dimensione_byte": 115553,
+      "sha256": "012ae2f09b63e88f7134590f1aa34611528f1cf71383cfc0645b625028125b83"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A39&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "OH",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/OH.zip",
+      "dimensione_byte": 46373,
+      "sha256": "3790c31c83b1c21d99743e709f4ac82705fc9b2602b00aa63a9064015f78de86"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A40&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "OK",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/OK.zip",
+      "dimensione_byte": 38483,
+      "sha256": "34b813bb483f9f58844598f123a54090d5f104fe7928299de4694ed876905662"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_001",
+      "file": "raw/wqp/stazioni/OR_id_001.zip",
+      "dimensione_byte": 7888,
+      "sha256": "b5bfd91a2dbdf7377880b55b48f2ff720cb83c23818ed4e3e704083b661e9f48"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_002",
+      "file": "raw/wqp/stazioni/OR_id_002.zip",
+      "dimensione_byte": 8320,
+      "sha256": "bfc8c29a529a1fcc56b3e9e7c0a06714ede6c36e394ed8dab7152a36970ec27d"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_003",
+      "file": "raw/wqp/stazioni/OR_id_003.zip",
+      "dimensione_byte": 4873,
+      "sha256": "c7c04ee92a512ec9f437a7a16927724fe1f150ab371928b70621d60adc4e9fc5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_004",
+      "file": "raw/wqp/stazioni/OR_id_004.zip",
+      "dimensione_byte": 4647,
+      "sha256": "cb4374140b08db5f10b27f6b5b7265506a48a78413faa93fe8f64b8cf6de65e6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_005",
+      "file": "raw/wqp/stazioni/OR_id_005.zip",
+      "dimensione_byte": 4792,
+      "sha256": "932bf3221ac81d4446fcf6e8c88fe19177e6ebefd363e34f53d2141ac513c211"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_006",
+      "file": "raw/wqp/stazioni/OR_id_006.zip",
+      "dimensione_byte": 4362,
+      "sha256": "8639e27ce9811cc5bad04d798dbcdf08232d36625c75e5fdf279ed86663c962b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_007",
+      "file": "raw/wqp/stazioni/OR_id_007.zip",
+      "dimensione_byte": 4063,
+      "sha256": "6e3c0d5a9995e90c8cb2a61a07b8a8d83d466a3afb03cfebb4473a4872f73c7b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_008",
+      "file": "raw/wqp/stazioni/OR_id_008.zip",
+      "dimensione_byte": 5903,
+      "sha256": "87e69df5b7eb769d2846ecefa1c4c0e6ffa916bb30055a3df2499109e3093ac1"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_009",
+      "file": "raw/wqp/stazioni/OR_id_009.zip",
+      "dimensione_byte": 6373,
+      "sha256": "84ebf1d83ad12a159c73b7907d9e7ad010c2f09dd52fb88c83bfac0a122e6461"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_010",
+      "file": "raw/wqp/stazioni/OR_id_010.zip",
+      "dimensione_byte": 6528,
+      "sha256": "29e737273fa801966482034fc5afc715110bbcab4c867544ece75c0dc83f2b8e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_011",
+      "file": "raw/wqp/stazioni/OR_id_011.zip",
+      "dimensione_byte": 7861,
+      "sha256": "98a332648abadfbff05c79490e315d8ad0d4c9c220d4087d14094d97134440e9"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_012",
+      "file": "raw/wqp/stazioni/OR_id_012.zip",
+      "dimensione_byte": 7721,
+      "sha256": "4637fe2a81ab7154743ab3ef65647874af2d51e9ccc0afa53d4f7f354e978cd0"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_013",
+      "file": "raw/wqp/stazioni/OR_id_013.zip",
+      "dimensione_byte": 6339,
+      "sha256": "871e42fba8570e7bb1c747592fc825a4d818395671c5538ddb9757522a5b2d5c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_014",
+      "file": "raw/wqp/stazioni/OR_id_014.zip",
+      "dimensione_byte": 6408,
+      "sha256": "56951182f020c54bd2dcd18788cd06a3e9812abe6c26061c62963d0049f94781"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_015",
+      "file": "raw/wqp/stazioni/OR_id_015.zip",
+      "dimensione_byte": 5478,
+      "sha256": "824b5e1d59ee2e919e7b35724ea69416b0697aa1680cbeb768902663b3b27b5f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_016",
+      "file": "raw/wqp/stazioni/OR_id_016.zip",
+      "dimensione_byte": 5814,
+      "sha256": "6e5644713433ed3435a0c30387ec6ed0062b704e10a43d5cd272649ed2ce1af9"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_017",
+      "file": "raw/wqp/stazioni/OR_id_017.zip",
+      "dimensione_byte": 5991,
+      "sha256": "63ba27b8bdc69f24e10b8a07a07bf6598bc56ca210fc71f98aeff2701a515183"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_018",
+      "file": "raw/wqp/stazioni/OR_id_018.zip",
+      "dimensione_byte": 5637,
+      "sha256": "b293f3633812847f4af21591db28bfbe0f8a3449293eb1c4800c401b00acf3b8"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_019",
+      "file": "raw/wqp/stazioni/OR_id_019.zip",
+      "dimensione_byte": 5670,
+      "sha256": "99c5f730c05813971994fe533d09f57e3e5aea56a383c49e7b5b822da0da35d0"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_020",
+      "file": "raw/wqp/stazioni/OR_id_020.zip",
+      "dimensione_byte": 6536,
+      "sha256": "2f6d48d3a94e5bc0017848dc31779684e34b67625ef8c1622462296300901e7d"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_021",
+      "file": "raw/wqp/stazioni/OR_id_021.zip",
+      "dimensione_byte": 8808,
+      "sha256": "502c9394f274af2d5dbc455c5b162f95ffcd429e15902ffc37f5d83a03953681"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_022",
+      "file": "raw/wqp/stazioni/OR_id_022.zip",
+      "dimensione_byte": 9913,
+      "sha256": "34fdede8480432ec6affd52bde3a4d51fb82a458201d04f8a8f019c056a7412a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/OR_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "OR",
+      "lotto": "id_023",
+      "file": "raw/wqp/stazioni/OR_id_023.zip",
+      "dimensione_byte": 4468,
+      "sha256": "d286ed422609a47e47d39e6c0cf4da8a778960ef34ed1a336902e99d284bfbf2"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A42&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "PA",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/PA.zip",
+      "dimensione_byte": 110661,
+      "sha256": "9a73272e30f61a22a33386ab798ce05822052ee80af62c98883bb27fef4ac341"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A44&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "RI",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/RI.zip",
+      "dimensione_byte": 2375,
+      "sha256": "4efa1b06d88d1e3fb20214e395f56e351f787eecae9b14fbcde0a5e790cd9278"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A45&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "SC",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/SC.zip",
+      "dimensione_byte": 20333,
+      "sha256": "6b82e63a1d44df2067eae2d7418eadcf381fc6e099db6d1d1196f45bf2fb4dd6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A46&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "SD",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/SD.zip",
+      "dimensione_byte": 25375,
+      "sha256": "4d4afd939d24be4f406febee9657d68c497d0b9f329feac1941837ef91ea5ec7"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A47&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "TN",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/TN.zip",
+      "dimensione_byte": 46173,
+      "sha256": "5428a77a8ef4e43e026e06fc21cd64f1288756a2a8e312b3c6d1a2e7200b25c9"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A48&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "TX",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/TX.zip",
+      "dimensione_byte": 86512,
+      "sha256": "55aa5ddc681be10638f2b3022325401d4830a0c265062e3db658a1cb6e6bd236"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A49&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "UT",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/UT.zip",
+      "dimensione_byte": 49197,
+      "sha256": "56b862d41a40098d081b9321b9b78040fa14ac5fb26253e83f2041903c35f6bd"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/VA_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "VA",
+      "lotto": "id_001",
+      "file": "raw/wqp/stazioni/VA_id_001.zip",
+      "dimensione_byte": 16608,
+      "sha256": "83727ee4bc929c8cb745f467d52b5298e92d75b354390ececd994d7c1504114b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/VA_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "VA",
+      "lotto": "id_002",
+      "file": "raw/wqp/stazioni/VA_id_002.zip",
+      "dimensione_byte": 9296,
+      "sha256": "2faa39f691110f7d9a097338afbb4343d32a630436476e06dcfa46bb6e542b3c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/VA_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "VA",
+      "lotto": "id_003",
+      "file": "raw/wqp/stazioni/VA_id_003.zip",
+      "dimensione_byte": 9199,
+      "sha256": "c0faa13d4b9032cba261f882cfb4fc285958a2b064d508238dd05c5c771847a5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/VA_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "VA",
+      "lotto": "id_004",
+      "file": "raw/wqp/stazioni/VA_id_004.zip",
+      "dimensione_byte": 9173,
+      "sha256": "4f9f99ee65025198d82513cbed3269de32672e893d53de99adb5220d98b4d9c7"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search (POST, siteid: vedi stazioni/VA_per_identificativo.json)",
+      "tipo": "stazioni",
+      "stato": "VA",
+      "lotto": "id_005",
+      "file": "raw/wqp/stazioni/VA_id_005.zip",
+      "dimensione_byte": 7025,
+      "sha256": "e36640538f081b9f91976009ec58689e15806d1c74230915e2f98b4883574d47"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A50&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "VT",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/VT.zip",
+      "dimensione_byte": 4644,
+      "sha256": "e7866471da15af115b4029515840cc714dd9cfa6e1de2e1e4381a06ae7c26101"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A53&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "WA",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/WA.zip",
+      "dimensione_byte": 89845,
+      "sha256": "aaed56407e24b63d7871078177e151c1c8e76624e62a9ed5d3f146ccf69a0e85"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A55&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "WI",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/WI.zip",
+      "dimensione_byte": 129549,
+      "sha256": "afb5f1698221ce5caa67dc2ab22b74acc91ea492028377ad3eb9173e3be63ffc"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A54&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "WV",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/WV.zip",
+      "dimensione_byte": 26973,
+      "sha256": "d7c8c19aa8f02dd608cc4205f755db68ab3bba9b2c278de523a07050fad3fa7a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Station/search?countrycode=US&statecode=US%3A56&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "stazioni",
+      "stato": "WY",
+      "periodo": "1990-2025",
+      "file": "raw/wqp/stazioni/WY.zip",
+      "dimensione_byte": 48618,
+      "sha256": "270ebcb61a7aae7fe185f0558bd1a119dad8f1838c395a7213bb1f5145cf930c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A02&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AK",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/AK_1990-1999.zip",
+      "dimensione_byte": 107062,
+      "sha256": "394dfb57120fc958711b27529592b249492cc059bda8e6a5aeb41ad9d70e1b2a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A02&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AK",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/AK_2000-2009.zip",
+      "dimensione_byte": 84016,
+      "sha256": "05aa3023bed2c8c442cb097484a3e5db31633205b7ba8ef90f59d83e5799f508"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A02&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AK",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/AK_2010-2019.zip",
+      "dimensione_byte": 222478,
+      "sha256": "b99dbb97f3ea07719433de921734010a4121f4fa872e2dfcb64308402c1fcf85"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A02&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AK",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/AK_2020-2025.zip",
+      "dimensione_byte": 4615,
+      "sha256": "e2a5ecdb50e4733e013fd653184b86d514ad171c1ecb6a82ba4856bb94283505"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A01&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AL",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/AL_1990-1999.zip",
+      "dimensione_byte": 379928,
+      "sha256": "6046b5a00a059b95a10cbdfd15f3ff9cca8ff7d9449135f3f8c024c31715d83b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A01&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AL",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/AL_2000-2009.zip",
+      "dimensione_byte": 1605014,
+      "sha256": "dd1b1bedea472f54a03fe00c05ffa5c9f41e2bbbd0355a6c46a9875cb046b5f1"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A01&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AL",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/AL_2010-2019.zip",
+      "dimensione_byte": 2798277,
+      "sha256": "6e073eb6d21df469174ad403861f84f9ef2ec42801fd1541f16ca3cdf5f0cd84"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A01&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AL",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/AL_2020-2025.zip",
+      "dimensione_byte": 470337,
+      "sha256": "84435a68c0d1d51e73b84a0bb64e2f4e01b6d8d270c66959b4fcd02fd5053502"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A05&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AR",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/AR_1990-1999.zip",
+      "dimensione_byte": 715701,
+      "sha256": "6cc613fbc1bb460314dba18eb2d98142328d471374719a8e1f178479121ff819"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A05&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AR",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/AR_2000-2009.zip",
+      "dimensione_byte": 540938,
+      "sha256": "2657c42a013295e395ecdf0e2705a6fe4ab003eba595e1c167e2ac9e1e470afe"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A05&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AR",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/AR_2010-2019.zip",
+      "dimensione_byte": 1762122,
+      "sha256": "3b90ba669de80ca2c7dbfda89daebb7060c35c935570b72d214f0ed8115d525e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A05&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AR",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/AR_2020-2025.zip",
+      "dimensione_byte": 122624,
+      "sha256": "a80885a996b84397b35a9273eb45e6bbe6be13211f18a5d99dd0570e1d51ca87"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A04&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AZ",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/AZ_1990-1999.zip",
+      "dimensione_byte": 2014851,
+      "sha256": "0d98751f164f9f92534c365a3b31e9cffa645688fe41eac5018bf85d4146330b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A04&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AZ",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/AZ_2000-2009.zip",
+      "dimensione_byte": 1344586,
+      "sha256": "2f52a8d53d75befa248a92b66140a9d3bba52e3c5303c858026837cdbf6991c4"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A04&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AZ",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/AZ_2010-2019.zip",
+      "dimensione_byte": 3128919,
+      "sha256": "42aac0e2fadd1e999038f3f078c2b9e0193bcc6727daa59c7f7652e60c6e082e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A04&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "AZ",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/AZ_2020-2025.zip",
+      "dimensione_byte": 7630823,
+      "sha256": "269ec0af6cb709c2cb34d669c543fbaf6484f9d93bd62a62945b089dc121aea1"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A06&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CA",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/CA_1990-1999.zip",
+      "dimensione_byte": 1978115,
+      "sha256": "937d495f71120a04a5353d4a641e0dc39628db463ed0937a9f1a2125976b29c6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A06&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CA",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/CA_2000-2009.zip",
+      "dimensione_byte": 13590292,
+      "sha256": "ad92b4ed147450907a3cfdbe69e7c8774538cbf400eb121b7dae658911dced9d"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A06&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CA",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/CA_2010-2019.zip",
+      "dimensione_byte": 14669117,
+      "sha256": "b906cc51b83682145e9e17551af43efd5fd9bc8ed4c04741d0352880c168e661"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A06&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CA",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/CA_2020-2025.zip",
+      "dimensione_byte": 2797317,
+      "sha256": "9d9eb39ca1ef5cfc5cfa81f7321adfeff3bee16ee6189dfb6f1c2a0613256b66"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A08&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CO",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/CO_1990-1999.zip",
+      "dimensione_byte": 869377,
+      "sha256": "f6571af7306964b6abdb5f504282fc237afed6eb203a9d7361cb9e3b49dbdccf"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A08&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CO",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/CO_2000-2009.zip",
+      "dimensione_byte": 1253852,
+      "sha256": "61c36f096dd5aea882cd62aeda3ec206bdc869fabb13585c061182511d7299a8"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A08&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CO",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/CO_2010-2019.zip",
+      "dimensione_byte": 3283233,
+      "sha256": "ed44d5408a0894662269670c5e201219635713ef66105cf5dada28bec50f7653"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A08&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CO",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/CO_2020-2025.zip",
+      "dimensione_byte": 651946,
+      "sha256": "6f01cf0fc2784b51da1cbc9f37e2cddefccf9296c4d2e9bd85af52062c2f4ae5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A09&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CT",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/CT_1990-1999.zip",
+      "dimensione_byte": 348185,
+      "sha256": "317e3e425049cb67fecdeef04797afba0bb2e544629e560a5b03593afe4e4e8e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A09&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CT",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/CT_2000-2009.zip",
+      "dimensione_byte": 622749,
+      "sha256": "b3f701ca37c2094872c0f2f44e74a54e5d813889af021d1d0d6c8df0d2ea0134"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A09&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CT",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/CT_2010-2019.zip",
+      "dimensione_byte": 2386999,
+      "sha256": "d59fa69307cd81fa53b5de8bbe8d8d87ea3171637d45d33d02dda53d6ea44c4b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A09&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "CT",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/CT_2020-2025.zip",
+      "dimensione_byte": 1114747,
+      "sha256": "432e743294eb3fbbf69a45e9dc63d4563ef3045ce7265768c320458322783801"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A11&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "DC",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/DC_1990-1999.zip",
+      "dimensione_byte": 22179,
+      "sha256": "b328643bce7e68468fec7a9335786ec4b3dac6e3fdfd1c12235235555eac23c5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A11&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "DC",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/DC_2000-2009.zip",
+      "dimensione_byte": 115748,
+      "sha256": "909261d8f8431a78f819be140377b37012cbb153ffd3fb62e5cf3eb531ebb2e5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A11&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "DC",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/DC_2010-2019.zip",
+      "dimensione_byte": 43775,
+      "sha256": "d6991ff2e82a7b7e746753394ce6d4c1707166bad975621ada09a8d1cdc56152"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A11&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "DC",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/DC_2020-2025.zip",
+      "dimensione_byte": 10368,
+      "sha256": "69b4c49d95533049bbc3bf42d68bfd525986762d87258668f20e6e031fe4b68a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A10&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "DE",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/DE_1990-1999.zip",
+      "dimensione_byte": 69115,
+      "sha256": "b1fc8c67643aebd5ee8b08a33e4ea48455b41407436d10ee0256ab3c9bbc1e41"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A10&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "DE",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/DE_2000-2009.zip",
+      "dimensione_byte": 226829,
+      "sha256": "092559b2fc15188f2448be3b735d784fbe38db600e707f29dd3c42734f2e24f8"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A10&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "DE",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/DE_2010-2019.zip",
+      "dimensione_byte": 288968,
+      "sha256": "ccaf9f530d93039cd0bf9aa32418e4c0a6ddd640618bc5b6ddf6dfe848dfc1e4"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A10&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "DE",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/DE_2020-2025.zip",
+      "dimensione_byte": 20724,
+      "sha256": "6c6cb227b87bb0b0977333c94affcfa2eda9e2a1e7b4537c3604344b13428c54"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A12&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "FL",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/FL_1990-1999.zip",
+      "dimensione_byte": 2125522,
+      "sha256": "cdaa2391e26b9c79f07016f4a5d724e2b8995e201d9f35d925838d00540a3efb"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A12&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "FL",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/FL_2000-2009.zip",
+      "dimensione_byte": 4005131,
+      "sha256": "0e86f71a539a42f39f7a8c8194d7d9f6ccfa20b8a347f6076c7137e592669279"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A12&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "FL",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/FL_2010-2019.zip",
+      "dimensione_byte": 12295054,
+      "sha256": "ab2f8f38322f64a75805628e7388adeb545d0968a9fd9be23f9c64af2e85a638"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A12&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "FL",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/FL_2020-2025.zip",
+      "dimensione_byte": 23257547,
+      "sha256": "32bb89739eede243751c545c95b5d6946985a8bf2b540d74e2b96040bab58455"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A13&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "GA",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/GA_1990-1999.zip",
+      "dimensione_byte": 1784379,
+      "sha256": "d44209bcbcfd678431f11e86815c27a29b326f1b5ffa4deb755739c2bc46f5e7"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A13&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "GA",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/GA_2000-2009.zip",
+      "dimensione_byte": 2492267,
+      "sha256": "1ddacc609e25e9ba912fe261abb3aa5781ca0bc848701a880bcb38c06dac293c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A13&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "GA",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/GA_2010-2019.zip",
+      "dimensione_byte": 4315626,
+      "sha256": "b911d238c03001729215f4009a28a4e683d44b020fa5a2075eaf17e236d15169"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A13&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "GA",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/GA_2020-2025.zip",
+      "dimensione_byte": 563569,
+      "sha256": "8f4e19e9f4b5c6d2d5be7f3fe5686e463e027d81424656eb0111a188be193cf0"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A15&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "HI",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/HI_1990-1999.zip",
+      "dimensione_byte": 74081,
+      "sha256": "4e49d968715068f2f9e2f80dfc0507afa8d3da0ea92782138d7a26fe330710a6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A15&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "HI",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/HI_2000-2009.zip",
+      "dimensione_byte": 251965,
+      "sha256": "8c4f21ab33dccccd8b1ff3c5fee13d7e4d2d42d6455dba9c9705b7963d3ffd5e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A15&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "HI",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/HI_2010-2019.zip",
+      "dimensione_byte": 277090,
+      "sha256": "308bbdd7a9c7cdd0f9e10e2167afe6377ee0d88cf71a33aaa911cef39abb043f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A15&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "HI",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/HI_2020-2025.zip",
+      "dimensione_byte": 53708,
+      "sha256": "9d4788f3dbbe2352761ba274e6f3b82543116e9aef961fa4aa0a73017c331b55"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A19&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IA",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/IA_1990-1999.zip",
+      "dimensione_byte": 3562785,
+      "sha256": "e216c521ac991f34c6a92a31bc5405dbc768075f8b102e47ccf1e428ed63ae5b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A19&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IA",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/IA_2000-2009.zip",
+      "dimensione_byte": 13406518,
+      "sha256": "ee1c93a82c463266cd2f7d636fdd9a66d57fbdb0d83371edd5b545627d8df07b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A19&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IA",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/IA_2010-2019.zip",
+      "dimensione_byte": 7776887,
+      "sha256": "e4fb9322cc8abae89967fe2b392fdc23d3e7d9589623ff31765810df986c8aba"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A19&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IA",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/IA_2020-2025.zip",
+      "dimensione_byte": 1320769,
+      "sha256": "87ce7e6cfb4464e31dcd203d3965d8789446bc40e4ef94c0665dfd662984f733"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A16&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ID",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/ID_1990-1999.zip",
+      "dimensione_byte": 1386678,
+      "sha256": "d48680a739c5ab4f3b06fbba786706eea9d6b3d742f145cae581ee09bc9e48b6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A16&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ID",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/ID_2000-2009.zip",
+      "dimensione_byte": 1141415,
+      "sha256": "d86878f2e86058b8f2be086963e192a360d1a68f2c8eadf632da55a07d05ded4"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A16&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ID",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/ID_2010-2019.zip",
+      "dimensione_byte": 2343657,
+      "sha256": "caebe48957ca37a83114954d81c8eafa8a78e8ae00c13c2f6021a1605e1522b1"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A16&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ID",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/ID_2020-2025.zip",
+      "dimensione_byte": 492911,
+      "sha256": "9850fe2fb7a3c84031ebd850cebd80430485163861be2c8dae6f3f3aa1db3220"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A17&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IL",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/IL_1990-1999.zip",
+      "dimensione_byte": 1142119,
+      "sha256": "da176c579bb0bfad59b479fb8bd28771c481d9f67e0290218b518aee869f5a8a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A17&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IL",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/IL_2000-2009.zip",
+      "dimensione_byte": 3346124,
+      "sha256": "537cc490336e9827e54572841688ec3768024a9a842e74ed1c4cadaf4b8f66bf"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A17&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IL",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/IL_2010-2019.zip",
+      "dimensione_byte": 7196763,
+      "sha256": "2ba4d79cb549fad9fc2d2c026b22e4e4371b56b7244e2aff80fca2def1752b01"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A17&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IL",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/IL_2020-2025.zip",
+      "dimensione_byte": 1128716,
+      "sha256": "4bbb57ee5d4b98041cc456b7f072f3f500d80cebbac50f3d6f02d7c9dd8acbfe"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A18&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IN",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/IN_1990-1999.zip",
+      "dimensione_byte": 4662835,
+      "sha256": "499f593d02f0732b7f614f94a0d3826a9708875649902351346ad0eeb0c92ce5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A18&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IN",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/IN_2000-2009.zip",
+      "dimensione_byte": 6374330,
+      "sha256": "d907f988b9e3f96863a100aa944a67116f78d36dfe18779d53084ff284f66e09"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A18&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IN",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/IN_2010-2019.zip",
+      "dimensione_byte": 6088630,
+      "sha256": "e26594031c0b34a7d7d8dec7ac6d7de7d3ba0d985f30325fea19ca1127610c1c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A18&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "IN",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/IN_2020-2025.zip",
+      "dimensione_byte": 2380846,
+      "sha256": "c1c7decb7872dabe3eba11d9d15daaad7f78c45e9262bcf29adc77257e234058"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A20&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "KS",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/KS_1990-1999.zip",
+      "dimensione_byte": 6438338,
+      "sha256": "b011187093423deb38bb5a9c4d3fcdb36c65eaaaab409b0364e0c4c163c3ec7c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A20&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "KS",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/KS_2000-2009.zip",
+      "dimensione_byte": 8584469,
+      "sha256": "d0a03c035db50e19b2a3f59e6bff5ed3487edbcd362663be5093d8078b32841d"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A20&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "KS",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/KS_2010-2019.zip",
+      "dimensione_byte": 8378871,
+      "sha256": "5ba21a1f22e43c59ff6143999e9893878cd04d1edfcc7a3bca25bf0b52b1f329"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A20&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "KS",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/KS_2020-2025.zip",
+      "dimensione_byte": 581154,
+      "sha256": "9036336c850f460b25ae445fbf717176fc3ccde1256e29acdd72374c99088182"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A21&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "KY",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/KY_1990-1999.zip",
+      "dimensione_byte": 130261,
+      "sha256": "6f4fe6fcfcf988ae94d5c5ab0f52f830db214554342846bad4ee0b9729aa268c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A21&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "KY",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/KY_2000-2009.zip",
+      "dimensione_byte": 853374,
+      "sha256": "258537aefe3bc9bf8353860047429468659ce690103e3eb5a5f25c70e6a1a3e0"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A21&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "KY",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/KY_2010-2019.zip",
+      "dimensione_byte": 2310233,
+      "sha256": "e5d649486f5d2e08bc1c9c1db470a862d7598cff3dbe997f3cacec8daf77cdfd"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A21&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "KY",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/KY_2020-2025.zip",
+      "dimensione_byte": 1010429,
+      "sha256": "a8336bf868f8eeb597887ecd7f833a2e3df3cfd03b5e04f993a00ad23b493222"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A22&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "LA",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/LA_1990-1999.zip",
+      "dimensione_byte": 765178,
+      "sha256": "a57479798db500991accf11b4595dbe0c390d135e97a1d02774f03c7d4461f51"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A22&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "LA",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/LA_2000-2009.zip",
+      "dimensione_byte": 2647269,
+      "sha256": "99654738159e20d51888a72ed9cd852707be84f5f6456ffbfd2e74dd939f0685"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A22&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "LA",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/LA_2010-2019.zip",
+      "dimensione_byte": 4619773,
+      "sha256": "e79f1685646240b853bb8525b2e10e08f5b8dfc866a0271f284cb720e19c96a7"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A22&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "LA",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/LA_2020-2025.zip",
+      "dimensione_byte": 822882,
+      "sha256": "412a444cf881a9d1ee196ca1511b0bb43f3e2decd409376047ab95e44eb13ba2"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A25&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MA",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/MA_1990-1999.zip",
+      "dimensione_byte": 174770,
+      "sha256": "8f25ef526cb6054350a0cbb05b12c3c1b032e58a0d56e1c1d56d24dd314c8771"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A25&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MA",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/MA_2000-2009.zip",
+      "dimensione_byte": 645556,
+      "sha256": "9839d29a8a5864d59d1cc3825bc735b598c90d6dabaf66d26b706d02164817ba"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A25&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MA",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/MA_2010-2019.zip",
+      "dimensione_byte": 894759,
+      "sha256": "9388962be4cd34c43cfb965e726b6f78b936bb204a6ac05297967f446b038738"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A25&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MA",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/MA_2020-2025.zip",
+      "dimensione_byte": 18496,
+      "sha256": "9285d52fa5e9e324bb9b8fd0a6b17e538a3b8823cdb93b1e4a9c218dfa65daf5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A24&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MD",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/MD_1990-1999.zip",
+      "dimensione_byte": 482759,
+      "sha256": "e09781d619d751695dff6dddee7ae81dd4b5b7a9492851875821ad600ee8c879"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A24&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MD",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/MD_2000-2009.zip",
+      "dimensione_byte": 1038317,
+      "sha256": "dfdb065f0a8c7861c50f078a795f72e8dcd70a7c10fdfa1080a49824a8fe2591"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A24&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MD",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/MD_2010-2019.zip",
+      "dimensione_byte": 1194555,
+      "sha256": "0d4524fce23d05d0b6b93925e6f2d1d6b0f2041cc98e6749e08abe5294df5606"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A24&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MD",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/MD_2020-2025.zip",
+      "dimensione_byte": 226359,
+      "sha256": "fad18f493b62aae4648d05fc216c63f06926cc8ace075c26c7b4d77dc9a1384a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A23&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ME",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/ME_1990-1999.zip",
+      "dimensione_byte": 13537,
+      "sha256": "c39889f92485c3971c1956a069b1ed0eff6b4740fa3d0c7c84ac8149ca4b4b77"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A23&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ME",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/ME_2000-2009.zip",
+      "dimensione_byte": 156539,
+      "sha256": "2ae7aebf3ad4bce22a3f0488d2a188a643e3444dba8794df807de944459da316"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A23&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ME",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/ME_2010-2019.zip",
+      "dimensione_byte": 98001,
+      "sha256": "7a0e1e5b9090d15dcc1af9671b9d9d72a057ec5f14470bdd18d93df25f8ad727"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A23&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ME",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/ME_2020-2025.zip",
+      "dimensione_byte": 3208,
+      "sha256": "8e16380ddc6a5050b6850cc085d001df23d70f835f8d4ecd2f8fd781ab6315ee"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A26&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MI",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/MI_1990-1999.zip",
+      "dimensione_byte": 623063,
+      "sha256": "f0e699c90256f448469c987f265ca77ed4aac4a5d0e7231471fdcf7addd4a62b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A26&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MI",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/MI_2000-2009.zip",
+      "dimensione_byte": 638684,
+      "sha256": "192c429799527c08c190195ee40c0c072214ad12dd5c63a2239c34a19dc2e35f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A26&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MI",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/MI_2010-2019.zip",
+      "dimensione_byte": 3263445,
+      "sha256": "0acf30dcc11356d4f47d89de2c41081edf34183c3fc9fc70c7fd4149983b4947"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A26&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MI",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/MI_2020-2025.zip",
+      "dimensione_byte": 520359,
+      "sha256": "137caebce5fa1f11b9c1eb983e611d2fc8018342011c6803c08d5132b4b334a7"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A27&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MN",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/MN_1990-1999.zip",
+      "dimensione_byte": 1961296,
+      "sha256": "9f86015c63b58e36d29effff7cf3cd3d5258759297f6a1443273d7d66cd94bd0"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A27&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MN",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/MN_2000-2009.zip",
+      "dimensione_byte": 7110409,
+      "sha256": "d9f518f6d8e29a6da30314e9862e7835a2526109c7321391310c50a4385fcb9a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A27&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MN",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/MN_2010-2019.zip",
+      "dimensione_byte": 47531897,
+      "sha256": "2ec3bc93f0e927af640d178ddcd11c7ea7d059b47d284a8d569abe25b5f9f05e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A27&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MN",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/MN_2020-2025.zip",
+      "dimensione_byte": 54899910,
+      "sha256": "338ee935a89d04cb6df6cffb8fb51aa94806e9cb8d9ee81221731fd69252a209"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A29&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MO",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/MO_1990-1999.zip",
+      "dimensione_byte": 1815482,
+      "sha256": "63d82c471f82d0f0c7da22b545c59c1fd8f2ab97fb83d124e0a2998abe88214c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A29&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MO",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/MO_2000-2009.zip",
+      "dimensione_byte": 2002806,
+      "sha256": "8c9ef788aff3a95956d5ce3b5455fd4df073c1dc8d0092bfbd3d5ee8c59856d8"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A29&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MO",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/MO_2010-2019.zip",
+      "dimensione_byte": 3274717,
+      "sha256": "bbc08e204b2c23f51fdfa459c674151cf7248f53ee8fffd957a04b9ed1cf6009"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A29&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MO",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/MO_2020-2025.zip",
+      "dimensione_byte": 398787,
+      "sha256": "815a03df22de0753a5b5a0c8c2862046c8b837b8fdb5bc3941ee93488f5d4fa2"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A28&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MS",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/MS_1990-1999.zip",
+      "dimensione_byte": 609344,
+      "sha256": "08146eda52fd4d08435ee0bbb0a479afc4a886599ced5842325a09479457ed13"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A28&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MS",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/MS_2000-2009.zip",
+      "dimensione_byte": 794877,
+      "sha256": "825d83d6f5b3a7e26860d75fef1801d117156c98b03817b7b7e7293de04fed5b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A28&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MS",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/MS_2010-2019.zip",
+      "dimensione_byte": 2885087,
+      "sha256": "913b20882fa0be2cafdc1b33904f9cc5f57102c67ad02b2b2f0d23d4d0a9b4c5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A28&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MS",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/MS_2020-2025.zip",
+      "dimensione_byte": 521061,
+      "sha256": "6cd4d50703a0f06538e44e93360b0da357fe6e87515e0ff71dc50b58400cfc56"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A30&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MT",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/MT_1990-1999.zip",
+      "dimensione_byte": 114976,
+      "sha256": "36b25652cd8f6b9ad724fcc407f637155f499cb4f2cf5851ea7b59edb1c1c9d8"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A30&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MT",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/MT_2000-2009.zip",
+      "dimensione_byte": 356704,
+      "sha256": "b652785c2d7f4adabc044504269f9efd40ec90d5a9a0dfcb70c0394bbd887c5c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A30&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MT",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/MT_2010-2019.zip",
+      "dimensione_byte": 1145582,
+      "sha256": "6e6509490251a7ed4fad7c73193b55695c1f22a5b76f1c607b80444668dabeb4"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A30&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "MT",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/MT_2020-2025.zip",
+      "dimensione_byte": 161062,
+      "sha256": "8cc6563f00886a44f33a9df57bf3d86add41d5d55c49c895dfec414e6118f388"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A37&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NC",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/NC_1990-1999.zip",
+      "dimensione_byte": 919058,
+      "sha256": "3747def8a35bdcf427678453f79f33dcfb86ea583665476758969fb1ed7cdf73"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A37&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NC",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/NC_2000-2009.zip",
+      "dimensione_byte": 3354449,
+      "sha256": "f979ea8add0570e12f5eac53fd4c73c1e9499d85beb124e51a4aad427308541f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A37&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NC",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/NC_2010-2019.zip",
+      "dimensione_byte": 11856089,
+      "sha256": "9ef196a7050e4be08a46dd11c8d37d7f2ba1e4b8556f64a9008ddeda70d72f77"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A37&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NC",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/NC_2020-2025.zip",
+      "dimensione_byte": 2274398,
+      "sha256": "539c09c83b2acd56272c8f5ac905337c4db82083a25ca1b39d231a534b958311"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A38&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ND",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/ND_1990-1999.zip",
+      "dimensione_byte": 618858,
+      "sha256": "da213c138a40ff69db5973fcdb552f4f329023599ecbee9c1f94339f2a7d0c77"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A38&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ND",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/ND_2000-2009.zip",
+      "dimensione_byte": 379054,
+      "sha256": "423d323b7478dddb275da154b2cf4363e20cf9b009360fe40593040f489f916e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A38&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ND",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/ND_2010-2019.zip",
+      "dimensione_byte": 830516,
+      "sha256": "9cde299e1bf7c504d6507f7d33f714af10dc2ee1a6c3ee3bca7bff48459c0184"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A38&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "ND",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/ND_2020-2025.zip",
+      "dimensione_byte": 165443,
+      "sha256": "ff66cbd5a2bd22cfafe765927395ca0353020ba76504b6f218fb01dcd1e27a97"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A31&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NE",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/NE_1990-1999.zip",
+      "dimensione_byte": 740025,
+      "sha256": "7f398471bf3bb294ed11cc6a46d765909623131e8da5ab4d5ea7cf71e6d5c47a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A31&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NE",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/NE_2000-2009.zip",
+      "dimensione_byte": 2458918,
+      "sha256": "a6b82881afcee7934863c307049e8be6ed199a36233de0c45cfaee66577f00a8"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A31&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NE",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/NE_2010-2019.zip",
+      "dimensione_byte": 5040675,
+      "sha256": "8d92544565596aa3cb6514bd4f92c2c2acacaec3114927678f0d439acd63a562"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A31&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NE",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/NE_2020-2025.zip",
+      "dimensione_byte": 701383,
+      "sha256": "504a2bae8d074895e1e5a974115de2f91938d4859541707422570821bbc460b9"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A33&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NH",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/NH_1990-1999.zip",
+      "dimensione_byte": 35262,
+      "sha256": "78470401249632908bf88e94c5a4d86734f82a555c250df7b3d7658ced008f55"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A33&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NH",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/NH_2000-2009.zip",
+      "dimensione_byte": 102293,
+      "sha256": "5587cb3fd744d49b5d9451a224a6b9b175eede264b40fcac223bdbc7bb5dc125"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A33&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NH",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/NH_2010-2019.zip",
+      "dimensione_byte": 206656,
+      "sha256": "fcbb8198855355c0ef9329db1b2b4f37df292a16b18d3992c23749027ce8f9fe"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A33&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NH",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/NH_2020-2025.zip",
+      "dimensione_byte": 647,
+      "sha256": "78af649e60480bb02d5a8fab287ebc55b7f6822132291a085e29acbc60d307d0"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A34&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NJ",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/NJ_1990-1999.zip",
+      "dimensione_byte": 960273,
+      "sha256": "8952074d33abe92d15e7234d280b7de4dcdcf6135b329f6be672247560ed4132"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A34&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NJ",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/NJ_2000-2009.zip",
+      "dimensione_byte": 2488023,
+      "sha256": "4e6578598db4676a617515515b4bd27934a69f4d08bbf9bc2844cc91a47cd851"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A34&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NJ",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/NJ_2010-2019.zip",
+      "dimensione_byte": 3637541,
+      "sha256": "c3b3f7bf7c3bd22e6c44a8cc96bf32dd192d3f46e438a418bd1c334ca6e098a2"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A34&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NJ",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/NJ_2020-2025.zip",
+      "dimensione_byte": 758897,
+      "sha256": "be14c36450f6dba930f200de5ab03120589b8cda6ffdafcbefc1260bfbe2e3a7"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A35&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NM",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/NM_1990-1999.zip",
+      "dimensione_byte": 473665,
+      "sha256": "625e5bc99cf78843d5a053a2c44fc9f7bc9e98e07809efeb00ea2285b3f5271b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A35&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NM",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/NM_2000-2009.zip",
+      "dimensione_byte": 1030689,
+      "sha256": "7ab5c6030f0789fef75648fc8785b9deead1e5bf7b8377b354ed13dbdf3f4aef"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A35&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NM",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/NM_2010-2019.zip",
+      "dimensione_byte": 2002156,
+      "sha256": "0384e63688bbcb2add10fc45c004d152b4aa85cf1484d0f85e13a909098509b3"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A35&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NM",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/NM_2020-2025.zip",
+      "dimensione_byte": 254189,
+      "sha256": "ced2a23fcc7c5eb2d9d1758eba1836595fbdd9b5e267f7ba638b140baafc14d7"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A32&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NV",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/NV_1990-1999.zip",
+      "dimensione_byte": 580000,
+      "sha256": "08e573c4d45c695a1fc8a86a078d21f580ce5d8276a9c574d97c01b693a6ab90"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A32&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NV",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/NV_2000-2009.zip",
+      "dimensione_byte": 1135399,
+      "sha256": "a81fc1e9222ec60f2071237ea176de3fe5306cbcdd2b0c51fc4de8e432b3215f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A32&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NV",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/NV_2010-2019.zip",
+      "dimensione_byte": 1231448,
+      "sha256": "edced430f9d778de71a8edaa5c4cbdfce1187bd40acc01551a0b08f2f9840693"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A32&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NV",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/NV_2020-2025.zip",
+      "dimensione_byte": 191584,
+      "sha256": "e88ed82da09895a532ef73a25804ce49cfe443431abe4bfb89266c1e748c3637"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A36&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NY",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/NY_1990-1999.zip",
+      "dimensione_byte": 1430188,
+      "sha256": "1bf0d9f8e983492970b26e2b8e0f1c914fc8d720b4de2ff6bf502deb5fdf053c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A36&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NY",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/NY_2000-2009.zip",
+      "dimensione_byte": 7538368,
+      "sha256": "bf6d75c07a13d9068118bd2593d7735318f29dca09ad65774d05c47c8602a1e1"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A36&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NY",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/NY_2010-2019.zip",
+      "dimensione_byte": 7342169,
+      "sha256": "f0295f62f230cbcc80382b66f595f36971453b691c10927172a71313230e6487"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A36&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "NY",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/NY_2020-2025.zip",
+      "dimensione_byte": 1738341,
+      "sha256": "146381c6333a33d95ec2d6ea00e7c79475f14ccb6f21c90c98d80afac60cb0d6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A39&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OH",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/OH_1990-1999.zip",
+      "dimensione_byte": 524926,
+      "sha256": "a249a943d77dcca7a7e30ac6391592bd21ec33eaefab6d7cc085f8316d976e98"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A39&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OH",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/OH_2000-2009.zip",
+      "dimensione_byte": 1409912,
+      "sha256": "1dc74b692963bb3d34290a6759675e7b43b400256ad70fceb1e7ba9df3ed34ad"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A39&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OH",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/OH_2010-2019.zip",
+      "dimensione_byte": 2029796,
+      "sha256": "ebbc8403c4731e56c9154c5ff335be76bd85f09acd61e70e0a15d9dd73026c1a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A39&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OH",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/OH_2020-2025.zip",
+      "dimensione_byte": 320788,
+      "sha256": "a39a0096abf576cef646fd126be72bd96c14ce64222dd5e94d5e41f7504474a3"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A40&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OK",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/OK_1990-1999.zip",
+      "dimensione_byte": 338655,
+      "sha256": "1d9fb3add0d2fc4f5743d1dee89588039742b8d927c1b9b3fed6769ec8aba455"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A40&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OK",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/OK_2000-2009.zip",
+      "dimensione_byte": 643619,
+      "sha256": "a7b146a3300cb5eb4d91664d4c7d71ec0d73d462cf4e1d28fddbd95612c9d81e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A40&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OK",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/OK_2010-2019.zip",
+      "dimensione_byte": 1877128,
+      "sha256": "2673301506ec7a90fdad7ff16661d33e4f5f21128326cde68e15eab7a52d33f3"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A40&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OK",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/OK_2020-2025.zip",
+      "dimensione_byte": 888351,
+      "sha256": "20cf4b84565f6fecb16c7003b794c103f93cceb2ce9e20ee2a73b56c9b5d816c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A41&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OR",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/OR_1990-1999.zip",
+      "dimensione_byte": 2249789,
+      "sha256": "0308ed5b986c07b45e4a07badf5e65040ee8801e0c3d09929040eeef7264da3c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A41&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OR",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/OR_2000-2009.zip",
+      "dimensione_byte": 8010234,
+      "sha256": "58cfc72694495597cafcc1db7320977068dccda2089a9597076fbc207a922de0"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A41&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OR",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/OR_2010-2019.zip",
+      "dimensione_byte": 38351414,
+      "sha256": "026552b4e7b8a0888a2633ec3e7adaf1f6fc738c88d1c7bbab253c6620ad1c24"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A41&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "OR",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/OR_2020-2025.zip",
+      "dimensione_byte": 16961009,
+      "sha256": "721031a92de6946aa7a13a3e46ab10a59dfdf6e689eb08468f20052324340b8d"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A42&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "PA",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/PA_1990-1999.zip",
+      "dimensione_byte": 1421197,
+      "sha256": "40fdef3e92c8cc3175f9c7a156c5223851cb2c25f6844131863521edddc59103"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A42&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "PA",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/PA_2000-2009.zip",
+      "dimensione_byte": 1008824,
+      "sha256": "1dee950ff62a6779fdef68ae2f03efdda858bb045c78ce655ac5ad88d7004934"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A42&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "PA",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/PA_2010-2019.zip",
+      "dimensione_byte": 2473744,
+      "sha256": "65f6acb8b41381d33d2dcd104c98a0e32ea67d8295a6f131742a6e8fb4a42b12"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A42&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "PA",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/PA_2020-2025.zip",
+      "dimensione_byte": 509160,
+      "sha256": "ee07c0c44c277b37ed011a3189dbb5a6685463a7771c556a3e48ddc8e8f08f78"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A44&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "RI",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/RI_1990-1999.zip",
+      "dimensione_byte": 10991,
+      "sha256": "a094572e99e597d9cfb70946bfd66572d04c3be2a9cc99a26755b9e52b14d65e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A44&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "RI",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/RI_2000-2009.zip",
+      "dimensione_byte": 22495,
+      "sha256": "2d51eb9550ca6c22f3a8564f89c177c4d4b4c2db596c271006e35b4ae235b0fe"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A44&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "RI",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/RI_2010-2019.zip",
+      "dimensione_byte": 166211,
+      "sha256": "4e321ad914643baad0eaeb20169174d5faf3a3b9fcea44d5d08aafc9bf6811b5"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A44&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "RI",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/RI_2020-2025.zip",
+      "dimensione_byte": 1121,
+      "sha256": "365b99c4049fcd61973c3e12d69faf7bc0aab6f3b99b41bb3995e94fa6ceca84"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A45&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "SC",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/SC_1990-1999.zip",
+      "dimensione_byte": 472141,
+      "sha256": "e33064cb59d53907ac73df68f8043c39cba0bcf188dee5235ac2da57a97c598f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A45&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "SC",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/SC_2000-2009.zip",
+      "dimensione_byte": 800203,
+      "sha256": "7df1affa539f40bc2df76cf4a0235825ef5f1c543ebae4b2bcc6932cf61d1872"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A45&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "SC",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/SC_2010-2019.zip",
+      "dimensione_byte": 1792128,
+      "sha256": "2262068e105a5e78dd2fbd35f4892a90163a5b9d401278a14098958b27fc8f6d"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A45&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "SC",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/SC_2020-2025.zip",
+      "dimensione_byte": 153591,
+      "sha256": "41845381f06426a487b835b3713070c6ecafead4edbe591e880c786272994408"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A46&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "SD",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/SD_1990-1999.zip",
+      "dimensione_byte": 141115,
+      "sha256": "90a8f97b68642e62ac139b75e7f60b4062cab9fb931e4fe98db5a5139e63179c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A46&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "SD",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/SD_2000-2009.zip",
+      "dimensione_byte": 375790,
+      "sha256": "26640ec7073e09d228e826a244e56ee398246af21ee51c19592358897cb75174"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A46&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "SD",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/SD_2010-2019.zip",
+      "dimensione_byte": 605022,
+      "sha256": "7c20fa42b19f56a5021afe15a8e30e9ef159fa48137cc2c4dc7a3657468febf4"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A46&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "SD",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/SD_2020-2025.zip",
+      "dimensione_byte": 308088,
+      "sha256": "1469d172b0bb2980e5b812ac012c97531902e0fa283a3a717d55c5afab328c2f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A47&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "TN",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/TN_1990-1999.zip",
+      "dimensione_byte": 752844,
+      "sha256": "3e804a9e55893e1afae1e7f4f5e0ed5daa8ef904d095724b15848f8dc86e6aa9"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A47&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "TN",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/TN_2000-2009.zip",
+      "dimensione_byte": 631145,
+      "sha256": "9efaef22bbc3ade08fa163299ec21d56f74f61c87ef5cafe3e1df67045ef12f0"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A47&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "TN",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/TN_2010-2019.zip",
+      "dimensione_byte": 1058223,
+      "sha256": "7e3321125c8666a29a3c3ab696d32a885dec88bdf9ce036c2d799d7ee6c7e6f4"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A47&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "TN",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/TN_2020-2025.zip",
+      "dimensione_byte": 74236,
+      "sha256": "15079cde73c41875b7083fd7a3e41ed8bc35275d8907e5a49ba97cd229ba298b"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A48&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "TX",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/TX_1990-1999.zip",
+      "dimensione_byte": 2144012,
+      "sha256": "c51d54a70666038c65854a3ef58c7b2d850b6ae194be7df6cccd190a2d4c1ab6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A48&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "TX",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/TX_2000-2009.zip",
+      "dimensione_byte": 5096587,
+      "sha256": "9a822836dcddf6e7955bb1b5b791711f8246149e7e99803fda1d0589afb91082"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A48&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "TX",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/TX_2010-2019.zip",
+      "dimensione_byte": 7092136,
+      "sha256": "4daaa9a49ee334eec5b1aba1a5297d00cca6d7021b1ca6b14f3dc283deec344e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A48&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "TX",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/TX_2020-2025.zip",
+      "dimensione_byte": 1383405,
+      "sha256": "b95425b69202e7ebf8f107a56468df6c4f71bdd2cf9d45d2be3e367095c40fc6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A49&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "UT",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/UT_1990-1999.zip",
+      "dimensione_byte": 604848,
+      "sha256": "afedcbe8431dfa56fef01605c31dfa038821b0f38e823f1e47e27181f6f1d52d"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A49&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "UT",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/UT_2000-2009.zip",
+      "dimensione_byte": 1200024,
+      "sha256": "a8d10175ea61c992319b7616d844e7cc991df61071957dd5a5a540a37e62b00c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A49&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "UT",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/UT_2010-2019.zip",
+      "dimensione_byte": 3103641,
+      "sha256": "55b9b2898aff858620817e7560ea81651d24b1def4faf14ef9a2cc02cde58f53"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A49&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "UT",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/UT_2020-2025.zip",
+      "dimensione_byte": 393701,
+      "sha256": "7acc6ea946458c6e9cf63fe06f8d65335e17e86daf0f2d5845c6d29135964c87"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A51&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "VA",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/VA_1990-1999.zip",
+      "dimensione_byte": 581374,
+      "sha256": "1d9ae109f23609644144b14d231e93c4deaa01606b4b0b60e7bcab82ee30f8e3"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A51&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "VA",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/VA_2000-2009.zip",
+      "dimensione_byte": 600855,
+      "sha256": "9b1e1a4d2f1302683d9fe18764bcd46c4f4db3a675bcb3ed8538265062a73500"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A51&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "VA",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/VA_2010-2019.zip",
+      "dimensione_byte": 1739473,
+      "sha256": "3c31a6f9d331b015795ae3e008492aa57f6cc3734e9f296d4edb607477bf4e90"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A51&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "VA",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/VA_2020-2025.zip",
+      "dimensione_byte": 262472,
+      "sha256": "01464f9b981003737b0bc968970d5cee352d5b7416c858ce0b2a8132195fdbd9"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A50&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "VT",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/VT_1990-1999.zip",
+      "dimensione_byte": 58421,
+      "sha256": "0f836ee3d09759003522dd4613ae70c5c0e81bd033f2301c053aa2b42daea3c6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A50&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "VT",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/VT_2000-2009.zip",
+      "dimensione_byte": 30219,
+      "sha256": "ee5e3c8d3aabb514d6bb4764e6c05f0b1f6ebb041cb9cea0fbbb8c59647a863f"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A50&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "VT",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/VT_2010-2019.zip",
+      "dimensione_byte": 36832,
+      "sha256": "30305998b58e6caead5580cef552c03caccba2e26d56af467ee7600a69f9d2b8"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A50&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "VT",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/VT_2020-2025.zip",
+      "dimensione_byte": 37334,
+      "sha256": "d6ed47e9c3dafef9616c984a45e766ef7009311d67a0e04e7c24c52dc630082e"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A53&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WA",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/WA_1990-1999.zip",
+      "dimensione_byte": 2240027,
+      "sha256": "65b897655da4127421b1ddd5ca95356cee9a34438ad1109686d05ffca99ccf3a"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A53&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WA",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/WA_2000-2009.zip",
+      "dimensione_byte": 2830981,
+      "sha256": "3f7e9c62ef16e85bcbc04d55660ecbe977db0cebb2573cc3664dad910bbdec29"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A53&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WA",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/WA_2010-2019.zip",
+      "dimensione_byte": 20015869,
+      "sha256": "29c904624ac173bef5eaa71f16544e9704974ef056f9078f07e2eea776e3a8c6"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A53&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WA",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/WA_2020-2025.zip",
+      "dimensione_byte": 7787485,
+      "sha256": "fc87e584360927b5de60c5cbb155ee0322e15fcb36a38e93e4f36a99c0ef7966"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A55&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WI",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/WI_1990-1999.zip",
+      "dimensione_byte": 1375199,
+      "sha256": "1b1f221afd33826862081308acf6540d1143f3a0fd1ddbfd1d81999441a3b502"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A55&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WI",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/WI_2000-2009.zip",
+      "dimensione_byte": 2091286,
+      "sha256": "a424c0cb29ccd3a99ee81ecfa61f858f41d9a604e736535cac73d48809692e98"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A55&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WI",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/WI_2010-2019.zip",
+      "dimensione_byte": 7077536,
+      "sha256": "0f5b4f3b36a7b86ac42fc767eb3a991ea3195e0fb6a62e8c59cb9bb317c27fe2"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A55&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WI",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/WI_2020-2025.zip",
+      "dimensione_byte": 6477075,
+      "sha256": "d0a3d6e8bf9660a30c11bee979aef53ab52714dffc0418611f89aebd5f975f33"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A54&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WV",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/WV_1990-1999.zip",
+      "dimensione_byte": 92458,
+      "sha256": "1a982b48dc43dc031974db3b84276d505880cbd5258d1e1b27051bcec7b38f4c"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A54&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WV",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/WV_2000-2009.zip",
+      "dimensione_byte": 138875,
+      "sha256": "b44169635e3810ceed4aa28e89cee8e1e1f276eec1e7e5911ad04f98ff6ae3d1"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A54&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WV",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/WV_2010-2019.zip",
+      "dimensione_byte": 264630,
+      "sha256": "47a79baaff7846fc01221d2e77d81f2165403ca9a6ebf6bbd51127389276b064"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A54&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WV",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/WV_2020-2025.zip",
+      "dimensione_byte": 31370,
+      "sha256": "5c98b918ea9f32e72393b6f2dc347e010ef596012fcd9cd8bfc05c7a8fa412e8"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A56&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-1990&startDateHi=12-31-1999&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WY",
+      "periodo": "1990-1999",
+      "file": "raw/wqp/risultati/WY_1990-1999.zip",
+      "dimensione_byte": 613334,
+      "sha256": "7b68211bd0ca845f22b647b6b66839509849ddd5761420880d7671389d7a23fd"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A56&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2000&startDateHi=12-31-2009&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WY",
+      "periodo": "2000-2009",
+      "file": "raw/wqp/risultati/WY_2000-2009.zip",
+      "dimensione_byte": 1101656,
+      "sha256": "45dc6d84e513f9d6d70d5f4db607772d1da7c1792556d74d18df35d698bd2da9"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A56&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2010&startDateHi=12-31-2019&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WY",
+      "periodo": "2010-2019",
+      "file": "raw/wqp/risultati/WY_2010-2019.zip",
+      "dimensione_byte": 583946,
+      "sha256": "94bb8e89fc6332d1e2e32cac8d7a870f06b6541f471cded317fd407b282d5adc"
+    },
+    {
+      "url": "https://www.waterqualitydata.us/data/Result/search?countrycode=US&statecode=US%3A56&characteristicType=Organics%2C+Pesticide&sampleMedia=Water&startDateLo=01-01-2020&startDateHi=12-31-2025&mimeType=csv&zip=yes",
+      "tipo": "misure",
+      "stato": "WY",
+      "periodo": "2020-2025",
+      "file": "raw/wqp/risultati/WY_2020-2025.zip",
+      "dimensione_byte": 128733,
+      "sha256": "d457f1c4dfa6f2eb02663755c4ffbc7684d43eec7e388fb9696427319f9598b7"
+    }
+  ]
+}

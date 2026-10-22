@@ -1,0 +1,25 @@
+{
+  "fonte": "Firefly Watch (Museum of Science Boston; Mass Audubon)",
+  "data_acquisizione": "2026-10-20T15:38:47+00:00",
+  "pagina_origine": "https://www.massaudubon.org/get-involved/community-science/firefly-watch/view-explore-data",
+  "licenza": "non indicata sulla pagina di origine; uso didattico con citazione",
+  "note": "Manca il 2017: il progetto e' passato dal Museum of Science a Mass Audubon.",
+  "file": [
+    {
+      "url": "https://www.massaudubon.org/content/download/27894/file/FFW_Data_2016.xlsx?inLanguage=eng-US&version=2",
+      "periodo": "2008-2016",
+      "editore": "Museum of Science, Boston",
+      "file": "raw/fireflywatch/FFW_Data_2008-2016.xlsx",
+      "dimensione_byte": 15739241,
+      "sha256": "b20b0253312a1173c8acd15c5b0b05e141aba7f0b31f94904cdffe4596001f01"
+    },
+    {
+      "url": "https://www.massaudubon.org/content/download/65947/file/firefly-observations-2023-09-28.xlsx?inLanguage=eng-US&version=1",
+      "periodo": "2018-2023",
+      "editore": "Mass Audubon",
+      "file": "raw/fireflywatch/FFW_Data_2018-2023.xlsx",
+      "dimensione_byte": 2333256,
+      "sha256": "8d92af38c32e905bde671270312f8f5e5d4d91c26212caafcf709e70c34a4365"
+    }
+  ]
+}

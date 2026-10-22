@@ -1,6 +1,63 @@
-raw/gbif/*.zip
-raw/blackmarble/
-processed/
+# =====================================================================
+# Cosa NON va su GitHub. I dati si ricostruiscono con gli script
+# (vedi README, "Come riprodurre"); nel repository restano solo i file
+# che documentano provenienza e pulizia.
+# =====================================================================
+
+# --- Dati grezzi: solo manifest e richieste --------------------------
+raw/**
+!raw/**/
+!raw/**/*manifest.json
+!raw/**/*.request.json
+!raw/**/README.md
+
+# --- Dati elaborati: solo tabelle di corrispondenza e report ----------
+processed/**
+!processed/**/
+!processed/**/sostanze_*.csv
+!processed/**/report_pulizia.md
+!processed/**/report_pulizia.json
 processed_prova/
+
+# --- Fonti archiviate (es. Canada): stesse regole --------------------
+archivio/**/raw/**
+!archivio/**/raw/**/
+!archivio/**/raw/**/manifest.json
+archivio/**/processed/**
+!archivio/**/processed/**/
+!archivio/**/processed/**/sostanze_*.csv
+!archivio/**/processed/**/report_pulizia.*
+
+# --- Cartelle predefinite degli script 20-22 se lanciati altrove ------
+h5/
+output/
+
+# --- Formati di dati, ovunque si trovino ------------------------------
+*.zip
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.h5
+*.hdf
+*.tif
+*.tiff
+*.nc
+*.gpkg
+*.part
+*.parziale
+
+# --- Output e file personali ------------------------------------------
+notebooks/output/
+.ipynb_checkpoints/
+_da_eliminare/
+.vscode/
 __pycache__/
+*.pyc
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Credenziali: MAI nel repository -----------------------------------
+# Il token NASA va in lumos.env (copiato da lumos.env.esempio), che resta solo sul proprio PC.
+.env
+*.env

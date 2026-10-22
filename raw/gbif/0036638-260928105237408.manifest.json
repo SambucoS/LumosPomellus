@@ -2,36 +2,22 @@
   "fonte": "GBIF occurrence download (Darwin Core Archive)",
   "chiave_download": "0036638-260928105237408",
   "doi": "10.15468/dl.bw64y2",
-  "licenza_download": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
-  "data_richiesta": "2026-10-20T11:27:15.383+00:00",
-  "data_completamento": "2026-10-20T12:34:15.126+00:00",
-  "data_acquisizione_locale": "2026-10-20T14:54:12+00:00",
+  "citazione": "GBIF.org (20 October 2026) GBIF Occurrence Download https://doi.org/10.15468/dl.bw64y2",
+  "licenza_download": "CC BY-NC 4.0 (la piu' restrittiva tra quelle dei record inclusi)",
+  "data_richiesta": "2026-10-20T11:27:15Z",
+  "data_completamento": "2026-10-20T12:34:15Z",
+  "modalita_richiesta": "manuale dal sito gbif.org; riproducibile con scripts/01_gbif_download.py",
   "tassonomia": {
     "checklistKey": "7ddf754f-d193-4cc9-b351-99906754a03b",
-    "descrizione": "Catalogue of Life, versione XR indicata sul sito al momento della richiesta"
+    "descrizione": "Catalogue of Life, versione 2026-06-19 XR"
   },
-  "filtri": {
-    "type": "in",
-    "key": "TAXON_KEY",
-    "values": [
-      "BRN"
-    ],
-    "checklistKey": "7ddf754f-d193-4cc9-b351-99906754a03b"
-  },
-  "estensioni_verbatim": [
-    "http://rs.tdwg.org/dwc/terms/MeasurementOrFact",
-    "http://rs.gbif.org/terms/1.0/Reference",
-    "http://rs.tdwg.org/dwc/terms/Identification",
-    "http://rs.tdwg.org/dwc/terms/ResourceRelationship",
-    "http://rs.iobis.org/obis/terms/ExtendedMeasurementOrFact"
-  ],
+  "filtri": {"type": "in", "key": "TAXON_KEY", "values": ["BRN"], "nota": "BRN = famiglia Lampyridae nel Catalogue of Life; nessun filtro geografico"},
+  "estensioni_verbatim": ["MeasurementOrFact", "Reference", "Identification", "ResourceRelationship", "ExtendedMeasurementOrFact"],
   "formato": "DWCA",
   "numero_record": 254425,
   "numero_dataset": 1433,
   "file": "raw/gbif/0036638-260928105237408.zip",
   "dimensione_byte": 105910496,
   "sha256": "5e7a684165bbef0e88420bf5d61f363f641002eadeae2827538d4e0a6edd8dad",
-  "link_originale": "https://api.gbif.org/v1/occurrence/download/request/0036638-260928105237408.zip",
-  "perimetro_applicato_dopo": "Nord America ed Europa: filtro applicato in fase di pulizia, non nel download",
-  "richiesta_da": "download manuale dal sito"
+  "perimetro_applicato_dopo": "USA ed Europa (Canada escluso, docs/decisioni_aperte.md D3): filtro applicato in fase di pulizia, non nel download"
 }

@@ -1,0 +1,91 @@
+{
+  "fonte": "Water Quality Portal (WQX 2.2)",
+  "anni": [
+    1990,
+    2025
+  ],
+  "stazioni": {
+    "totale": 85537,
+    "con_coordinate": 85537,
+    "per_categoria": {
+      "GW": 47873,
+      "RW": 25235,
+      "LW": 6465,
+      "altro": 3878,
+      "TW": 1310,
+      "WE": 483,
+      "CW": 293
+    },
+    "datum": {
+      "NAD83": 69357,
+      "UNKWN": 8506,
+      "WGS84": 4403,
+      "NAD27": 3120,
+      "OTHER": 140,
+      "Unknown": 4,
+      "ASTRO": 4,
+      "GUAM": 2,
+      "WAKE": 1
+    }
+  },
+  "misure": {
+    "righe_lette": 21602233,
+    "righe_csv_illeggibili": 0,
+    "esiti": {
+      "ok": 19666799,
+      "campione di controllo qualita": 1676683,
+      "unita di misura non convertibile": 120171,
+      "acqua non ambientale (pioggia, reflui, potabile...)": 94648,
+      "valore assente": 30957,
+      "non riportato o contaminazione": 12975
+    },
+    "finali": {
+      "misure": 19666799,
+      "sotto_loq": 16910647,
+      "rilevate": 3198140,
+      "abbinate_eea": 9981777,
+      "stazione_senza_coordinate": 0,
+      "stazioni": 78913,
+      "sostanze_wqp": 815,
+      "sostanze_eea": 188,
+      "stati": 51,
+      "anno_min": 1990,
+      "anno_max": 2025
+    },
+    "per_fornitore": {
+      "NWIS": 10353284,
+      "STORET": 9274912,
+      "STEWARDS": 38603
+    },
+    "per_categoria_acqua": {
+      "RW": 13011678,
+      "GW": 5324873,
+      "LW": 553640,
+      "altro": 550521,
+      "TW": 178252,
+      "WE": 36768,
+      "CW": 11067
+    },
+    "per_decennio": {
+      "1990s": 3130248,
+      "2000s": 4998915,
+      "2010s": 8387745,
+      "2020s": 3149891
+    },
+    "unita_originali": {
+      "(nessuna: non rilevato)": 14378237,
+      "ug/L": 2260338,
+      "ng/L": 1708958,
+      "ug/l": 845385,
+      "ng/l": 331845,
+      "mg/L": 87810,
+      "ppb": 32213,
+      "pg/L": 20391,
+      "None": 864,
+      "ug": 300,
+      "ng": 238,
+      "mg/l": 97
+    }
+  },
+  "durata_minuti": 1.7
+}
