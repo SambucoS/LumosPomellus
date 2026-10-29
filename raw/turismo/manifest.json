@@ -1,0 +1,15 @@
+{
+  "fonte": "Turismo (Eurostat, NPS, elenco manuale)",
+  "data_acquisizione": "2026-10-28T16:46:22+00:00",
+  "note": "Il turismo porta anche piu' osservatori: leggere sempre insieme alla quota di lucciole.",
+  "file": [
+    {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/tour_occ_nin2?format=SDMX-CSV",
+      "descrizione": "Notti in strutture ricettive per regione NUTS2",
+      "licenza": "da verificare (Eurostat: riuso con citazione)",
+      "file": "raw/turismo/eurostat_tour_occ_nin2.csv",
+      "dimensione_byte": 35523001,
+      "sha256": "666203cef872a3a0da23c6c450a4bbda40a9b693e22c555647c91ca78d4aea2e"
+    }
+  ]
+}
