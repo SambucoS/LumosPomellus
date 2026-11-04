@@ -44,6 +44,14 @@ Regole:
 - i dati non vanno su GitHub (troppo grandi): ci vanno gli script e i manifest, che bastano a ricostruirli
   e a verificare che siano identici (`.gitignore` è già impostato);
 - le credenziali (GBIF, token NASA) stanno in variabili d'ambiente o in `lumos.env`, mai nei file del repository.
+- **un responsabile per fonte:** solo chi ha fatto il download di una fonte ne riesegue la pulizia e ne carica i
+  report. Gli altri usano i suoi file di `processed/`, senza rigenerarli dai propri file grezzi: alcune fonti (per
+  esempio il Water Quality Portal) cambiano di continuo, e un nuovo download con la stessa richiesta non dà gli stessi
+  dati. Prima di rieseguire una pulizia si verificano i file grezzi con il manifest (per il portale:
+  `python scripts/08_wqp_download.py verifica`);
+- eccezione ai dati su GitHub: le tabelle delle stazioni delle acque (`processed/wqp/stazioni.parquet`,
+  `processed/waterbase/stazioni.parquet`, pochi MB), condivise perché servono anche alla scelta delle celle e dei
+  pixel di controllo (script 24).
 
 ## Fonti acquisite
 
