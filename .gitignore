@@ -68,3 +68,9 @@ desktop.ini
 
 # --- Eccezione: risultati di luce e suolo in Parquet (script 25), condivisi per non rifare ore di download
 !processed/luce_suolo/*.parquet
+!processed/luce_suolo/report_luce_suolo.json
+
+# --- Eccezione: elenchi dei pixel da aggiungere (script 26), piccoli; le misure prodotte nelle stesse cartelle no
+!processed/aggiunte/report_aggiunte.json
+!processed/aggiunte/*/celle*.csv
+!processed/aggiunte/*/punti*.csv

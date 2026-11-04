@@ -15,9 +15,9 @@ Da fare:
   `4d847813…4277b7e79` (Waterbase).
 - [ ] **Gioia (facoltativo):** `python scripts/08_wqp_download.py verifica` per vedere quali file grezzi del portale
   differiscono dal manifest. Non rieseguire lo script 09.
-- [ ] **Da fare insieme al disallineamento 4:** aggiungere i pixel di controllo per gli esagoni con stazioni WQP che
-  mancavano nel suo elenco, con un seme per esagono. **Non rilanciare lo script 24** (cambierebbero tutti i pixel già
-  misurati).
+- [ ] **Fatto negli script (script 26, sezione D23 sotto):** gli esagoni con stazioni che mancavano nell'elenco dello
+  script 24 ricevono pixel di controllo con un seme per esagono. **Non rilanciare lo script 24** (cambierebbero tutti
+  i pixel già misurati).
 
 ## Disallineamento 2 — due pulizie delle lucciole (risolto negli script)
 
@@ -37,28 +37,26 @@ Da fare:
   diverse; in quel caso confrontare il contenuto: 193.610 righe e la stessa somma di `hash` delle righe con DuckDB).
   Salvatore è il responsabile della fonte: il file va copiato, non rigenerato (vedi la nota sotto).
 - [ ] **Gioia:** rinominare il proprio `processed/celle_usa_europa.csv` in `celle_usa_europa_vecchio.csv`, poi
-  `python scripts/21_celle_perimetro.py --confronta processed/celle_usa_europa_vecchio.csv`. Atteso: 53.063 celle,
-  0 differenze. Se compaiono celle da misurare, sono in `processed/celle_da_misurare.csv`: eseguire su quel file gli
-  script 20 e 22.
+  `python scripts/21_celle_perimetro.py --confronta processed/celle_usa_europa_vecchio.csv`. Atteso dopo D23:
+  58.766 celle, 53.063 in comune con la lista vecchia, 5.703 nuove (i pixel dei rilievi Firefly Watch, da misurare
+  con lo script 26: vedi la sezione D23 sotto); con `--senza-rilievi` 53.063 celle e 0 differenze.
 - [ ] **Gioia:** non rilanciare lo script 24.
 - [ ] **Gioia, dopo lo script 21:** ricaricare `pixel` con `python scripts/34_mongo_pixel.py --collega-osservazioni`
-  (prima lo script 33 sullo stesso PC). Atteso: stessi documenti di prima; cambiano di poco i conteggi
-  `n_osservazioni` e il numero di osservazioni collegate.
+  (prima lo script 33 sullo stesso PC). Atteso: gli stessi numeri di Salvatore (sotto).
 - [x] **Gioia:** condividere luce e suolo come Parquet (script 25, cartella `processed/luce_suolo/` su GitHub, 36 MB).
   I file del 04/11 alle 17:02 venivano ancora dalla vecchia pulizia: 53.066 pixel e 100.915 legami, cioè tutti quelli
   della pulizia unica (53.063 e 100.905, con luce, suolo e perdita di alberi per ognuno) più 3 pixel e 10
   osservazioni che la pulizia unica esclude. Le misure quindi vanno bene; cambiano solo i due file delle osservazioni.
 - [ ] **Gioia:** eseguire lo script 21 (nuovo) e poi `python scripts/25_luce_suolo_parquet.py`, che ora prende pixel e
-  legami dallo script 21; ricaricare la cartella su GitHub. Atteso: `celle_osservazioni` 53.063 righe,
-  `legami_osservazioni` 100.905.
+  legami dallo script 21; ricaricare la cartella su GitHub. Atteso dopo D23: `celle_osservazioni` 58.766 righe,
+  `legami_osservazioni` 130.627 (100.905 GBIF, 29.722 rilievi).
 - [x] **Salvatore (ed eventualmente chiunque riceva la cartella):** script 33, script 21,
   `python scripts/25_luce_suolo_parquet.py --solo-osservazioni` (riscrive solo i due file delle osservazioni, fatto il
   04/11), poi `python scripts/34_mongo_pixel.py --collega-osservazioni`. Gli script 20, 22 e 24 non si rieseguono.
   Fatto il 04/11 da Salvatore: 617.083 documenti (53.063 con osservazioni, 564.020 di controllo, 548.400 nel
   perimetro, 512.507 usati nei confronti, cioè il 93,5% di D21); 100.905 osservazioni collegate su 100.905.
   Gioia, dopo il suo script 25, deve ottenere gli stessi numeri.
-- [ ] **Da decidere:** se e come aggiungere i rilievi Firefly Watch ai pixel con osservazioni (circa 24.000 pixel USA
-  nuovi, luce nell'anno del rilievo, circa 10 GB di download).
+- [x] **Deciso (D23):** i rilievi Firefly Watch entrano nei pixel; vedi la sezione D23 sotto.
 
 Nota: `osservazioni.parquet` non è su GitHub (`processed/` è escluso). Chi non è responsabile della fonte lo riceve da
 chi lo è; in alternativa, rieseguire lo script 11 dà lo stesso file solo con gli stessi file grezzi (verificabili con i
@@ -78,10 +76,29 @@ Da fare:
   (`python scripts/23_sforzo_insetti.py`) e condividere `processed/sforzo/sforzo_insetti_h3.parquet`; l'altro non
   lo riesegue. Il report deve indicare `soglia_incertezza_m` = 10000.
 
-## Disallineamento 4 — esagoni con solo sforzo, senza pixel di controllo
+## Firefly Watch nei pixel (D23) e disallineamenti 4–5 (risolti negli script, misure da fare)
 
-(da affrontare)
+Fatto: lo script 21 include i rilievi Firefly Watch (58.766 pixel, di cui 5.703 nuovi, tutti USA; 130.627 legami).
+Lo script 26 prepara solo le aggiunte, senza toccare quanto già misurato: i pixel con osservazioni senza misure e
+i pixel di controllo per gli esagoni che non li hanno, con un seme per esagono; le stazioni vengono dalla collezione
+`stazioni` (disallineamento 5: niente più rettangoli). Lo script 25 unisce misure vecchie e aggiunte; lo script 34
+scrive `n_rilievi` e `n_rilievi_lucciole` e carica solo come osservazioni i 69 controlli che ora contengono rilievi.
+Provato sul PC di Salvatore senza MongoDB (`--senza-stazioni`): 5.703 pixel da misurare, 243 esagoni senza
+controlli (tutti con soli rilievi), 4.860 nuovi controlli; due esecuzioni danno lo stesso file.
 
-## Disallineamento 5 — perimetro con rettangoli negli script 21 e 24
-
-(da affrontare: lo script 21 ora usa `nel_perimetro` della pulizia; resta lo script 24 per le stazioni)
+Da fare, in ordine:
+- [ ] **Salvatore (GBIF, Firefly Watch e stazioni sono sue fonti):** con MongoDB attivo e `stazioni` caricata,
+  `python scripts/21_celle_perimetro.py` e poi `python scripts/26_pixel_aggiunti.py`. Così si aggiungono anche gli
+  esagoni con stazioni che mancavano (disallineamenti 1 e 5). Gli elenchi in
+  `processed/aggiunte/` (CSV piccoli e `report_aggiunte.json`) vanno su GitHub: c'è un'eccezione in `.gitignore`.
+- [ ] **Gioia (luce e suolo):** misurare le aggiunte con i comandi scritti in testa allo script 26 (script 20 e 22:
+  pixel con osservazioni in tutti gli anni 2012–2023, controlli in 2012, 2017, 2023), poi
+  `python scripts/25_luce_suolo_parquet.py` e caricare `processed/luce_suolo/` su GitHub.
+- [ ] **Entrambi:** `python scripts/34_mongo_pixel.py --collega-osservazioni` (dopo lo script 33). Atteso: 58.766 pixel
+  con osservazioni e 130.627 tra osservazioni e rilievi collegati; i pixel di controllo crescono dei nuovi controlli
+  meno i 69 diventati osservazioni.
+- [ ] **Da decidere più avanti (non è un disallineamento):** pixel di controllo anche per gli esagoni con sforzo sugli
+  insetti ma senza lucciole né stazioni. Servirebbero per confrontare la luce dove M2 = 0, ma sono decine di migliaia
+  di esagoni (il cubo degli insetti, 2012–2023 e incertezza fino a 10 km, copre 70.971 esagoni compresi Canada e paesi
+  fuori dal perimetro) e il cubo non dice il paese: serve prima un perimetro geografico (confini di stati e paesi),
+  lo stesso che servirà alla griglia H3 unica.

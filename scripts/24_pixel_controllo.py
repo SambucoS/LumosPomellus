@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+NON RIESEGUIRE (04/11/2026): i pixel estratti sono gia' misurati e con un elenco di esagoni diverso cambierebbero
+tutti. Le aggiunte (esagoni nuovi) si fanno con scripts/26_pixel_aggiunti.py, con un seme per esagono; il perimetro
+delle stazioni e' quello della collezione `stazioni` (script 31), non i rettangoli qui sotto.
+
 Pixel di controllo: pixel Black Marble scelti a caso negli stessi esagoni H3 delle osservazioni di
 lucciole e delle stazioni dell'acqua, per confrontare i posti con lucciole con il territorio attorno.
 

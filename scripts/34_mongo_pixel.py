@@ -3,7 +3,7 @@ Carica in MongoDB la collezione `pixel` (database `lucciole`): luce notturna e a
 (circa 500 m), sia quelli con osservazioni di lucciole sia i pixel di controllo (decisioni D17-D21).
 
 Un documento per pixel, con le misure annuali incorporate (al massimo 12 anni, 2012-2023):
-  - tipo "osservazione": i pixel con almeno un'osservazione buona (processed/celle_usa_europa.csv, script 21);
+  - tipo "osservazione": i pixel con almeno un'osservazione GBIF buona o un rilievo Firefly Watch (script 21, D18, D23);
   - tipo "controllo": 20 pixel a caso per esagono H3 (processed/controllo/celle_controllo.csv, script 24).
 
 Fonti: le tabelle Parquet di processed/luce_suolo/ (script 25), cioe' i risultati degli script 20-24 gia' filtrati
@@ -81,6 +81,8 @@ SCHEMA = {
             "motivo": {"enum": ["lucciole", "stazioni", "entrambi"]},          # solo controlli: perche' l'esagono
             "n_osservazioni": {"bsonType": "int", "minimum": 1},               # solo pixel con osservazioni
             "n_eventi": {"bsonType": "int", "minimum": 1},                     # ... senza i doppioni (D14)
+            "n_rilievi": {"bsonType": "int", "minimum": 1},                    # rilievi Firefly Watch (D23)
+            "n_rilievi_lucciole": {"bsonType": "int", "minimum": 0},           # ... di cui con lucciole
             "chioma_2000_pct": PERCENTUALE,
             "copertura": {
                 "bsonType": "object",
@@ -168,6 +170,11 @@ def copertura(con, sigla):
     return con.execute(f"select * from {pq('copertura_' + sigla)}").df().set_index("cella_id")
 
 
+def intero_positivo(x):
+    """Un conteggio da scrivere solo se maggiore di zero (un valore assente o zero non si scrive)."""
+    return int(x) if x is not None and not pd.isna(x) and int(x) > 0 else None
+
+
 def documento(cella_id, info, mis, cop):
     lat, lon = float(info["lat_centro"]), float(info["lon_centro"])
     doc = {
@@ -175,9 +182,12 @@ def documento(cella_id, info, mis, cop):
         "posizione": {"type": "Point", "coordinates": [lon, lat]},
         "nel_perimetro": bool(info["nel_perimetro"]),
         "motivo": info.get("motivo"),
-        "n_osservazioni": int(info["n_osservazioni"]) if info.get("n_osservazioni") else None,
-        "n_eventi": int(info["n_eventi"]) if info.get("n_eventi") and not pd.isna(info["n_eventi"]) else None,
+        "n_osservazioni": intero_positivo(info.get("n_osservazioni")),
+        "n_eventi": intero_positivo(info.get("n_eventi")),
+        "n_rilievi": intero_positivo(info.get("n_rilievi")),
     }
+    if doc["n_rilievi"]:
+        doc["n_rilievi_lucciole"] = int(info["n_rilievi_lucciole"])
     problemi = []
     if not doc["nel_perimetro"]:
         problemi.append("esagono_fuori_perimetro")
@@ -222,11 +232,16 @@ def main():
     # collegamenti osservazione -> pixel della pulizia unica (script 11, poi 21; disallineamento 2)
     legami = con.execute(f"select * from {pq('legami_osservazioni')}").df()
     legami = legami[legami.cella_id.isin(set(oss.cella_id))]
-    oss["n_osservazioni"] = oss.cella_id.map(legami.groupby("cella_id").size()).fillna(0).astype(int)
-    print(f"Pixel con osservazioni nel perimetro: {len(oss):,} ({len(legami):,} osservazioni GBIF collegate)")
+    if "n_osservazioni" not in oss.columns:                     # Parquet di prima dello script 21 nuovo
+        oss["n_osservazioni"] = oss.cella_id.map(legami.groupby("cella_id").size()).fillna(0).astype(int)
+    print(f"Pixel con osservazioni nel perimetro: {len(oss):,} ({len(legami):,} osservazioni e rilievi collegati)")
 
     # --- 2. pixel di controllo (script 24) e perimetro degli esagoni (D17) --------------------------------
     ctrl = con.execute(f"select * from {pq('celle_controllo')}").df()
+    doppi = ctrl.cella_id.isin(set(oss.cella_id))              # controlli che ora contengono osservazioni (D23)
+    if doppi.any():
+        print(f"Pixel di controllo che ora hanno osservazioni: {int(doppi.sum()):,} (caricati solo come osservazioni)")
+        ctrl = ctrl[~doppi].copy()
     ctrl["tipo"] = "controllo"
     db = None
     try:
