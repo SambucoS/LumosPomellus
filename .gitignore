@@ -78,3 +78,6 @@ desktop.ini
 # --- Eccezione: sforzo di osservazione sugli insetti per esagono e anno (script 23), 2 MB; il cubo grezzo e' 0,5 GB
 !processed/sforzo/sforzo_insetti_h3.parquet
 !processed/sforzo/report_sforzo.json
+
+# --- Eccezione: pulizia unica delle lucciole (script 11), 7 MB; osservatori gia' pseudonimizzati (il sale resta in lumos.env)
+!processed/lucciole/osservazioni.parquet

@@ -36,6 +36,7 @@ Da fare:
   `8fe8e940eda732d35ec57c6b8791c1c824d77f77687ff9a51708eaaed6bcfb4e` (pandas/pyarrow possono cambiarlo tra versioni
   diverse; in quel caso confrontare il contenuto: 193.610 righe e la stessa somma di `hash` delle righe con DuckDB).
   Salvatore è il responsabile della fonte: il file va copiato, non rigenerato (vedi la nota sotto).
+  Dal 04/11 il file è su GitHub (eccezione in `.gitignore`): arriva con il pull.
 - [ ] **Gioia:** rinominare il proprio `processed/celle_usa_europa.csv` in `celle_usa_europa_vecchio.csv`, poi
   `python scripts/21_celle_perimetro.py --confronta processed/celle_usa_europa_vecchio.csv`. Atteso dopo D23:
   58.766 celle, 53.063 in comune con la lista vecchia, 5.703 nuove (i pixel dei rilievi Firefly Watch, da misurare
