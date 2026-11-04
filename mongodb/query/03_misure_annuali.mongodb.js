@@ -12,7 +12,8 @@
 // "Risultato" = quanto ottenuto sul PC il 04/11/2026, dopo tutte le correzioni: pulizia del Water Quality Portal
 // (non rilevati con codice U o valore <= 0; copie identiche rimosse e conteggio per campione, decisione D5) e
 // "rilevata" = valore strettamente sopra il limite di quantificazione (decisione D6: in Waterbase, soprattutto in
-// Italia, i non rilevati erano spesso scritti con il valore del limite). Dove utile e' indicato anche il valore
+// Italia, i non rilevati erano spesso scritti con il valore del limite) e limiti <= 0 trattati come non dichiarati
+// (decisione D7: soprattutto Paesi Bassi). Dove utile e' indicato anche il valore
 // precedente, per mostrare l'effetto delle correzioni.
 // =====================================================================================
 
@@ -86,7 +87,8 @@ printjson(db.misure_annuali.find({ "sostanze.id": IMIDACLOPRID })
 // M5. In quante stazioni-anno il limite di quantificazione del laboratorio supera la soglia
 //     dell'imidacloprid? (In quei casi non si puo' dire se la soglia e' rispettata.)
 // Concetti: $unwind + $group con $cond su un confronto numerico.
-// Risultato: USA 13.628 su 19.313 (71%); Europa 35.593 su 50.831 (70%).
+// Risultato: USA 13.628 su 19.313 (71%); Europa 35.636 su 50.831 (70%).
+//            (Prima di D7 Europa 35.593: i limiti a 0 dei Paesi Bassi abbassavano il limite mediano.)
 // -------------------------------------------------------------------------------------
 print("M5. Limiti di laboratorio sopra la soglia dell'imidacloprid");
 printjson(db.misure_annuali.aggregate([

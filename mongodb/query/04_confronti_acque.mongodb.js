@@ -1,11 +1,13 @@
 // =====================================================================================
 // Confronti sulle acque: Europa e USA a parita' di condizioni (database `lucciole`)
-// Collezioni lette: misure_annuali, sostanze. Collezione scritta: sostanze_confrontabili.
+// Collezioni lette: misure_annuali, sostanze, soglie_comuni. Collezione scritta: sostanze_confrontabili.
 //
 //   M0. Quali sostanze si possono confrontare? Selezione con un criterio che NON guarda le frequenze di
 //       rilevamento (altrimenti il confronto sarebbe falsato da un effetto di selezione), salvata come
 //       collezione materializzata con data e criterio.
 //   M7. Frequenze di rilevamento confrontate per categoria d'acqua (fiumi con fiumi, falde con falde)
+//   M7b. Lo stesso confronto sopra una soglia comune di rilevamento, uguale per Europa e USA (sensibilita' dei
+//        laboratori, decisione D8)
 //   M8. Superamenti della soglia di media annua, contati solo dove il laboratorio puo' giudicarli
 //   M9. Tendenze 2012-2017 -> 2018-2023 sulle STESSE stazioni
 //   Ogni query da' un riepilogo per classe di sostanza e il dettaglio degli insetticidi.
@@ -14,8 +16,8 @@
 //   - VS Code, estensione "MongoDB for VS Code": aprire il file (e' un "playground") e premere Play;
 //   - terminale:  mongosh mongodb/query/04_confronti_acque.mongodb.js
 //   - Compass: copiare nella shell la parte iniziale (costanti e M0), poi un blocco alla volta.
-// "Risultato" = quanto ottenuto sul PC il 04/11/2026 dopo la decisione D6 (rilevata = valore strettamente sopra
-// il limite). La prima esecuzione, prima di D6, aveva fatto scoprire il problema: aldrin "rilevato" nel 4% delle falde
+// "Risultato" = quanto ottenuto sul PC il 04/11/2026 dopo le decisioni D6 (rilevata = valore strettamente sopra
+// il limite), D7 (limiti <= 0 = non dichiarati) e D8 (soglia comune, per M7b). M7 e M9 non cambiano con D7. La prima esecuzione, prima di D6, aveva fatto scoprire il problema: aldrin "rilevato" nel 4% delle falde
 // europee e un calo uniforme di tutte le classi in Europa in M9 (vedi docs/diario_mongodb.md).
 // =====================================================================================
 
@@ -101,7 +103,8 @@ const con_classe = [
 //            falde e' piu' alta in Europa (insetticidi 28 su 47, erbicidi 34 su 51). Neonicotinoidi molto piu'
 //            frequenti negli USA: imidacloprid nei fiumi 30,0% contro 10,8%, in falda 12,7% contro 1,2%;
 //            clothianidin in falda 39,6% contro 0,5%; tiametoxam in falda 19,9% contro 0,2%. Gli insetticidi
-//            storici sono quasi a zero in entrambe le aree, tranne gli HCH (lindano 20,9% nei laghi europei).
+//            storici sono quasi a zero in entrambe le aree, tranne gli HCH (lindano 20,9% nei laghi europei):
+//            sono quasi tutti dei Paesi Bassi, che hanno limiti cento volte piu' bassi degli altri paesi (vedi M7b).
 // -------------------------------------------------------------------------------------
 print("M7. Frequenza di rilevamento per categoria d'acqua, Europa e USA, 2018-2023");
 const m7 = db.misure_annuali.aggregate([
@@ -137,6 +140,65 @@ tabella(m7.insetticidi.map(r => ({ insetticida: r.nome, categoria: NOME_CATEGORI
   ["insetticida", "categoria", "campioni_europa", "freq_europa", "campioni_usa", "freq_usa"]);
 
 // -------------------------------------------------------------------------------------
+// M7b. Come M7, ma sopra una SOGLIA COMUNE di rilevamento per sostanza, uguale nelle due aree  (2018-2023)
+// Perche': la frequenza di rilevamento dipende dalla sensibilita' del laboratorio. I Paesi Bassi misurano il
+//          lindano con un limite mediano di 0,00008 ug/L (Francia 0,001, Italia 0,006): trovano tracce ovunque, e
+//          da soli portavano il lindano al 20,9% nei laghi europei. La soglia comune (collezione `soglie_comuni`,
+//          scritta dallo script 32) e' il piu' alto dei due limiti mediani, Europa e USA. Si contano solo i campioni
+//          con limite non superiore alla soglia (n_sc) e, tra questi, quelli quantificati sopra la soglia
+//          (rilevate_sc). E' un'analisi di sensibilita': una conclusione di M7 e' solida se M7b ha lo stesso segno.
+// Concetti: stessa pipeline di M7 su campi diversi (riuso degli stadi comuni), $lookup verso una collezione di
+//           riferimento scritta da un altro processo (`soglie_comuni`).
+// Risultato: con la soglia comune le conclusioni di M7 si dividono in tre gruppi.
+//            - Solide (stesso segno, divario piu' ampio): nei fiumi frequenza piu' alta negli USA per 33 insetticidi
+//              su 55, 39 erbicidi su 54 e tutti i 12 metaboliti; neonicotinoidi molto piu' frequenti negli USA in ogni
+//              categoria (imidacloprid nei fiumi 30,3% contro 7,4%, in falda 12,9% contro 0,7%; clothianidin in falda
+//              60,5% contro 0,1%; tiametoxam in falda 31,8% contro 0,1%).
+//            - Deboli: nelle falde resta piu' alta in Europa (insetticidi 22 su 47, erbicidi 27 su 49), ma quasi solo
+//              per differenze di pochi millesimi, con mediane a 0 in entrambe le aree.
+//            - Non solide: nei laghi l'Europa era piu' alta per 22 insetticidi su 37, ora per 6 (USA 8). Era la
+//              sensibilita' dei laboratori: HCH dal 12,6-20,9% allo 0-0,1%, diazinon dal 9,9% allo 0,6%,
+//              imidacloprid dal 16,6% al 2,8%.
+// -------------------------------------------------------------------------------------
+print("M7b. Frequenza di rilevamento sopra la soglia comune, per categoria d'acqua, Europa e USA, 2018-2023");
+const m7b = db.misure_annuali.aggregate([
+  ...misure_confrontabili(2018, 2023),
+  { $match: { "sostanze.n_sc": { $exists: true } } },
+  { $group: { _id: { sostanza: "$sostanze.id", categoria: "$categoria_acqua" },
+              n_eu: { $sum: { $cond: [ { $eq: ["$area", "Europa"] }, "$sostanze.n_sc", 0 ] } },
+              r_eu: { $sum: { $cond: [ { $eq: ["$area", "Europa"] }, "$sostanze.rilevate_sc", 0 ] } },
+              n_us: { $sum: { $cond: [ { $eq: ["$area", "USA"] }, "$sostanze.n_sc", 0 ] } },
+              r_us: { $sum: { $cond: [ { $eq: ["$area", "USA"] }, "$sostanze.rilevate_sc", 0 ] } } } },
+  { $match: { n_eu: { $gte: 200 }, n_us: { $gte: 200 } } },
+  { $set: { f_eu: { $divide: ["$r_eu", "$n_eu"] }, f_us: { $divide: ["$r_us", "$n_us"] } } },
+  ...con_classe,
+  { $lookup: { from: "soglie_comuni", localField: "_id.sostanza", foreignField: "_id", as: "sc" } },
+  { $set: { soglia: { $first: "$sc.soglia_ug_l" } } },
+  { $unset: "sc" },
+  { $facet: {
+      per_classe: [
+        { $group: { _id: { classe: "$classe", categoria: "$_id.categoria" },
+                    sostanze: { $sum: 1 },
+                    piu_alta_usa: { $sum: { $cond: [ { $gt: ["$f_us", "$f_eu"] }, 1, 0 ] } },
+                    piu_alta_europa: { $sum: { $cond: [ { $gt: ["$f_eu", "$f_us"] }, 1, 0 ] } },
+                    freq_mediana_europa: { $median: { input: "$f_eu", method: "approximate" } },
+                    freq_mediana_usa: { $median: { input: "$f_us", method: "approximate" } } } },
+        { $sort: { "_id.classe": 1, "_id.categoria": 1 } } ],
+      insetticidi: [
+        { $match: { classe: "insetticida" } },
+        { $sort: { nome: 1, "_id.categoria": 1 } } ] } }
+], { allowDiskUse: true }).toArray()[0];
+tabella(m7b.per_classe.map(r => ({ classe: r._id.classe, categoria: NOME_CATEGORIA[r._id.categoria],
+  sostanze: r.sostanze, piu_alta_usa: r.piu_alta_usa, piu_alta_europa: r.piu_alta_europa,
+  mediana_europa: tre(r.freq_mediana_europa), mediana_usa: tre(r.freq_mediana_usa) })),
+  ["classe", "categoria", "sostanze", "piu_alta_usa", "piu_alta_europa", "mediana_europa", "mediana_usa"]);
+print("M7b. Dettaglio insetticidi");
+tabella(m7b.insetticidi.map(r => ({ insetticida: r.nome, categoria: NOME_CATEGORIA[r._id.categoria],
+  soglia_ug_l: r.soglia == null ? null : Number(r.soglia.toPrecision(3)), campioni_europa: r.n_eu, freq_europa: tre(r.f_eu), campioni_usa: r.n_us,
+  freq_usa: tre(r.f_us) })),
+  ["insetticida", "categoria", "soglia_ug_l", "campioni_europa", "freq_europa", "campioni_usa", "freq_usa"]);
+
+// -------------------------------------------------------------------------------------
 // M8. Dove il laboratorio PUO' giudicarlo (limite di quantificazione mediano <= soglia AA-EQS),
 //     quante stazioni-anno superano la soglia di media annua?  (2012-2023)
 // Perche': se il limite del laboratorio e' sopra la soglia, qualunque valore misurato la supera per forza,
@@ -146,8 +208,9 @@ tabella(m7.insetticidi.map(r => ({ insetticida: r.nome, categoria: NOME_CATEGORI
 //           e solo dopo si fa il $lookup della soglia sui pochi gruppi rimasti: stesso risultato, molto meno lavoro.
 //           $ifNull dentro $cond: un limite mancante non conta come "basso".
 // Risultato: giudicabili il 54% delle stazioni-anno di insetticidi in Europa e il 37% negli USA; tra queste, sopra
-//            soglia lo 0,3% in Europa e l'1,7% negli USA. Imidacloprid 28,6% negli USA contro 4,7% in Europa;
-//            clothianidin 11,2% contro 0,8%; tiametoxam 7,6% contro 1,7%. Per deltametrina, mevinfos,
+//            soglia lo 0,2% in Europa e l'1,7% negli USA. Imidacloprid 28,5% negli USA contro 4,3% in Europa;
+//            clothianidin 11,2% contro 0,8%; tiametoxam 7,6% contro 1,3%. (Prima di D7: Europa 0,3%, imidacloprid
+//            4,7%, tiametoxam 1,7%: i limiti a 0 rendevano "giudicabili" stazioni-anno che non lo erano.) Per deltametrina, mevinfos,
 //            azinfos-etile e fention nessuna stazione-anno e' giudicabile: nessun laboratorio arriva alla soglia.
 // -------------------------------------------------------------------------------------
 print("M8. Superamenti della soglia di media annua dove il laboratorio puo' giudicarli, 2012-2023");
