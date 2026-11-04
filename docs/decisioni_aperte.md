@@ -232,3 +232,49 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   di circa 250 km²; si dichiara.
 - **Unità di massa** ("ug", "ng"): le misure non hanno né valore né rilevamento, quindi non pesano su nessun indicatore.
 - **Codifiche di "non rilevato":** risolte (pulizia 09 e D6, dettagli in `docs/diario_mongodb.md`).
+
+### D13. "Europa" = continente GBIF, senza Russia, Ucraina, Bielorussia e Georgia; il Regno Unito resta (04/11/2026)
+- **Scelta:** l'Europa del progetto è il continente EUROPE di GBIF meno Russia, Ucraina, Bielorussia e Georgia. Vale per
+  lucciole, celle e pressioni.
+- **Motivazione:**
+  - i quattro paesi esclusi sono fuori dalla rete europea di monitoraggio delle acque e coperti solo in parte (418
+    lucciole nel 2012–2023);
+  - il Regno Unito non è in Waterbase ma ha 14.169 lucciole nel 2012–2023, il 31% di quelle europee. Escluderlo farebbe
+    perdere quasi un terzo dei dati anche per luce e suolo, che ci sono.
+- **Conseguenze:**
+  - per le celle britanniche i pesticidi *misurati* sono una variabile mancante, come per ogni cella senza stazioni;
+    i pesticidi *applicati* (PEST-CHEMGRIDS, griglia globale) restano disponibili;
+  - campioni diversi per domanda: luce e suolo su tutta l'Europa; pesticidi misurati sulle celle con stazioni;
+  - controllo di robustezza: modelli di luce e suolo con e senza il Regno Unito;
+  - codici paese: la Grecia è `GR` in GBIF ed `EL` in Waterbase, serve una tabella di corrispondenza nelle celle.
+
+### D14. Doppioni GBIF segnalati, non tolti; conteggi coerenti con il cubo dello sforzo (04/11/2026)
+- **Problema:** stesso taxon, stesso giorno, stesso punto entro circa 1 km (coordinate arrotondate a 0,01°). Nel
+  2012–2023, nel perimetro, le righe in eccesso sono il 28% in Europa e il 13% negli USA. La parte più grande viene dalla
+  Svizzera: InfoSpecies pubblica gli stessi dati in due dataset.
+- **Scelta:**
+  - ogni riga resta, con `gruppo_doppione` e `rappresentante` (la posizione più precisa del gruppo);
+  - **presenza ed eventi di osservazione** si contano sui rappresentanti;
+  - **quota di lucciole sugli insetti (M2)** si conta sulle righe che passano gli stessi filtri del cubo
+    (`conta_come_cubo`), che conta le occorrenze senza togliere i doppioni. Togliere i doppioni solo dal numeratore
+    abbasserebbe M2 proprio dove ci sono doppioni, creando differenze geografiche artificiali.
+- **Limite da dichiarare:** non si può verificare che il cubo raddoppi anche gli altri insetti degli stessi editori; è
+  l'ipotesi più ragionevole quando un editore pubblica due volte lo stesso archivio. Un punto vicino al bordo
+  dell'arrotondamento può sfuggire al gruppo.
+
+### D15. Incertezza delle coordinate: oltre 10 km, solo celle di risoluzione 3 (04/11/2026)
+- **Problema:** iNaturalist porta l'incertezza a circa 27 km per le posizioni oscurate (2.184 record USA nel 2012–2023,
+  il 10%); in Europa i casi oltre 10 km sono 702. La Svizzera pubblica tutto generalizzato su quadrati da 5 km.
+- **Scelta:** `incertezza_alta` = oltre 10 km. Quei record non entrano nelle celle H3 di risoluzione 5 (circa 253 km²),
+  ma entrano in quelle di risoluzione 3 (circa 12.400 km²). L'incertezza non dichiarata non è un motivo di esclusione,
+  ma si conta (`incertezza_ignota`). `coordinate_generalizzate` segnala le posizioni oscurate dall'editore.
+
+### D16. Firefly Watch nella collezione `osservazioni`, come rilievi (04/11/2026)
+- **Scelta:** stessa tabella e stessa collezione di GBIF, con `fonte` e `tipo` = `rilievo`. I documenti sono
+  eterogenei: conteggio, sito, habitat, sfalcio, diserbanti, pesticidi e luce del giardino solo per i rilievi.
+- **Armonizzazione:** i due protocolli hanno conteggi diversi (2008–2016: codice da 0 a 5; 2018–2023: classi 1–5,
+  6–10, 11–25, oltre 25). La misura comune è la **presenza**, compresi i rilievi senza lucciole (5.779): sono le uniche
+  assenze vere del progetto. I conteggi originali restano nei loro campi.
+- **Casi dubbi segnalati:** 2.128 rilievi 2018–2023 con presenza non nota (conta vuota ma schema di lampi indicato),
+  71 righe con le colonne spostate, 13 date impossibili, 565 rilievi fuori perimetro (Canada e altri).
+- **Dove:** `scripts/11_lucciole_pulizia.py`, report in `processed/lucciole/report_pulizia.md`.
