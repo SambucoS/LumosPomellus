@@ -73,6 +73,10 @@
           "bsonType": "int",
           "minimum": 1
         },
+        "n_eventi": {
+          "bsonType": "int",
+          "minimum": 1
+        },
         "chioma_2000_pct": {
           "bsonType": "double",
           "minimum": 0,
