@@ -87,16 +87,21 @@ Provato sul PC di Salvatore senza MongoDB (`--senza-stazioni`): 5.703 pixel da m
 controlli (tutti con soli rilievi), 4.860 nuovi controlli; due esecuzioni danno lo stesso file.
 
 Da fare, in ordine:
-- [ ] **Salvatore (GBIF, Firefly Watch e stazioni sono sue fonti):** con MongoDB attivo e `stazioni` caricata,
+- [x] **Salvatore (GBIF, Firefly Watch e stazioni sono sue fonti):** con MongoDB attivo e `stazioni` caricata,
   `python scripts/21_celle_perimetro.py` e poi `python scripts/26_pixel_aggiunti.py`. Così si aggiungono anche gli
   esagoni con stazioni che mancavano (disallineamenti 1 e 5). Gli elenchi in
   `processed/aggiunte/` (CSV piccoli e `report_aggiunte.json`) vanno su GitHub: c'è un'eccezione in `.gitignore`.
+  Fatto il 04/11 con MongoDB: 5.703 pixel con osservazioni da misurare; 259 esagoni senza controlli (243 con soli
+  rilievi, 16 con stazioni: il residuo del disallineamento 1), 5.180 nuovi pixel di controllo, tutti USA.
+- [ ] **Gioia:** ricevere `processed/lucciole/osservazioni.parquet` da Salvatore ed eseguire lo script 21 (atteso:
+  58.766 celle, 130.627 legami): lo script 25 legge i suoi due file.
 - [ ] **Gioia (luce e suolo):** misurare le aggiunte con i comandi scritti in testa allo script 26 (script 20 e 22:
   pixel con osservazioni in tutti gli anni 2012–2023, controlli in 2012, 2017, 2023), poi
   `python scripts/25_luce_suolo_parquet.py` e caricare `processed/luce_suolo/` su GitHub.
 - [ ] **Entrambi:** `python scripts/34_mongo_pixel.py --collega-osservazioni` (dopo lo script 33). Atteso: 58.766 pixel
-  con osservazioni e 130.627 tra osservazioni e rilievi collegati; i pixel di controllo crescono dei nuovi controlli
-  meno i 69 diventati osservazioni.
+  con osservazioni e 130.627 tra osservazioni e rilievi collegati; 569.131 pixel di controllo
+  (564.020 + 5.180 nuovi − 69 diventati osservazioni). Prima delle misure di Gioia, i pixel nuovi senza misure
+  vengono saltati (lo script lo dice).
 - [ ] **Da decidere più avanti (non è un disallineamento):** pixel di controllo anche per gli esagoni con sforzo sugli
   insetti ma senza lucciole né stazioni. Servirebbero per confrontare la luce dove M2 = 0, ma sono decine di migliaia
   di esagoni (il cubo degli insetti, 2012–2023 e incertezza fino a 10 km, copre 70.971 esagoni compresi Canada e paesi

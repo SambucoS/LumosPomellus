@@ -1,0 +1,24 @@
+{
+  "seme": 2026,
+  "per_esagono": 20,
+  "osservazioni": {
+    "pixel": 58766,
+    "da_misurare": 5703,
+    "da_misurare_per_zona": {
+      "USA": 5703
+    }
+  },
+  "controllo": {
+    "esagoni_attesi": 27679,
+    "esagoni_senza_controlli": 259,
+    "motivo_mancanti": {
+      "lucciole": 243,
+      "stazioni": 16
+    },
+    "nuovi_pixel": 5180,
+    "per_zona": {
+      "USA": 5180
+    },
+    "controlli_diventati_osservazioni": 69
+  }
+}
