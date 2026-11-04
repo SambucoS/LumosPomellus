@@ -6,11 +6,8 @@ Un documento per pixel, con le misure annuali incorporate (al massimo 12 anni, 2
   - tipo "osservazione": i pixel con almeno un'osservazione buona (processed/celle_usa_europa.csv, script 21);
   - tipo "controllo": 20 pixel a caso per esagono H3 (processed/controllo/celle_controllo.csv, script 24).
 
-Fonti (script 20, 21, 22, 24):
-  processed/celle_usa_europa.csv, processed/luce_celle.csv, processed/copertura_suolo.csv,
-  processed/perdita_alberi.csv, processed/osservazioni.csv
-  processed/controllo/celle_controllo.csv, processed/controllo/luce_celle.csv,
-  processed/controllo/copertura_suolo.csv, processed/controllo/perdita_alberi.csv
+Fonti: le tabelle Parquet di processed/luce_suolo/ (script 25), cioe' i risultati degli script 20-24 gia' filtrati
+(perimetro, anni 2012-2023, misure riuscite). Chi riceve quella cartella carica MongoDB senza rieseguire i download.
 Richiede in MongoDB la collezione `stazioni` (script 31), per sapere quali esagoni hanno stazioni nel perimetro.
 
 Regole:
@@ -51,8 +48,7 @@ from comune import ROOT
 URI = "mongodb://localhost:27017"
 DATABASE = "lucciole"
 COLLEZIONE = "pixel"
-PROC = ROOT / "processed"
-CTRL = PROC / "controllo"
+LS = ROOT / "processed" / "luce_suolo"
 ANNI = (2012, 2023)
 RIS_H3 = 5
 LOTTO = 5_000
@@ -134,41 +130,39 @@ def celle_valide_stazioni(db):
     return celle
 
 
-def leggi(con, sql):
-    return con.execute(sql).df()
+def pq(nome):
+    f = LS / f"{nome}.parquet"
+    if not f.exists():
+        raise SystemExit(f"Manca {f.relative_to(ROOT)}: eseguire prima scripts/25_luce_suolo_parquet.py "
+                         "(oppure copiare la cartella processed/luce_suolo ricevuta)")
+    return f"read_parquet('{f.as_posix()}')"
 
 
-def misure(con, cartella, celle):
-    """Una riga per pixel con l'elenco delle misure annuali (luce e perdita di alberi), solo per `celle`."""
-    con.register("scelte", pd.DataFrame({"cella_id": sorted(celle)}))
+def misure(con, sigla):
+    """Una riga per pixel con l'elenco delle misure annuali (luce e perdita di alberi)."""
     return con.execute(f"""
         with luce as (
-            select cella_id, anno::int as anno, luce_nw_cm2_sr as luce, luce_qualita as qualita,
+            select cella_id, anno, luce_nw_cm2_sr as luce, luce_qualita as qualita,
                    luce_n_osservazioni as passaggi
-            from read_csv('{(cartella / 'luce_celle.csv').as_posix()}', header=true)
-            where luce_stato = 'ok' and anno between {ANNI[0]} and {ANNI[1]}),
+            from {pq('luce_' + sigla)}),
         perdita as (
-            select cella_id, anno::int as anno, pct_persa_anno as perdita, pct_persa_cumulata as cumulata,
+            select cella_id, anno, pct_persa_anno as perdita, pct_persa_cumulata as cumulata,
                    pct_chioma_2000 as chioma
-            from read_csv('{(cartella / 'perdita_alberi.csv').as_posix()}', header=true)
-            where stato = 'ok' and anno between {ANNI[0]} and {ANNI[1]}),
+            from {pq('perdita_' + sigla)}),
         unite as (
             select coalesce(l.cella_id, p.cella_id) as cella_id, coalesce(l.anno, p.anno) as anno,
                    l.luce, l.qualita, l.passaggi, p.perdita, p.cumulata, p.chioma
             from luce l full outer join perdita p using (cella_id, anno))
-        select u.cella_id, any_value(u.chioma) as chioma,
-               list(struct_pack(anno := u.anno, luce := u.luce, qualita := u.qualita, passaggi := u.passaggi,
-                                perdita := u.perdita, cumulata := u.cumulata) order by u.anno) as anni
-        from unite u semi join scelte s using (cella_id)
-        group by u.cella_id
+        select cella_id, any_value(chioma) as chioma,
+               list(struct_pack(anno := anno, luce := luce, qualita := qualita, passaggi := passaggi,
+                                perdita := perdita, cumulata := cumulata) order by anno) as anni
+        from unite
+        group by cella_id
     """).df().set_index("cella_id")
 
 
-def copertura(con, cartella, celle):
-    con.register("scelte_c", pd.DataFrame({"cella_id": sorted(celle)}))
-    return con.execute(f"""
-        select * from read_csv('{(cartella / 'copertura_suolo.csv').as_posix()}', header=true) c
-        semi join scelte_c using (cella_id)""").df().set_index("cella_id")
+def copertura(con, sigla):
+    return con.execute(f"select * from {pq('copertura_' + sigla)}").df().set_index("cella_id")
 
 
 def documento(cella_id, info, mis, cop):
@@ -218,19 +212,16 @@ def main():
     con.execute("SET preserve_insertion_order = false")
 
     # --- 1. pixel con osservazioni (lista del perimetro, script 21) ---------------------------------------
-    oss = pd.read_csv(PROC / "celle_usa_europa.csv")
+    oss = con.execute(f"select * from {pq('celle_osservazioni')}").df()
     oss["h3"] = [h3.latlng_to_cell(la, lo, RIS_H3) for la, lo in zip(oss.lat_centro, oss.lon_centro)]
     oss["tipo"], oss["nel_perimetro"] = "osservazione", True
-    legami = leggi(con, f"""
-        select 'GBIF:' || gbifID as oss_id, cella_id
-        from read_csv('{(PROC / 'osservazioni.csv').as_posix()}', header=true, all_varchar=true)
-        where lower(coord_affidabile) = 'true' and coalesce(upper(occurrenceStatus), 'PRESENT') <> 'ABSENT'""")
+    legami = con.execute(f"select * from {pq('legami_osservazioni')}").df()
     legami = legami[legami.cella_id.isin(set(oss.cella_id))]
     oss["n_osservazioni"] = oss.cella_id.map(legami.groupby("cella_id").size()).fillna(0).astype(int)
     print(f"Pixel con osservazioni nel perimetro: {len(oss):,} ({len(legami):,} osservazioni GBIF collegate)")
 
     # --- 2. pixel di controllo (script 24) e perimetro degli esagoni (D17) --------------------------------
-    ctrl = pd.read_csv(CTRL / "celle_controllo.csv")
+    ctrl = con.execute(f"select * from {pq('celle_controllo')}").df()
     ctrl["tipo"] = "controllo"
     db = None
     try:
@@ -250,8 +241,8 @@ def main():
 
     # --- 3. misure annuali e uso del suolo ----------------------------------------------------------------
     print("Leggo luce, perdita di alberi e uso del suolo (un paio di minuti)...")
-    mis_o, cop_o = misure(con, PROC, set(oss.cella_id)), copertura(con, PROC, set(oss.cella_id))
-    mis_c, cop_c = misure(con, CTRL, set(ctrl.cella_id)), copertura(con, CTRL, set(ctrl.cella_id))
+    mis_o, cop_o = misure(con, "osservazioni"), copertura(con, "osservazioni")
+    mis_c, cop_c = misure(con, "controllo"), copertura(con, "controllo")
 
     documenti = []
     for tab, mis, cop in ((oss, mis_o, cop_o), (ctrl, mis_c, cop_c)):
