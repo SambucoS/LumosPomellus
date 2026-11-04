@@ -16,7 +16,8 @@ Scelte (decisioni D13-D16 in docs/decisioni_aperte.md):
   - coordinate: quelle interpretate da GBIF (decimalLatitude/decimalLongitude). incertezza_alta = incertezza
     oltre 10 km (D15): il record si usa nelle celle H3 di risoluzione 3, non in quelle di risoluzione 5.
     coordinate_generalizzate = posizione oscurata o generalizzata dall'editore (iNaturalist, quadrati da 5 km
-    della Svizzera...), letta da informationWithheld e dataGeneralizations;
+    della Svizzera...), letta da informationWithheld e dataGeneralizations. errore_grave_posizione (in problemi) =
+    uno dei tre errori di posizione piu' gravi segnalati da GBIF, gli stessi esclusi dai pixel di luce e suolo (D18);
   - doppioni (D14): stesso taxon (specie, o taxon se la specie manca), stesso giorno, stesso punto arrotondato a
     0,01 gradi (circa 1 km). Solo date note al giorno: un intervallo ("giugno 2003") non forma gruppi. Nessuna riga e' tolta: ogni gruppo ha un identificativo (gruppo_doppione) e un
     rappresentante (la posizione piu' precisa). Presenza e numero di eventi si contano sui rappresentanti;
@@ -54,6 +55,8 @@ ENV = ROOT / "lumos.env"
 
 EUROPA_ESCLUSI = ["RU", "UA", "BY", "GE"]
 INCERTEZZA_MAX_M = 10_000
+# errori di posizione piu' gravi segnalati da GBIF: gli stessi esclusi dai pixel di luce e suolo (script 21, D18)
+ERRORI_GRAVI = ["COUNTRY_COORDINATE_MISMATCH", "COORDINATE_INVALID", "COORDINATE_OUT_OF_RANGE"]
 # rettangolo largo dei 48 stati contigui: serve solo a riconoscere Alaska e Hawaii senza stato indicato
 USA_CONTIGUI = dict(lat_min=24.0, lat_max=49.6, lon_min=-125.0, lon_max=-66.5)
 # sigle degli stati (Firefly Watch 2008-2016) -> nome, come in GBIF (GADM)
@@ -164,6 +167,7 @@ def gbif(con, cartella_tmp, s):
         if not r.nel_perimetro: p.append("fuori_perimetro")
         if r.occurrenceStatus != "PRESENT": p.append("assenza_dichiarata")
         if pd.isna(r.lat) or pd.isna(r.lon): p.append("senza_coordinate")
+        if any(e in str(r.issue or "") for e in ERRORI_GRAVI): p.append("errore_grave_posizione")
         if pd.isna(r.inc): p.append("incertezza_ignota")
         elif r.inc > INCERTEZZA_MAX_M: p.append("incertezza_alta")
         if pd.notna(r.informationWithheld) or pd.notna(r.dataGeneralizations): p.append("coordinate_generalizzate")

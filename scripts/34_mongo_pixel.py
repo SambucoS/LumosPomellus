@@ -8,6 +8,8 @@ Un documento per pixel, con le misure annuali incorporate (al massimo 12 anni, 2
 
 Fonti: le tabelle Parquet di processed/luce_suolo/ (script 25), cioe' i risultati degli script 20-24 gia' filtrati
 (perimetro, anni 2012-2023, misure riuscite). Chi riceve quella cartella carica MongoDB senza rieseguire i download.
+I pixel con osservazioni e i collegamenti osservazione -> pixel vengono dalla pulizia unica delle lucciole
+(script 11, poi 21: disallineamento 2), quindi coincidono con la collezione `osservazioni`.
 Richiede in MongoDB la collezione `stazioni` (script 31), per sapere quali esagoni hanno stazioni nel perimetro.
 
 Regole:
@@ -78,6 +80,7 @@ SCHEMA = {
             "nel_perimetro": {"bsonType": "bool"},
             "motivo": {"enum": ["lucciole", "stazioni", "entrambi"]},          # solo controlli: perche' l'esagono
             "n_osservazioni": {"bsonType": "int", "minimum": 1},               # solo pixel con osservazioni
+            "n_eventi": {"bsonType": "int", "minimum": 1},                     # ... senza i doppioni (D14)
             "chioma_2000_pct": PERCENTUALE,
             "copertura": {
                 "bsonType": "object",
@@ -173,6 +176,7 @@ def documento(cella_id, info, mis, cop):
         "nel_perimetro": bool(info["nel_perimetro"]),
         "motivo": info.get("motivo"),
         "n_osservazioni": int(info["n_osservazioni"]) if info.get("n_osservazioni") else None,
+        "n_eventi": int(info["n_eventi"]) if info.get("n_eventi") and not pd.isna(info["n_eventi"]) else None,
     }
     problemi = []
     if not doc["nel_perimetro"]:
@@ -215,6 +219,7 @@ def main():
     oss = con.execute(f"select * from {pq('celle_osservazioni')}").df()
     oss["h3"] = [h3.latlng_to_cell(la, lo, RIS_H3) for la, lo in zip(oss.lat_centro, oss.lon_centro)]
     oss["tipo"], oss["nel_perimetro"] = "osservazione", True
+    # collegamenti osservazione -> pixel della pulizia unica (script 11, poi 21; disallineamento 2)
     legami = con.execute(f"select * from {pq('legami_osservazioni')}").df()
     legami = legami[legami.cella_id.isin(set(oss.cella_id))]
     oss["n_osservazioni"] = oss.cella_id.map(legami.groupby("cella_id").size()).fillna(0).astype(int)
