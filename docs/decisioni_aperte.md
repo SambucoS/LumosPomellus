@@ -182,3 +182,20 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
   combinazione (stazione, sostanza, data) sono campioni diversi.
 - **Nota:** le medie annuali Waterbase hanno 2.919 righe ripetute sulla chiave (stazione, schema, sostanza, anno),
   ma non sono usate nei caricamenti.
+
+### D6. "Rilevata" = valore strettamente sopra il limite di quantificazione (04/11/2026)
+- **Problema:** il 57% delle misure europee contate come rilevate (971.361 su 1.704.524, 2012–2023) aveva valore
+  esattamente uguale al limite di quantificazione, senza il codice "sotto il limite"; 870.454 sono italiane (86% dei
+  rilevamenti italiani), seguono Francia (84.529) e Croazia (5.857). Le sostanze vietate da decenni (aldrin, dieldrin,
+  endrin) risultavano "rilevate" quasi solo così: 52.028 dei 53.277 rilevamenti italiani di sei di queste sostanze.
+  Sono non rilevati scritti con il valore del limite, come i casi della Florida nel WQP.
+- **Decisione:** in entrambe le fonti una misura è rilevata solo se il valore è strettamente sopra il limite (quando il
+  limite è noto). Una regola sola per i due continenti, invece di eccezioni per paese da giustificare.
+- **Effetto stimato** (Europa 2018–2023, frequenza per misura): aldrin da 2,1% a 0,1%; clothianidin da 4,1% a 0,5%;
+  atrazina da 18,6% a 12,2%; imidacloprid da 11,2% a 7,4%; AMPA da 39,6% a 36,1%; glifosato da 23,5% a 21,0%.
+  Nel WQP i valori uguali al limite sono 7.182 su 505.886 quantificati (1,4%). Nel WQP una misura segnalata come
+  rilevata ma uguale al limite finisce nel campo `tracce`.
+- **Dove:** `scripts/32_mongo_misure_annuali.py` (condizione `valore > limite`). I file puliti non cambiano: la regola
+  si applica al calcolo delle misure annuali.
+- **Limite da dichiarare:** si perde anche qualche misura vera che cadeva proprio sul limite. È un errore piccolo e
+  prudente (sottostima), contro una sovrastima del doppio per le sostanze vietate.

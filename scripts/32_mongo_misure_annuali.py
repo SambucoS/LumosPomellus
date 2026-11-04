@@ -12,10 +12,13 @@ Fonti: processed/waterbase/misure_pesticidi.parquet, processed/wqp/misure_pestic
        processed/waterbase/sostanze_eea.csv
 
 Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni_aperte.md punto 4):
-  - rilevata = QUANTIFICATA: valore > 0, non segnato sotto il limite e almeno pari al limite del laboratorio,
-    se il limite e' noto. La stessa definizione per Europa e USA. Nel WQP alcune agenzie (es. il Florida) scrivono
-    un valore anche per i campioni non rilevati (il limite strumentale, con il codice **U** nei commenti): con questa
-    regola non contano piu' come rilevamenti. I campioni segnalati come presenti ma non quantificati restano nel
+  - rilevata = QUANTIFICATA: valore > 0, non segnato sotto il limite e STRETTAMENTE sopra il limite del
+    laboratorio, se il limite e' noto. La stessa definizione per Europa e USA. Un valore uguale al limite non e' un
+    rilevamento: in Waterbase il 57% delle misure prima contate come rilevate (971.361 su 1.704.524, 2012-2023;
+    870.454 italiane) aveva valore identico al limite, senza il codice "sotto il limite": erano non rilevati scritti
+    con il valore del limite (04/11/2026, decisione D6 in docs/decisioni_aperte.md). Nel WQP il caso e' raro (1,4%).
+    Nel WQP alcune agenzie (es. il Florida) scrivono un valore anche per i campioni non rilevati (il limite
+    strumentale, con il codice **U** nei commenti): con questa regola non contano piu' come rilevamenti. I campioni segnalati come presenti ma non quantificati restano nel
     campo `tracce` (solo WQP), per eventuali analisi di sensibilita';
   - USA: si conta per CAMPIONE (ActivityIdentifier), non per riga: le analisi ripetute della stessa sostanza
     sullo stesso campione (frazioni diverse, repliche, metodi) valgono un campione solo, rilevato se almeno una
@@ -107,6 +110,7 @@ def query(da, a):
     """Una riga per stazione, anno e sostanza, ordinate per stazione e anno: i documenti si compongono in Python.
     (Far costruire a DuckDB direttamente le liste annidate richiede molta piu' memoria.)"""
     eqs = f"read_csv('{PROC / 'waterbase' / 'sostanze_eea.csv'}', header=true)"
+    # "quant" usa ">" e non ">=": un valore uguale al limite non e' un rilevamento (decisione D6)
     wb = f"""
         select 'WB:' || m.stazione as stazione_id, m.anno::int as anno, m.sostanza as id, null::varchar as nome,
                q.quant as rilevata, false as traccia,
@@ -116,7 +120,7 @@ def query(da, a):
                coalesce(m.loq_ug_l, case when m.sotto_loq and m.valore_ug_l > 0 then m.valore_ug_l end) as loq
         from '{PROC / 'waterbase' / 'misure_pesticidi.parquet'}' m,
              lateral (select not m.sotto_loq and m.valore_ug_l > 0
-                             and (m.loq_ug_l is null or m.valore_ug_l >= m.loq_ug_l) as quant) q
+                             and (m.loq_ug_l is null or m.valore_ug_l > m.loq_ug_l) as quant) q
         where m.anno between {da} and {a} and not coalesce(m.anomalo_eea, false)"""
     # WQP: prima una riga per analisi, poi una per CAMPIONE (bottiglia, ActivityIdentifier): lo stesso campione puo'
     # avere piu' analisi della stessa sostanza (frazione disciolta e totale, repliche, metodi diversi).
@@ -132,7 +136,7 @@ def query(da, a):
                    coalesce(m.loq_ug_l, case when m.valore_ug_l < 0 then -m.valore_ug_l end) as loq
             from '{PROC / 'wqp' / 'misure_pesticidi.parquet'}' m,
                  lateral (select m.valore_ug_l > 0 and not coalesce(m.sotto_loq, false)
-                                 and (m.loq_ug_l is null or m.valore_ug_l >= m.loq_ug_l) as quant) q
+                                 and (m.loq_ug_l is null or m.valore_ug_l > m.loq_ug_l) as quant) q
             where m.anno between {da} and {a}
               and (m.rilevato or m.loq_ug_l is not null or m.valore_ug_l is not null))
         select 'WQP:' || stazione, anno, any_value(sostanza_eea), any_value(sostanza_nome),
