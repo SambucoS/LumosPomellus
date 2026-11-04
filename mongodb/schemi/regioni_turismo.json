@@ -1,0 +1,56 @@
+{
+  "collezione": "regioni_turismo",
+  "script": "scripts/35_mongo_turismo.py",
+  "validationLevel": "strict",
+  "validationAction": "error",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "paese",
+        "notti"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^[A-Z]{2}[A-Z0-9]{2}$"
+        },
+        "paese": {
+          "bsonType": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "notti": {
+          "bsonType": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "anno"
+            ],
+            "properties": {
+              "anno": {
+                "bsonType": "int",
+                "minimum": 1990,
+                "maximum": 2030
+              },
+              "notti": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 0
+              },
+              "codice": {
+                "bsonType": "string",
+                "pattern": "^[a-z:]{1,4}$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
