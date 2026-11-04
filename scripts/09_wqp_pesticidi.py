@@ -27,6 +27,13 @@ Scelte (da riportare nella documentazione):
     tiene una sola (correzione del 04/11/2026, decisione D5 in docs/decisioni_aperte.md). Le analisi diverse dello
     stesso campione (altra frazione, repliche, altri metodi) restano: e' lo script 32 a contarle per campione;
   - righe CSV illeggibili: scartate e contate (non dovrebbero esserci).
+  - correzioni del 05/11/2026:
+      * categoria d'acqua: zone umide e acque di marea/estuari controllate per prime (prima "Wetland Riverine"
+        finiva tra i fiumi e "Wetland ... Pond" tra i laghi, perche' vince il primo WHEN che corrisponde);
+      * stazioni: DISTINCT ON con ORDER BY, cosi' ogni esecuzione sceglie la stessa riga (requisito 13);
+      * valori vuoti (NULL) nella condizione: le righe senza valore, senza limite e senza condizione passavano
+        come 'ok' (NOT di un confronto con NULL e' NULL, non vero) e 'rilevato' poteva restare NULL.
+        Ora sono 'valore assente' e 'rilevato' e' sempre vero o falso.
 
 Uso:   python scripts/09_wqp_pesticidi.py
 Output: processed/wqp/misure_pesticidi.parquet, stazioni.parquet, sostanze_wqp.csv, report_pulizia.md/.json
@@ -69,6 +76,8 @@ def estrai_tutti(sottocartella):
     dest_dir = ESTR / sottocartella
     dest_dir.mkdir(parents=True, exist_ok=True)
     zips = sorted((SRC / sottocartella).glob("*.zip"))
+    if not zips:
+        sys.exit(f"Nessuno ZIP in {SRC / sottocartella}: scarica prima i dati del WQP.")
     for i, zp in enumerate(zips, 1):
         with zipfile.ZipFile(zp) as z:
             info = z.infolist()[0]
@@ -120,7 +129,10 @@ def main():
                'US' AS paese, StateCode AS stato_fips, CountyCode AS contea_fips,
                MonitoringLocationIdentifier AS stazione, MonitoringLocationName AS nome,
                MonitoringLocationTypeName AS tipo_stazione,
-               CASE
+               CASE  -- vince il primo WHEN che corrisponde: prima i tipi che contengono parole di altri tipi
+                 WHEN MonitoringLocationTypeName ILIKE '%wetland%' THEN 'WE'
+                 WHEN MonitoringLocationTypeName ILIKE '%tidal%'
+                      OR MonitoringLocationTypeName ILIKE '%estuary%' THEN 'TW'
                  WHEN MonitoringLocationTypeName ILIKE '%well%' OR MonitoringLocationTypeName ILIKE '%spring%'
                       OR MonitoringLocationTypeName ILIKE 'subsurface%' OR MonitoringLocationTypeName ILIKE '%aquifer%' THEN 'GW'
                  WHEN MonitoringLocationTypeName ILIKE '%lake%' OR MonitoringLocationTypeName ILIKE '%reservoir%'
@@ -128,8 +140,6 @@ def main():
                  WHEN MonitoringLocationTypeName ILIKE '%stream%' OR MonitoringLocationTypeName ILIKE '%river%'
                       OR MonitoringLocationTypeName ILIKE '%canal%' OR MonitoringLocationTypeName ILIKE '%ditch%'
                       OR MonitoringLocationTypeName ILIKE '%channel%' THEN 'RW'
-                 WHEN MonitoringLocationTypeName ILIKE '%wetland%' THEN 'WE'
-                 WHEN MonitoringLocationTypeName ILIKE '%estuary%' THEN 'TW'
                  WHEN MonitoringLocationTypeName ILIKE '%ocean%' OR MonitoringLocationTypeName ILIKE '%bay%' THEN 'CW'
                  ELSE 'altro'
                END AS categoria_acqua,
@@ -141,6 +151,7 @@ def main():
                OrganizationIdentifier AS organizzazione
         FROM {leggi(dir_sta)}
         WHERE MonitoringLocationIdentifier IS NOT NULL
+        ORDER BY MonitoringLocationIdentifier, OrganizationIdentifier, LatitudeMeasure, LongitudeMeasure
     """)
     report["stazioni"] = dict(zip(["totale", "con_coordinate"], q(con,
         "SELECT count(*), count(*) FILTER (WHERE lat IS NOT NULL AND lon IS NOT NULL) FROM stazioni")[0]))
@@ -189,9 +200,11 @@ def main():
                coalesce(condizione IN ({sotto}), false)
                  OR (valore IS NULL AND condizione IS NULL AND limite IS NOT NULL)
                  OR codice_u OR coalesce(valore <= 0, false) AS sotto_loq,
-               ((valore > 0 AND coalesce(condizione, '') NOT IN ({sotto}))
-                 OR coalesce(condizione IN ({lista_sql(COND_RILEVATO_SENZA_VALORE)}), false))
-                 AND NOT codice_u AS rilevato,
+               coalesce(
+                 ((valore > 0 AND coalesce(condizione, '') NOT IN ({sotto}))
+                   OR coalesce(condizione IN ({lista_sql(COND_RILEVATO_SENZA_VALORE)}), false))
+                   AND NOT codice_u,
+                 false) AS rilevato,
                CASE
                  WHEN media IS DISTINCT FROM 'Water'                                    THEN 'matrice diversa da acqua'
                  WHEN tipo_acqua_campione IN ({lista_sql(SOTTODIVISIONI_ESCLUSE)})       THEN 'acqua non ambientale (pioggia, reflui, potabile...)'
@@ -201,8 +214,9 @@ def main():
                  WHEN stato_risultato = 'Rejected'                                      THEN 'risultato respinto'
                  WHEN condizione IN ({lista_sql(COND_ESCLUSE)})                          THEN 'non riportato o contaminazione'
                  WHEN valore IS NOT NULL AND f_valore IS NULL                           THEN 'unita di misura non convertibile'
-                 WHEN valore IS NULL AND NOT (condizione IN ({sotto}) OR limite IS NOT NULL
-                      OR condizione IN ({lista_sql(COND_RILEVATO_SENZA_VALORE)}))       THEN 'valore assente'
+                 WHEN valore IS NULL AND NOT (coalesce(condizione IN ({sotto}), false) OR limite IS NOT NULL
+                      OR coalesce(condizione IN ({lista_sql(COND_RILEVATO_SENZA_VALORE)}), false))
+                                                                                        THEN 'valore assente'
                  ELSE 'ok'
                END AS esito
         FROM (SELECT *,
