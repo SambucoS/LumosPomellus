@@ -1,0 +1,261 @@
+{
+  "collezione": "pixel",
+  "script": "scripts/34_mongo_pixel.py",
+  "validationLevel": "strict",
+  "validationAction": "error",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "tipo",
+        "area",
+        "cella_h3",
+        "posizione",
+        "nel_perimetro",
+        "uso",
+        "anni"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$"
+        },
+        "tipo": {
+          "enum": [
+            "osservazione",
+            "controllo"
+          ]
+        },
+        "area": {
+          "enum": [
+            "Europa",
+            "USA"
+          ]
+        },
+        "cella_h3": {
+          "bsonType": "string",
+          "pattern": "^85[0-9a-f]{13}$"
+        },
+        "posizione": {
+          "bsonType": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "Point"
+              ]
+            },
+            "coordinates": {
+              "bsonType": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "bsonType": "double"
+              }
+            }
+          }
+        },
+        "nel_perimetro": {
+          "bsonType": "bool"
+        },
+        "motivo": {
+          "enum": [
+            "lucciole",
+            "stazioni",
+            "entrambi"
+          ]
+        },
+        "n_osservazioni": {
+          "bsonType": "int",
+          "minimum": 1
+        },
+        "chioma_2000_pct": {
+          "bsonType": "double",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "copertura": {
+          "bsonType": "object",
+          "required": [
+            "fonte",
+            "gruppi"
+          ],
+          "properties": {
+            "fonte": {
+              "enum": [
+                "ESA WorldCover 2021 v200"
+              ]
+            },
+            "gruppi": {
+              "bsonType": "object",
+              "properties": {
+                "bosco": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "prati_arbusti": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "agricolo": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "urbano": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "suolo_nudo_neve": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "acqua": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "zone_umide": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            },
+            "classi": {
+              "bsonType": "object",
+              "properties": {
+                "alberi": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "arbusti": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "prati": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "coltivi": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "urbano": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "suolo_nudo": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "neve_ghiaccio": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "acqua": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "zone_umide": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "mangrovie": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "muschi_licheni": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            }
+          }
+        },
+        "anni": {
+          "bsonType": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "anno"
+            ],
+            "properties": {
+              "anno": {
+                "bsonType": "int",
+                "minimum": 2012,
+                "maximum": 2023
+              },
+              "luce_nw_cm2_sr": {
+                "bsonType": "double",
+                "minimum": 0
+              },
+              "qualita_luce": {
+                "bsonType": "int",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "passaggi": {
+                "bsonType": "int",
+                "minimum": 0
+              },
+              "perdita_pct": {
+                "bsonType": "double",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "perdita_cumulata_pct": {
+                "bsonType": "double",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        },
+        "uso": {
+          "bsonType": "object",
+          "required": [
+            "confronto"
+          ],
+          "properties": {
+            "confronto": {
+              "bsonType": "bool"
+            }
+          }
+        },
+        "problemi": {
+          "bsonType": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "in_acqua",
+              "senza_copertura",
+              "esagono_fuori_perimetro"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Pulizia delle lucciole: report
 
-Eseguito il 2026-11-04 12:56 da `scripts/11_lucciole_pulizia.py` (16 s).
+Eseguito il 2026-11-04 15:46 da `scripts/11_lucciole_pulizia.py` (34 s).
 
 ## Origine
 

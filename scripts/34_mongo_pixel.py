@@ -1,0 +1,306 @@
+"""
+Carica in MongoDB la collezione `pixel` (database `lucciole`): luce notturna e ambiente dei pixel Black Marble
+(circa 500 m), sia quelli con osservazioni di lucciole sia i pixel di controllo (decisioni D17-D21).
+
+Un documento per pixel, con le misure annuali incorporate (al massimo 12 anni, 2012-2023):
+  - tipo "osservazione": i pixel con almeno un'osservazione buona (processed/celle_usa_europa.csv, script 21);
+  - tipo "controllo": 20 pixel a caso per esagono H3 (processed/controllo/celle_controllo.csv, script 24).
+
+Fonti (script 20, 21, 22, 24):
+  processed/celle_usa_europa.csv, processed/luce_celle.csv, processed/copertura_suolo.csv,
+  processed/perdita_alberi.csv, processed/osservazioni.csv
+  processed/controllo/celle_controllo.csv, processed/controllo/luce_celle.csv,
+  processed/controllo/copertura_suolo.csv, processed/controllo/perdita_alberi.csv
+Richiede in MongoDB la collezione `stazioni` (script 31), per sapere quali esagoni hanno stazioni nel perimetro.
+
+Regole:
+  - anni 2012-2023 (D1): le righe di altri anni nei file non entrano;
+  - pixel con osservazioni: solo quelli della lista del perimetro (D18); gli altri pixel misurati dallo script 20
+    (fuori perimetro o con coordinate incerte) restano nei file ma non entrano nel database;
+  - pixel di controllo: nel_perimetro = il loro esagono contiene ancora pixel con osservazioni o stazioni dell'acqua
+    nel perimetro (D17, dopo la definizione di Europa di D13);
+  - uso.confronto = il pixel entra nei confronti: falso per i controlli con piu' del 50% d'acqua o senza dato di
+    uso del suolo (D21) e per quelli fuori perimetro; i pixel con osservazioni entrano sempre;
+  - la qualita' della luce si conserva per ogni anno (questione aperta 13), non filtra nulla;
+  - chioma nel 2000 sul pixel e non sulle misure annuali: non cambia negli anni;
+  - un valore sconosciuto non si scrive (come negli script 30-33).
+
+Scelte di modello:
+  - _id = cella_id (codice del pixel Black Marble, es. h18v04_0473_1183): chiave naturale;
+  - misure annuali incorporate come array `anni` (pattern "bucket" su un insieme piccolo e limitato: 12 elementi);
+  - riferimento alla cella H3 con `cella_h3` (risoluzione 5), lo stesso codice che collega stazioni e osservazioni;
+  - posizione GeoJSON del centro del pixel, con indice 2dsphere;
+  - con --collega-osservazioni: scrive `pixel` nei documenti GBIF della collezione `osservazioni` (script 33),
+    cioe' il riferimento dal lato "molti" della relazione osservazione -> pixel.
+
+Uso (dalla cartella del progetto):
+  python scripts/34_mongo_pixel.py --prova                    # conteggi e due esempi, senza scrivere
+  python scripts/34_mongo_pixel.py                            # ricrea la collezione e la carica
+  python scripts/34_mongo_pixel.py --collega-osservazioni     # ... e collega le osservazioni GBIF ai pixel
+"""
+import argparse
+import json
+import time
+
+import duckdb
+import h3
+import pandas as pd
+
+from comune import ROOT
+
+URI = "mongodb://localhost:27017"
+DATABASE = "lucciole"
+COLLEZIONE = "pixel"
+PROC = ROOT / "processed"
+CTRL = PROC / "controllo"
+ANNI = (2012, 2023)
+RIS_H3 = 5
+LOTTO = 5_000
+GRUPPI = ["bosco", "prati_arbusti", "agricolo", "urbano", "suolo_nudo_neve", "acqua", "zone_umide"]
+CLASSI = ["alberi", "arbusti", "prati", "coltivi", "urbano", "suolo_nudo", "neve_ghiaccio", "acqua",
+          "zone_umide", "mangrovie", "muschi_licheni"]
+
+PERCENTUALE = {"bsonType": "double", "minimum": 0, "maximum": 100}
+PUNTO = {
+    "bsonType": "object",
+    "required": ["type", "coordinates"],
+    "properties": {
+        "type": {"enum": ["Point"]},
+        "coordinates": {"bsonType": "array", "minItems": 2, "maxItems": 2, "items": {"bsonType": "double"}},
+    },
+}
+SCHEMA = {
+    "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["_id", "tipo", "area", "cella_h3", "posizione", "nel_perimetro", "uso", "anni"],
+        "properties": {
+            "_id": {"bsonType": "string", "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$"},
+            "tipo": {"enum": ["osservazione", "controllo"]},
+            "area": {"enum": ["Europa", "USA"]},
+            "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$"},
+            "posizione": PUNTO,
+            "nel_perimetro": {"bsonType": "bool"},
+            "motivo": {"enum": ["lucciole", "stazioni", "entrambi"]},          # solo controlli: perche' l'esagono
+            "n_osservazioni": {"bsonType": "int", "minimum": 1},               # solo pixel con osservazioni
+            "chioma_2000_pct": PERCENTUALE,
+            "copertura": {
+                "bsonType": "object",
+                "required": ["fonte", "gruppi"],
+                "properties": {
+                    "fonte": {"enum": ["ESA WorldCover 2021 v200"]},
+                    "gruppi": {"bsonType": "object", "properties": {g: PERCENTUALE for g in GRUPPI}},
+                    "classi": {"bsonType": "object", "properties": {c: PERCENTUALE for c in CLASSI}},
+                },
+            },
+            "anni": {
+                "bsonType": "array", "minItems": 1, "maxItems": 12,
+                "items": {
+                    "bsonType": "object",
+                    "required": ["anno"],
+                    "properties": {
+                        "anno": {"bsonType": "int", "minimum": ANNI[0], "maximum": ANNI[1]},
+                        "luce_nw_cm2_sr": {"bsonType": "double", "minimum": 0},
+                        "qualita_luce": {"bsonType": "int", "minimum": 0, "maximum": 2},
+                        "passaggi": {"bsonType": "int", "minimum": 0},
+                        "perdita_pct": PERCENTUALE,
+                        "perdita_cumulata_pct": PERCENTUALE,
+                    },
+                },
+            },
+            "uso": {"bsonType": "object", "required": ["confronto"],
+                    "properties": {"confronto": {"bsonType": "bool"}}},
+            "problemi": {"bsonType": "array", "minItems": 1, "items": {
+                "enum": ["in_acqua", "senza_copertura", "esagono_fuori_perimetro"]}},
+        },
+    }
+}
+
+
+def num(x):
+    """None per i valori mancanti, altrimenti float."""
+    return None if x is None or pd.isna(x) else float(x)
+
+
+def compatto(d):
+    return {k: v for k, v in d.items() if v is not None and v != {} and v != []}
+
+
+def celle_valide_stazioni(db):
+    """Esagoni H3 con almeno una stazione dell'acqua nel perimetro e con posizione (script 31)."""
+    celle = set()
+    for s in db.stazioni.find({"nel_perimetro": True, "posizione": {"$exists": True}}, {"posizione": 1}):
+        lon, lat = s["posizione"]["coordinates"]
+        celle.add(h3.latlng_to_cell(lat, lon, RIS_H3))
+    return celle
+
+
+def leggi(con, sql):
+    return con.execute(sql).df()
+
+
+def misure(con, cartella, celle):
+    """Una riga per pixel con l'elenco delle misure annuali (luce e perdita di alberi), solo per `celle`."""
+    con.register("scelte", pd.DataFrame({"cella_id": sorted(celle)}))
+    return con.execute(f"""
+        with luce as (
+            select cella_id, anno::int as anno, luce_nw_cm2_sr as luce, luce_qualita as qualita,
+                   luce_n_osservazioni as passaggi
+            from read_csv('{(cartella / 'luce_celle.csv').as_posix()}', header=true)
+            where luce_stato = 'ok' and anno between {ANNI[0]} and {ANNI[1]}),
+        perdita as (
+            select cella_id, anno::int as anno, pct_persa_anno as perdita, pct_persa_cumulata as cumulata,
+                   pct_chioma_2000 as chioma
+            from read_csv('{(cartella / 'perdita_alberi.csv').as_posix()}', header=true)
+            where stato = 'ok' and anno between {ANNI[0]} and {ANNI[1]}),
+        unite as (
+            select coalesce(l.cella_id, p.cella_id) as cella_id, coalesce(l.anno, p.anno) as anno,
+                   l.luce, l.qualita, l.passaggi, p.perdita, p.cumulata, p.chioma
+            from luce l full outer join perdita p using (cella_id, anno))
+        select u.cella_id, any_value(u.chioma) as chioma,
+               list(struct_pack(anno := u.anno, luce := u.luce, qualita := u.qualita, passaggi := u.passaggi,
+                                perdita := u.perdita, cumulata := u.cumulata) order by u.anno) as anni
+        from unite u semi join scelte s using (cella_id)
+        group by u.cella_id
+    """).df().set_index("cella_id")
+
+
+def copertura(con, cartella, celle):
+    con.register("scelte_c", pd.DataFrame({"cella_id": sorted(celle)}))
+    return con.execute(f"""
+        select * from read_csv('{(cartella / 'copertura_suolo.csv').as_posix()}', header=true) c
+        semi join scelte_c using (cella_id)""").df().set_index("cella_id")
+
+
+def documento(cella_id, info, mis, cop):
+    lat, lon = float(info["lat_centro"]), float(info["lon_centro"])
+    doc = {
+        "_id": cella_id, "tipo": info["tipo"], "area": info["zona"], "cella_h3": info["h3"],
+        "posizione": {"type": "Point", "coordinates": [lon, lat]},
+        "nel_perimetro": bool(info["nel_perimetro"]),
+        "motivo": info.get("motivo"),
+        "n_osservazioni": int(info["n_osservazioni"]) if info.get("n_osservazioni") else None,
+    }
+    problemi = []
+    if not doc["nel_perimetro"]:
+        problemi.append("esagono_fuori_perimetro")
+    if cella_id in mis.index:
+        m = mis.loc[cella_id]
+        doc["chioma_2000_pct"] = num(m["chioma"])
+        doc["anni"] = [compatto({
+            "anno": int(x["anno"]), "luce_nw_cm2_sr": num(x["luce"]),
+            "qualita_luce": int(x["qualita"]) if num(x["qualita"]) is not None else None,
+            "passaggi": int(x["passaggi"]) if num(x["passaggi"]) is not None else None,
+            "perdita_pct": num(x["perdita"]), "perdita_cumulata_pct": num(x["cumulata"]),
+        }) for x in m["anni"]]
+    if cella_id in cop.index and cop.loc[cella_id, "stato"] == "ok":
+        c = cop.loc[cella_id]
+        doc["copertura"] = {"fonte": c["fonte"],
+                            "gruppi": compatto({g: num(c[f"g_{g}"]) for g in GRUPPI}),
+                            "classi": compatto({k: num(c[f"pct_{k}"]) for k in CLASSI})}
+        if doc["copertura"]["gruppi"].get("acqua", 0) > 50:
+            problemi.append("in_acqua")
+    else:
+        problemi.append("senza_copertura")
+    confronto = doc["tipo"] == "osservazione" or not problemi
+    doc["uso"] = {"confronto": confronto}
+    doc["problemi"] = problemi or None
+    return compatto(doc)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--prova", action="store_true", help="conteggi ed esempi, senza scrivere nel database")
+    p.add_argument("--collega-osservazioni", action="store_true",
+                   help="scrive il campo `pixel` nei documenti GBIF della collezione `osservazioni`")
+    a = p.parse_args()
+    t0 = time.time()
+    con = duckdb.connect()
+    con.execute("SET preserve_insertion_order = false")
+
+    # --- 1. pixel con osservazioni (lista del perimetro, script 21) ---------------------------------------
+    oss = pd.read_csv(PROC / "celle_usa_europa.csv")
+    oss["h3"] = [h3.latlng_to_cell(la, lo, RIS_H3) for la, lo in zip(oss.lat_centro, oss.lon_centro)]
+    oss["tipo"], oss["nel_perimetro"] = "osservazione", True
+    legami = leggi(con, f"""
+        select 'GBIF:' || gbifID as oss_id, cella_id
+        from read_csv('{(PROC / 'osservazioni.csv').as_posix()}', header=true, all_varchar=true)
+        where lower(coord_affidabile) = 'true' and coalesce(upper(occurrenceStatus), 'PRESENT') <> 'ABSENT'""")
+    legami = legami[legami.cella_id.isin(set(oss.cella_id))]
+    oss["n_osservazioni"] = oss.cella_id.map(legami.groupby("cella_id").size()).fillna(0).astype(int)
+    print(f"Pixel con osservazioni nel perimetro: {len(oss):,} ({len(legami):,} osservazioni GBIF collegate)")
+
+    # --- 2. pixel di controllo (script 24) e perimetro degli esagoni (D17) --------------------------------
+    ctrl = pd.read_csv(CTRL / "celle_controllo.csv")
+    ctrl["tipo"] = "controllo"
+    db = None
+    try:
+        from pymongo import MongoClient
+        db = MongoClient(URI, serverSelectionTimeoutMS=3000)[DATABASE]
+        celle_st = celle_valide_stazioni(db)
+    except Exception as e:                                      # senza MongoDB solo la prova e' possibile
+        if not a.prova:
+            raise SystemExit(f"MongoDB non raggiungibile ({e}): avviare il server ed eseguire prima lo script 31")
+        print("  (prova senza MongoDB: il perimetro degli esagoni con stazioni non viene controllato)")
+        celle_st = set(ctrl.h3)
+    valide = set(oss.h3) | celle_st
+    ctrl["nel_perimetro"] = ctrl.h3.isin(valide)
+    print(f"Pixel di controllo: {len(ctrl):,} in {ctrl.h3.nunique():,} esagoni; "
+          f"nel perimetro {int(ctrl.nel_perimetro.sum()):,} "
+          f"({ctrl[ctrl.nel_perimetro].h3.nunique():,} esagoni)")
+
+    # --- 3. misure annuali e uso del suolo ----------------------------------------------------------------
+    print("Leggo luce, perdita di alberi e uso del suolo (un paio di minuti)...")
+    mis_o, cop_o = misure(con, PROC, set(oss.cella_id)), copertura(con, PROC, set(oss.cella_id))
+    mis_c, cop_c = misure(con, CTRL, set(ctrl.cella_id)), copertura(con, CTRL, set(ctrl.cella_id))
+
+    documenti = []
+    for tab, mis, cop in ((oss, mis_o, cop_o), (ctrl, mis_c, cop_c)):
+        for info in tab.to_dict("records"):
+            d = documento(info["cella_id"], info, mis, cop)
+            if "anni" in d:                                       # senza nessuna misura il pixel non si carica
+                documenti.append(d)
+    senza = len(oss) + len(ctrl) - len(documenti)
+    tabella = pd.DataFrame([(d["tipo"], d["area"], d["nel_perimetro"], d["uso"]["confronto"]) for d in documenti],
+                           columns=["tipo", "area", "nel_perimetro", "confronto"])
+    print(f"Documenti: {len(documenti):,} (pixel senza nessuna misura, saltati: {senza:,})")
+    print(tabella.groupby(["tipo", "area", "nel_perimetro", "confronto"]).size().to_string())
+
+    if a.prova:
+        from pprint import pprint
+        for tipo in ("osservazione", "controllo"):
+            pprint(next(d for d in documenti if d["tipo"] == tipo), sort_dicts=False, width=110)
+        print(f"Prova: nulla scritto nel database ({time.time() - t0:.0f} s).")
+        return
+
+    from pymongo import ASCENDING, GEOSPHERE, UpdateOne
+    db.drop_collection(COLLEZIONE)
+    db.create_collection(COLLEZIONE, validator=SCHEMA, validationLevel="strict", validationAction="error")
+    for i in range(0, len(documenti), LOTTO):
+        db[COLLEZIONE].insert_many(documenti[i:i + LOTTO], ordered=False)
+    c = db[COLLEZIONE]
+    c.create_index([("cella_h3", ASCENDING), ("tipo", ASCENDING)])
+    c.create_index([("area", ASCENDING), ("tipo", ASCENDING), ("uso.confronto", ASCENDING)])
+    c.create_index([("posizione", GEOSPHERE)])
+    print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s)")
+
+    schema_file = ROOT / "mongodb" / "schemi" / "pixel.json"
+    schema_file.parent.mkdir(parents=True, exist_ok=True)
+    schema_file.write_text(json.dumps({"collezione": COLLEZIONE, "script": "scripts/34_mongo_pixel.py",
+                                       "validationLevel": "strict", "validationAction": "error",
+                                       "validator": SCHEMA}, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Schema esportato in {schema_file.relative_to(ROOT)}")
+
+    if a.collega_osservazioni:
+        if "osservazioni" not in db.list_collection_names():
+            raise SystemExit("Manca la collezione `osservazioni`: eseguire prima scripts/33_mongo_osservazioni.py")
+        ops = [UpdateOne({"_id": r.oss_id}, {"$set": {"pixel": r.cella_id}}) for r in legami.itertuples()]
+        trovati = 0
+        for i in range(0, len(ops), LOTTO):
+            trovati += db.osservazioni.bulk_write(ops[i:i + LOTTO], ordered=False).matched_count
+        db.osservazioni.create_index([("pixel", ASCENDING)], sparse=True)
+        print(f"Osservazioni collegate ai pixel: {trovati:,} su {len(ops):,} "
+              "(le altre non sono nella collezione `osservazioni`, per esempio doppioni o fuori dalla pulizia 11)")
+
+
+if __name__ == "__main__":
+    main()
