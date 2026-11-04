@@ -26,6 +26,7 @@ LumosPomellus/
 │   ├── sql/                query SQL inviate a GBIF (occurrence cube)
 │   ├── 01–09               lucciole, sforzo di osservazione, pesticidi (acquisizione e pulizia)
 │   ├── 10                  turismo (acquisizione)
+│   ├── 11                  pulizia unica delle lucciole (GBIF e Firefly Watch)
 │   ├── 20–22               luce notturna e copertura del suolo nel punto di ogni osservazione
 │   ├── 30–32               caricamento in MongoDB (sostanze, stazioni, misure annuali)
 │   ├── strumenti/          correzioni e controlli una tantum
@@ -86,6 +87,8 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
    (alcune ore; si può interrompere e riprendere)
 8. Pulizia WQP: `python scripts/09_wqp_pesticidi.py` (richiede il passo 5)
    - Turismo: `python scripts/10_turismo_download.py` (in parte manuale, vedi lo script)
+   - Lucciole: `python scripts/11_lucciole_pulizia.py` (richiede i passi 2 e 4): GBIF e Firefly Watch in
+     `processed/lucciole/osservazioni.parquet`, con perimetro, incertezza, doppioni e pseudonimi (decisioni D13–D16)
 9. Luce notturna nel punto di ogni osservazione (token NASA in `LAADS_TOKEN`, vedi `lumos.env.esempio`):
    `python scripts/20_luce_blackmarble.py --input raw/gbif/0036638-260928105237408.zip --cartella-output processed --solo-controllo`,
    poi lo stesso comando senza `--solo-controllo`
@@ -108,5 +111,6 @@ docker run --rm -v "$PWD":/app --env-file lumos.env lumos scripts/20_luce_blackm
 ## Lavoro in corso
 
 Vedi `docs/decisioni_aperte.md`, in particolare il punto 9 (collegare luce e suolo alle celle H3 su tutta l'area),
-e `docs/Percorso_query_relazione.pdf` per il percorso completo. Prossimo passo: pulizia unica delle lucciole e
-collezione MongoDB `osservazioni`.
+e `docs/Percorso_query_relazione.pdf` per il percorso completo. Pulizia unica delle lucciole fatta (script 11);
+prossimo passo: collezione MongoDB `osservazioni`. Gli script 20–22 leggono ancora il vecchio `osservazioni.csv`:
+vanno adattati al nuovo file quando si fanno le celle H3.
