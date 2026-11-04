@@ -334,6 +334,82 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
   - **M6:** classifiche 2018–2023 confermate (Europa: AMPA 39,8%, desetilatrazina 28,9%, metolachlor 24,1%…;
     USA: 2,6-diclorobenzammide 47,4%, atrazina 43,2%, metolachlor 41,6%, …, imidacloprid 26,7%).
 - **Commenti dei file delle query aggiornati** con questi valori, compresi quelli precedenti alle correzioni.
+- **Query di confronto sulle acque (04/11), file `mongodb/query/04_confronti_acque.mongodb.js`.** Le prime
+  classifiche mescolavano acque diverse e soglie non giudicabili; tre query le rendono confrontabili, per otto
+  sostanze di riferimento (imidacloprid, clorpirifos, atrazina, desetilatrazina, metolachlor, glifosato, diuron, 2,4-D):
+  - **M7:** frequenza di rilevamento 2018–2023 per categoria d'acqua (fiumi, laghi, falde) e area;
+  - **M8:** superamenti della soglia di media annua contati solo nelle stazioni-anno in cui il limite di
+    laboratorio è sotto la soglia ("giudicabili");
+  - **M9:** frequenza 2012–2017 e 2018–2023 sulle stesse stazioni (almeno 3 campioni per periodo, gruppi con
+    almeno 20 stazioni), con il numero di stazioni in aumento e in calo.
+
+  Tecniche nuove: join lato applicazione (soglie e nomi letti una volta da `sostanze` in un oggetto JavaScript)
+  accanto a `$lookup`; `$ifNull` dentro `$cond`; `$group` in due passaggi con `$push`, `$size` e `$filter`;
+  `allowDiskUse`.
+- **Selezione generica delle sostanze (04/11), stesso file, prima di essere eseguito.** L'elenco fisso di otto
+  sostanze era una scelta a mano, difficile da giustificare nella relazione. Ora la query **M0** sceglie dal database
+  le sostanze confrontabili con un criterio che non guarda i risultati: almeno 1.000 campioni sia in Europa sia
+  negli USA, 2012–2023, stazioni nel perimetro. Il risultato si salva nella collezione `sostanze_confrontabili`
+  con `$out`, insieme al testo del criterio e alla data (`$$NOW`): una vista materializzata. Stima fatta con DuckDB sui
+  file puliti: circa 156 sostanze, di cui 59 insetticidi e 95 con soglia di media annua.
+  - Con 156 sostanze le tabelle per sostanza diventano illeggibili, quindi M7, M8 e M9 producono due uscite con `$facet`:
+    un **riepilogo per classe** di sostanza (insetticidi, erbicidi, fungicidi, metaboliti…) e il **dettaglio dei soli
+    insetticidi**, che sono l'oggetto del progetto.
+  - M7 confronta le frequenze in modo appaiato: per ogni classe e categoria d'acqua conta in quante sostanze la
+    frequenza è più alta negli USA o in Europa e ne dà la mediana (`$median`).
+  - M8 non usa più l'oggetto JavaScript delle soglie: prima comprime le righe per (sostanza, area, limite, esito) e
+    solo dopo fa il `$lookup` della soglia sui pochi gruppi rimasti.
+  - Gli insetticidi selezionati comprendono molti composti storici vietati da decenni (DDT e metaboliti, aldrin,
+    dieldrin, HCH, endosulfan) accanto ai moderni (imidacloprid, tiametoxam, clothianidin, clorpirifos, fipronil).
+- **`04_confronti_acque.mongodb.js` eseguito da VS Code (04/11).** M0: **156** sostanze confrontabili (59 insetticidi,
+  55 erbicidi, 29 fungicidi, 12 metaboliti, 1 nematicida), 95 con soglia di media annua: la stima era esatta.
+  Primi risultati, **prima della correzione descritta sotto**:
+  - **M7:** in falde e fiumi la frequenza è più alta in Europa per quasi tutte le sostanze (insetticidi in falda: 40
+    su 47). Fanno eccezione i neonicotinoidi e il fipronil, più frequenti negli USA (imidacloprid nei fiumi 30,1% contro
+    15,3%; clothianidin in falda 39,6% contro 3,1%);
+  - **M8:** tra le stazioni-anno giudicabili, imidacloprid sopra soglia nel 28,6% negli USA e nel 4,8% in Europa;
+    clothianidin 11,2% e 0,8%; tiametoxam 7,6% e 1,7%. Per alcuni insetticidi (deltametrina, mevinfos, azinfos-etile,
+    fention) nessuna stazione-anno è giudicabile: i laboratori non arrivano alla soglia;
+  - **M9:** sulle stesse stazioni l'Europa cala per tutte le classi (insetticidi da 7,3% a 2,1%), gli USA restano
+    stabili o salgono. I neonicotinoidi salgono negli USA (imidacloprid da 22,3% a 25,4%, clothianidin da 9,6% a 17,2%,
+    tiametoxam da 10,9% a 16,3%) e calano in Europa (imidacloprid da 18,3% a 10,8%, tiacloprid da 16,1% a 5,2%).
+- **Anomalia trovata dai risultati: valori uguali al limite di quantificazione in Waterbase (04/11).** Due segnali
+  insospettiscono: frequenze europee implausibili per sostanze vietate da decenni (aldrin 4,1% in falda, lindano 21,4% nei
+  laghi) e un calo uniforme in M9 per tutte le classi. Controllo con DuckDB sui file puliti: delle 1.704.524 misure
+  europee "rilevate" nel 2012–2023, **971.361 (57%) hanno valore esattamente uguale al limite di quantificazione**.
+  - 870.454 sono italiane (86% dei rilevamenti italiani; 510.771 nel 2012–2017). Seguono Francia (84.529), Croazia
+    (5.857), Irlanda (2.136), Germania (2.089).
+  - Per aldrin, dieldrin, endrin, 1,4-diclorobenzene, azinfos-metile e lindano, 52.028 dei 53.277 rilevamenti italiani
+    sono uguali al limite.
+  - È lo stesso schema della Florida nel WQP (non rilevati scritti con il valore del limite), ma qui senza alcun codice.
+    Nel WQP i valori uguali al limite sono solo 7.182 su 505.886 quantificati (1,4%).
+  - Effetto stimato su Europa 2018–2023 (frequenza per misura) se il valore uguale al limite non conta come rilevato:
+    aldrin da 2,1% a 0,1%; clothianidin da 4,1% a 0,5%; atrazina da 18,6% a 12,2%; imidacloprid da 11,2% a 7,4%;
+    AMPA da 39,6% a 36,1%; glifosato da 23,5% a 21,0%. Le sostanze davvero diffuse cambiano poco, quelle vietate crollano:
+    conferma che si tratta di una codifica e non di contaminazione.
+  - **Decisione D6 (04/11):** in entrambe le fonti "rilevata" significa valore strettamente sopra il limite. Modificato
+    `scripts/32_mongo_misure_annuali.py` (condizione `>` invece di `>=`); i file puliti non cambiano.
+- **Caricamento 32 rieseguito con D6, query 03 e 04 rieseguite (04/11).** Risultati definitivi, riportati anche nei
+  commenti dei file delle query:
+  - **03:** M1, M4, M5 invariati (non dipendono dalla definizione di rilevata). M2: imidacloprid con `$elemMatch`
+    **9.258**, senza **41.030**. M3: in Europa la quota di stazioni con imidacloprid rilevato scende al 6–13% (dal
+    2013). M6 Europa: AMPA 36,3%, glifosato 21,3%, desetilatrazina 20,2%, metolachlor 19,3%, diflufenican 17,1%,
+    atrazina scende al 12,3% (era 18,8%). M6 USA: cambia di pochi decimi (2,6-diclorobenzammide 47,2%, atrazina 42,8%).
+  - **M7:** il quadro si rovescia nei fiumi: frequenza più alta negli USA per 36 insetticidi su 56 e 33 erbicidi su 54.
+    Nelle falde resta più alta in Europa (insetticidi 28 su 47, erbicidi 34 su 51). Neonicotinoidi molto più frequenti
+    negli USA: imidacloprid nei fiumi 30,0% contro 10,8%; clothianidin in falda 39,6% contro 0,5%; tiametoxam in falda
+    19,9% contro 0,2%. Gli insetticidi storici sono quasi a zero ovunque, come ci si aspetta. Restano alti gli HCH nei
+    laghi europei (lindano 20,9%, beta-HCH 18,8%, alfa-HCH 12,6%), su circa 4.400 campioni: da controllare paese per
+    paese.
+  - **M8:** praticamente invariato (i superamenti richiedono valori sopra la soglia, quasi mai uguali al limite).
+    Imidacloprid sopra soglia nel 28,6% delle stazioni-anno giudicabili USA e nel 4,7% di quelle europee.
+  - **M9:** l'Europa non cala più in blocco. Erbicidi stabili (3,8% → 3,6%), fungicidi stabili (2,7%), insetticidi
+    1,1% → 0,6%; USA in leggero aumento (erbicidi 11,2% → 12,5%, insetticidi 2,1% → 2,8%). Neonicotinoidi in direzioni
+    opposte: negli USA salgono (imidacloprid 22,2% → 25,3%, clothianidin 9,6% → 17,1%, tiametoxam 10,9% → 16,1%), in
+    Europa calano (imidacloprid 11,1% → 7,8%, tiametoxam 2,7% → 1,6%), in accordo con il divieto UE all'aperto del 2018.
+  - **Lezione per la relazione:** la prima versione dei risultati era coerente e "raccontabile" (Europa più contaminata
+    ma in miglioramento), ed era sbagliata. Due controlli di plausibilità (sostanze vietate trovate spesso, calo
+    uniforme di tutte le classi) hanno portato alla codifica errata.
 ---
 
 ## Punti aperti

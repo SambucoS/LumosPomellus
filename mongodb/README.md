@@ -23,6 +23,7 @@ Con `--prova` mostra cosa caricherebbe senza scrivere nulla.
 | `query/01_sostanze.mongodb.js` | `sostanze` | S1–S6 |
 | `query/02_stazioni.mongodb.js` | `stazioni` | T1–T6 |
 | `query/03_misure_annuali.mongodb.js` | `misure_annuali` (con `$lookup` su `sostanze`) | M1–M6 |
+| `query/04_confronti_acque.mongodb.js` | `misure_annuali` + `sostanze` → scrive `sostanze_confrontabili` | M0: selezione delle sostanze confrontabili; M7–M9: confronti USA–Europa per categoria d'acqua, superamenti giudicabili, tendenze sulle stesse stazioni |
 
 Tre modi:
 - **VS Code**, con l'estensione *MongoDB for VS Code*: i file `.mongodb.js` sono "playground" dell'estensione.
@@ -106,7 +107,7 @@ Ogni elemento di `sostanze`:
 | `id` | string | | Riferimento a `sostanze._id`, se la sostanza è nell'elenco EEA |
 | `nome` | string | | Nome WQP, solo per le sostanze fuori dall'elenco EEA |
 | `n` | int ≥ 1 | sì | Campioni |
-| `rilevate` | int ≥ 0 | sì | Campioni con sostanza quantificata almeno al limite del laboratorio |
+| `rilevate` | int ≥ 0 | sì | Campioni con sostanza quantificata sopra il limite del laboratorio (un valore uguale al limite non conta: D6) |
 | `freq` | double 0–1 | sì | rilevate / n |
 | `media_ug_l` | double ≥ 0 | | Media annua (valori sotto il limite = limite/2) |
 | `max_ug_l` | double ≥ 0 | | Massimo quantificato |
@@ -116,3 +117,19 @@ Ogni elemento di `sostanze`:
 | `tracce` | int ≥ 1 | | Solo WQP: segnalate presenti ma non quantificate |
 
 Indici: univoco `{stazione_id, anno}`; `{area, anno}`; `{"sostanze.id", anno}` (multikey); 2dsphere su `posizione`.
+
+### `sostanze_confrontabili` — collezione derivata (scritta dalla query M0)
+
+Non è caricata da uno script: la ricrea `query/04_confronti_acque.mongodb.js` con `$out` (vista materializzata)
+a ogni esecuzione. Un documento per sostanza dell'elenco EEA con almeno 1.000 campioni sia in Europa sia negli USA
+(2012–2023, stazioni nel perimetro). Il criterio non guarda le frequenze di rilevamento, per non selezionare
+proprio le sostanze che danno differenze grandi.
+
+| Campo | Significato |
+|---|---|
+| `_id` | Riferimento a `sostanze._id` |
+| `nome`, `classe`, `insetticida`, `aa_eqs_ug_l` | Copiati da `sostanze` |
+| `campioni_europa`, `campioni_usa` | Campioni 2012–2023 per area |
+| `stazioni_anno_europa`, `stazioni_anno_usa` | Stazioni-anno con la sostanza per area |
+| `criterio` | Testo del criterio di selezione |
+| `data_selezione` | Data dell'esecuzione (`$$NOW`) |
