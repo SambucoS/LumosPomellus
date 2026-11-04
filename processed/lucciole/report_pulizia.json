@@ -1,6 +1,6 @@
 {
-  "eseguito_il": "2026-11-04 15:46",
-  "durata_s": 34,
+  "eseguito_il": "2026-11-04 15:10",
+  "durata_s": 20,
   "gbif": {
     "record_nel_download": 254425,
     "record_usa_europa": 151634,
@@ -58,6 +58,7 @@
     "GBIF Europa: coordinate_generalizzate": 22872,
     "GBIF Europa: data_senza_giorno": 7289,
     "GBIF Europa: doppione": 21947,
+    "GBIF Europa: errore_grave_posizione": 16,
     "GBIF Europa: fuori_filtri_cubo": 2916,
     "GBIF Europa: fuori_perimetro": 834,
     "GBIF Europa: incertezza_alta": 1759,
@@ -69,6 +70,7 @@
     "GBIF USA: coordinate_generalizzate": 4311,
     "GBIF USA: data_senza_giorno": 4024,
     "GBIF USA: doppione": 6472,
+    "GBIF USA: errore_grave_posizione": 20,
     "GBIF USA: fuori_filtri_cubo": 7966,
     "GBIF USA: fuori_perimetro": 107,
     "GBIF USA: incertezza_alta": 6226,

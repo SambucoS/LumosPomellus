@@ -351,6 +351,13 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   non nel pixel.
 - **Le tabelle già calcolate restano valide:** luce, uso del suolo e perdita di alberi erano state misurate su una
   lista più ampia che contiene già tutti questi pixel. Non si ricalcolano: al caricamento si filtrano.
+- **Fonte unica (04/11/2026):** lo script 21 legge ora la tabella della pulizia unica delle lucciole
+  (`processed/lucciole/osservazioni.parquet`, script 11) invece di `osservazioni.csv` dello script 20. Con le stesse
+  regole l'insieme è identico: 100.905 osservazioni (Europa 58.767, USA 42.138) in 53.063 pixel (30.478 e 22.585).
+  La chiave del pixel (`cella_id`) si calcola con la stessa formula negli script 20, 21 e 24 (verificata su 205.000
+  punti, compresi quelli sui bordi), quindi le misure già fatte restano collegate. Il file prodotto ha le stesse
+  colonne di prima più `n_osservazioni`, `n_eventi` (senza doppioni, D14), `primo_anno`, `ultimo_anno`.
+  I rilievi Firefly Watch per ora non entrano (da decidere).
 
 ### D19. Anni misurati per luce e suolo (04/11/2026)
 
