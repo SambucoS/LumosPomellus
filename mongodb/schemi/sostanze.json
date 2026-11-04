@@ -1,0 +1,85 @@
+{
+  "collezione": "sostanze",
+  "script": "scripts/30_mongo_sostanze.py",
+  "validationLevel": "strict",
+  "validationAction": "error",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "nome",
+        "usi",
+        "classe",
+        "insetticida"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^(CAS|EEA)_",
+          "description": "codice EEA della sostanza"
+        },
+        "cas": {
+          "bsonType": "string",
+          "description": "numero CAS, se esiste"
+        },
+        "nome": {
+          "bsonType": "string"
+        },
+        "usi": {
+          "bsonType": "array",
+          "minItems": 1,
+          "items": {
+            "bsonType": "string"
+          }
+        },
+        "classe": {
+          "enum": [
+            "insetticida",
+            "erbicida",
+            "fungicida",
+            "acaricida",
+            "nematicida",
+            "metabolita",
+            "altro"
+          ]
+        },
+        "insetticida": {
+          "bsonType": "bool"
+        },
+        "ue": {
+          "bsonType": "object",
+          "properties": {
+            "approvata": {
+              "bsonType": "bool"
+            },
+            "fino_a": {
+              "bsonType": "date"
+            }
+          }
+        },
+        "eqs": {
+          "bsonType": "object",
+          "description": "soglie di qualita' ambientale UE, in microgrammi per litro",
+          "properties": {
+            "media_annua_ug_l": {
+              "bsonType": "double",
+              "minimum": 0
+            },
+            "massima_ug_l": {
+              "bsonType": "double",
+              "minimum": 0
+            }
+          }
+        },
+        "nomi_usa": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "string"
+          },
+          "description": "nomi della sostanza nel Water Quality Portal"
+        }
+      }
+    }
+  }
+}

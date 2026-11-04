@@ -1,0 +1,166 @@
+{
+  "collezione": "misure_annuali",
+  "script": "scripts/32_mongo_misure_annuali.py",
+  "validationLevel": "strict",
+  "validationAction": "error",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "stazione_id",
+        "anno",
+        "fonte",
+        "area",
+        "paese",
+        "categoria_acqua",
+        "nel_perimetro",
+        "riepilogo",
+        "sostanze"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "stazione_id": {
+          "bsonType": "string",
+          "pattern": "^(WB|WQP):"
+        },
+        "anno": {
+          "bsonType": "int",
+          "minimum": 1990,
+          "maximum": 2025
+        },
+        "fonte": {
+          "enum": [
+            "Waterbase",
+            "WQP"
+          ]
+        },
+        "area": {
+          "enum": [
+            "Europa",
+            "USA"
+          ]
+        },
+        "nel_perimetro": {
+          "bsonType": "bool"
+        },
+        "riepilogo": {
+          "bsonType": "object",
+          "required": [
+            "n_campioni",
+            "n_sostanze",
+            "n_rilevate"
+          ],
+          "properties": {
+            "n_campioni": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 0
+            },
+            "n_sostanze": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 0
+            },
+            "n_rilevate": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 0
+            },
+            "superamenti_mac": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 0
+            },
+            "sopra_eqs_media": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "sostanze": {
+          "bsonType": "array",
+          "minItems": 1,
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "n",
+              "rilevate",
+              "freq"
+            ],
+            "properties": {
+              "id": {
+                "bsonType": "string",
+                "pattern": "^(CAS|EEA)_"
+              },
+              "nome": {
+                "bsonType": "string"
+              },
+              "n": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 1
+              },
+              "rilevate": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 0
+              },
+              "freq": {
+                "bsonType": "double",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "media_ug_l": {
+                "bsonType": "double",
+                "minimum": 0
+              },
+              "max_ug_l": {
+                "bsonType": "double",
+                "minimum": 0
+              },
+              "loq_mediano_ug_l": {
+                "bsonType": "double",
+                "minimum": 0
+              },
+              "superamenti_mac": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 0
+              },
+              "tracce": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 1
+              },
+              "supera_eqs_media": {
+                "bsonType": "bool"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

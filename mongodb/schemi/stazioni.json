@@ -1,0 +1,132 @@
+{
+  "collezione": "stazioni",
+  "script": "scripts/31_mongo_stazioni.py",
+  "validationLevel": "strict",
+  "validationAction": "error",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "fonte",
+        "area",
+        "paese",
+        "codice",
+        "categoria_acqua",
+        "nel_perimetro",
+        "misure"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^(WB|WQP):"
+        },
+        "fonte": {
+          "enum": [
+            "Waterbase",
+            "WQP"
+          ]
+        },
+        "area": {
+          "enum": [
+            "Europa",
+            "USA"
+          ]
+        },
+        "paese": {
+          "bsonType": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "codice": {
+          "bsonType": "string"
+        },
+        "nome": {
+          "bsonType": "string"
+        },
+        "schemi_codice": {
+          "bsonType": "array",
+          "items": {
+            "enum": [
+              "eu",
+              "eionet"
+            ]
+          }
+        },
+        "categoria_acqua": {
+          "enum": [
+            "RW",
+            "LW",
+            "GW",
+            "TW",
+            "CW",
+            "TeW",
+            "WE",
+            "altro"
+          ]
+        },
+        "posizione": {
+          "bsonType": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "Point"
+              ]
+            },
+            "coordinates": {
+              "bsonType": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "bsonType": "double"
+              }
+            }
+          }
+        },
+        "nel_perimetro": {
+          "bsonType": "bool"
+        },
+        "riservata": {
+          "bsonType": "bool"
+        },
+        "problemi": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "string"
+          }
+        },
+        "misure": {
+          "bsonType": "object",
+          "required": [
+            "n",
+            "primo_anno",
+            "ultimo_anno",
+            "n_sostanze"
+          ],
+          "properties": {
+            "n": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 1
+            },
+            "primo_anno": {
+              "bsonType": "int"
+            },
+            "ultimo_anno": {
+              "bsonType": "int"
+            },
+            "n_sostanze": {
+              "bsonType": "int"
+            }
+          }
+        }
+      }
+    }
+  }
+}

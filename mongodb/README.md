@@ -1,0 +1,113 @@
+# MongoDB — database `lucciole`
+
+Schemi di validazione e query del database a documenti. Modello, verifiche e anomalie trovate sono
+raccontati in ordine cronologico in `docs/diario_mongodb.md`.
+
+## Come si ricrea il database
+
+Server locale (`mongodb://localhost:27017`, configurazione standalone), dalla cartella del progetto:
+
+```
+python scripts/30_mongo_sostanze.py
+python scripts/31_mongo_stazioni.py
+python scripts/32_mongo_misure_annuali.py
+```
+
+Ogni script cancella e ricrea la propria collezione, con lo schema di validazione e gli indici.
+Con `--prova` mostra cosa caricherebbe senza scrivere nulla.
+
+## Come si eseguono le query
+
+| File | Collezione | Query |
+|---|---|---|
+| `query/01_sostanze.js` | `sostanze` | S1–S6 |
+| `query/02_stazioni.js` | `stazioni` | T1–T6 |
+| `query/03_misure_annuali.js` | `misure_annuali` (con `$lookup` su `sostanze`) | M1–M6 |
+
+Due modi:
+- **Tutto il file**, con la MongoDB Shell installata a parte (`mongosh`):
+  `mongosh lucciole mongodb/query/03_misure_annuali.js`
+- **Un blocco alla volta:** si copia nella shell di Compass (*Open MongoDB shell*), dopo `use lucciole`.
+  Nei file ogni query è preceduta da un commento con la domanda, i concetti del corso che mostra e il
+  risultato ottenuto.
+
+## Schemi di validazione
+
+In `schemi/` c'è un file JSON per collezione, esportato dagli script: è lo stesso `$jsonSchema` che MongoDB
+applica a ogni inserimento (`validationLevel: strict`, `validationAction: error`). In Compass si vede nella
+scheda **Validation** della collezione, dalla shell con
+`db.getCollectionInfos({ name: "stazioni" })[0].options.validator`.
+
+Regola comune: **un valore sconosciuto non si scrive** (né `null` né zero). Il campo manca, e si
+interroga con `$exists`.
+
+### `sostanze` — un documento per pesticida (302)
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `_id` | string | sì | Codice EEA della sostanza (`CAS_…` o `EEA_…`), chiave naturale |
+| `cas` | string | | Numero CAS, se esiste |
+| `nome` | string | sì | Nome nell'elenco EEA |
+| `usi` | array di string | sì | Usi dichiarati (Insecticide, Herbicide, …), almeno uno |
+| `classe` | enum | sì | Classe principale: insetticida, erbicida, fungicida, acaricida, nematicida, metabolita, altro |
+| `insetticida` | bool | sì | Vero se tra gli usi c'è un'azione insetticida |
+| `ue.approvata` | bool | | Approvata nell'Unione Europea |
+| `ue.fino_a` | date | | Fine dell'approvazione UE |
+| `eqs.media_annua_ug_l` | double ≥ 0 | | Soglia di qualità ambientale, media annua (AA-EQS), µg/L |
+| `eqs.massima_ug_l` | double ≥ 0 | | Concentrazione massima ammissibile (MAC-EQS), µg/L |
+| `nomi_usa` | array di string | | Nomi della sostanza nel Water Quality Portal |
+
+Indici: `nome`; `nomi_usa` (multikey).
+
+### `stazioni` — un documento per stazione di misura con pesticidi (110.345)
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `_id` | string | sì | `WB:<codice>` (Waterbase) o `WQP:<codice>` (Water Quality Portal) |
+| `fonte` | enum | sì | Waterbase, WQP |
+| `area` | enum | sì | Europa, USA |
+| `paese` | string (2) | sì | Codice del paese |
+| `codice` | string | sì | Codice della stazione nella fonte |
+| `nome` | string | | Nome della stazione |
+| `schemi_codice` | array (eu, eionet) | | Solo Waterbase: schemi di codici in cui compare la stazione |
+| `categoria_acqua` | enum | sì | RW fiume, LW lago, GW falda, TW transizione, CW costa, TeW territoriali, WE zona umida, altro |
+| `posizione` | GeoJSON Point | | `{type: "Point", coordinates: [lon, lat]}`; assente se le coordinate mancano o non sono valide |
+| `nel_perimetro` | bool | sì | Falso per territori d'oltremare, Alaska, Hawaii, coordinate non valide |
+| `riservata` | bool | | Coordinate non pubbliche per scelta del paese (Waterbase) |
+| `problemi` | array di string | | senza_coordinate, fuori_europa, coordinate_non_valide, datum_sconosciuto, alaska, hawaii, … |
+| `corpo_idrico` | documento | | Solo Waterbase: codice, nome, tipo, distretto |
+| `amministrativo` | documento | | Solo WQP: stato_fips, contea_fips, bacino_huc8 |
+| `coordinate` | documento | | Solo WQP: datum, accuratezza, unita_accuratezza |
+| `tipo_stazione`, `organizzazione` | string | | Solo WQP |
+| `misure` | documento | sì | Riepilogo: n, primo_anno, ultimo_anno, n_sostanze |
+
+Indici: 2dsphere su `posizione`; `{area, paese, categoria_acqua}`; `corpo_idrico.codice`.
+
+### `misure_annuali` — un documento per stazione e anno (2012–2023, 165.860)
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `_id` | string | sì | `<stazione_id>:<anno>` |
+| `stazione_id` | string | sì | Riferimento a `stazioni._id` |
+| `anno` | int | sì | Anno |
+| `fonte`, `area`, `paese`, `categoria_acqua`, `nel_perimetro`, `posizione` | | sì (tranne `posizione`) | Copiati dalla stazione (extended reference) |
+| `riepilogo` | documento | sì | n_campioni, n_sostanze, n_rilevate, superamenti_mac, sopra_eqs_media |
+| `sostanze` | array di documenti | sì | Una voce per sostanza misurata (vedi sotto) |
+
+Ogni elemento di `sostanze`:
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `id` | string | | Riferimento a `sostanze._id`, se la sostanza è nell'elenco EEA |
+| `nome` | string | | Nome WQP, solo per le sostanze fuori dall'elenco EEA |
+| `n` | int ≥ 1 | sì | Campioni |
+| `rilevate` | int ≥ 0 | sì | Campioni con sostanza quantificata almeno al limite del laboratorio |
+| `freq` | double 0–1 | sì | rilevate / n |
+| `media_ug_l` | double ≥ 0 | | Media annua (valori sotto il limite = limite/2) |
+| `max_ug_l` | double ≥ 0 | | Massimo quantificato |
+| `loq_mediano_ug_l` | double ≥ 0 | | Limite di quantificazione mediano |
+| `superamenti_mac` | int ≥ 0 | | Campioni sopra la MAC-EQS (se la soglia esiste) |
+| `supera_eqs_media` | bool | | Media sopra la AA-EQS (solo se rilevata almeno una volta) |
+| `tracce` | int ≥ 1 | | Solo WQP: segnalate presenti ma non quantificate |
+
+Indici: univoco `{stazione_id, anno}`; `{area, anno}`; `{"sostanze.id", anno}` (multikey); 2dsphere su `posizione`.
