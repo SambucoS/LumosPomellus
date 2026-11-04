@@ -3,10 +3,15 @@
 // Un documento = una stazione di misura delle acque con almeno una misura di pesticidi (110.345):
 // Europa da EEA Waterbase, USA dal Water Quality Portal. Caricata da scripts/31_mongo_stazioni.py
 //
-// Esecuzione di tutto il file:   mongosh lucciole mongodb/query/02_stazioni.js
-// Oppure: copiare un blocco alla volta nella shell di Compass (dopo `use lucciole`).
+// Esecuzione:
+//   - VS Code, estensione "MongoDB for VS Code": aprire il file (e' un "playground") e premere Play;
+//     per una sola query, selezionarla e usare "Run Selected Lines From Playground";
+//   - terminale:  mongosh mongodb/query/02_stazioni.mongodb.js
+//   - Compass: copiare un blocco nella shell (dopo `use lucciole`).
 // "Risultato" = quanto ottenuto sul PC il 04/11/2026.
 // =====================================================================================
+
+db = db.getSiblingDB("lucciole");   // il database del progetto, qualunque sia quello di partenza
 
 // -------------------------------------------------------------------------------------
 // T1. Quante stazioni per fonte, e quante hanno coordinate?

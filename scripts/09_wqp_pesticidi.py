@@ -23,6 +23,9 @@ Scelte (da riportare nella documentazione):
       * valore zero o negativo (es. -0.01 = "< 0,01": SRA, INSTOR, CEDEN);
     in tutti questi casi la misura e' sotto_loq, non e' rilevata, valore_ug_l e' vuoto e il limite e' in loq_ug_l;
     la colonna qualificatore conserva il codice originale;
+  - copie identiche della stessa analisi (stesso campione, sostanza, frazione, esito, valore e limite): se ne
+    tiene una sola (correzione del 04/11/2026, decisione D5 in docs/decisioni_aperte.md). Le analisi diverse dello
+    stesso campione (altra frazione, repliche, altri metodi) restano: e' lo script 32 a contarle per campione;
   - righe CSV illeggibili: scartate e contate (non dovrebbero esserci).
 
 Uso:   python scripts/09_wqp_pesticidi.py
@@ -224,6 +227,7 @@ def main():
     """)
     con.execute(f"""
         COPY (
+          SELECT * FROM (
           SELECT 'US' AS paese, st.stato_fips, r.stazione, st.categoria_acqua, r.tipo_acqua_campione,
                  r.sostanza_nome, a.sostanza_eea, r.data, r.anno,
                  CASE WHEN r.valore > 0 AND NOT r.codice_u THEN r.valore * r.f_valore END AS valore_ug_l,
@@ -240,9 +244,17 @@ def main():
           LEFT JOIN abbinamento a USING (sostanza_nome)
           LEFT JOIN stazioni st USING (stazione)
           WHERE r.esito = 'ok'
+          )
+          -- copie identiche della stessa analisi (stesso campione, sostanza, frazione, esito, valore e limite):
+          -- se ne tiene una sola (decisione D5 in docs/decisioni_aperte.md)
+          QUALIFY row_number() OVER (
+              PARTITION BY stazione, attivita, sostanza_nome, frazione, valore_ug_l, loq_ug_l, sotto_loq, rilevato
+              ORDER BY fornitore, unita_originale, tipo_valore, usgs_pcode) = 1
         ) TO '{(OUT / "misure_pesticidi.parquet").as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)
     """)
     m = f"read_parquet('{(OUT / 'misure_pesticidi.parquet').as_posix()}')"
+    report["misure"]["duplicati_identici_rimossi"] = (
+        report["misure"]["esiti"].get("ok", 0) - q(con, f"SELECT count(*) FROM {m}")[0][0])
     report["misure"]["non_rilevati_per_codifica"] = dict(zip(
         ["codice_U_qualificatore_o_commento", "valore_zero_o_negativo"],
         q(con, "SELECT count(*) FILTER (WHERE codice_u), count(*) FILTER (WHERE valore <= 0) FROM ris2 WHERE esito = 'ok'")[0]))
@@ -265,12 +277,54 @@ def main():
     """)
     con.execute(f"""COPY (SELECT * FROM stazioni WHERE stazione IN (SELECT DISTINCT stazione FROM {m}))
                     TO '{(OUT / "stazioni.parquet").as_posix()}' (FORMAT PARQUET)""")
+    report["chiavi"] = analisi_chiavi(con, m, f"read_parquet('{(OUT / 'stazioni.parquet').as_posix()}')")
     report["durata_minuti"] = round((time.time() - t0) / 60, 1)
     (OUT / "report_pulizia.json").write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     scrivi_md(report)
     con.close()
     db.unlink(missing_ok=True)
     print(f"Fatto in {report['durata_minuti']} minuti. Vedi processed/wqp/report_pulizia.md")
+
+
+def analisi_chiavi(con, m, s):
+    """Chiavi dei dati puliti: quali identificano una riga, e se sono davvero univoche (requisito 16)."""
+    r = q(con, f"""SELECT count(*), count(DISTINCT (attivita, sostanza_nome)),
+                          count(DISTINCT (attivita, sostanza_nome, frazione)) FROM {m}""")[0]
+    rip = q(con, f"""SELECT count(*), coalesce(sum(n), 0) FROM (
+                       SELECT count(*) AS n FROM {m} GROUP BY attivita, sostanza_nome HAVING count(*) > 1)""")[0]
+    st = q(con, f"SELECT count(*), count(DISTINCT stazione) FROM {s}")[0]
+    nomi = q(con, f"SELECT count(DISTINCT sostanza_nome), count(DISTINCT sostanza_nome) FILTER (WHERE sostanza_eea IS NOT NULL) FROM {m}")[0]
+    return {
+        "misure": {"righe": r[0], "combinazioni_campione_sostanza": r[1],
+                   "combinazioni_campione_sostanza_frazione": r[2],
+                   "combinazioni_campione_sostanza_ripetute": rip[0], "righe_in_combinazioni_ripetute": int(rip[1])},
+        "stazioni": {"righe": st[0], "codici_distinti": st[1]},
+        "sostanze": {"nomi_distinti": nomi[0], "nomi_abbinati_eea": nomi[1]},
+    }
+
+
+def sezione_chiavi(k):
+    ms, st, so = k["misure"], k["stazioni"], k["sostanze"]
+    return ["## Chiavi dei dati", "",
+            "| Tabella | Chiave | Verifica |", "|---|---|---|",
+            f"| Misure | Nessuna: il portale non dà un identificativo al risultato. La candidata naturale è "
+            f"(campione `ActivityIdentifier`, sostanza `CharacteristicName`) | {fmt(ms['combinazioni_campione_sostanza'])} "
+            f"combinazioni distinte su {fmt(ms['righe'])} righe: {fmt(ms['combinazioni_campione_sostanza_ripetute'])} si ripetono "
+            f"({fmt(ms['righe_in_combinazioni_ripetute'])} righe, per esempio la stessa sostanza con metodi o frazioni diversi); "
+            f"aggiungendo la frazione: {fmt(ms['combinazioni_campione_sostanza_frazione'])} |",
+            f"| Stazioni | Semplice: `MonitoringLocationIdentifier` (prefisso dell'organizzazione + codice) | "
+            f"{fmt(st['codici_distinti'])} codici distinti su {fmt(st['righe'])} righe |",
+            "",
+            "Le misure vivono solo delle loro chiavi esterne: campione, stazione, organizzazione e sostanza. La sostanza è "
+            f"indicata per NOME, non per codice: {fmt(so['nomi_distinti'])} nomi, di cui {fmt(so['nomi_abbinati_eea'])} "
+            "abbinati all'elenco EEA tramite `sostanze_wqp.csv` (stesso nome normalizzato o sinonimo). Nei caricamenti MongoDB "
+            "le misure non entrano una per una: sono aggregate per stazione e anno, e la chiave di aggregazione diventa "
+            "l'identità del documento.", "",
+            f"Le righe in combinazioni ripetute sono il "
+            f"{100 * ms['righe_in_combinazioni_ripetute'] / ms['righe']:.1f}".replace(".", ",") + "% del "
+            "totale. Possono essere analisi diverse dello stesso campione (frazione disciolta e totale, metodi diversi) o "
+            "righe duplicate dalla fonte. Le copie identiche vengono rimosse da questo script; le altre restano e nel "
+            "caricamento in MongoDB (script 32) si conta per campione, non per riga (decisione D5 in `docs/decisioni_aperte.md`).", ""]
 
 
 def fmt(n):
@@ -284,6 +338,8 @@ def scrivi_md(r):
              "| Passo | Righe |", "|---|---|", f"| Righe lette | {fmt(ms['righe_lette'])} |",
              f"| Righe CSV illeggibili (scartate) | {fmt(ms['righe_csv_illeggibili'])} |"]
     righe += [f"| – {k} | {fmt(v)} |" for k, v in ms["esiti"].items()]
+    if "duplicati_identici_rimossi" in ms:
+        righe += [f"| – di cui copie identiche della stessa analisi, rimosse | {fmt(ms['duplicati_identici_rimossi'])} |"]
     righe += ["", f"Misure finali: **{fmt(f['misure'])}** da {fmt(f['stazioni'])} stazioni in {f['stati']} stati, "
               f"{fmt(f['sostanze_wqp'])} sostanze (di cui {f['sostanze_eea']} abbinate all'elenco EEA, "
               f"pari a {fmt(f['abbinate_eea'])} misure), anni {f['anno_min']}–{f['anno_max']}.",
@@ -297,6 +353,8 @@ def scrivi_md(r):
               + ", ".join(f"{k} {fmt(v)}" for k, v in ms["per_categoria_acqua"].items()) + ".", "",
               f"Stazioni: {fmt(r['stazioni']['totale'])}, con coordinate {fmt(r['stazioni']['con_coordinate'])}. "
               "Datum delle coordinate: " + ", ".join(f"{k} {fmt(v)}" for k, v in r["stazioni"]["datum"].items()) + ".", ""]
+    if "chiavi" in r:
+        righe += sezione_chiavi(r["chiavi"])
     (OUT / "report_pulizia.md").write_text("\n".join(righe), encoding="utf-8")
 
 

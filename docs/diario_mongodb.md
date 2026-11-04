@@ -288,11 +288,52 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
 - **GitHub:** script 09 (corretto), 30, 31, 32, il diario e le decisioni caricati sul ramo `ordine-nuovo`.
 - **Schemi e query salvati come file** (cartella `mongodb/`): gli schemi `$jsonSchema` delle tre collezioni
   esportati in JSON (`mongodb/schemi/`); le query eseguite finora in tre script mongosh commentati
-  (`mongodb/query/01_sostanze.js` S1–S6, `02_stazioni.js` T1–T6, `03_misure_annuali.js` M1–M6), ciascuna con domanda,
+  (`mongodb/query/01_sostanze.mongodb.js` S1–S6, `02_stazioni.mongodb.js` T1–T6, `03_misure_annuali.mongodb.js` M1–M6), ciascuna con domanda,
   concetti del corso e risultato ottenuto; un README con le tabelle dei campi di ogni collezione.
   Le query di `misure_annuali` sugli USA segnate con (*) vanno rieseguite: sono state ottenute prima della
   correzione della pulizia del Water Quality Portal.
 
+- **Analisi delle chiavi nei report di pulizia:** sezione "Chiavi dei dati" aggiunta ai report di Waterbase e del
+  WQP. La generano gli script 05 e 09, quindi resta anche se si rieseguono; per non rielaborare tutto, questa volta
+  i report sono stati aggiornati con le stesse funzioni degli script.
+  - **Waterbase:** misure con chiave artificiale EEA univoca; stazioni con chiave composta (codice, schema).
+  - **WQP:** misure senza chiave propria e con la sostanza indicata per nome. Su tutto il dataset la chiave naturale
+    (campione, sostanza) si ripete per 840.883 righe (4,3%), di cui circa 216.700 righe in eccesso sono duplicati
+    identici: questione aperta 10, poi decisa come D5 (vedi sotto).
+
+- **Decisione D5 applicata (duplicati WQP).**
+  - **Script 09:** tiene una sola copia delle analisi identiche. Su un campione di 4 file (Florida, Washington,
+    Oregon, California) toglie 691 righe su 1.568.532; sull'intero dataset se ne attendono circa 216.700.
+  - **Script 32:** per gli USA conta per campione (`ActivityIdentifier`) e non per riga. Un campione è rilevato
+    se almeno una sua analisi ha quantificato la sostanza.
+  - **Prova sul 2018–2023 (MongoDB simulato, prima di rieseguire la pulizia):** 88.173 documenti, tutti
+    conformi allo schema. La classifica USA resta praticamente uguale (atrazina 43,2%, metolachlor 41,6%,
+    imidacloprid 26,7%…). Nel 2012–2023 i campioni WQP sono 9.558.348 contro 9.638.951 righe (−0,8%).
+  - **Ordine di esecuzione:** 09 → 31 → 32. Va rieseguito anche 31, perché il riepilogo delle misure di ogni
+    stazione conta le righe.
+- **Pulizia 09 rieseguita con D5 (04/11):** rimosse **281.862** copie identiche della stessa analisi (più delle
+  ~216.700 stimate: la stima contava solo i gruppi fatti interamente di copie, la pulizia toglie le copie anche
+  nei gruppi che contengono pure analisi diverse). Misure finali 19.384.937 (erano 19.666.799); rilevate
+  2.027.047. Le combinazioni (campione, sostanza) ripetute scendono da 840.883 a 500.756 righe (2,6%):
+  restano le analisi diverse dello stesso campione, che il caricamento 32 conta per campione.
+- **File delle query rinominati** in `.mongodb.js` (es. `01_sostanze.mongodb.js`): così l'estensione *MongoDB for
+  VS Code* li apre come playground eseguibili. Ogni file comincia con `db = db.getSiblingDB("lucciole")` e
+  funziona allo stesso modo da VS Code, con `mongosh` e nella shell di Compass.
+- **Caricamenti 31 e 32 rieseguiti con D5, e `03_misure_annuali.mongodb.js` eseguito per intero da VS Code
+  (04/11).** Risultati definitivi:
+  - **M1:** stazioni-anno in Europa da 5.852 (2013) a 11.742 (2019); negli USA da 3.212 (2020) a 6.199 (2012);
+  - **M2:** imidacloprid con `$elemMatch` **11.406**, senza **46.122** (prima delle correzioni 14.028 e 47.459):
+    senza `$elemMatch` la risposta sbagliata è quattro volte quella giusta;
+  - **M3:** quota di stazioni con almeno un rilevamento di imidacloprid in un anno: Europa tra il 5% e il 27%
+    (picco nel 2019: 1.918 su 7.185), USA tra l'11% e il 37% (2018: 516 su 1.396). Negli USA quasi tutte le
+    stazioni con rilevamento superano la soglia di media annua. Il dato va letto con M5: il limite dei laboratori
+    è spesso sopra la soglia, e le reti di monitoraggio dei due continenti sono progettate diversamente;
+  - **M4:** `IXSCAN` sull'indice multikey `sostanze.id_1_anno_1`;
+  - **M5:** limite di laboratorio sopra la soglia dell'imidacloprid nel 71% delle stazioni-anno USA (13.628 su
+    19.313) e nel 70% di quelle europee (35.593 su 50.831);
+  - **M6:** classifiche 2018–2023 confermate (Europa: AMPA 39,8%, desetilatrazina 28,9%, metolachlor 24,1%…;
+    USA: 2,6-diclorobenzammide 47,4%, atrazina 43,2%, metolachlor 41,6%, …, imidacloprid 26,7%).
+- **Commenti dei file delle query aggiornati** con questi valori, compresi quelli precedenti alle correzioni.
 ---
 
 ## Punti aperti
