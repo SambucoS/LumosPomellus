@@ -48,9 +48,12 @@ Da fare:
 - [ ] **Gioia:** eseguire lo script 21 (nuovo) e poi `python scripts/25_luce_suolo_parquet.py`, che ora prende pixel e
   legami dallo script 21; ricaricare la cartella su GitHub. Atteso: `celle_osservazioni` 53.063 righe,
   `legami_osservazioni` 100.905.
-- [ ] **Salvatore (ed eventualmente chiunque riceva la cartella):** script 33, script 21,
+- [x] **Salvatore (ed eventualmente chiunque riceva la cartella):** script 33, script 21,
   `python scripts/25_luce_suolo_parquet.py --solo-osservazioni` (riscrive solo i due file delle osservazioni, fatto il
   04/11), poi `python scripts/34_mongo_pixel.py --collega-osservazioni`. Gli script 20, 22 e 24 non si rieseguono.
+  Fatto il 04/11 da Salvatore: 617.083 documenti (53.063 con osservazioni, 564.020 di controllo, 548.400 nel
+  perimetro, 512.507 usati nei confronti, cioè il 93,5% di D21); 100.905 osservazioni collegate su 100.905.
+  Gioia, dopo il suo script 25, deve ottenere gli stessi numeri.
 - [ ] **Da decidere:** se e come aggiungere i rilievi Firefly Watch ai pixel con osservazioni (circa 24.000 pixel USA
   nuovi, luce nell'anno del rilievo, circa 10 GB di download).
 
