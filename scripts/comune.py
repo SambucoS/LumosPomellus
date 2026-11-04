@@ -87,3 +87,22 @@ def verifica_manifest(cartella):
             print(f"OK      {v['file']}")
     if not ok:
         sys.exit(1)
+
+
+# --- Griglia dei pixel NASA Black Marble (VNP46A4: tessere da 10 gradi, 2400 x 2400 pixel da 15 secondi d'arco) ---
+GRADI_TESSERA_BM, PIXEL_TESSERA_BM = 10, 2400
+
+
+def pixel_blackmarble(lat, lon):
+    """Pixel Black Marble che contiene il punto: (cella_id, lat_centro, lon_centro).
+    cella_id = hHHvVV_RRRR_CCCC (tessera, riga, colonna), la stessa chiave degli script 20, 22 e 24."""
+    # stesse espressioni dello script 24 (math.floor di una divisione, non //: ai bordi danno risultati diversi)
+    import math
+    gp = GRADI_TESSERA_BM / PIXEL_TESSERA_BM
+    h = min(max(math.floor((lon + 180) / GRADI_TESSERA_BM), 0), 35)
+    v = min(max(math.floor((90 - lat) / GRADI_TESSERA_BM), 0), 17)
+    col = min(max(math.floor((lon - (h * GRADI_TESSERA_BM - 180)) / gp), 0), PIXEL_TESSERA_BM - 1)
+    riga = min(max(math.floor(((90 - v * GRADI_TESSERA_BM) - lat) / gp), 0), PIXEL_TESSERA_BM - 1)
+    return (f"h{h:02d}v{v:02d}_{riga:04d}_{col:04d}",
+            90 - v * GRADI_TESSERA_BM - (riga + 0.5) * gp,
+            h * GRADI_TESSERA_BM - 180 + (col + 0.5) * gp)

@@ -1,6 +1,6 @@
 # Pulizia delle lucciole: report
 
-Eseguito il 2026-11-04 15:46 da `scripts/11_lucciole_pulizia.py` (34 s).
+Eseguito il 2026-11-04 15:10 da `scripts/11_lucciole_pulizia.py` (20 s).
 
 ## Origine
 
@@ -37,6 +37,7 @@ Eseguito il 2026-11-04 15:46 da `scripts/11_lucciole_pulizia.py` (34 s).
 | GBIF Europa: coordinate_generalizzate | 22.872 |
 | GBIF Europa: data_senza_giorno | 7.289 |
 | GBIF Europa: doppione | 21.947 |
+| GBIF Europa: errore_grave_posizione | 16 |
 | GBIF Europa: fuori_filtri_cubo | 2.916 |
 | GBIF Europa: fuori_perimetro | 834 |
 | GBIF Europa: incertezza_alta | 1.759 |
@@ -48,6 +49,7 @@ Eseguito il 2026-11-04 15:46 da `scripts/11_lucciole_pulizia.py` (34 s).
 | GBIF USA: coordinate_generalizzate | 4.311 |
 | GBIF USA: data_senza_giorno | 4.024 |
 | GBIF USA: doppione | 6.472 |
+| GBIF USA: errore_grave_posizione | 20 |
 | GBIF USA: fuori_filtri_cubo | 7.966 |
 | GBIF USA: fuori_perimetro | 107 |
 | GBIF USA: incertezza_alta | 6.226 |
