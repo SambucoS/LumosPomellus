@@ -1,0 +1,256 @@
+{
+  "collezione": "osservazioni",
+  "script": "scripts/33_mongo_osservazioni.py",
+  "validationLevel": "strict",
+  "validationAction": "error",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "fonte",
+        "tipo",
+        "area",
+        "nel_perimetro",
+        "uso"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^(GBIF|FFW1|FFW2):"
+        },
+        "fonte": {
+          "enum": [
+            "GBIF",
+            "Firefly Watch"
+          ]
+        },
+        "tipo": {
+          "enum": [
+            "presenza",
+            "rilievo"
+          ]
+        },
+        "area": {
+          "enum": [
+            "Europa",
+            "USA"
+          ]
+        },
+        "paese": {
+          "bsonType": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "stato": {
+          "bsonType": "string"
+        },
+        "contea": {
+          "bsonType": "object",
+          "properties": {
+            "nome": {
+              "bsonType": "string"
+            },
+            "gadm": {
+              "bsonType": "string"
+            }
+          }
+        },
+        "posizione": {
+          "bsonType": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "Point"
+              ]
+            },
+            "coordinates": {
+              "bsonType": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "bsonType": "double"
+              }
+            }
+          }
+        },
+        "incertezza_m": {
+          "bsonType": "double",
+          "minimum": 0
+        },
+        "data": {
+          "bsonType": "date"
+        },
+        "anno": {
+          "bsonType": "int",
+          "minimum": 1500,
+          "maximum": 2026
+        },
+        "mese": {
+          "bsonType": "int",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "presente": {
+          "bsonType": "bool"
+        },
+        "nel_perimetro": {
+          "bsonType": "bool"
+        },
+        "uso": {
+          "bsonType": "object",
+          "required": [
+            "risoluzione_5",
+            "evento",
+            "m2"
+          ],
+          "properties": {
+            "risoluzione_5": {
+              "bsonType": "bool"
+            },
+            "evento": {
+              "bsonType": "bool"
+            },
+            "m2": {
+              "bsonType": "bool"
+            }
+          }
+        },
+        "coordinate_generalizzate": {
+          "bsonType": "bool"
+        },
+        "doppione": {
+          "bsonType": "object",
+          "required": [
+            "gruppo",
+            "rappresentante"
+          ],
+          "properties": {
+            "gruppo": {
+              "bsonType": "string",
+              "pattern": "^GBIF:"
+            },
+            "rappresentante": {
+              "bsonType": "bool"
+            }
+          }
+        },
+        "problemi": {
+          "bsonType": "array",
+          "minItems": 1,
+          "items": {
+            "bsonType": "string"
+          }
+        },
+        "gbif": {
+          "bsonType": "object",
+          "required": [
+            "tipo_record",
+            "dataset"
+          ],
+          "properties": {
+            "specie": {
+              "bsonType": "string"
+            },
+            "genere": {
+              "bsonType": "string"
+            },
+            "rango": {
+              "bsonType": "string"
+            },
+            "taxon": {
+              "bsonType": "string"
+            },
+            "nome_accettato": {
+              "bsonType": "string"
+            },
+            "tipo_record": {
+              "bsonType": "string"
+            },
+            "individui": {
+              "bsonType": "double",
+              "minimum": 0
+            },
+            "stadio": {
+              "bsonType": "string"
+            },
+            "dataset": {
+              "bsonType": "string"
+            },
+            "nome_dataset": {
+              "bsonType": "string"
+            },
+            "editore": {
+              "bsonType": "string"
+            },
+            "licenza": {
+              "bsonType": "string"
+            },
+            "osservatore": {
+              "bsonType": "string",
+              "pattern": "^oss_[0-9a-f]{12}$"
+            }
+          }
+        },
+        "rilievo": {
+          "bsonType": "object",
+          "required": [
+            "protocollo",
+            "sito"
+          ],
+          "properties": {
+            "protocollo": {
+              "enum": [
+                "FFW 2008-2016",
+                "FFW 2018-2023"
+              ]
+            },
+            "sito": {
+              "bsonType": "string",
+              "pattern": "^FFW[12]:"
+            },
+            "conteggio_codice": {
+              "bsonType": "int",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "conteggio_classe": {
+              "enum": [
+                "0",
+                "1-5",
+                "6-10",
+                "11-25",
+                ">25"
+              ]
+            },
+            "temperatura_f": {
+              "bsonType": "double"
+            },
+            "habitat": {
+              "bsonType": "string"
+            },
+            "sfalcio": {
+              "bsonType": "string"
+            },
+            "fertilizzanti": {
+              "bsonType": "string"
+            },
+            "diserbanti": {
+              "bsonType": "string"
+            },
+            "pesticidi": {
+              "bsonType": "string"
+            },
+            "luce_artificiale": {
+              "bsonType": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

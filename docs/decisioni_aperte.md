@@ -17,14 +17,40 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
   verifica; 2019 escluso dalle serie o limitato ai 69 composti presenti in tutti gli anni;
   integrare le stime definitive 2018–2022 se pubblicate (previste per dicembre 2026).
 
-### 11. Qualità della luce Black Marble (04/11/2026)
+### 11. Aggregazioni con DuckDB o con MongoDB (04/11/2026; da chiedere alla docente)
+
+- **Dubbio:** gli script di pulizia (05, 09, 11) e il caricamento delle misure annuali (32) usano DuckDB, cioè SQL,
+  per lavorare sui file grezzi. Il corso riguarda i database non relazionali: si può contestare soprattutto lo
+  script 32, che costruisce il pattern _bucket_ fuori da MongoDB e lo carica già pronto.
+- **Argomenti per la scelta attuale:** DuckDB è uno strumento di preparazione dei dati (file piatti da decine di GB),
+  non il database del progetto; modello, validazione, indici e tutte le query di analisi sono in MongoDB (e poi in
+  Neo4j). La query del cubo GBIF è il linguaggio richiesto dal servizio di download, non una nostra scelta.
+- **Alternativa proposta:** un esperimento nella fase F6. Caricare le misure singole di un anno in una collezione
+  `misure`, costruire `misure_annuali` di quell'anno con l'aggregation pipeline (`$group`, poi `$merge`) e
+  confrontare risultato e tempi con DuckDB. La scelta diventa una conclusione motivata con i numeri.
+- **Da fare:** chiedere alla docente (settimana dell'11/11/2026) se l'uso di DuckDB nella preparazione è accettabile
+  e se vuole l'esperimento; in ogni caso dichiarare nella relazione quali strumenti preparano i dati e quali sono i
+  database del progetto.
+
+### 12. Specie diurne e notturne (04/11/2026)
+
+- **Problema:** non tutte le lucciole usano la luce. Tra le specie più osservate negli USA ci sono _Lucidota atra_ e
+  _Photinus corruscus_ (3.618 e 4.655 eventi nel 2012–2023), adulti diurni che comunicano con i feromoni. Per loro
+  l'ipotesi "la luce artificiale disturba la comunicazione" non vale allo stesso modo.
+- **Proposta:** una classificazione delle specie (notturna luminosa, diurna, non nota) da fonti bibliografiche, usata
+  per stimare l'effetto della luce anche sulle sole specie notturne. In Europa il problema è minore: prevale
+  _Lampyris noctiluca_, notturna (femmine luminose).
+- **Da decidere:** fonte della classificazione e trattamento dei record non identificati a specie.
+
+### 13. Qualità della luce Black Marble (04/11/2026)
 
 - Ogni valore di luce ha un indice di qualità. Nei pixel con osservazioni: 97,9% qualità 0 (buona),
-  2,1% qualità 1 (più bassa), 45 valori qualità 2.
+  2,1% qualità 1 (più bassa), 45 valori qualità 2. Nei pixel di controllo: 99,0% qualità 0, 16.530 valori
+  qualità 1, 15 qualità 2.
 - Da decidere: tenere i valori di qualità 1 segnandoli, oppure escluderli dai confronti.
 - Proposta: tenerli nel database con la qualità come attributo, ed escluderli nei confronti principali.
 
-Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 9 è D13; la 10 è D5; la 12 è D17.
+Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 9 è D17; la 10 è D5.
 
 ## Decise
 
@@ -240,7 +266,60 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Unità di massa** ("ug", "ng"): le misure non hanno né valore né rilevamento, quindi non pesano su nessun indicatore.
 - **Codifiche di "non rilevato":** risolte (pulizia 09 e D6, dettagli in `docs/diario_mongodb.md`).
 
-### D13. Luce e suolo: due livelli, pixel con osservazioni e pixel di controllo (04/11/2026; era la questione aperta 9)
+### D13. "Europa" = continente GBIF, senza Russia, Ucraina, Bielorussia e Georgia; il Regno Unito resta (04/11/2026)
+
+- **Scelta:** l'Europa del progetto è il continente EUROPE di GBIF meno Russia, Ucraina, Bielorussia e Georgia. Vale per
+  lucciole, celle e pressioni.
+- **Motivazione:**
+  - i quattro paesi esclusi sono fuori dalla rete europea di monitoraggio delle acque e coperti solo in parte (418
+    lucciole nel 2012–2023);
+  - il Regno Unito non è in Waterbase ma ha 14.169 lucciole nel 2012–2023, il 31% di quelle europee. Escluderlo farebbe
+    perdere quasi un terzo dei dati anche per luce e suolo, che ci sono.
+- **Conseguenze:**
+  - per le celle britanniche i pesticidi _misurati_ sono una variabile mancante, come per ogni cella senza stazioni;
+    i pesticidi _applicati_ (PEST-CHEMGRIDS, griglia globale) restano disponibili;
+  - campioni diversi per domanda: luce e suolo su tutta l'Europa; pesticidi misurati sulle celle con stazioni;
+  - controllo di robustezza: modelli di luce e suolo con e senza il Regno Unito;
+  - codici paese: la Grecia è `GR` in GBIF ed `EL` in Waterbase, serve una tabella di corrispondenza nelle celle.
+
+### D14. Doppioni GBIF segnalati, non tolti; conteggi coerenti con il cubo dello sforzo (04/11/2026)
+
+- **Problema:** stesso taxon, stesso giorno, stesso punto entro circa 1 km (coordinate arrotondate a 0,01°); solo
+  date note al giorno, perché un intervallo ("giugno 2003") non identifica un evento. Nel 2012–2023, tra i record
+  usabili nelle celle, le righe in eccesso sono 12.523 in Europa (28%) e 1.929 negli USA (10%). La parte più grande viene dalla
+  Svizzera: InfoSpecies pubblica gli stessi dati in due dataset.
+- **Scelta:**
+  - ogni riga resta, con `gruppo_doppione` e `rappresentante` (la posizione più precisa del gruppo);
+  - **presenza ed eventi di osservazione** si contano sui rappresentanti;
+  - **quota di lucciole sugli insetti (M2)** si conta sulle righe che passano gli stessi filtri del cubo
+    (`conta_come_cubo`), che conta le occorrenze senza togliere i doppioni. Togliere i doppioni solo dal numeratore
+    abbasserebbe M2 proprio dove ci sono doppioni, creando differenze geografiche artificiali.
+- **Limite da dichiarare:** non si può verificare che il cubo raddoppi anche gli altri insetti degli stessi editori; è
+  l'ipotesi più ragionevole quando un editore pubblica due volte lo stesso archivio. Un punto vicino al bordo
+  dell'arrotondamento può sfuggire al gruppo.
+
+### D15. Incertezza delle coordinate: oltre 10 km, solo celle di risoluzione 3 (04/11/2026)
+
+- **Problema:** iNaturalist porta l'incertezza a circa 27 km per le posizioni oscurate (2.184 record USA nel 2012–2023,
+  il 10%); in Europa i casi oltre 10 km sono 702. La Svizzera pubblica tutto generalizzato su quadrati da 5 km.
+- **Scelta:** `incertezza_alta` = oltre 10 km. Quei record non entrano nelle celle H3 di risoluzione 5 (circa 253 km²),
+  ma entrano in quelle di risoluzione 3 (circa 12.400 km²). L'incertezza non dichiarata non è un motivo di esclusione,
+  ma si conta (`incertezza_ignota`). `coordinate_generalizzate` segnala le posizioni oscurate dall'editore.
+
+### D16. Firefly Watch nella collezione `osservazioni`, come rilievi (04/11/2026)
+
+- **Scelta:** stessa tabella e stessa collezione di GBIF, con `fonte` e `tipo` = `rilievo`. I documenti sono
+  eterogenei: conteggio, sito, habitat, sfalcio, diserbanti, pesticidi e luce del giardino solo per i rilievi.
+- **Armonizzazione:** i due protocolli hanno conteggi diversi (2008–2016: codice da 0 a 5; 2018–2023: classi 1–5,
+  6–10, 11–25, oltre 25). La misura comune è la **presenza**, compresi i rilievi senza lucciole (7.836): sono le uniche
+  assenze vere del progetto. I conteggi originali restano nei loro campi.
+- **Casi dubbi segnalati:** 71 righe 2018–2023 con le colonne spostate (presenza non nota), 13 date impossibili,
+  16 longitudini fuori scala (riportate in [-180, 180]), 551 rilievi fuori perimetro (Canada e altri).
+- **Correzione (04/11/2026):** nel protocollo 2018–2023 la risposta "None" (zero lucciole, nessuna luce) era letta
+  da pandas come cella vuota. Ora conta come risposta: i rilievi 2018–2023 senza lucciole passano da 1.011 a 3.068.
+- **Dove:** `scripts/11_lucciole_pulizia.py`, report in `processed/lucciole/report_pulizia.md`.
+
+### D17. Luce e suolo: due livelli, pixel con osservazioni e pixel di controllo (04/11/2026; era la questione aperta 9)
 
 - **Problema:** gli script 20–22 misurano luce e suolo solo nei pixel (circa 500 m) dove è stata vista una lucciola.
   Senza un termine di confronto non si può dire se le lucciole stiano in posti più bui della zona.
@@ -251,27 +330,35 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   - Esagoni (H3 risoluzione 5): quelli con osservazioni nel perimetro e quelli con stazioni dell'acqua nel perimetro.
   - Risultato: 564.020 pixel in 28.201 esagoni (5.684 solo con lucciole, 15.276 solo con stazioni, 7.241 con entrambi).
   - I pixel con osservazioni sono esclusi dai controlli; ogni pixel appartiene a un solo esagono (conta il suo centro).
-  - Seme casuale fisso (2026): rilanciando lo script 24 escono gli stessi pixel.
+  - Seme casuale fisso (2026): rilanciando lo script 24 con lo stesso elenco di esagoni escono gli stessi pixel.
+- **Con la definizione di Europa di D13:** i pixel di controllo sono stati estratti prima di escludere Russia, Ucraina,
+  Bielorussia e Georgia. Non si riestraggono (con un elenco di esagoni diverso cambierebbero tutti i pixel casuali,
+  già misurati): al caricamento si tengono solo quelli degli esagoni che contengono ancora pixel con osservazioni
+  o stazioni dell'acqua nel perimetro.
 - **Cosa permette:** confrontare, esagono per esagono, la luce e l'ambiente dei posti con lucciole con quelli della
   zona; dare una stima della luce anche agli esagoni con stazioni dell'acqua ma senza lucciole.
 - **Cosa non permette:** dire che in un pixel senza osservazioni le lucciole non ci sono. Un pixel di controllo
   è "non osservato", non "senza lucciole" (stessa regola di D2).
 - **Dove:** `scripts/24_pixel_controllo.py`; risultati in `processed/controllo/`.
 
-### D14. Osservazioni usate per luce e suolo (04/11/2026)
+### D18. Osservazioni usate per luce e suolo (04/11/2026)
 
 - **Scelta (script 21):** un pixel entra nell'analisi se contiene almeno un'osservazione:
   - con coordinate **affidabili**: incertezza fino a 1.000 m, perché una posizione incerta di chilometri
     non dice niente su un pixel da 500 m;
   - di **presenza** (le assenze non sono avvistamenti);
-  - **nel perimetro**: USA 48 stati (D4) ed Europa;
+  - **nel perimetro**: USA 48 stati (D4) ed Europa come definita in D13;
   - senza gli errori di posizione più gravi segnalati da GBIF.
-- **Effetto:** da 202.076 osservazioni a 101.542 (Europa 59.404, USA 42.138), in **53.514 pixel**.
-  Il calo più grande viene dall'incertezza: circa 49.000 osservazioni hanno una posizione incerta di oltre 1 km.
+- **Effetto** (prima dell'esclusione dei quattro paesi di D13, da aggiornare rilanciando lo script 21): da 202.076
+  osservazioni a 101.542 (Europa 59.404, USA 42.138), in **53.514 pixel**. Il calo più grande viene dall'incertezza:
+  circa 49.000 osservazioni hanno una posizione incerta di oltre 1 km.
+- **Diverso da D15:** qui la soglia è 1 km perché l'unità è il pixel da 500 m; per le celle H3 di risoluzione 5 vale
+  la soglia di 10 km di D15. Le due regole convivono: una osservazione con 5 km di incertezza entra nella cella, ma
+  non nel pixel.
 - **Le tabelle già calcolate restano valide:** luce, uso del suolo e perdita di alberi erano state misurate su una
   lista più ampia che contiene già tutti questi pixel. Non si ricalcolano: al caricamento si filtrano.
 
-### D15. Anni misurati per luce e suolo (04/11/2026)
+### D19. Anni misurati per luce e suolo (04/11/2026)
 
 - **Pixel con osservazioni:** luce di tutti gli anni, al caricamento si tengono il 2012–2023 (D1);
   perdita di alberi (Hansen) 2012–2023.
@@ -280,7 +367,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   da 686 file (84 GB) a 126 file (15 GB). Perdita di alberi 2012–2023.
 - **Uso del suolo (WorldCover):** esiste solo per il 2021, per tutti i pixel. Per il cambiamento nel tempo si usa Hansen.
 
-### D16. Provenienza dei dati satellitari (04/11/2026)
+### D20. Provenienza dei dati satellitari (04/11/2026)
 
 - Le tessere satellitari (Black Marble, WorldCover, Hansen) sono troppo grandi per tenerle: vengono cancellate
   subito dopo la lettura.
@@ -290,7 +377,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   Con questi file chiunque può riscaricare esattamente le stesse tessere.
 - Gli script 20 e 22 usano ora come predefiniti il periodo 2012–2023 e le cartelle del progetto (`raw/`, `processed/`).
 
-### D17. Pixel di controllo in acqua (04/11/2026; era la questione aperta 12)
+### D21. Pixel di controllo in acqua (04/11/2026)
 
 - **Problema:** i pixel di controllo sono scelti a caso, quindi alcuni cadono in acqua. Lì la luce è quasi zero e le
   lucciole non possono esserci: includerli farebbe sembrare la zona più buia di com'è.
