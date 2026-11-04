@@ -42,15 +42,7 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
   _Lampyris noctiluca_, notturna (femmine luminose).
 - **Da decidere:** fonte della classificazione e trattamento dei record non identificati a specie.
 
-### 13. Qualità della luce Black Marble (04/11/2026)
-
-- Ogni valore di luce ha un indice di qualità. Nei pixel con osservazioni: 97,9% qualità 0 (buona),
-  2,1% qualità 1 (più bassa), 45 valori qualità 2. Nei pixel di controllo: 99,0% qualità 0, 16.530 valori
-  qualità 1, 15 qualità 2.
-- Da decidere: tenere i valori di qualità 1 segnandoli, oppure escluderli dai confronti.
-- Proposta: tenerli nel database con la qualità come attributo, ed escluderli nei confronti principali.
-
-Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 9 è D17; la 10 è D5.
+Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 9 è D17; la 10 è D5; la 13 è D22.
 
 ## Decise
 
@@ -393,3 +385,18 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   - tenuti i pixel di suolo nudo o neve: sono terraferma e fanno parte della zona;
   - nessun pixel viene cancellato: nel database restano tutti, con un campo che indica se entrano nei confronti.
 - **Da dichiarare:** con questa regola i pixel di controllo usati sono circa il 93,5% di quelli estratti.
+
+### D22. Affidabilità della luce Black Marble (04/11/2026; era la questione aperta 13)
+
+- **Qualità:** pixel con osservazioni 97,9% qualità 0, pixel di controllo 99,0%. I valori di qualità 1 e 2 restano nel
+  database (`qualita_luce`), ma nei confronti principali si usano solo quelli di qualità 0.
+- **Notti utili:** sotto i 60° N le misure basate su meno di 10 notti senza nuvole sono lo 0,3–0,5%; sopra i 60° N
+  il 22% per i pixel con osservazioni e il 37% per quelli di controllo (notti chiare d'estate, neve d'inverno).
+  Nei confronti si usano solo le misure con almeno 10 notti (`passaggi`); le altre restano nel database.
+  Da dichiarare: sopra i 60° N il confronto della luce si basa su molti meno dati.
+- **Cali bruschi:** 945 anni-pixel su 921.288 (0,1%) hanno luce sotto il 30% della mediana del pixel, in 576 pixel
+  illuminati su 21.489. Si concentrano all'inizio (2012) e soprattutto alla fine (397 nel 2023): sono in gran parte
+  cambiamenti reali, come nuove zone illuminate, lo spegnimento notturno durante la crisi energetica del 2022–2023
+  e il passaggio ai LED. Non si tolgono.
+- **Limite da dichiarare:** il sensore VIIRS vede poco la luce blu dei LED bianchi. Un calo della luce misurata
+  negli ultimi anni può dipendere dal tipo di lampade e non da una riduzione reale della luce.
