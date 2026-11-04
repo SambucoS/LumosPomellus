@@ -41,11 +41,16 @@ Da fare:
 - [ ] **Gioia, dopo lo script 21:** ricaricare `pixel` con `python scripts/34_mongo_pixel.py --collega-osservazioni`
   (prima lo script 33 sullo stesso PC). Atteso: stessi documenti di prima; cambiano di poco i conteggi
   `n_osservazioni` e il numero di osservazioni collegate.
-- [ ] **Salvatore, per avere la stessa collezione `pixel`:** ricevere da Gioia (responsabile di luce e suolo) i file
-  `processed/luce_celle.csv`, `processed/copertura_suolo.csv`, `processed/perdita_alberi.csv` e
-  `processed/controllo/{celle_controllo,luce_celle,copertura_suolo,perdita_alberi}.csv` (non rieseguire gli script
-  20, 22 e 24); poi, in ordine: script 33, script 21 (produce `celle_usa_europa.csv` e `osservazioni_pixel.csv`),
-  `python scripts/34_mongo_pixel.py --collega-osservazioni`. Atteso: stessi conteggi che ottiene Gioia.
+- [x] **Gioia:** condividere luce e suolo come Parquet (script 25, cartella `processed/luce_suolo/` su GitHub, 36 MB).
+  I file del 04/11 alle 17:02 venivano ancora dalla vecchia pulizia: 53.066 pixel e 100.915 legami, cioè tutti quelli
+  della pulizia unica (53.063 e 100.905, con luce, suolo e perdita di alberi per ognuno) più 3 pixel e 10
+  osservazioni che la pulizia unica esclude. Le misure quindi vanno bene; cambiano solo i due file delle osservazioni.
+- [ ] **Gioia:** eseguire lo script 21 (nuovo) e poi `python scripts/25_luce_suolo_parquet.py`, che ora prende pixel e
+  legami dallo script 21; ricaricare la cartella su GitHub. Atteso: `celle_osservazioni` 53.063 righe,
+  `legami_osservazioni` 100.905.
+- [ ] **Salvatore (ed eventualmente chiunque riceva la cartella):** script 33, script 21,
+  `python scripts/25_luce_suolo_parquet.py --solo-osservazioni` (riscrive solo i due file delle osservazioni, fatto il
+  04/11), poi `python scripts/34_mongo_pixel.py --collega-osservazioni`. Gli script 20, 22 e 24 non si rieseguono.
 - [ ] **Da decidere:** se e come aggiungere i rilievi Firefly Watch ai pixel con osservazioni (circa 24.000 pixel USA
   nuovi, luce nell'anno del rilievo, circa 10 GB di download).
 
