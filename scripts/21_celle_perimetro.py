@@ -5,7 +5,8 @@ Serve a scripts/22_copertura_suolo.py e a scripts/24_pixel_controllo.py.
 
 Una cella entra nella lista se contiene almeno un'osservazione "buona":
   - nel perimetro: paese US dentro i 48 stati contigui (decisione D4: Alaska e Hawaii escluse),
-    oppure continente EUROPE secondo GBIF dentro il riquadro europeo (34-72 N, 25 W-45 E);
+    oppure continente EUROPE secondo GBIF dentro il riquadro europeo (34-72 N, 25 W-45 E),
+    senza Russia, Ucraina, Bielorussia e Georgia (decisione D13; il Regno Unito resta);
   - di presenza (occurrenceStatus diverso da ABSENT: un'assenza non e' un avvistamento);
   - con coordinate affidabili (coord_affidabile = True: coordinate valide e incertezza fino a 1000 m,
     calcolata dallo script 20), perche' una posizione incerta di chilometri non dice nulla su un pixel da 500 m;
@@ -13,7 +14,8 @@ Una cella entra nella lista se contiene almeno un'osservazione "buona":
     (COUNTRY_COORDINATE_MISMATCH, COORDINATE_INVALID, COORDINATE_OUT_OF_RANGE).
 
 Modifiche del 04/11/2026: coordinate affidabili invece che solo valide, assenze escluse,
-Alaska e Hawaii escluse con un riquadro sui 48 stati, riquadro anche per l'Europa (come lo script 24).
+Alaska e Hawaii escluse con un riquadro sui 48 stati, riquadro anche per l'Europa (come lo script 24),
+Russia, Ucraina, Bielorussia e Georgia escluse dall'Europa (D13).
 
 Uso:
   python scripts/21_celle_perimetro.py
@@ -26,6 +28,7 @@ import pandas as pd
 PROBLEMI_GRAVI = ["COUNTRY_COORDINATE_MISMATCH", "COORDINATE_INVALID", "COORDINATE_OUT_OF_RANGE"]
 USA48 = (24.0, 50.0, -125.0, -66.0)            # lat_min, lat_max, lon_min, lon_max
 EUROPA = (34.0, 72.0, -25.0, 45.0)
+ESCLUSI_EUROPA = ["RU", "UA", "BY", "GE"]      # decisione D13
 
 
 def dentro(lat, lon, r):
@@ -60,11 +63,11 @@ def main():
     lat = o["decimalLatitude"].astype(float)
     lon = o["decimalLongitude"].astype(float)
     zona = pd.Series("fuori", index=o.index)
-    zona[(o["continent"] == "EUROPE") & dentro(lat, lon, EUROPA)] = "Europa"
+    zona[(o["continent"] == "EUROPE") & dentro(lat, lon, EUROPA) & ~o["countryCode"].isin(ESCLUSI_EUROPA)] = "Europa"
     zona[(o["countryCode"] == "US") & dentro(lat, lon, USA48)] = "USA"
     o = o.assign(zona=zona)
     o = o[o["zona"] != "fuori"]
-    passi["nel perimetro (USA 48 stati, Europa)"] = len(o)
+    passi["nel perimetro (USA 48 stati, Europa senza RU, UA, BY, GE)"] = len(o)
 
     if not a.tieni_problemi:
         gravi = o["issue"].fillna("").apply(lambda s: any(x in s for x in PROBLEMI_GRAVI))

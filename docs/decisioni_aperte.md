@@ -349,9 +349,11 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   - di **presenza** (le assenze non sono avvistamenti);
   - **nel perimetro**: USA 48 stati (D4) ed Europa come definita in D13;
   - senza gli errori di posizione più gravi segnalati da GBIF.
-- **Effetto** (prima dell'esclusione dei quattro paesi di D13, da aggiornare rilanciando lo script 21): da 202.076
-  osservazioni a 101.542 (Europa 59.404, USA 42.138), in **53.514 pixel**. Il calo più grande viene dall'incertezza:
-  circa 49.000 osservazioni hanno una posizione incerta di oltre 1 km.
+- **Effetto:** da 202.076 osservazioni a 100.905 (Europa 58.767, USA 42.138), in **53.063 pixel**
+  (Europa 30.478, USA 22.585). L'esclusione dei quattro paesi di D13 toglie 637 osservazioni.
+  Il filtro sull'incertezza è il più pesante: nel perimetro le osservazioni sarebbero 145.470 tenendo anche quelle
+  incerte, quindi ne esclude 44.565 (30,6%), soprattutto in Europa (da 92.386 a 58.767), dove molte posizioni sono
+  generalizzate su quadrati di alcuni chilometri (D15).
 - **Diverso da D15:** qui la soglia è 1 km perché l'unità è il pixel da 500 m; per le celle H3 di risoluzione 5 vale
   la soglia di 10 km di D15. Le due regole convivono: una osservazione con 5 km di incertezza entra nella cella, ma
   non nel pixel.
