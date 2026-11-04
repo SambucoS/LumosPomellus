@@ -156,6 +156,20 @@
               },
               "supera_eqs_media": {
                 "bsonType": "bool"
+              },
+              "n_sc": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 1
+              },
+              "rilevate_sc": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 0
               }
             }
           }

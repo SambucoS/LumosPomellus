@@ -5,34 +5,6 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
 
 ## Aperte
 
-### 1. Stazioni Waterbase senza coordinate (20/10/2026)
-- **Problema:** 7.874 stazioni (9,3 milioni di misure di pesticidi, ~25%) non hanno coordinate
-  pubbliche; 7.200 sono classificate come riservate. Concentrate in Francia (31% delle sue misure),
-  Slovacchia (94%), Belgio (41%).
-- **Elemento utile:** 7.597 di queste indicano il corpo idrico di appartenenza (`corpo_idrico`).
-- **Idea (Salvatore):** non collocarle in un punto, ma fare valutazioni più generiche
-  "lungo il fiume di riferimento", cioè attribuire la misura al corpo idrico (tratto di fiume,
-  lago, falda) e da lì alle celle che quel corpo idrico attraversa.
-- **Da verificare:** disponibilità delle geometrie dei corpi idrici (WISE WFD spatial data dell'EEA),
-  e come pesare una misura distribuita su più celle (es. quota di lunghezza del fiume nella cella).
-- **Alternativa minima:** escluderle dall'aggregazione spaziale e dichiararne il peso.
-
-### 2. Acque costiere e di transizione (Waterbase)
-- ~770.000 misure in acque costiere (CW), di transizione (TW) e territoriali (TeW).
-- Proposta: escluderle dall'aggregazione per cella (lontane dagli habitat delle lucciole),
-  tenendo fiumi (RW), laghi (LW) e falde (GW).
-
-### 3. Sovrapposizione tra misure singole e medie annuali (Waterbase)
-- 393.521 combinazioni stazione–sostanza–anno presenti in entrambe le tabelle, quasi tutte
-  prima del 2013 (FR, IT soprattutto), nonostante l'EEA dichiari che non si sovrappongono.
-- Proposta (come la metodologia EEA): prevalgono le misure singole, la media annuale si scarta.
-
-### 4. Indicatore principale per i pesticidi misurati
-- Il 94% delle misure è sotto il limite di quantificazione.
-- Proposta: usare come indicatore principale la **frequenza di rilevamento** (quota di campioni
-  sopra il LOQ) e i **superamenti delle soglie EQS**, con la concentrazione media (LOQ/2 per i
-  valori sotto soglia) come indicatore secondario.
-
 ### 5. Stime USGS per contea: quale stima e quali anni (20/10/2026)
 - Due stime per ogni composto, contea e anno: bassa (EPEST_LOW_KG) e alta (EPEST_HIGH_KG).
   Circa un terzo delle righe ha la stima bassa vuota (nessun dato d'indagine per quella zona):
@@ -43,32 +15,6 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
 - Proposta: serie principale 1992–2018 con la stima alta (sempre presente), stima bassa come
   verifica; 2019 escluso dalle serie o limitato ai 69 composti presenti in tutti gli anni;
   integrare le stime definitive 2018–2022 se pubblicate (previste per dicembre 2026).
-
-### 6. Water Quality Portal: dati USGS dopo marzo 2024 (21/10/2026)
-- Scaricato dal servizio legacy (WQX 2.2), che non contiene le misure USGS (NWIS) aggiunte dopo
-  l'11/03/2024; le misure di EPA e agenzie statali (STORET) arrivano al 2025.
-- Il servizio WQX 3.0 (beta) non ha restituito conteggi nella ricognizione.
-- Opzioni: dichiarare il buco (meno di 2 anni su 36, solo USGS) oppure integrare con un download
-  WQX 3.0 limitato a USGS, aprile 2024 – dicembre 2025.
-- Nota tecnica: per Oregon e Virginia il servizio "Station" del portale interrompe sempre la
-  connessione; le stazioni sono state richieste per identificativo (ricavato dalle misure), a lotti.
-
-### 7. Water Quality Portal: sostanze, coordinate, categorie (21/10/2026)
-- 815 sostanze nel gruppo "Organics, Pesticide"; 188 abbinate all'elenco EEA (per nome o sinonimo),
-  pari a 10,0 M misure su 19,7 M. Per i confronti tra continenti si usano solo le abbinate;
-  per le analisi sugli USA tutte. L'abbinamento è in processed/wqp/sostanze_wqp.csv e si può
-  migliorare (es. carbaryl, phorate, methyl parathion non sono nell'elenco EEA: vietati o non
-  considerati in UE).
-- 8.506 stazioni (10%) hanno datum delle coordinate sconosciuto: errore di posizione tipicamente
-  di decine di metri, trascurabile rispetto a celle di ~250 km²; da dichiarare.
-- 550.521 misure da stazioni di tipo "altro" (es. deflusso superficiale, sorgenti non classificate):
-  da decidere se includerle; zone umide (WE, 36.768 misure) tenute separate.
-- Circa 1.500 misure con unità di massa ("ug", "ng") invece di concentrazione: da escludere
-  nell'aggregazione.
-- **Codifiche di "non rilevato" (04/11/2026, risolto):** la prima pulizia contava come rilevate 1,16 milioni di
-  misure che non lo erano. Erano scritte con un valore zero o negativo, oppure con il codice U nel qualificatore
-  (stato di Washington) o nei commenti (Florida). Lo script 09 ora le riconosce; per entrambi i continenti
-  "rilevata" significa "quantificata almeno al limite del laboratorio". Dettagli in `docs/diario_mongodb.md`.
 
 ### 9. Allineare il lavoro sulla luce e sul suolo (script 20–22) con le celle H3 (22/10/2026)
 - Gli script 20–22 misurano luce (NASA Black Marble VNP46A4) e suolo (ESA WorldCover 2021, Hansen
@@ -86,6 +32,8 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
   - anni allineati al periodo D1 (gli script usano ancora 2012–2024 come predefinito).
 - **WorldCover è disponibile solo per il 2021:** per il cambiamento nel tempo servono Hansen (annuale) e,
   se necessario, MODIS (annuale, account NASA Earthdata già disponibile).
+
+Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 10 è D5.
 
 ## Decise
 
@@ -199,3 +147,88 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
   si applica al calcolo delle misure annuali.
 - **Limite da dichiarare:** si perde anche qualche misura vera che cadeva proprio sul limite. È un errore piccolo e
   prudente (sottostima), contro una sovrastima del doppio per le sostanze vietate.
+
+### D7. Limite di quantificazione uguale a zero = limite non dichiarato (04/11/2026)
+- **Problema:** 33.631 misure Waterbase hanno limite di quantificazione 0, di cui 31.417 dei Paesi Bassi (soprattutto
+  2015–2020); nel WQP sono 8.087. Nei campioni olandesi che le contengono, le righe con limite 0 sono tutte rilevate
+  (58.804 nel 2012–2023), quelle con limite positivo quasi mai (267 su 552.324): l'Olanda lascia il limite a 0 per i
+  valori quantificati. È un limite non dichiarato, non un limite nullo. Trovato controllando gli HCH nei laghi europei.
+- **Effetti senza correzione:** sui rilevamenti nessuno (un limite 0 si comporta come un limite assente), ma
+  `loq_mediano_ug_l` scendeva a 0 in 5.685 sostanze-stazioni-anno, che risultavano "giudicabili" rispetto alla soglia
+  (M8) anche senza esserlo; 120 medie annue valevano 0, contro la regola "mai zero".
+- **Decisione:** un limite ≤ 0 si tratta come mancante, in entrambe le fonti.
+- **Dove:** `scripts/32_mongo_misure_annuali.py`; i file puliti non cambiano.
+- **Effetto (2012–2023, prima → dopo):** rilevamenti invariati (1.228.515); sostanze-stazioni-anno giudicabili e sopra
+  la soglia di media annua da 21.622 a 20.976 (−3%); imidacloprid da 2.164 a 2.084. Sul PC (query 03 e 04): M5 Europa
+  da 35.593 a 35.636 stazioni-anno con limite sopra la soglia dell'imidacloprid; M8 imidacloprid sopra soglia in Europa
+  dal 4,7% al 4,3% delle stazioni-anno giudicabili; M7 e M9 invariati.
+
+### D8. Soglia comune di rilevamento come analisi di sensibilità (04/11/2026)
+- **Problema:** la frequenza di rilevamento dipende dalla sensibilità del laboratorio. Il lindano risultava al 20,9% nei
+  laghi europei (2018–2023), contro lo 0–5% di fiumi e falde: quasi tutto dai Paesi Bassi (lindano 47,6%, beta-HCH
+  43,8%, circa 70 stazioni). I valori olandesi sono reali (578 valori diversi) ma minuscoli: mediana 0,00014 µg/L,
+  circa cento volte sotto la soglia di media annua, con un limite mediano di 0,00008 µg/L contro 0,001 della Francia e
+  0,006 dell'Italia. Con una soglia di 0,001 µg/L il lindano nei laghi scende allo 0,9%. Non è un errore di codifica
+  (come D6), ma lo stesso effetto già visto con M5, qui estremo.
+- **Decisione:** M7 resta il confronto principale; si affianca **M7b**, con una soglia comune per sostanza uguale nelle
+  due aree:
+  - **soglia** = il più alto dei due limiti di quantificazione mediani (Europa, USA) nel periodo caricato; 179 sostanze
+    misurate in entrambe le aree, nella collezione `soglie_comuni`;
+  - **campioni confrontabili** (`n_sc`): limite non superiore alla soglia, o limite assente ma valore quantificato;
+  - **rilevati** (`rilevate_sc`): quantificati sopra la soglia;
+  - i campioni con limite sopra la soglia restano fuori, perché non possono dire se la sostanza è sopra la soglia.
+- **Lettura:** una conclusione di M7 è solida se M7b ha lo stesso segno; se cambia, la differenza tra continenti dipende
+  dai laboratori più che dalle acque.
+- **Esito (04/11/2026):** solidi i fiumi più contaminati negli USA (insetticidi, erbicidi, metaboliti) e i neonicotinoidi
+  molto più frequenti negli USA in ogni categoria; deboli le falde più contaminate in Europa (differenze di millesimi);
+  non solidi i laghi europei più contaminati (era la sensibilità dei laboratori olandesi). Dettagli in
+  `docs/diario_mongodb.md`.
+- **Dove:** `scripts/32_mongo_misure_annuali.py` (campi `n_sc`, `rilevate_sc`, collezione `soglie_comuni`) e
+  `mongodb/query/04_confronti_acque.mongodb.js` (M7b).
+
+### D9. Misure usate e indicatori dei pesticidi misurati (04/11/2026; erano le questioni aperte 3 e 4)
+- **Misure singole e medie annuali (Waterbase):** 393.521 combinazioni stazione–sostanza–anno sono in entrambe le
+  tabelle, quasi tutte prima del 2013. Come nella metodologia EEA, si usano solo le misure singole; le medie annuali
+  trasmesse a parte non entrano nei caricamenti.
+- **Indicatori:**
+  - principale: **frequenza di rilevamento** (quota di campioni quantificati sopra il limite, D6);
+  - superamenti della soglia di media annua, contati **solo dove il laboratorio può giudicarli** (limite mediano non
+    superiore alla soglia, M8);
+  - secondaria: concentrazione media annua, con LOQ/2 per i valori sotto il limite.
+- **Motivazione:** il 94% delle misure è sotto il limite di quantificazione, quindi le medie dipendono soprattutto dai
+  limiti dei laboratori; i confronti si fanno con frequenze e quote, mai con conteggi assoluti, perché il numero di
+  stazioni cambia molto da un anno all'altro.
+
+### D10. Categorie d'acqua nei confronti (04/11/2026; erano la questione 2 e parte della 7)
+- **Nei confronti** (M7–M9) e nell'aggregazione per cella entrano solo **fiumi (RW), laghi (LW) e falde (GW)**.
+- **Restano nel database ma fuori dai confronti:**
+  - acque costiere (CW), di transizione (TW) e territoriali (TeW) di Waterbase, circa 770.000 misure, lontane dagli
+    habitat delle lucciole;
+  - nel WQP, stazioni di tipo "altro" (85.157 misure nel 2012–2023) e zone umide (WE, 18.080), che non hanno un
+    corrispondente in Waterbase.
+- La scelta si cambia con un filtro su `categoria_acqua`, senza ricaricare.
+
+### D11. Stazioni Waterbase senza coordinate (04/11/2026; era la questione aperta 1)
+- **Dimensione (2012–2023):** 7,3 milioni di misure su 28,7 (25,4%), da 5.226 stazioni; quasi tutte riservate.
+  Slovacchia 98,5% delle sue misure, Belgio 40,4%, Francia 32,5%, Italia 11,0%. Soprattutto falde: il 63,5% delle
+  misure in falda, contro l'1,9% nei fiumi e il 6,6% nei laghi.
+- **Decisione:**
+  - **confronti tra continenti e per categoria d'acqua (M7–M9):** le stazioni restano, perché non serve la posizione
+    (`nel_perimetro` è vero se il paese è nel perimetro);
+  - **aggregazione per cella:** escluse, con il loro peso dichiarato per paese e categoria d'acqua.
+- **Estensione, quando si costruiscono le celle:** l'idea di Salvatore, cioè attribuire la misura al corpo idrico
+  (7.597 delle 7.874 stazioni lo indicano) e da lì alle celle che attraversa. Da verificare le geometrie WISE WFD
+  dell'EEA e il peso di una misura distribuita su più celle. Per le falde i corpi idrici sotterranei sono poligoni,
+  quindi l'estensione recupererebbe proprio la parte più colpita.
+
+### D12. Water Quality Portal: periodo, sostanze, coordinate, unità (04/11/2026; erano le questioni 6 e 7)
+- **Dati USGS dopo l'11/03/2024**, assenti dal servizio WQX 2.2: il buco cade fuori dal periodo 2012–2023 (D1) e dalla
+  valutazione B, quindi non serve integrarli. Resta la nota tecnica: per Oregon e Virginia le stazioni sono state
+  richieste per identificativo, a lotti.
+- **Sostanze:** 815 nel gruppo "Organics, Pesticide", 188 abbinate all'elenco EEA. I confronti tra continenti usano le
+  sostanze selezionate da M0 (`sostanze_confrontabili`), le analisi sui soli USA possono usarle tutte.
+  L'abbinamento resta migliorabile (carbaryl, phorate, methyl parathion non sono nell'elenco EEA).
+- **Coordinate con datum sconosciuto** (circa 8.500 stazioni): errore tipico di decine di metri, trascurabile per celle
+  di circa 250 km²; si dichiara.
+- **Unità di massa** ("ug", "ng"): le misure non hanno né valore né rilevamento, quindi non pesano su nessun indicatore.
+- **Codifiche di "non rilevato":** risolte (pulizia 09 e D6, dettagli in `docs/diario_mongodb.md`).

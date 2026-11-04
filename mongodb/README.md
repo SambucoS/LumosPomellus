@@ -23,7 +23,7 @@ Con `--prova` mostra cosa caricherebbe senza scrivere nulla.
 | `query/01_sostanze.mongodb.js` | `sostanze` | S1–S6 |
 | `query/02_stazioni.mongodb.js` | `stazioni` | T1–T6 |
 | `query/03_misure_annuali.mongodb.js` | `misure_annuali` (con `$lookup` su `sostanze`) | M1–M6 |
-| `query/04_confronti_acque.mongodb.js` | `misure_annuali` + `sostanze` → scrive `sostanze_confrontabili` | M0: selezione delle sostanze confrontabili; M7–M9: confronti USA–Europa per categoria d'acqua, superamenti giudicabili, tendenze sulle stesse stazioni |
+| `query/04_confronti_acque.mongodb.js` | `misure_annuali` + `sostanze` + `soglie_comuni` → scrive `sostanze_confrontabili` | M0: selezione delle sostanze confrontabili; M7–M9: confronti USA–Europa per categoria d'acqua, superamenti giudicabili, tendenze sulle stesse stazioni; M7b: M7 sopra una soglia comune di rilevamento |
 
 Tre modi:
 - **VS Code**, con l'estensione *MongoDB for VS Code*: i file `.mongodb.js` sono "playground" dell'estensione.
@@ -115,8 +115,25 @@ Ogni elemento di `sostanze`:
 | `superamenti_mac` | int ≥ 0 | | Campioni sopra la MAC-EQS (se la soglia esiste) |
 | `supera_eqs_media` | bool | | Media sopra la AA-EQS (solo se rilevata almeno una volta) |
 | `tracce` | int ≥ 1 | | Solo WQP: segnalate presenti ma non quantificate |
+| `n_sc` | int ≥ 1 | | Campioni confrontabili alla soglia comune: limite ≤ soglia, o senza limite ma quantificati (D8) |
+| `rilevate_sc` | int ≥ 0 | | Campioni quantificati sopra la soglia comune (D8) |
+
+I limiti di quantificazione ≤ 0 si trattano come non dichiarati (D7). `n_sc` e `rilevate_sc` ci sono solo per le
+sostanze con una voce in `soglie_comuni` e almeno un campione confrontabile.
 
 Indici: univoco `{stazione_id, anno}`; `{area, anno}`; `{"sostanze.id", anno}` (multikey); 2dsphere su `posizione`.
+
+### `soglie_comuni` — collezione di riferimento (scritta dallo script 32)
+
+Un documento per sostanza dell'elenco EEA misurata sia in Europa sia negli USA (179 per il 2012–2023). Serve per
+l'analisi di sensibilità M7b (decisione D8 in `docs/decisioni_aperte.md`); M7b la legge con `$lookup`.
+
+| Campo | Significato |
+|---|---|
+| `_id` | Riferimento a `sostanze._id` |
+| `loq_mediano_europa_ug_l`, `loq_mediano_usa_ug_l` | Limite di quantificazione mediano per area nel periodo caricato (limiti ≤ 0 esclusi) |
+| `soglia_ug_l` | Il più alto dei due: soglia comune di rilevamento |
+| `periodo`, `criterio` | Anni usati e testo del criterio |
 
 ### `sostanze_confrontabili` — collezione derivata (scritta dalla query M0)
 

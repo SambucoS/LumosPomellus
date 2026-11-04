@@ -410,6 +410,75 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
   - **Lezione per la relazione:** la prima versione dei risultati era coerente e "raccontabile" (Europa più contaminata
     ma in miglioramento), ed era sbagliata. Due controlli di plausibilità (sostanze vietate trovate spesso, calo
     uniforme di tutte le classi) hanno portato alla codifica errata.
+## 04/11/2026 — Chiusura della parte sulle acque
+
+- **Controllo degli HCH nei laghi europei** (lindano 20,9%, beta-HCH 18,8%, alfa-HCH 12,6% in M7, 2018–2023, circa
+  4.400 campioni). Il segnale viene quasi tutto dai **Paesi Bassi**: lindano 47,6%, beta-HCH 43,8%, alfa-HCH 28,1%,
+  su circa 70 stazioni. Negli altri paesi siamo tra lo 0 e il 5%; lo stesso nelle acque di transizione (lindano
+  18,1%, Paesi Bassi 77%).
+  - **Non è un errore di codifica:** i valori olandesi sono vari (578 valori diversi per il lindano) e mai uguali al
+    limite.
+  - **Sono tracce minime:** mediana 0,00014 µg/L, circa cento volte sotto la soglia di media annua.
+  - **La causa è la sensibilità:** il limite mediano dei Paesi Bassi per il lindano è 0,00008 µg/L, contro 0,001 della
+    Francia, 0,006 dell'Italia e 0,025 della Slovacchia. Con una soglia di 0,001 µg/L, uguale per tutti, il lindano nei
+    laghi scende dal 20,9% allo 0,9%.
+  - **Lezione:** la frequenza di rilevamento misura anche la sensibilità del laboratorio (già visto con M5).
+    Confrontare due paesi o due continenti senza una soglia comune può confrontare i laboratori invece delle acque.
+- **Anomalia trovata nello stesso controllo: limiti uguali a zero.** 33.631 misure Waterbase (31.417 olandesi) e 8.087
+  del WQP hanno limite di quantificazione 0. Nei campioni olandesi che le contengono le righe con limite 0 sono tutte
+  rilevate (58.804) e quelle con limite positivo quasi mai (267 su 552.324): l'Olanda lascia il limite a 0 quando il
+  valore è quantificato. Con la regola di D6 (`valore > limite`) un limite 0 non cambia i rilevamenti, ma:
+  - `loq_mediano_ug_l` scendeva a 0 in 5.685 sostanze-stazioni-anno, che in M8 risultavano giudicabili;
+  - 120 medie annue valevano 0 (LOQ/2 con LOQ = 0), contro la regola "mai zero". La validazione non poteva accorgersene,
+    perché lo schema ammette `minimum: 0`.
+- **Decisione D7:** un limite ≤ 0 è un limite non dichiarato e si tratta come mancante. Modificato lo script 32
+  (`select * replace (case when loq_ug_l > 0 then loq_ug_l end as loq_ug_l)` sulle due fonti). Verifica con DuckDB sul
+  2012–2023, prima e dopo: rilevamenti invariati (1.228.515), limiti mediani a 0 da 5.685 a 0, medie a 0 da 120 a 0,
+  sostanze-stazioni-anno giudicabili sopra soglia da 21.622 a 20.976 (−3%).
+- **Decisione D8: soglia comune di rilevamento.** Per ogni sostanza misurata in entrambe le aree la soglia è il più alto
+  dei due limiti mediani (Europa, USA). Esempi (2012–2023): lindano 0,022 µg/L (Europa 0,002, USA 0,022), imidacloprid
+  0,016, atrazina 0,010, clothianidin 0,020.
+  - **Modello:** le soglie vanno in una collezione di riferimento nuova, `soglie_comuni` (179 documenti, uno per sostanza,
+    con i due limiti, la soglia, il periodo e il criterio), scritta dallo script 32. Ogni sotto-documento sostanza di
+    `misure_annuali` ha due campi in più, `n_sc` (campioni con limite non superiore alla soglia, o senza limite ma
+    quantificati) e `rilevate_sc` (quantificati sopra la soglia). La soglia non si ripete nei 10 milioni di sotto-documenti:
+    si legge con `$lookup` quando serve.
+  - **Perché nel caricamento e non in una query:** `misure_annuali` conserva per ogni sostanza conteggi, media e massimo,
+    non i singoli valori. Contare i campioni sopra una soglia scelta dopo non è più possibile. È il prezzo del pattern
+    *bucket*: le domande future sui singoli valori vanno previste al momento del caricamento.
+  - **Query M7b** in `04_confronti_acque.mongodb.js`: stessa pipeline di M7 su `n_sc` e `rilevate_sc`.
+  - **Prova (2018, DuckDB):** imidacloprid Europa 11,9% → 6,4%, USA 34,7% → 40,3%; atrazina Europa 13,2% → 4,7%, USA
+    45,6% → 52,8%; clothianidin Europa 1,2% → 0,5%, USA 22,2% → 42,7%; lindano Europa 2,6% → 0,0%. Negli USA la frequenza
+    sale: i campioni esclusi (limite sopra la soglia) erano quasi tutti non rilevati. Il divario tra i continenti si
+    allarga.
+- **Questioni aperte chiuse** in `docs/decisioni_aperte.md`:
+  - D9: misure singole sì, medie annuali no; indicatori (ex 3 e 4);
+  - D10: categorie d'acqua nei confronti (ex 2 e parte della 7);
+  - D11: stazioni senza coordinate (ex 1). Nel 2012–2023 sono il 25,4% delle misure Waterbase e il 63,5% di quelle in
+    falda. Restano nei confronti per area, escono dall'aggregazione per cella; il corpo idrico è l'estensione prevista;
+  - D12: Water Quality Portal (ex 6 e 7). Il buco dei dati USGS dopo marzo 2024 è fuori dal periodo di studio.
+- **Caricamento 32 rieseguito con D7 e D8, query 03 e 04 rieseguite da VS Code (04/11).** Risultati riportati anche nei
+  commenti dei file delle query.
+  - **Invariati, come previsto** (D7 non cambia i rilevamenti): M1, M2 (9.258 e 41.030), M3, M4, M6, M7, M9. È un
+    controllo utile: la correzione tocca solo ciò che doveva toccare.
+  - **M5:** limite sopra la soglia dell'imidacloprid in Europa 35.636 stazioni-anno su 50.831 (erano 35.593); USA
+    invariato (13.628 su 19.313).
+  - **M8:** insetticidi sopra soglia tra i giudicabili, Europa 0,2% (era 0,3%), USA 1,7%. Imidacloprid 28,5% negli USA
+    contro 4,3% in Europa (era 4,7%); tiametoxam 7,6% contro 1,3% (era 1,7%); clothianidin 11,2% contro 0,8%.
+  - **M7b**, confronto sopra la soglia comune: le conclusioni di M7 si dividono in tre gruppi.
+    - **Solide** (stesso segno, divario più ampio): nei fiumi la frequenza è più alta negli USA per 33 insetticidi su
+      55, 39 erbicidi su 54 e tutti i 12 metaboliti (in M7: 36 su 56, 33 su 54, 8 su 12). Neonicotinoidi molto più
+      frequenti negli USA in ogni categoria: imidacloprid nei fiumi 30,3% contro 7,4%, in falda 12,9% contro 0,7%;
+      clothianidin in falda 60,5% contro 0,1%; tiametoxam in falda 31,8% contro 0,1%.
+    - **Deboli:** nelle falde l'Europa resta più alta (insetticidi 22 su 47, erbicidi 27 su 49; in M7 28 e 34), ma per
+      differenze di pochi millesimi, con mediane a 0 in entrambe le aree.
+    - **Non solide:** nei laghi l'Europa era più alta per 22 insetticidi su 37, ora per 6 contro 8 degli USA. Era la
+      sensibilità dei laboratori: HCH dal 12,6–20,9% allo 0–0,1%, diazinon dal 9,9% allo 0,6%, imidacloprid dal 16,6%
+      al 2,8%.
+  - **Lezione per la relazione:** una differenza tra continenti va presentata solo se resiste alla soglia comune. Il
+    risultato principale sulle acque è quindi doppio: più pesticidi nei fiumi USA, e neonicotinoidi molto più diffusi
+    negli USA che in Europa (dove sono vietati all'aperto dal 2018), in tutte le categorie d'acqua.
+
 ---
 
 ## Punti aperti
