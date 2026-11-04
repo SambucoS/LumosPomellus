@@ -5,53 +5,53 @@
     2025
   ],
   "stazioni": {
-    "totale": 85537,
-    "con_coordinate": 85537,
+    "totale": 83126,
+    "con_coordinate": 83126,
     "per_categoria": {
-      "GW": 47873,
-      "RW": 25235,
-      "LW": 6465,
-      "altro": 3878,
-      "TW": 1310,
-      "WE": 483,
-      "CW": 293
+      "GW": 46739,
+      "RW": 24569,
+      "LW": 6348,
+      "altro": 3442,
+      "TW": 1259,
+      "WE": 482,
+      "CW": 287
     },
     "datum": {
-      "NAD83": 69357,
-      "UNKWN": 8506,
-      "WGS84": 4403,
-      "NAD27": 3120,
+      "NAD83": 67036,
+      "UNKWN": 8492,
+      "WGS84": 4328,
+      "NAD27": 3119,
       "OTHER": 140,
-      "Unknown": 4,
       "ASTRO": 4,
+      "Unknown": 4,
       "GUAM": 2,
       "WAKE": 1
     }
   },
   "misure": {
-    "righe_lette": 21602233,
+    "righe_lette": 21523066,
     "righe_csv_illeggibili": 0,
     "esiti": {
-      "ok": 19666799,
-      "campione di controllo qualita": 1676683,
+      "ok": 19523234,
+      "campione di controllo qualita": 1669028,
       "unita di misura non convertibile": 120171,
+      "valore assente": 103010,
       "acqua non ambientale (pioggia, reflui, potabile...)": 94648,
-      "valore assente": 30957,
       "non riportato o contaminazione": 12975
     },
-    "duplicati_identici_rimossi": 281862,
+    "duplicati_identici_rimossi": 206267,
     "non_rilevati_per_codifica": {
-      "codice_U_qualificatore_o_commento": 2118445,
+      "codice_U_qualificatore_o_commento": 2121585,
       "valore_zero_o_negativo": 661025
     },
     "finali": {
-      "misure": 19384937,
-      "sotto_loq": 17785745,
-      "rilevate": 2027047,
-      "abbinate_eea": 9827456,
+      "misure": 19316967,
+      "sotto_loq": 17787972,
+      "rilevate": 2028105,
+      "abbinate_eea": 9788254,
       "stazione_senza_coordinate": 0,
-      "stazioni": 78913,
-      "sostanze_wqp": 815,
+      "stazioni": 78173,
+      "sostanze_wqp": 814,
       "sostanze_eea": 188,
       "stati": 51,
       "anno_min": 1990,
@@ -59,55 +59,55 @@
     },
     "per_fornitore": {
       "NWIS": 10352377,
-      "STORET": 8998124,
+      "STORET": 8930154,
       "STEWARDS": 34436
     },
     "per_categoria_acqua": {
-      "RW": 12826145,
-      "GW": 5239582,
-      "LW": 552588,
-      "altro": 545547,
-      "TW": 173737,
-      "WE": 36665,
+      "RW": 12742749,
+      "GW": 5181709,
+      "LW": 552264,
+      "altro": 544935,
+      "TW": 247275,
+      "WE": 37362,
       "CW": 10673
     },
     "per_decennio": {
-      "1990s": 3119295,
-      "2000s": 4816527,
-      "2010s": 8376390,
-      "2020s": 3072725
+      "1990s": 3061500,
+      "2000s": 4806799,
+      "2010s": 8372749,
+      "2020s": 3075919
     },
     "unita_originali": {
-      "(nessuna: non rilevato)": 14281107,
-      "ug/L": 2249003,
-      "ng/L": 1705516,
+      "(nessuna: non rilevato)": 14278686,
+      "ug/L": 2229736,
+      "ng/L": 1707100,
       "ug/l": 676360,
       "ng/l": 331845,
-      "mg/L": 87468,
-      "ppb": 31832,
+      "mg/L": 40002,
+      "ppb": 31594,
       "pg/L": 20222,
-      "None": 858,
+      "None": 721,
       "ug": 300,
       "ng": 238,
-      "mg/kg": 86
+      "mg/l": 65
     }
   },
   "chiavi": {
     "misure": {
-      "righe": 19384937,
-      "combinazioni_campione_sostanza": 19085810,
-      "combinazioni_campione_sostanza_frazione": 19127242,
-      "combinazioni_campione_sostanza_ripetute": 201629,
-      "righe_in_combinazioni_ripetute": 500756
+      "righe": 19316967,
+      "combinazioni_campione_sostanza": 19018589,
+      "combinazioni_campione_sostanza_frazione": 19059520,
+      "combinazioni_campione_sostanza_ripetute": 200917,
+      "righe_in_combinazioni_ripetute": 499295
     },
     "stazioni": {
-      "righe": 78913,
-      "codici_distinti": 78913
+      "righe": 78173,
+      "codici_distinti": 78173
     },
     "sostanze": {
-      "nomi_distinti": 815,
+      "nomi_distinti": 814,
       "nomi_abbinati_eea": 189
     }
   },
-  "durata_minuti": 3.0
+  "durata_minuti": 1.6
 }
