@@ -12,7 +12,14 @@ python scripts/30_mongo_sostanze.py
 python scripts/31_mongo_stazioni.py
 python scripts/32_mongo_misure_annuali.py
 python scripts/33_mongo_osservazioni.py      # dopo la pulizia delle lucciole (scripts/11)
+python scripts/34_mongo_pixel.py --collega-osservazioni   # luce e suolo (Parquet di processed/luce_suolo/), dopo il 33
+python scripts/35_mongo_turismo.py           # turismo (Parquet di processed/turismo/)
+python scripts/36_mongo_sforzo.py            # sforzo sugli insetti per esagono (denominatore di M2)
 ```
+
+Le collezioni con dati nello spazio hanno lo stesso codice dell'esagono H3: `cella_h3` (risoluzione 5) e
+`cella_h3_r3` (risoluzione 3) in `osservazioni` e `stazioni`, `cella_h3` in `pixel`, l'`_id` in `sforzo_insetti`
+(D24): servono a costruire le celle con `$group` e `$lookup`.
 
 Ogni script cancella e ricrea la propria collezione, con lo schema di validazione e gli indici.
 Con `--prova` mostra cosa caricherebbe senza scrivere nulla.

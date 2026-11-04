@@ -445,3 +445,26 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   `n_eventi` (GBIF); con `--collega-osservazioni` anche i rilievi ricevono il campo `pixel`.
 - **Da dichiarare:** Firefly Watch è solo USA, quindi i confronti presenza/assenza valgono solo per gli USA; i siti
   sono scelti dai volontari (spesso giardini), non a caso.
+
+### D24. Celle H3: prime scelte (04/11/2026)
+
+- **Esagoni (per ora):** i 27.679 esagoni H3 di risoluzione 5 con lucciole (osservazioni GBIF o rilievi Firefly
+  Watch, 13.337) o con stazioni dell'acqua nel perimetro (21.684); circa 7.340 hanno entrambe. Gli esagoni con
+  solo sforzo sugli insetti (circa 71.000 in tutto, Canada e paesi fuori dal perimetro compresi) si aggiungono
+  quando avremo i confini: servono per i casi con M2 = 0.
+- **Forma:** un documento per esagono con un elemento per anno 2012–2023 (bucket, come `misure_annuali`).
+- **Acque:** due livelli, entrambi nel documento: le stazioni dell'esagono e quelle dell'anello dei 6 esagoni vicini
+  (circa 1.770 km²). Le stazioni sono rade: nell'esagono sono più locali, nell'anello coprono più esagoni con lucciole.
+- **Luce e suolo dell'esagono:** dai 20 pixel di controllo (D17), quindi la luce solo nel 2012, 2017 e 2023 (D19).
+  I pixel con osservazioni (12 anni) restano a livello di pixel, per i confronti con lucciole e senza.
+- **Come si costruiscono:** da decidere dopo la risposta della professoressa (questione 11): aggregazioni di MongoDB
+  (`$group`, `$lookup`, `$merge`) sulle collezioni, oppure DuckDB. Per tenere aperta la prima strada, tutte le
+  collezioni hanno lo stesso codice dell'esagono:
+  - `cella_h3` (risoluzione 5) e `cella_h3_r3` (risoluzione 3, valutazione B) in `osservazioni` (script 33;
+    `cella_h3` solo con incertezza fino a 10 km, D15) e in `stazioni` (script 31);
+  - `cella_h3` in `pixel` (script 34);
+  - nuova collezione `sforzo_insetti` (script 36): un documento per esagono, `_id` = codice dell'esagono, anni con
+    osservazioni di insetti e quadrati da 1 km; 70.969 esagoni, 120.835.734 osservazioni.
+- **Perimetro geografico:** i siti di Census (stati e contee USA) e GISCO (paesi e regioni NUTS 2) non sono
+  raggiungibili dalla rete del progetto (errore 403, 04/11). Da decidere: scaricarli a mano dal browser in
+  `raw/confini/` (con manifest), oppure usare pacchetti npm (`us-atlas`, `world-atlas`), che però non hanno le NUTS 2.

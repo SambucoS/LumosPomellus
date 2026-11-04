@@ -110,3 +110,17 @@ Da fare, in ordine:
   di esagoni (il cubo degli insetti, 2012–2023 e incertezza fino a 10 km, copre 70.971 esagoni compresi Canada e paesi
   fuori dal perimetro) e il cubo non dice il paese: serve prima un perimetro geografico (confini di stati e paesi),
   lo stesso che servirà alla griglia H3 unica.
+
+## Celle H3 (D24) — preparazione, non è un disallineamento
+
+Fatto negli script il 04/11: `cella_h3` e `cella_h3_r3` in `osservazioni` (script 33) e in `stazioni` (script 31);
+nuova collezione `sforzo_insetti` (script 36). Provati sul PC di Salvatore senza MongoDB: 181.188 osservazioni con
+`cella_h3` (coincide con `uso.risoluzione_5`), 189.173 con `cella_h3_r3`; 21.684 esagoni con stazioni nel perimetro;
+70.969 esagoni di sforzo.
+
+Da fare, su entrambi i PC (insieme al ricaricamento di MongoDB dopo le misure di Gioia), in quest'ordine:
+- [ ] `python scripts/31_mongo_stazioni.py` (un paio di minuti)
+- [ ] `python scripts/33_mongo_osservazioni.py`
+- [ ] `python scripts/34_mongo_pixel.py --collega-osservazioni`
+- [ ] `python scripts/36_mongo_sforzo.py`
+- [ ] **Da decidere:** come procurarsi i confini (vedi D24).

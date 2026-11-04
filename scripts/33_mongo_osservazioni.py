@@ -13,6 +13,9 @@ Scelte di modello:
     La validazione controlla i campi comuni e la forma dei due sotto-documenti (documenti eterogenei);
   - _id leggibile: "GBIF:<gbifID>", "FFW1:<sito>:<data>:<n>", "FFW2:<observationID>";
   - posizione GeoJSON (Point, [lon, lat]) con indice 2dsphere; assente se le coordinate mancano;
+  - celle H3 (D24): `cella_h3` di risoluzione 5 solo con incertezza fino a 10 km (D15), `cella_h3_r3` di risoluzione 3
+    per ogni record con posizione. MongoDB non calcola H3: il codice scritto qui permette di costruire le celle
+    con $group e $lookup dentro il database, come per `stazioni` e `pixel`;
   - data come tipo `date` solo se nota al giorno; anno e mese restano anche quando il giorno manca;
   - `uso` riassume le regole di conteggio, per non ripeterle in ogni query:
       * risoluzione_5: entra nelle celle H3 di risoluzione 5 (incertezza fino a 10 km, D15);
@@ -33,6 +36,7 @@ import argparse
 import math
 from datetime import datetime
 
+import h3
 import pandas as pd
 
 from comune import ROOT
@@ -65,6 +69,8 @@ SCHEMA = {
             "contea": {"bsonType": "object", "properties": {"nome": {"bsonType": "string"},
                                                             "gadm": {"bsonType": "string"}}},
             "posizione": PUNTO,
+            "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$"},
+            "cella_h3_r3": {"bsonType": "string", "pattern": "^83[0-9a-f]{13}$"},
             "incertezza_m": {"bsonType": "double", "minimum": 0},
             "data": {"bsonType": "date"},
             "anno": {"bsonType": "int", "minimum": 1500, "maximum": 2026},   # esemplari di museo fino al 1600
@@ -141,12 +147,16 @@ def documento(r):
         except ValueError:
             data = None
     presente = valore(r["presente"])
+    ha_posizione = lat is not None and lon is not None and -180 <= lon <= 180 and -90 <= lat <= 90
     doc = {
         "_id": r["id"], "fonte": r["fonte"], "tipo": r["tipo"], "area": r["area"],
         "paese": valore(r["paese"]), "stato": valore(r["stato"]),
         "contea": compatto({"nome": valore(r["contea"]), "gadm": valore(r["contea_gadm"])}) or None,
         "posizione": ({"type": "Point", "coordinates": [float(lon), float(lat)]}
-                      if lat is not None and lon is not None and -180 <= lon <= 180 and -90 <= lat <= 90 else None),
+                      if ha_posizione else None),
+        "cella_h3": (h3.latlng_to_cell(lat, lon, 5)
+                     if ha_posizione and not valore(r["incertezza_alta"]) else None),
+        "cella_h3_r3": h3.latlng_to_cell(lat, lon, 3) if ha_posizione else None,
         "incertezza_m": float(valore(r["incertezza_m"])) if valore(r["incertezza_m"]) is not None else None,
         "data": data,
         "anno": int(anno) if anno is not None else None,
@@ -221,6 +231,8 @@ def main():
         db[COLLEZIONE].insert_many(documenti[i:i + LOTTO], ordered=False)
     c = db[COLLEZIONE]
     c.create_index([("posizione", GEOSPHERE)])
+    c.create_index([("cella_h3", ASCENDING), ("anno", ASCENDING)], sparse=True)
+    c.create_index([("cella_h3_r3", ASCENDING), ("anno", ASCENDING)], sparse=True)
     c.create_index([("area", ASCENDING), ("anno", ASCENDING)])
     c.create_index([("fonte", ASCENDING), ("anno", ASCENDING)])
     c.create_index([("gbif.specie", ASCENDING)])
