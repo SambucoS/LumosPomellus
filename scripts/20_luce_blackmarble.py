@@ -17,10 +17,20 @@ Cosa fa, in ordine:
      disponibili (--tutti-gli-anni), utile per vedere l'evoluzione nel tempo
   5. scrive le tabelle nella cartella di output
 
+Modifiche del 04/11/2026:
+  - --anni limita gli anni misurati: intervallo (2012-2023) o elenco (2012,2017,2023);
+  - cartelle predefinite del progetto: processed/ per le tabelle, raw/blackmarble/ per le tessere;
+  - ogni tessera letta viene registrata in raw/blackmarble/manifest_blackmarble.csv
+    (anno, tessera, file, URL, dimensione, data): anche se la tessera viene cancellata
+    con --elimina-h5, resta la provenienza esatta per riscaricarla (requisito 15).
+
 Uso tipico:
   python scripts/20_luce_blackmarble.py --input osservazioni.csv --token IL_TUO_TOKEN
 Prima di scaricare, per vedere quante tessere e quanti GB servono:
   python scripts/20_luce_blackmarble.py --input osservazioni.csv --solo-controllo
+Pixel di controllo (script 24), solo tre anni:
+  python scripts/20_luce_blackmarble.py --input processed/controllo/punti_controllo.csv \\
+         --cartella-output processed/controllo --tutti-gli-anni --anni 2012,2017,2023 --elimina-h5
 
 Dipendenze: pip install pandas numpy h5py requests openpyxl
 """
@@ -31,6 +41,7 @@ import re
 import sys
 import time
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 import h5py
@@ -188,6 +199,21 @@ def calcola_tessera(df):
     return df
 
 
+def scegli_anni(testo, disponibili):
+    """--anni: intervallo '2012-2023' oppure elenco '2012,2017,2023'."""
+    if not testo:
+        return disponibili
+    if "-" in testo:
+        a0, a1 = (int(x) for x in testo.split("-"))
+        scelti = set(range(a0, a1 + 1))
+    else:
+        scelti = {int(x) for x in testo.split(",")}
+    mancanti = sorted(scelti - set(disponibili))
+    if mancanti:
+        print(f"ATTENZIONE: anni non disponibili su LAADS, ignorati: {mancanti}")
+    return [x for x in disponibili if x in scelti]
+
+
 # ----------------------------------------------------------------------------
 # 2. Elenco e download dei file da LAADS
 # ----------------------------------------------------------------------------
@@ -223,11 +249,15 @@ def file_dell_anno(anno):
     return _cache_anno[anno]
 
 
+def url_file(anno, nome):
+    return f"{BASE}/archive/allData/{COLLEZIONE}/{PRODOTTO}/{anno}/{GIORNO}/{nome}"
+
+
 def scarica(anno, nome, dimensione, cartella, token):
     destinazione = cartella / nome
     if destinazione.exists() and destinazione.stat().st_size == dimensione:
         return destinazione
-    url = f"{BASE}/archive/allData/{COLLEZIONE}/{PRODOTTO}/{anno}/{GIORNO}/{nome}"
+    url = url_file(anno, nome)
     parziale = destinazione.with_suffix(".part")
     for tentativo in range(3):
         try:
@@ -256,6 +286,19 @@ def scarica(anno, nome, dimensione, cartella, token):
             print(f"   tentativo {tentativo + 1}/3 fallito ({e})")
             time.sleep(5)
     sys.exit(f"Impossibile scaricare {nome}")
+
+
+def registra_manifest(cartella, anno, tessera, nome, dimensione):
+    """Una riga per tessera letta: resta anche se la tessera viene cancellata (requisito 15)."""
+    manifest = cartella / "manifest_blackmarble.csv"
+    nuovo = not manifest.exists()
+    with open(manifest, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if nuovo:
+            w.writerow(["prodotto", "collezione", "strato", "anno", "tessera", "file", "url",
+                        "dimensione_byte", "data_lettura_utc"])
+        w.writerow([PRODOTTO, COLLEZIONE, STRATO, anno, tessera, nome, url_file(anno, nome), dimensione,
+                    datetime.now(timezone.utc).isoformat(timespec="seconds")])
 
 
 # ----------------------------------------------------------------------------
@@ -313,14 +356,15 @@ def main():
                    help="tiene solo questi continenti (campo GBIF 'continent'), es. EUROPE NORTH_AMERICA")
     p.add_argument("--tutte-le-colonne", action="store_true",
                    help="legge tutte le colonne del file invece di quelle utili (usa piu' memoria)")
-    p.add_argument("--cartella-output", default="output", help="dove scrivere le tabelle")
+    p.add_argument("--cartella-output", default="processed", help="dove scrivere le tabelle")
     p.add_argument("--token", default=os.environ.get("LAADS_TOKEN"),
                    help="token LAADS (oppure variabile d'ambiente LAADS_TOKEN)")
-    p.add_argument("--cartella-h5", default="h5", help="dove salvare i file scaricati")
+    p.add_argument("--cartella-h5", default="raw/blackmarble", help="dove salvare i file scaricati")
     p.add_argument("--elimina-h5", action="store_true", help="cancella ogni .h5 dopo l'uso")
     p.add_argument("--tutti-gli-anni", action="store_true",
                    help="misura ogni cella in tutti gli anni disponibili (2012-oggi), non solo "
                         "nell'anno dell'osservazione: piu' dati e piu' download")
+    p.add_argument("--anni", help="limita gli anni: intervallo 2012-2023 oppure elenco 2012,2017,2023")
     p.add_argument("--anche-unito", action="store_true",
                    help="scrive anche lucciole_con_luce.csv (osservazioni + luce nello stesso file)")
     p.add_argument("--max-incertezza", type=float, default=1000,
@@ -351,6 +395,9 @@ def main():
 
     disponibili = anni_disponibili()
     print(f"Anni disponibili su LAADS: {disponibili[0]}-{disponibili[-1]}")
+    disponibili = scegli_anni(a.anni, disponibili)
+    if a.anni:
+        print(f"Anni misurati: {disponibili}")
 
     def anno_luce(anno):
         if pd.isna(anno):
@@ -431,6 +478,7 @@ def main():
                 misure.loc[idx, "luce_stato"] = "file_illeggibile"
                 fallite.append((anno, tessera))
                 continue                                   # non lo segno come completato
+            registra_manifest(cartella, anno, tessera, nome, dimensione)
             luce, qual, n = risultato
             misure.loc[idx, "luce_nw_cm2_sr"] = luce
             misure.loc[idx, "luce_qualita"] = qual

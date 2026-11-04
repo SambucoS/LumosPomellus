@@ -9,7 +9,7 @@ Due fonti, entrambe pubbliche e senza account:
     e anno in cui sono stati persi.
 
 Input : un CSV con le colonne cella_id, lat_centro, lon_centro
-        (va bene processed/luce_celle.csv, prodotto da scripts/20_luce_blackmarble.py).
+        (va bene processed/celle_usa_europa.csv dello script 21, o processed/controllo/celle_controllo.csv dello script 24).
 Output (nella cartella di output):
   copertura_suolo.csv   una riga per cella (WorldCover): pct_* = le 11 classi, g_* = i 7 gruppi comuni
   perdita_alberi.csv    una riga per cella e anno (Hansen)
@@ -19,18 +19,26 @@ Output (nella cartella di output):
   Attenzione: la chioma Hansen 2000 non e' confrontabile in valore assoluto con gli alberi di WorldCover
   2021 (fonti, anni e definizioni diverse): serve come base per misurare la perdita.
 
+Modifiche del 04/11/2026:
+  - anni Hansen predefiniti 2012-2023 (periodo deciso, D1);
+  - ogni tessera letta viene registrata in <cartella-tif>/manifest_copertura.csv
+    (fonte, tessera, URL, dimensione, data): resta anche se la tessera viene cancellata
+    con --elimina-tif (requisito 15).
+
 Uso tipico:
-  python scripts/22_copertura_suolo.py --celle processed/luce_celle.csv --solo-controllo   # quanti file e GB
-  python scripts/22_copertura_suolo.py --celle processed/luce_celle.csv --elimina-tif
+  python scripts/22_copertura_suolo.py --celle processed/celle_usa_europa.csv --solo-controllo   # quanti file e GB
+  python scripts/22_copertura_suolo.py --celle processed/celle_usa_europa.csv --elimina-tif
 
 Se si interrompe, rilanciando lo stesso comando riprende dai file mancanti.
 Dipendenze: pip install pandas numpy requests rasterio
 """
 import argparse
+import csv
 import math
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +51,7 @@ GRADI_CELLA = 1 / 240          # una cella Black Marble = 15 secondi d'arco
 WC_URL = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{t}_Map.tif"
 HG_URL = "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_{layer}_{t}.tif"
 FONTE_WC = "ESA WorldCover 2021 v200"
+FONTE_HG = "Hansen Global Forest Change v1.12"
 ANNO_WC = 2021
 
 CLASSI_WC = {10: "alberi", 20: "arbusti", 30: "prati", 40: "coltivi", 50: "urbano", 60: "suolo_nudo",
@@ -56,7 +65,7 @@ sessione.headers["User-Agent"] = "corso-dms-lucciole/1.0 (progetto universitario
 
 
 # ----------------------------------------------------------------------------
-# Nomi delle tessere e download
+# Nomi delle tessere, download e manifest
 # ----------------------------------------------------------------------------
 def nome_wc(lat, lon):
     """WorldCover: tessere da 3 gradi, il nome indica l'angolo in basso a sinistra."""
@@ -104,6 +113,17 @@ def scarica(url, destinazione, dimensione):
             print(f"   tentativo {tentativo + 1}/3 fallito ({e})")
             time.sleep(5)
     sys.exit(f"Impossibile scaricare {url}")
+
+
+def registra_manifest(cartella, fonte, tessera, strato, url, dimensione):
+    """Una riga per tessera letta: resta anche se la tessera viene cancellata (requisito 15)."""
+    manifest = cartella / "manifest_copertura.csv"
+    nuovo = not manifest.exists()
+    with open(manifest, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if nuovo:
+            w.writerow(["fonte", "tessera", "strato", "url", "dimensione_byte", "data_lettura_utc"])
+        w.writerow([fonte, tessera, strato, url, dimensione, datetime.now(timezone.utc).isoformat(timespec="seconds")])
 
 
 # ----------------------------------------------------------------------------
@@ -193,6 +213,7 @@ def fai_worldcover(celle, a, cartella_tif, cartella_parz):
         if ris is None:
             print(f"   ATTENZIONE: {tile} resta illeggibile, passo al prossimo")
             continue
+        registra_manifest(cartella_tif, FONTE_WC, tile, "Map", url, dim)
         pd.DataFrame([riga_wc(c, a.intorno, r, "ok" if r is not None else "fuori_finestra")
                       for c, r in zip(g.cella_id, ris)]).to_csv(parz, index=False)
         if a.elimina_tif:
@@ -249,6 +270,8 @@ def fai_hansen(celle, a, anni, cartella_tif, cartella_parz):
         if ris is None:
             print(f"   ATTENZIONE: {blocco} resta illeggibile, passo al prossimo")
             continue
+        for ly in urls:
+            registra_manifest(cartella_tif, FONTE_HG, blocco, ly, urls[ly], dims[ly])
         pd.DataFrame([r for c, x in zip(g.cella_id, ris) for r in righe_hansen(c, a.intorno, a.soglia_chioma, anni, x)]).to_csv(parz, index=False)
         if a.elimina_tif:
             for p in percorsi.values():
@@ -276,7 +299,7 @@ def piano(celle):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--celle", required=True, help="CSV con cella_id, lat_centro, lon_centro (es. processed/luce_celle.csv)")
+    p.add_argument("--celle", required=True, help="CSV con cella_id, lat_centro, lon_centro (es. processed/celle_usa_europa.csv)")
     p.add_argument("--fonte", choices=["worldcover", "hansen", "entrambe"], default="entrambe")
     p.add_argument("--cartella-output", default="processed")
     p.add_argument("--cartella-tif", default="raw/copertura", help="dove salvare le tessere scaricate")
@@ -284,14 +307,14 @@ def main():
     p.add_argument("--intorno", type=int, default=0,
                    help="celle attorno da includere: 0 = solo la cella (500 m), 1 = 3x3 celle (1,5 km)")
     p.add_argument("--soglia-chioma", type=int, default=30, help="Hansen: % di chioma nel 2000 per contare un pixel come alberato")
-    p.add_argument("--anni", default="2012-2024", help="Hansen: anni in uscita (default 2012-2024, quelli della luce)")
+    p.add_argument("--anni", default="2012-2023", help="Hansen: anni in uscita (default 2012-2023, periodo deciso)")
     p.add_argument("--solo-controllo", action="store_true", help="mostra file e GB necessari senza scaricare")
     p.add_argument("--per-excel", action="store_true", help="CSV con ';' e virgola decimale")
     a = p.parse_args()
 
     anno0, anno1 = (int(x) for x in a.anni.split("-"))
     if not (2001 <= anno0 <= anno1 <= 2024):
-        sys.exit("Hansen copre gli anni 2001-2024: usa per esempio --anni 2012-2024")
+        sys.exit("Hansen copre gli anni 2001-2024: usa per esempio --anni 2012-2023")
     anni = list(range(anno0, anno1 + 1))
 
     celle = (pd.read_csv(a.celle, usecols=["cella_id", "lat_centro", "lon_centro"])
