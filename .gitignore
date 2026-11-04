@@ -65,3 +65,6 @@ desktop.ini
 # --- Eccezione: stazioni delle acque, piccole e condivise (un nuovo download del portale non da' gli stessi dati)
 !processed/wqp/stazioni.parquet
 !processed/waterbase/stazioni.parquet
+
+# --- Eccezione: risultati di luce e suolo in Parquet (script 25), condivisi per non rifare ore di download
+!processed/luce_suolo/*.parquet

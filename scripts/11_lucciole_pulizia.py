@@ -23,7 +23,8 @@ Scelte (decisioni D13-D16 in docs/decisioni_aperte.md):
     rappresentante (la posizione piu' precisa). Presenza e numero di eventi si contano sui rappresentanti;
   - conteggio per la quota di lucciole sugli insetti (M2): conta_come_cubo = la riga passa gli stessi filtri del
     cubo dello sforzo (scripts/sql/02_gbif_cube_sforzo_insetti.sql), che conta le occorrenze senza togliere i
-    doppioni. Numeratore e denominatore si contano cosi' nello stesso modo;
+    doppioni, e con incertezza fino a 10 km (incertezza_alta = falso; lo script 23 tiene i quadrati del cubo con
+    incertezza minima fino a 10 km, D15). Numeratore e denominatore si contano cosi' nello stesso modo;
   - osservatori: recordedBy sostituito da uno pseudonimo stabile (sha256 con un sale segreto in lumos.env,
     variabile LUMOS_SALE_PSEUDONIMI; se manca viene creato). Il nome non entra in processed/;
   - Firefly Watch (D16): rilievi con conteggio, compreso lo zero. Le due versioni del protocollo si armonizzano
@@ -332,8 +333,9 @@ def riepilogo(df):
             "di_cui_2012_2023": int((m & base & df["periodo_A"]).sum()),
             "usabili_risoluzione_5_2012_2023": int((m & usabili_5 & df["periodo_A"]).sum()),
             "eventi_2012_2023 (rappresentanti)": int((m & usabili_5 & df["periodo_A"] & df["rappresentante"]).sum()),
-            "righe_per_M2_2012_2023 (filtri del cubo)": int((m & df["conta_come_cubo"] & df["nel_perimetro"]
-                                                            & df["periodo_A"]).sum()),
+            "righe_per_M2_2012_2023 (filtri del cubo, incertezza fino a 10 km)": int(
+                (m & df["conta_come_cubo"] & ~df["incertezza_alta"].fillna(False) & df["nel_perimetro"]
+                 & df["periodo_A"]).sum()),
         }
         if fonte == "Firefly Watch":
             r[k]["rilievi_con_presenza_nota"] = int((m & df["presente"].notna()).sum())
@@ -387,6 +389,8 @@ def main():
            "regole": {"incertezza_max_m_risoluzione_5": INCERTEZZA_MAX_M, "europa_esclusi": EUROPA_ESCLUSI,
                       "doppione": "stesso taxon, stesso giorno, coordinate arrotondate a 0,01 gradi"}}
 
+    # ordine fisso (per id): due esecuzioni con gli stessi dati danno lo stesso file, verificabile con sha256
+    df = df.sort_values("id", kind="stable").reset_index(drop=True)
     df.to_parquet(OUT / "osservazioni.parquet", index=False)
     (OUT / "report_pulizia.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
     (OUT / "report_pulizia.md").write_text(report_md(rep), encoding="utf-8")
