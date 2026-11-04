@@ -18,6 +18,8 @@ Scelte di modello:
     in `schemi_codice`, cosi' la serie storica della stazione resta intera;
   - posizione in formato GeoJSON (Point, [lon, lat]) con indice 2dsphere; assente se la stazione
     non ha coordinate pubbliche o ha coordinate impossibili (0,0 o fuori dagli USA);
+  - celle H3 (D24): `cella_h3` (risoluzione 5) e `cella_h3_r3` (risoluzione 3) per ogni stazione con posizione,
+    gli stessi codici di `osservazioni` e `pixel`, per costruire le celle con $group e $lookup nel database;
   - nessuna stazione viene scartata: i casi da decidere sono segnalati da campi
     (riservata, nel_perimetro, problemi) e si filtrano nelle query;
   - riepilogo delle misure (numero, anni, sostanze) calcolato una volta al caricamento
@@ -64,6 +66,8 @@ SCHEMA = {
                     "coordinates": {"bsonType": "array", "minItems": 2, "maxItems": 2, "items": {"bsonType": "double"}},
                 },
             },
+            "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$"},
+            "cella_h3_r3": {"bsonType": "string", "pattern": "^83[0-9a-f]{13}$"},
             "nel_perimetro": {"bsonType": "bool"},
             "riservata": {"bsonType": "bool"},
             "problemi": {"bsonType": "array", "items": {"bsonType": "string"}},
@@ -200,12 +204,19 @@ def main():
     con = duckdb.connect()
     print("Leggo le stazioni e riassumo le misure (un paio di minuti)...")
     documenti = list(stazioni_waterbase(con)) + list(stazioni_wqp(con))
+    import h3
+    for d in documenti:                                   # celle H3 dalla posizione (D24)
+        if "posizione" in d:
+            lon, lat = d["posizione"]["coordinates"]
+            d["cella_h3"], d["cella_h3_r3"] = h3.latlng_to_cell(lat, lon, 5), h3.latlng_to_cell(lat, lon, 3)
 
     from collections import Counter
     print(f"{len(documenti)} stazioni")
     print("  per fonte:", dict(Counter(d["fonte"] for d in documenti)))
     print("  con posizione:", sum("posizione" in d for d in documenti))
     print("  nel perimetro:", sum(d["nel_perimetro"] for d in documenti))
+    print("  esagoni H3 (ris. 5) con stazioni nel perimetro:",
+          len({d["cella_h3"] for d in documenti if d["nel_perimetro"] and "cella_h3" in d}))
     print("  problemi:", dict(Counter(x for d in documenti for x in d.get("problemi", []))))
     if a.prova:
         from pprint import pprint
@@ -222,6 +233,8 @@ def main():
     db[COLLEZIONE].create_index([("posizione", GEOSPHERE)])
     db[COLLEZIONE].create_index([("area", ASCENDING), ("paese", ASCENDING), ("categoria_acqua", ASCENDING)])
     db[COLLEZIONE].create_index([("corpo_idrico.codice", ASCENDING)])
+    db[COLLEZIONE].create_index([("cella_h3", ASCENDING)], sparse=True)
+    db[COLLEZIONE].create_index([("cella_h3_r3", ASCENDING)], sparse=True)
     print(f"Caricate {db[COLLEZIONE].count_documents({})} stazioni in {DATABASE}.{COLLEZIONE}")
 
 

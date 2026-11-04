@@ -105,6 +105,7 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
       i comandi per misurarli sono nello script
     - tabelle finali di luce e suolo in Parquet, da condividere: `python scripts/25_luce_suolo_parquet.py`;
       caricamento in MongoDB: `python scripts/34_mongo_pixel.py --collega-osservazioni`
+    - sforzo sugli insetti in MongoDB (denominatore di M2): `python scripts/36_mongo_sforzo.py`
 11. Copertura del suolo e perdita di alberi: `python scripts/22_copertura_suolo.py --celle processed/celle_usa_europa.csv`
 12. Prime analisi: `python scripts/analisi/analizza_copertura.py`
 13. Esplorare i dati: `notebooks/01_esplora_gbif.ipynb`
