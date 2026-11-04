@@ -20,6 +20,8 @@ Output: processed/celle_usa_europa.csv con le stesse colonne di prima (cella_id,
   n_osservazioni  osservazioni nella cella (righe, doppioni compresi)
   n_eventi        osservazioni senza i doppioni (rappresentanti, D14)
   primo_anno, ultimo_anno
+e processed/osservazioni_pixel.csv: un'osservazione per riga (oss_id = _id della collezione `osservazioni`,
+cella_id), usata dallo script 34 per collegare le osservazioni ai pixel.
 
 Uso:
   python scripts/21_celle_perimetro.py
@@ -44,6 +46,7 @@ def main():
     p.add_argument("--anche-incerte", action="store_true", help="tiene anche le osservazioni con incertezza oltre 1000 m")
     p.add_argument("--tieni-problemi", action="store_true", help="non scarta gli errori gravi di posizione")
     p.add_argument("--output", default=str(ROOT / "processed" / "celle_usa_europa.csv"))
+    p.add_argument("--legami", default=str(ROOT / "processed" / "osservazioni_pixel.csv"))
     p.add_argument("--confronta", help="CSV di una lista precedente (colonna cella_id): stampa le differenze")
     a = p.parse_args()
 
@@ -75,6 +78,8 @@ def main():
     out["n_eventi"] = out["n_eventi"].astype(int)
     out.to_csv(a.output, index=False)
     print(f"Scritto {a.output}: {len(out):,} celle", out["zona"].value_counts().to_dict())
+    o[["id", "cella_id"]].rename(columns={"id": "oss_id"}).to_csv(a.legami, index=False)
+    print(f"Scritto {a.legami}: {len(o):,} osservazioni collegate ai pixel")
 
     if a.confronta:
         vecchio = set(pd.read_csv(a.confronta, usecols=["cella_id"]).cella_id)

@@ -8,7 +8,7 @@ Un documento per pixel, con le misure annuali incorporate (al massimo 12 anni, 2
 
 Fonti (script 20, 21, 22, 24):
   processed/celle_usa_europa.csv, processed/luce_celle.csv, processed/copertura_suolo.csv,
-  processed/perdita_alberi.csv, processed/osservazioni.csv
+  processed/perdita_alberi.csv, processed/osservazioni_pixel.csv (script 21, dalla pulizia unica dello script 11)
   processed/controllo/celle_controllo.csv, processed/controllo/luce_celle.csv,
   processed/controllo/copertura_suolo.csv, processed/controllo/perdita_alberi.csv
 Richiede in MongoDB la collezione `stazioni` (script 31), per sapere quali esagoni hanno stazioni nel perimetro.
@@ -221,10 +221,8 @@ def main():
     oss = pd.read_csv(PROC / "celle_usa_europa.csv")
     oss["h3"] = [h3.latlng_to_cell(la, lo, RIS_H3) for la, lo in zip(oss.lat_centro, oss.lon_centro)]
     oss["tipo"], oss["nel_perimetro"] = "osservazione", True
-    legami = leggi(con, f"""
-        select 'GBIF:' || gbifID as oss_id, cella_id
-        from read_csv('{(PROC / 'osservazioni.csv').as_posix()}', header=true, all_varchar=true)
-        where lower(coord_affidabile) = 'true' and coalesce(upper(occurrenceStatus), 'PRESENT') <> 'ABSENT'""")
+    # collegamenti osservazione -> pixel della pulizia unica (script 11, poi 21; disallineamento 2)
+    legami = pd.read_csv(PROC / "osservazioni_pixel.csv", dtype=str)
     legami = legami[legami.cella_id.isin(set(oss.cella_id))]
     oss["n_osservazioni"] = oss.cella_id.map(legami.groupby("cella_id").size()).fillna(0).astype(int)
     print(f"Pixel con osservazioni nel perimetro: {len(oss):,} ({len(legami):,} osservazioni GBIF collegate)")
