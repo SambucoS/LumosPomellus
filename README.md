@@ -30,6 +30,7 @@ LumosPomellus/
 │   ├── 30–32               caricamento in MongoDB (sostanze, stazioni, misure annuali)
 │   ├── strumenti/          correzioni e controlli una tantum
 │   └── analisi/            prime analisi descrittive
+├── mongodb/                schemi di validazione ($jsonSchema) e query del database MongoDB, con README
 ├── notebooks/              esplorazione dei dati (non necessari per rigenerare il dataset)
 ├── raw/                    dati grezzi, MAI modificati a mano (su GitHub solo i manifest)
 ├── processed/              dati puliti, rigenerati dagli script (su GitHub solo report e corrispondenze)
@@ -95,7 +96,8 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
 14. MongoDB (server locale su `localhost:27017`, database `lucciole`; servono i passi 5 e 8), in quest'ordine:
     `python scripts/30_mongo_sostanze.py`, `python scripts/31_mongo_stazioni.py`,
     `python scripts/32_mongo_misure_annuali.py` (ognuno accetta `--prova` per controllare senza scrivere).
-    Modello, verifiche e query di prova sono descritti in `docs/diario_mongodb.md`.
+    Schemi e query (eseguibili con `mongosh lucciole mongodb/query/<file>.js`) sono in `mongodb/`;
+    modello, verifiche e anomalie trovate sono descritti in `docs/diario_mongodb.md`.
 
 Con Docker (stesse librerie per tutti):
 ```

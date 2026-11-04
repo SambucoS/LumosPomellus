@@ -286,6 +286,12 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
   In `stazioni` era già pronto il campo `nel_perimetro`, quindi non serve ricaricare nulla.
 - **Pulizia della cartella:** eliminata `_da_eliminare/` (file temporanei di DuckDB lasciati da una prova).
 - **GitHub:** script 09 (corretto), 30, 31, 32, il diario e le decisioni caricati sul ramo `ordine-nuovo`.
+- **Schemi e query salvati come file** (cartella `mongodb/`): gli schemi `$jsonSchema` delle tre collezioni
+  esportati in JSON (`mongodb/schemi/`); le query eseguite finora in tre script mongosh commentati
+  (`mongodb/query/01_sostanze.js` S1–S6, `02_stazioni.js` T1–T6, `03_misure_annuali.js` M1–M6), ciascuna con domanda,
+  concetti del corso e risultato ottenuto; un README con le tabelle dei campi di ogni collezione.
+  Le query di `misure_annuali` sugli USA segnate con (*) vanno rieseguite: sono state ottenute prima della
+  correzione della pulizia del Water Quality Portal.
 
 ---
 
