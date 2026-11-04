@@ -1,0 +1,132 @@
+{
+  "collezione": "zone_turistiche",
+  "script": "scripts/35_mongo_turismo.py",
+  "validationLevel": "strict",
+  "validationAction": "error",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "paese",
+        "nota_per_lucciole"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "minLength": 2
+        },
+        "paese": {
+          "bsonType": "string"
+        },
+        "nota_per_lucciole": {
+          "bsonType": "bool"
+        },
+        "tipo_unita": {
+          "bsonType": "string"
+        },
+        "posizione": {
+          "bsonType": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "Point"
+              ]
+            },
+            "coordinates": {
+              "bsonType": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "bsonType": "double"
+              }
+            }
+          }
+        },
+        "cella_h3": {
+          "bsonType": "string",
+          "pattern": "^85[0-9a-f]{13}$"
+        },
+        "pixel": {
+          "bsonType": "string",
+          "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$"
+        },
+        "lucciole": {
+          "bsonType": "object",
+          "required": [
+            "fonte",
+            "url_fonte"
+          ],
+          "properties": {
+            "fonte": {
+              "bsonType": "string",
+              "minLength": 3
+            },
+            "url_fonte": {
+              "bsonType": "string",
+              "pattern": "^https?://"
+            }
+          }
+        },
+        "visite": {
+          "bsonType": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "anno",
+              "visite"
+            ],
+            "properties": {
+              "anno": {
+                "bsonType": "int",
+                "minimum": 2000,
+                "maximum": 2030
+              },
+              "visite": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 0
+              },
+              "posizione_classifica": {
+                "bsonType": "int",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "nota_per_lucciole": {
+              "enum": [
+                false
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "nota_per_lucciole": {
+              "enum": [
+                true
+              ]
+            }
+          },
+          "required": [
+            "lucciole",
+            "posizione"
+          ]
+        }
+      ]
+    }
+  }
+}
