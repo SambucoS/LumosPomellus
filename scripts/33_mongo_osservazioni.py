@@ -17,7 +17,8 @@ Scelte di modello:
   - `uso` riassume le regole di conteggio, per non ripeterle in ogni query:
       * risoluzione_5: entra nelle celle H3 di risoluzione 5 (incertezza fino a 10 km, D15);
       * evento: conta come un evento di osservazione (rappresentante del suo gruppo di doppioni, D14);
-      * m2: conta nella quota di lucciole sugli insetti, con gli stessi filtri del cubo dello sforzo (D14);
+      * m2: conta nella quota di lucciole sugli insetti, con gli stessi filtri del cubo dello sforzo (D14) e
+        incertezza fino a 10 km, la stessa soglia dello script 23 (D15);
   - doppioni: `doppione` = {gruppo, rappresentante} solo per i record che fanno parte di un gruppo;
   - un valore sconosciuto non si scrive (niente null); `problemi` solo se ce ne sono;
   - nessun record nel perimetro viene scartato: i casi dubbi si escludono nelle query con `problemi` e `uso`.
@@ -155,7 +156,7 @@ def documento(r):
         "uso": {
             "risoluzione_5": bool(r["nel_perimetro"] and lat is not None and not valore(r["incertezza_alta"])),
             "evento": bool(r["rappresentante"]),
-            "m2": bool(r["conta_come_cubo"]),
+            "m2": bool(r["conta_come_cubo"]) and not valore(r["incertezza_alta"]),   # stessa soglia del cubo (D15)
         },
         "coordinate_generalizzate": True if valore(r["coordinate_generalizzate"]) else None,
         "doppione": ({"gruppo": r["gruppo_doppione"], "rappresentante": bool(r["rappresentante"])}

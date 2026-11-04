@@ -6,21 +6,25 @@ di download (ore di download da NASA ed ESA).
 
 Legge (CSV degli script 20, 21, 22, 24):
   processed/celle_usa_europa.csv, processed/luce_celle.csv, processed/copertura_suolo.csv,
-  processed/perdita_alberi.csv, processed/osservazioni.csv,
+  processed/perdita_alberi.csv, processed/osservazioni_pixel.csv,
   processed/controllo/celle_controllo.csv, processed/controllo/luce_celle.csv,
   processed/controllo/copertura_suolo.csv, processed/controllo/perdita_alberi.csv
 Scrive in processed/luce_suolo/:
-  celle_osservazioni.parquet   pixel con osservazioni nel perimetro (D18): cella_id, centro, zona
+  celle_osservazioni.parquet   pixel con osservazioni nel perimetro (D18): tutte le colonne dello script 21
   celle_controllo.parquet      pixel di controllo (D17): cella_id, centro, esagono H3, motivo, zona
   luce_*.parquet               luce per pixel e anno, 2012-2023, solo misure riuscite
   perdita_*.parquet            perdita di alberi per pixel e anno, 2012-2023
   copertura_*.parquet          uso del suolo WorldCover 2021, una riga per pixel
-  legami_osservazioni.parquet  osservazione GBIF -> pixel (coordinate affidabili, solo presenze)
+  legami_osservazioni.parquet  osservazione GBIF -> pixel (script 21, dalla pulizia unica dello script 11)
   report_luce_suolo.json       righe e dimensione di ogni file
 I filtri sono gli stessi dello script 34: chi riceve la cartella carica MongoDB senza i CSV.
+Pixel con osservazioni e legami vengono dallo script 21 (disallineamento 2): eseguire prima lo script 21.
+Con --solo-osservazioni riscrive solo questi due file: chi non ha i CSV di luce e suolo (non e' responsabile della
+fonte) puo' cosi' riallineare la cartella ricevuta alla propria pulizia delle lucciole.
 
-Uso:  python scripts/25_luce_suolo_parquet.py
+Uso:  python scripts/25_luce_suolo_parquet.py [--solo-osservazioni]
 """
+import argparse
 import json
 from pathlib import Path
 
@@ -42,12 +46,28 @@ def csv(f):
 
 
 def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--solo-osservazioni", action="store_true",
+                   help="riscrive solo celle_osservazioni e legami_osservazioni (dallo script 21)")
+    a = p.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
     con.execute("SET preserve_insertion_order = false")
-    con.execute(f"CREATE TABLE oss AS SELECT cella_id, lat_centro, lon_centro, zona FROM {csv(PROC / 'celle_usa_europa.csv')}")
-    con.execute(f"CREATE TABLE ctrl AS SELECT cella_id, lat_centro, lon_centro, h3, motivo, zona "
-                f"FROM {csv(CTRL / 'celle_controllo.csv')}")
+    con.execute(f"CREATE TABLE oss AS SELECT * FROM {csv(PROC / 'celle_usa_europa.csv')}")
+    if a.solo_osservazioni:
+        tabelle = {"celle_osservazioni": "SELECT * FROM oss"}
+    else:
+        con.execute(f"CREATE TABLE ctrl AS SELECT cella_id, lat_centro, lon_centro, h3, motivo, zona "
+                    f"FROM {csv(CTRL / 'celle_controllo.csv')}")
+        tabelle = altre_tabelle()
+    tabelle["legami_osservazioni"] = f"""
+        SELECT oss_id, cella_id
+        FROM read_csv('{(PROC / 'osservazioni_pixel.csv').as_posix()}', header=true, all_varchar=true)
+        SEMI JOIN oss USING (cella_id)"""
+    scrivi(con, tabelle, a.solo_osservazioni)
+
+
+def altre_tabelle():
     copertura_col = ", ".join(["cella_id", "fonte", "stato", "pct_nodata"]
                               + [f"pct_{c}" for c in CLASSI] + [f"g_{g}" for g in GRUPPI])
     tabelle = {
@@ -67,13 +87,14 @@ def main():
         tabelle[f"copertura_{sigla}"] = f"""
             SELECT {copertura_col}
             FROM {csv(cartella / 'copertura_suolo.csv')} SEMI JOIN {celle} USING (cella_id)"""
-    tabelle["legami_osservazioni"] = f"""
-        SELECT 'GBIF:' || gbifID AS oss_id, cella_id
-        FROM read_csv('{(PROC / 'osservazioni.csv').as_posix()}', header=true, all_varchar=true)
-        SEMI JOIN oss USING (cella_id)
-        WHERE lower(coord_affidabile) = 'true' AND coalesce(upper(occurrenceStatus), 'PRESENT') <> 'ABSENT'"""
+    return tabelle
 
+
+def scrivi(con, tabelle, solo_osservazioni):
+    f_rep = OUT / "report_luce_suolo.json"
     report = {"anni": list(ANNI), "file": {}}
+    if solo_osservazioni and f_rep.exists():                     # tiene le righe degli altri file ricevuti
+        report = json.loads(f_rep.read_text(encoding="utf-8"))
     for nome, sql in tabelle.items():
         f = OUT / f"{nome}.parquet"
         con.execute(f"COPY ({sql}) TO '{f.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")
@@ -82,7 +103,7 @@ def main():
         print(f"  {f.name:32s} {righe:>12,} righe  {f.stat().st_size / 1e6:8.1f} MB")
     totale = sum(v["mb"] for v in report["file"].values())
     report["totale_mb"] = round(totale, 1)
-    (OUT / "report_luce_suolo.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    f_rep.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Totale {totale:.1f} MB in {OUT.relative_to(ROOT)}/")
 
 
