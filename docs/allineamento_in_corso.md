@@ -23,7 +23,10 @@ Da fare:
 
 Fatto: lo script 11 segna gli errori gravi di posizione (`errore_grave_posizione`, 36 record); lo script 21 legge
 `processed/lucciole/osservazioni.parquet` e produce lo stesso file di prima (stesse colonne, più conteggi); la chiave
-del pixel è identica negli script 20, 21 e 24; D18 aggiornata.
+del pixel è identica negli script 20, 21 e 24; D18 aggiornata. Lo script 21 scrive anche
+`processed/osservazioni_pixel.csv` (osservazione → pixel), che lo script 34 usa al posto del vecchio
+`processed/osservazioni.csv` per contare le osservazioni per pixel e per `--collega-osservazioni`.
+Gioia ha rieseguito lo script 11 (04/11, 15:46) con il codice di prima: numeri identici, cambiava solo l'ora del report.
 
 Da fare:
 - [ ] **Salvatore:** ricaricare la collezione `osservazioni` in MongoDB (`python scripts/33_mongo_osservazioni.py`),
@@ -35,6 +38,9 @@ Da fare:
   0 differenze. Se compaiono celle da misurare, sono in `processed/celle_da_misurare.csv`: eseguire su quel file gli
   script 20 e 22.
 - [ ] **Gioia:** non rilanciare lo script 24.
+- [ ] **Gioia, dopo lo script 21:** ricaricare `pixel` con `python scripts/34_mongo_pixel.py --collega-osservazioni`
+  (prima lo script 33 sullo stesso PC). Atteso: stessi documenti di prima; cambiano di poco i conteggi
+  `n_osservazioni` e il numero di osservazioni collegate.
 - [ ] **Da decidere:** se e come aggiungere i rilievi Firefly Watch ai pixel con osservazioni (circa 24.000 pixel USA
   nuovi, luce nell'anno del rilievo, circa 10 GB di download).
 
