@@ -1,0 +1,274 @@
+"""
+Carica in MongoDB la collezione `misure_annuali` (database `lucciole`).
+
+Un documento per stazione e anno: l'elenco delle sostanze misurate quell'anno in quella stazione,
+ciascuna con numero di campioni, frequenza di rilevamento, concentrazione media e massima, superamenti
+delle soglie europee (EQS). Invece di ~57 milioni di misure singole, ~167.000 documenti (2012-2023).
+
+Va eseguito DOPO 30_mongo_sostanze.py e 31_mongo_stazioni.py: legge le soglie EQS dal file delle sostanze
+e copia da `stazioni` i campi usati per filtrare (area, paese, categoria d'acqua, perimetro, posizione).
+
+Fonti: processed/waterbase/misure_pesticidi.parquet, processed/wqp/misure_pesticidi.parquet,
+       processed/waterbase/sostanze_eea.csv
+
+Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni_aperte.md punto 4):
+  - rilevata = QUANTIFICATA: valore > 0, non segnato sotto il limite e almeno pari al limite del laboratorio,
+    se il limite e' noto. La stessa definizione per Europa e USA. Nel WQP alcune agenzie (es. il Florida) scrivono
+    un valore anche per i campioni non rilevati (il limite strumentale, con il codice **U** nei commenti): con questa
+    regola non contano piu' come rilevamenti. I campioni segnalati come presenti ma non quantificati restano nel
+    campo `tracce` (solo WQP), per eventuali analisi di sensibilita';
+  - un valore uguale a zero o negativo NON e' un rilevamento: nel WQP alcune organizzazioni (SRA, INSTOR, CEDEN)
+    scrivono "non rilevato, sotto 0,01" come -0.01 (222.961 misure), e 438.064 misure sono "rilevate" con valore 0.
+    Si trattano come non rilevate, con limite = valore assoluto se il limite manca (scoperto dalla validazione
+    $jsonSchema al primo caricamento, 04/11/2026);
+  - media: i valori sotto il limite di quantificazione valgono LOQ/2, mai zero;
+  - superamenti_mac: campioni quantificati sopra la soglia massima ammissibile (MAC-EQS);
+  - supera_eqs_media: media annua sopra la soglia di media annua (AA-EQS), solo se la sostanza e' stata
+    rilevata almeno una volta; loq_mediano permette di riconoscere i casi in cui il limite di laboratorio
+    e' troppo alto per giudicare;
+  - Waterbase: si escludono le misure segnalate come anomale dall'EEA; si usano solo le misure singole
+    (le medie annuali trasmesse a parte non entrano: decisione aperta 3).
+
+Scelte di modello:
+  - pattern "bucket": un documento raccoglie le sostanze di una stazione in un anno (array limitato: al massimo
+    ~360 elementi), invece di un documento per misura;
+  - riferimenti: stazione_id -> stazioni._id, sostanze[].id -> sostanze._id (codice EEA, se la sostanza e' nell'elenco);
+  - "extended reference": area, paese, categoria_acqua, nel_perimetro e posizione copiati dalla stazione, per
+    filtrare senza $lookup;
+  - un valore sconosciuto non si scrive.
+
+Uso (dalla cartella del progetto):
+  python scripts/32_mongo_misure_annuali.py --prova          # conteggi e un documento di esempio
+  python scripts/32_mongo_misure_annuali.py                  # carica il 2012-2023 (valutazione A)
+  python scripts/32_mongo_misure_annuali.py --da 2001        # carica il 2001-2023 (valutazione B)
+"""
+import argparse
+import tempfile
+import time
+from pathlib import Path
+
+import duckdb
+
+from comune import ROOT
+
+URI = "mongodb://localhost:27017"
+DATABASE = "lucciole"
+COLLEZIONE = "misure_annuali"
+PROC = ROOT / "processed"
+LOTTO = 2_000
+
+SCHEMA_SOSTANZA = {
+    "bsonType": "object",
+    "required": ["n", "rilevate", "freq"],
+    "properties": {
+        "id": {"bsonType": "string", "pattern": "^(CAS|EEA)_"},
+        "nome": {"bsonType": "string"},
+        "n": {"bsonType": ["int", "long"], "minimum": 1},
+        "rilevate": {"bsonType": ["int", "long"], "minimum": 0},
+        "freq": {"bsonType": "double", "minimum": 0, "maximum": 1},
+        "media_ug_l": {"bsonType": "double", "minimum": 0},
+        "max_ug_l": {"bsonType": "double", "minimum": 0},
+        "loq_mediano_ug_l": {"bsonType": "double", "minimum": 0},
+        "superamenti_mac": {"bsonType": ["int", "long"], "minimum": 0},
+        "tracce": {"bsonType": ["int", "long"], "minimum": 1},
+        "supera_eqs_media": {"bsonType": "bool"},
+    },
+}
+SCHEMA = {
+    "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["_id", "stazione_id", "anno", "fonte", "area", "paese", "categoria_acqua",
+                     "nel_perimetro", "riepilogo", "sostanze"],
+        "properties": {
+            "_id": {"bsonType": "string"},
+            "stazione_id": {"bsonType": "string", "pattern": "^(WB|WQP):"},
+            "anno": {"bsonType": "int", "minimum": 1990, "maximum": 2025},
+            "fonte": {"enum": ["Waterbase", "WQP"]},
+            "area": {"enum": ["Europa", "USA"]},
+            "nel_perimetro": {"bsonType": "bool"},
+            "riepilogo": {
+                "bsonType": "object",
+                "required": ["n_campioni", "n_sostanze", "n_rilevate"],
+                "properties": {k: {"bsonType": ["int", "long"], "minimum": 0}
+                               for k in ["n_campioni", "n_sostanze", "n_rilevate", "superamenti_mac", "sopra_eqs_media"]},
+            },
+            "sostanze": {"bsonType": "array", "minItems": 1, "items": SCHEMA_SOSTANZA},
+        },
+    }
+}
+
+
+def query(da, a):
+    """Una riga per stazione, anno e sostanza, ordinate per stazione e anno: i documenti si compongono in Python.
+    (Far costruire a DuckDB direttamente le liste annidate richiede molta piu' memoria.)"""
+    eqs = f"read_csv('{PROC / 'waterbase' / 'sostanze_eea.csv'}', header=true)"
+    wb = f"""
+        select 'WB:' || m.stazione as stazione_id, m.anno::int as anno, m.sostanza as id, null::varchar as nome,
+               q.quant as rilevata, false as traccia,
+               case when q.quant then m.valore_ug_l
+                    else coalesce(m.loq_ug_l, case when m.valore_ug_l > 0 then m.valore_ug_l end) / 2 end as conc,
+               case when q.quant then m.valore_ug_l end as quantificato,
+               coalesce(m.loq_ug_l, case when m.sotto_loq and m.valore_ug_l > 0 then m.valore_ug_l end) as loq
+        from '{PROC / 'waterbase' / 'misure_pesticidi.parquet'}' m,
+             lateral (select not m.sotto_loq and m.valore_ug_l > 0
+                             and (m.loq_ug_l is null or m.valore_ug_l >= m.loq_ug_l) as quant) q
+        where m.anno between {da} and {a} and not coalesce(m.anomalo_eea, false)"""
+    wqp = f"""
+        select 'WQP:' || m.stazione, m.anno::int, m.sostanza_eea, m.sostanza_nome,
+               q.quant,
+               coalesce(m.rilevato, false) and not q.quant and coalesce(m.valore_ug_l, 1) > 0,
+               case when q.quant then m.valore_ug_l
+                    else coalesce(m.loq_ug_l, case when m.valore_ug_l < 0 then -m.valore_ug_l end) / 2 end,
+               case when q.quant then m.valore_ug_l end,
+               coalesce(m.loq_ug_l, case when m.valore_ug_l < 0 then -m.valore_ug_l end)
+        from '{PROC / 'wqp' / 'misure_pesticidi.parquet'}' m,
+             lateral (select m.valore_ug_l > 0 and not coalesce(m.sotto_loq, false)
+                             and (m.loq_ug_l is null or m.valore_ug_l >= m.loq_ug_l) as quant) q
+        where m.anno between {da} and {a}
+          and (m.rilevato or m.loq_ug_l is not null or m.valore_ug_l is not null)
+    """   # l'ultima condizione esclude i campioni senza esito (ne' valore, ne' limite)
+    return f"""
+        with tutte as ({wb} union all {wqp}),
+        per_sostanza as (
+            select t.stazione_id, t.anno, any_value(t.id) as id,
+                   case when any_value(t.id) is null then any_value(t.nome) end as nome,
+                   count(*) as n, count(*) filter (where t.rilevata) as rilevate,
+                   count(*) filter (where t.traccia) as tracce,
+                   avg(t.conc) as media, max(t.quantificato) as massimo, median(t.loq) as loq_mediano,
+                   count(*) filter (where t.quantificato > e.mac_eqs_ug_l) as superamenti_mac,
+                   any_value(e.aa_eqs_ug_l) as aa_eqs, any_value(e.mac_eqs_ug_l) as mac_eqs
+            from tutte t left join {eqs} e on t.id = e.codice
+            group by t.stazione_id, t.anno, coalesce(t.id, 'nome:' || t.nome))
+        select stazione_id, anno, id, nome, n, rilevate, tracce, media, massimo, loq_mediano, superamenti_mac,
+               aa_eqs, mac_eqs
+        from per_sostanza
+        order by stazione_id, anno, coalesce(id, nome)"""
+
+
+COLONNE = ["stazione_id", "anno", "id", "nome", "n", "rilevate", "tracce", "media", "massimo", "loq_mediano",
+           "superamenti_mac", "aa_eqs", "mac_eqs"]
+
+
+def sostanza(r):
+    """Sotto-documento di una sostanza da una riga piatta; i valori sconosciuti non si scrivono."""
+    d = {}
+    if r["id"]:
+        d["id"] = r["id"]
+    if r["nome"]:
+        d["nome"] = r["nome"]
+    d["n"], d["rilevate"] = int(r["n"]), int(r["rilevate"])
+    d["freq"] = d["rilevate"] / d["n"]
+    if r["tracce"]:
+        d["tracce"] = int(r["tracce"])        # segnalate presenti ma non quantificate (solo WQP)
+    if r["media"] is not None:
+        d["media_ug_l"] = float(r["media"])
+    if r["massimo"] is not None:
+        d["max_ug_l"] = float(r["massimo"])
+    if r["loq_mediano"] is not None:
+        d["loq_mediano_ug_l"] = float(r["loq_mediano"])
+    if r["mac_eqs"] is not None:
+        d["superamenti_mac"] = int(r["superamenti_mac"])
+    if r["aa_eqs"] is not None and d["rilevate"] > 0 and r["media"] is not None:
+        d["supera_eqs_media"] = bool(r["media"] > r["aa_eqs"])
+    return d
+
+
+def documento(stazione_id, anno, lista, stazione):
+    doc = {"_id": f"{stazione_id}:{anno}", "stazione_id": stazione_id, "anno": int(anno)}
+    for campo in ("fonte", "area", "paese", "categoria_acqua", "nel_perimetro", "posizione"):
+        if campo in stazione:
+            doc[campo] = stazione[campo]
+    doc["riepilogo"] = {
+        "n_campioni": sum(s["n"] for s in lista),
+        "n_sostanze": len(lista),
+        "n_rilevate": sum(1 for s in lista if s["rilevate"] > 0),
+        "superamenti_mac": sum(s.get("superamenti_mac", 0) for s in lista),
+        "sopra_eqs_media": sum(1 for s in lista if s.get("supera_eqs_media")),
+    }
+    doc["sostanze"] = lista
+    return doc
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--da", type=int, default=2012, help="primo anno (predefinito 2012)")
+    p.add_argument("--a", type=int, default=2023, help="ultimo anno (predefinito 2023)")
+    p.add_argument("--prova", action="store_true", help="conteggi e un esempio, senza scrivere nel database")
+    a = p.parse_args()
+
+    from pymongo import MongoClient, ASCENDING, GEOSPHERE
+    db = MongoClient(URI)[DATABASE]
+    print("Leggo le stazioni da MongoDB...")
+    stazioni = {d["_id"]: d for d in db.stazioni.find(
+        {}, {"fonte": 1, "area": 1, "paese": 1, "categoria_acqua": 1, "nel_perimetro": 1, "posizione": 1})}
+    if not stazioni:
+        raise SystemExit("La collezione `stazioni` e' vuota: eseguire prima scripts/31_mongo_stazioni.py")
+
+    print(f"Calcolo le misure annuali {a.da}-{a.a} con DuckDB, un anno alla volta (qualche minuto)...")
+    t0 = time.time()
+    con = duckdb.connect()
+    con.execute("SET preserve_insertion_order = false")
+    # i file temporanei di DuckDB (se la memoria non basta) vanno nella cartella temporanea di sistema,
+    # non nella cartella del progetto
+    con.execute(f"SET temp_directory = '{(Path(tempfile.gettempdir()) / 'lucciole_duckdb').as_posix()}'")
+    if not a.prova:
+        db.drop_collection(COLLEZIONE)
+        db.create_collection(COLLEZIONE, validator=SCHEMA, validationLevel="strict", validationAction="error")
+
+    caricati, senza_stazione, esempio = 0, 0, None
+    for anno_corrente in range(a.da, a.a + 1):          # un anno per volta: meno memoria
+        risultato = con.execute(query(anno_corrente, anno_corrente))
+        lotto, chiave, lista = [], None, []
+
+        def chiudi():                       # completa il documento della stazione-anno corrente
+            nonlocal senza_stazione, esempio
+            if chiave is None:
+                return
+            if chiave[0] not in stazioni:
+                senza_stazione += 1
+                return
+            doc = documento(chiave[0], chiave[1], lista, stazioni[chiave[0]])
+            if esempio is None and doc["riepilogo"]["n_rilevate"] >= 3 and doc["paese"] == "IT":
+                esempio = doc
+            lotto.append(doc)
+
+        while righe := risultato.fetchmany(20_000):
+            for riga in righe:
+                r = dict(zip(COLONNE, riga))
+                if (r["stazione_id"], r["anno"]) != chiave:
+                    chiudi()
+                    chiave, lista = (r["stazione_id"], r["anno"]), []
+                lista.append(sostanza(r))
+            if len(lotto) >= LOTTO:
+                caricati += len(lotto)
+                if not a.prova:
+                    db[COLLEZIONE].insert_many(lotto, ordered=False)
+                lotto.clear()
+        chiudi()
+        caricati += len(lotto)
+        if not a.prova and lotto:
+            db[COLLEZIONE].insert_many(lotto, ordered=False)
+        print(f"\r  anno {anno_corrente}: {caricati:,} documenti in tutto ({time.time() - t0:.0f} s)",
+              end="", flush=True)
+    print()
+    if senza_stazione:
+        print(f"  attenzione: {senza_stazione} stazioni-anno senza stazione corrispondente (saltate)")
+
+    if a.prova:
+        from pprint import pprint
+        if esempio:
+            esempio["sostanze"] = esempio["sostanze"][:3] + [f"... altre {len(esempio['sostanze']) - 3} sostanze"]
+            pprint(esempio, sort_dicts=False)
+        print(f"Prova: {caricati:,} documenti pronti, nulla scritto nel database.")
+        return
+
+    c = db[COLLEZIONE]
+    c.create_index([("stazione_id", ASCENDING), ("anno", ASCENDING)], unique=True)
+    c.create_index([("area", ASCENDING), ("anno", ASCENDING)])
+    c.create_index([("sostanze.id", ASCENDING), ("anno", ASCENDING)])     # multikey: cerca una sostanza
+    c.create_index([("posizione", GEOSPHERE)])
+    print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s)")
+
+
+if __name__ == "__main__":
+    main()

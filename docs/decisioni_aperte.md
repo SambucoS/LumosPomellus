@@ -65,6 +65,10 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
   da decidere se includerle; zone umide (WE, 36.768 misure) tenute separate.
 - Circa 1.500 misure con unità di massa ("ug", "ng") invece di concentrazione: da escludere
   nell'aggregazione.
+- **Codifiche di "non rilevato" (04/11/2026, risolto):** la prima pulizia contava come rilevate 1,16 milioni di
+  misure che non lo erano. Erano scritte con un valore zero o negativo, oppure con il codice U nel qualificatore
+  (stato di Washington) o nei commenti (Florida). Lo script 09 ora le riconosce; per entrambi i continenti
+  "rilevata" significa "quantificata almeno al limite del laboratorio". Dettagli in `docs/diario_mongodb.md`.
 
 ### 9. Allineare il lavoro sulla luce e sul suolo (script 20–22) con le celle H3 (22/10/2026)
 - Gli script 20–22 misurano luce (NASA Black Marble VNP46A4) e suolo (ESA WorldCover 2021, Hansen
@@ -144,3 +148,16 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
 - **Effetti:**
   - nessuna fonte da scaricare in meno: PEST-CHEMGRIDS e FAOSTAT servono comunque per USA ed Europa;
   - i numeri delle note sono aggiornati agli USA soli.
+
+### D4. USA = 48 stati contigui; Alaska e Hawaii escluse (04/11/2026)
+- **Scelta:** il perimetro USA comprende i 48 stati contigui e il Distretto di Columbia. Alaska e Hawaii sono escluse.
+- **Motivazione:**
+  - **le lucciole sono quasi assenti:** in GBIF l'Alaska ha 100 record su circa 57.000 per gli USA, le Hawaii nessuno
+    (non hanno lucciole native);
+  - **ambienti non confrontabili** con l'Europa temperata: tundra e foreste boreali, isole tropicali;
+  - **costo:** la luce notturna richiederebbe 18 tessere Black Marble in più.
+- **Effetti:**
+  - in MongoDB le 370 stazioni in Alaska e le 259 alle Hawaii restano caricate con `nel_perimetro: false`; lo stesso
+    varrà per osservazioni e celle;
+  - nessun dato viene cancellato, e la decisione è reversibile cambiando il filtro;
+  - territori come Porto Rico sono già esclusi, perché in GBIF hanno un codice paese proprio.

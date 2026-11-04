@@ -39,10 +39,14 @@
       "valore assente": 30957,
       "non riportato o contaminazione": 12975
     },
+    "non_rilevati_per_codifica": {
+      "codice_U_qualificatore_o_commento": 2118445,
+      "valore_zero_o_negativo": 661025
+    },
     "finali": {
       "misure": 19666799,
-      "sotto_loq": 16910647,
-      "rilevate": 3198140,
+      "sotto_loq": 18059709,
+      "rilevate": 2038689,
       "abbinate_eea": 9981777,
       "stazione_senza_coordinate": 0,
       "stazioni": 78913,
@@ -87,5 +91,5 @@
       "mg/l": 97
     }
   },
-  "durata_minuti": 1.7
+  "durata_minuti": 1.4
 }

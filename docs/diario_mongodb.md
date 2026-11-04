@@ -1,0 +1,294 @@
+# Diario: MongoDB
+
+Registro delle attività sul database a documenti, per la relazione finale (capitoli 5, 8, 11).
+Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
+
+---
+
+## 03/11/2026 — Ambiente di lavoro
+
+- **Configurazione:** MongoDB Community Server **9.0.4** sul PC, in configurazione **standalone**
+  (un solo processo `mongod`, senza replica né sharding), su `localhost:27017`. È la configurazione
+  di sviluppo e test; replica set e sharding verranno provati più avanti (fase F6, esperimenti E2–E4).
+- **Strumenti:** MongoDB Compass come interfaccia grafica e shell (mongosh integrata); Python 3.14 con
+  `pymongo` 4.19 per gli script di caricamento.
+- **Verifiche:** `db.getMongo()` → localhost; `db.version()` → 9.0.4; `db.hello().setName` → assente
+  (quindi standalone).
+- **Database:** `lucciole`.
+- **Inconveniente risolto:** `ModuleNotFoundError: pymongo` dal pulsante di esecuzione di VS Code, che usava un
+  interprete diverso da quello del terminale. Soluzione: `python -m pip install` e selezione
+  dell'interprete in VS Code (*Python: Select Interpreter*).
+
+## 03/11/2026 — Collezione `sostanze`
+
+- **Script:** `scripts/30_mongo_sostanze.py` (opzione `--prova` per vedere i documenti senza scrivere).
+- **Fonti:** `processed/waterbase/sostanze_eea.csv` (elenco EEA, 302 pesticidi) e
+  `processed/wqp/sostanze_wqp.csv` (abbinamento dei nomi del Water Quality Portal).
+- **Un documento = una sostanza.** 302 documenti.
+- **Scelte di modello:**
+  - `_id` = codice EEA (`CAS_…`), chiave naturale e univoca, al posto di un ObjectId: le misure lo useranno come
+    riferimento (referencing);
+  - `usi` e `nomi_usa` sono array (più usi, più nomi negli USA);
+  - `ue` (approvazione) ed `eqs` (soglie) sono sotto-documenti, letti sempre insieme alla sostanza (embedding);
+  - un valore sconosciuto **non si scrive**: niente `null` e niente zero. 135 sostanze non hanno il campo `eqs`;
+    si interrogano con `$exists`;
+  - validazione `$jsonSchema` con `bsonType` (`string`, `double`, `date`, `bool`), `enum` per la classe,
+    `pattern` per il codice; `validationLevel: strict`, `validationAction: error`;
+  - indici: `nome` e `nomi_usa`; quello su un array è un indice *multikey*.
+- **Trattamenti:** il refuso "Herbicicde" nell'allegato EEA è stato corretto; alcune date con l'ora sono state
+  ridotte alla data; ogni sostanza ha una classe principale (insetticida 110, erbicida 107, fungicida 60,
+  metabolita 22, altre 3).
+- **Verifica prima del carico:** tutti i 302 documenti rispettano lo schema.
+- **Primo risultato:** 188 sostanze hanno almeno un nome nel Water Quality Portal; **115 sono vietate nell'UE ma
+  misurate nelle acque USA** (per esempio l'atrazina, vietata in UE dal 2007).
+- **Query di prova:** `countDocuments`; `find` con filtro, proiezione, `sort` e `limit` sulle soglie;
+  ricerca in un array (`usi: "Acaricide"`); `$exists`; primo `$group` per classe; inserimento non valido
+  rifiutato dalla validazione.
+- **Esito sul PC (04/11):**
+  - `countDocuments({classe: "insetticida"})` → 110;
+  - **insetticidi con la soglia più bassa:** eptacloro (2e-7 µg/L), deltametrina (3,1e-6 µg/L)…;
+  - **ricerca nell'array `usi`:** restituisce anche le sostanze con più usi (azinfos-metile: insetticida, acaricida,
+    molluschicida);
+  - **`$group` per classe:** 110 / 107 / 60 / 22 / 1 / 1 / 1;
+  - **inserimento `{_id: "prova", nome: 123}`:** rifiutato con `Document failed validation`.
+  - **sostanze vietate nell'UE e misurate negli USA:** `countDocuments({"ue.approvata": false, nomi_usa: {$exists: true}})` → 115.
+- **Osservazioni utili per la relazione:**
+  - **comandi scritti insieme nella shell:** mongosh mostra solo il risultato dell'ultimo; i conteggi vanno
+    eseguiti uno alla volta;
+  - **proiezione su un campo annidato assente** (`"ue.fino_a": 1` su una sostanza senza data): MongoDB restituisce
+    il sotto-documento vuoto (`ue: {}`). Non è un errore: segnala che la sostanza è vietata ma la data di fine
+    approvazione non è nota;
+  - **dettaglio dell'errore di validazione:** espandendo il messaggio (`errInfo`) si vede quale regola dello schema
+    è violata (qui `nome` non è una stringa).
+
+## 04/11/2026 — Collezione `stazioni`
+
+- **Script:** `scripts/31_mongo_stazioni.py` (opzione `--prova`).
+- **Fonti:** stazioni e misure di Waterbase e del Water Quality Portal (`processed/…/stazioni.parquet`,
+  `processed/…/misure_pesticidi.parquet`).
+- **Un documento = una stazione con almeno una misura di pesticidi.** 110.345 documenti nella versione
+  corretta (Waterbase 31.432, WQP 78.913); la prima versione ne aveva 110.829 (vedi "Correzione" sotto).
+- **Controlli sui dati prima del modello:**
+  - **Codici Waterbase in due schemi:** 35.449 righe ma 34.772 codici. Waterbase usa due schemi di codici
+    (`euMonitoringSiteCode`, `eionetMonitoringSiteCode`) e alcuni codici compaiono in entrambi;
+  - **Coordinate Waterbase:** 112 stazioni sono nei territori francesi d'oltremare o comunque fuori
+    dall'Europa; 6.666 non hanno coordinate pubbliche, quasi tutte classificate come riservate;
+  - **Coordinate WQP:** 26 sono impossibili (0,0 oppure longitudine positiva); 8.181 hanno datum sconosciuto;
+    370 stazioni sono in Alaska e 259 alle Hawaii (perimetro da decidere: proposta di tenere solo gli USA contigui);
+  - **Categoria d'acqua:** ogni stazione Waterbase ha una sola categoria nelle misure (tranne un caso), che viene
+    usata perché la tabella delle stazioni non la riporta.
+- **Scelte di modello:**
+  - **documenti eterogenei nella stessa collezione:** campi comuni (`fonte`, `area`, `paese`, `codice`,
+    `categoria_acqua`, `posizione`, `misure`) più quelli propri della fonte (`corpo_idrico` per Waterbase;
+    `amministrativo` con stato, contea e bacino, `coordinate`, `organizzazione` per WQP). È l'assenza di schema
+    fisso, controllata dalla validazione solo sui campi comuni;
+  - **`_id`** leggibile: `WB:<codice>`, `WQP:<codice>`; per Waterbase l'array `schemi_codice` dice in quali
+    schemi compare la stazione;
+  - **`posizione`** in GeoJSON (`{type: "Point", coordinates: [lon, lat]}`, longitudine prima) con indice
+    **2dsphere**; il campo manca se le coordinate non ci sono o non sono valide (l'indice 2dsphere ignora quei
+    documenti);
+  - **nessuna stazione scartata:** i casi dubbi sono segnalati da `nel_perimetro`, `riservata` e dall'array
+    `problemi`, e si escludono nelle query. La decisione resta reversibile senza ricaricare;
+  - **riepilogo `misure`** (numero, primo e ultimo anno, numero di sostanze) calcolato al caricamento
+    (pattern *computed*), per non rileggere milioni di misure a ogni query;
+  - **`contea_fips`** conservato per collegare in seguito le stazioni USA alle stime d'uso per contea;
+  - **indici:** 2dsphere su `posizione`; composto `{area, paese, categoria_acqua}`; `corpo_idrico.codice` (servirà per
+    l'idea "lungo il fiume").
+- **Verifica prima del carico (prima versione):** tutti i 110.829 documenti rispettano lo schema; nessun `_id`
+  duplicato; 104.137 con posizione.
+- **Esito delle query sul PC (prima versione):**
+  - `countDocuments({posizione: {$exists: true}})` → 104.137;
+  - **fiumi italiani con più sostanze misurate:** Fiume Ippari, foce (171) e Fiume Irminio (168), entrambi nella
+    Sicilia sud-orientale;
+  - **`$near` entro 20 km da Bologna:** funziona grazie all'indice 2dsphere, ma la stazione "IT08BOH3-00 - BOLOGNA"
+    compare **due volte** (vedi sotto);
+  - **stazioni senza coordinate per paese** (`$match` su un array + `$group`): FR 1.747, IT 1.557, HU 860, SK 634,
+    IE 336…;
+  - **stazioni USA nel perimetro e con coordinate valide:** 78.258, cioè 78.913 meno 629 in Alaska e Hawaii e
+    meno 26 con coordinate impossibili. La condizione `problemi: {$ne: "coordinate_non_valide"}` è superflua,
+    perché `nel_perimetro` esclude già quei casi: lo stesso risultato si ottiene con un filtro solo.
+- **Correzione (04/11), nata dalla query geografica.** Il doppione di Bologna ha portato a un controllo sui
+  dati. 484 codici Waterbase hanno misure in entrambi gli schemi, e risultano essere la stessa stazione:
+  - **stesso codice e stesso nome;**
+  - **stessa posizione:** sulle 389 coppie con coordinate in entrambi gli schemi, 289 coincidono, 95 distano meno
+    di 1 km e 5 tra 1 e 7 km;
+  - **nessun anno di misura in comune** tra i due schemi: lo schema "eionet" arriva al 2021-2023, "eu" parte dal
+    2000-2024. La stazione ha semplicemente cambiato schema di trasmissione;
+  - **nessuna misura ripetuta:** zero righe identiche tra i due schemi, quindi nessun doppio conteggio.
+
+  Tenerle separate avrebbe spezzato in due la serie storica di quelle stazioni (438 su 484 sono italiane).
+  **Soluzione:** un documento per codice, con l'anagrafica dello schema "eu" (o "eionet" se la prima manca o
+  non ha coordinate) e i due schemi in `schemi_codice`.
+- **Verifica della versione corretta:** 110.345 documenti, tutti conformi allo schema, nessun `_id` duplicato;
+  103.751 con posizione, 109.578 nel perimetro; 6.568 Waterbase senza coordinate. Bologna: un documento
+  (`WB:IT08BOH3-00`, schemi eionet ed eu, 255 misure 2017–2023, 88 sostanze).
+- **Esito sul PC dopo il nuovo caricamento:** `countDocuments({schemi_codice: {$size: 2}})` → 484 (operatore
+  `$size` sugli array); `countDocuments({fonte: "Waterbase"})` → 31.432; nessun doppione nella query su Bologna.
+
+## 04/11/2026 — Collezione `misure_annuali`
+
+- **Script:** `scripts/32_mongo_misure_annuali.py` (opzioni `--prova`, `--da`, `--a`; predefinito 2012–2023).
+  Va eseguito dopo 30 e 31: copia campi da `stazioni` e usa le soglie EQS dell'elenco EEA.
+- **Un documento = una stazione in un anno.** Contiene l'elenco delle sostanze misurate, ciascuna con campioni,
+  rilevamenti, frequenza, media, massimo, limite di quantificazione mediano e superamenti delle soglie.
+  Per il 2012–2023 sono circa 167.000 documenti (Waterbase ~109.000, WQP ~57.600) al posto di ~57 milioni di misure.
+- **Perché non un documento per misura:** le query del progetto ragionano per stazione e anno; 57 milioni di documenti
+  peserebbero molto di più, senza dare risposte migliori. È il pattern **bucket**.
+- **Perché non tutto dentro `stazioni`:** una stazione arriva a oltre 2.600 combinazioni sostanza-anno. Sarebbe un
+  array che cresce senza limite, il caso in cui gli appunti consigliano il **referencing**. L'array per stazione e anno
+  è invece limitato: al massimo 248 sostanze nei dati di prova, circa 360 in teoria.
+- **Riferimenti:** `stazione_id` → `stazioni._id`; `sostanze[].id` → `sostanze._id` (codice EEA). Le sostanze del WQP
+  fuori dall'elenco EEA non hanno `id` ma `nome`: altro esempio di sotto-documenti con campi diversi.
+- **Extended reference:** `fonte`, `area`, `paese`, `categoria_acqua`, `nel_perimetro`, `posizione` sono copiati dalla
+  stazione, per filtrare senza `$lookup`. Il prezzo è la ridondanza: se cambia la stazione, va ricaricata anche questa
+  collezione.
+- **Regole di calcolo** (le stesse dell'indicatore EEA):
+  - **rilevata:** quantificata sopra il limite (Waterbase) o segnalata come rilevata (WQP, tracce comprese);
+  - **media:** i valori sotto il limite di quantificazione valgono LOQ/2, mai zero;
+  - **superamenti_mac:** campioni sopra la concentrazione massima ammissibile;
+  - **supera_eqs_media:** media annua sopra la soglia AA-EQS, solo se la sostanza è stata rilevata almeno una volta;
+    `loq_mediano_ug_l` serve a riconoscere i casi in cui il limite del laboratorio è troppo alto per giudicare;
+  - **misure escluse:** quelle segnalate come anomale dall'EEA (125.819) e i campioni WQP senza né valore né limite.
+    Si usano solo le misure singole di Waterbase; le medie annuali trasmesse a parte restano fuori (decisione aperta 3).
+- **Validazione:** `$jsonSchema` anche sugli elementi dell'array (`items`), con intervalli (`freq` tra 0 e 1, valori ≥ 0).
+- **Indici:** univoco su `{stazione_id, anno}`; `{area, anno}`; multikey `{"sostanze.id", anno}` per cercare una
+  sostanza; 2dsphere su `posizione`.
+- **Problemi incontrati nella preparazione:**
+  1. **Filtro sulle anomalie:** il campo `anomalo_eea` è vuoto per la maggior parte delle misure, e la condizione
+     `not anomalo_eea` le escludeva quasi tutte (vuoto ≠ falso). Corretto con `coalesce(anomalo_eea, false)`.
+  2. **Memoria:** far costruire a DuckDB direttamente gli array annidati richiedeva troppa memoria. Soluzione:
+     DuckDB produce righe piatte (stazione, anno, sostanza) ordinate, Python compone i documenti, un anno alla volta.
+  3. **File temporanei:** in una prova DuckDB ha lasciato file temporanei nella cartella `scripts/`, spostati in
+     `_da_eliminare/`. Ora lo script li manda nella cartella temporanea di sistema.
+  4. **Valori negativi e nulli, scoperti dalla validazione.** Al primo caricamento sul PC MongoDB ha rifiutato
+     un documento (`WQP:CEDEN-ASBS-TRI000_ORW:2012`) con l'errore `Document failed validation`: in `errInfo`, la
+     regola `minimum: 0` violata da `media_ug_l: -0.0012`. Il controllo sui dati ha mostrato due problemi, sfuggiti
+     alla pulizia (script 09):
+     - **222.961 misure WQP con valore negativo**, da 312 stazioni di tre organizzazioni (SRA 104.647,
+       INSTOR 100.825, CEDEN 17.489), anni 1990–2018. In quei database un valore negativo significa "non rilevato,
+       sotto questo limite" (es. -0.01 = "< 0,01"), ma le misure risultavano *rilevate*;
+     - **438.064 misure WQP "rilevate" con valore 0**, e 9.453 in Waterbase non segnate come sotto il limite: una
+       concentrazione rilevata non può essere zero.
+
+     Insieme valgono circa il 20% dei rilevamenti USA: senza correzione la frequenza di rilevamento sarebbe stata
+     gonfiata. **Regola adottata:** un valore ≤ 0 è un non rilevamento; il suo limite è il limite dichiarato o, se
+     manca, il valore assoluto. Il caricamento è stato interrotto senza conseguenze: lo script ricrea la
+     collezione da capo. **È l'esempio più chiaro di validazione dello schema come controllo di qualità dei dati,
+     da mostrare nella relazione.**
+- **Verifica prima del carico (anni 2019–2020, MongoDB simulato):** 29.274 documenti, tutti conformi allo schema,
+  nessun `_id` doppio, nessuna sostanza ripetuta nello stesso documento; dimensione media circa 9 KB; ~6 secondi
+  per anno. 4.100 stazioni-anno hanno almeno un superamento della MAC, 6.800 almeno una sostanza sopra la AA-EQS.
+- **Verifica della versione corretta (2012–2023 intero, MongoDB simulato):** 165.860 documenti (Waterbase
+  109.238, WQP 56.622), tutti conformi allo schema, `_id` tutti univoci; 10.060.281 sotto-documenti sostanza-anno,
+  2.965.801 campioni con rilevamento; circa 2 minuti senza i tempi di scrittura in MongoDB.
+- **Esito sul PC (04/11), dopo la correzione:**
+  - **`$group` su due campi (area, anno):** stazioni-anno in Europa 8.275 nel 2012, 5.852 nel 2013, 6.056 nel 2014…
+    Il numero di stazioni cambia molto da un anno all'altro: per i confronti si usano frequenze e quote, mai
+    conteggi assoluti;
+  - **`$elemMatch` contro condizioni separate**, sull'imidacloprid:
+    - `{sostanze: {$elemMatch: {id: "CAS_138261-41-3", rilevate: {$gt: 0}}}}` → **14.028**;
+    - `{"sostanze.id": "CAS_138261-41-3", "sostanze.rilevate": {$gt: 0}}` → **47.459**.
+
+    Senza `$elemMatch` le due condizioni possono essere soddisfatte da elementi diversi dello stesso array: conta
+    ogni stazione-anno in cui l'imidacloprid è stato cercato e *qualunque* sostanza è stata rilevata. Il risultato
+    è più di tre volte quello corretto. È l'errore tipico delle query sugli array di sotto-documenti;
+  - **`$unwind` + `$group` con `$cond`:** imidacloprid in Europa, stazioni nel perimetro: nel 2012 cercato in 261
+    stazioni, rilevato in 125, sopra la soglia di media annua (AA-EQS 0,0083 µg/L) in 82; nel 2013 cercato in 2.486,
+    rilevato in 173, sopra soglia in 128. Il monitoraggio cresce di quasi dieci volte in un anno: un altro motivo per
+    usare le frequenze;
+  - **`explain()`:** il piano vincente è `IXSCAN` sull'indice `sostanze.id_1_anno_1` (`isMultiKey: true`) seguito
+    da `FETCH`. MongoDB usa l'indice multikey invece di leggere tutta la collezione (`COLLSCAN`).
+- **Cautela emersa:** la soglia AA-EQS dell'imidacloprid (0,0083 µg/L) è molto bassa. Se il limite di
+  quantificazione del laboratorio è più alto, LOQ/2 può superare la soglia anche quando la sostanza non c'è.
+  Per questo `supera_eqs_media` vale solo se la sostanza è stata rilevata almeno una volta; il campo
+  `loq_mediano_ug_l` permette di misurare quanti casi sono dubbi (query in preparazione).
+- **Limiti di laboratorio e soglia (imidacloprid):** il limite di quantificazione mediano supera la soglia
+  AA-EQS in **13.633 stazioni-anno su 19.313 negli USA (71%)** e in **35.593 su 50.831 in Europa (70%)**. In sette
+  casi su dieci il laboratorio non può dire se la soglia è rispettata: i superamenti dell'imidacloprid vanno
+  presentati solo per i casi con limite sotto soglia, e la frequenza di rilevamento dipende dalla sensibilità
+  dei laboratori (un limite più basso trova più spesso la sostanza). Vale per tutti i confronti tra continenti.
+- **`$lookup` dopo `$limit`:** classifica delle sostanze più rilevate nel 2018–2023 (almeno 1.000 campioni),
+  con nome e classe presi da `sostanze`. Europa: AMPA (metabolita del glifosato) 39,8%, desetilatrazina
+  (metabolita dell'atrazina) 28,9%…
+- **Seconda anomalia, scoperta dalla classifica USA:** al primo posto c'erano il fluazifop-P-butile al 100% e il
+  carbofenotion (insetticida ormai fuori uso) al 94,8%, risultati non plausibili. Il controllo ha mostrato che:
+  - **il Florida** (agenzia ambientale statale, 21FL…) riporta un valore per ogni campione: quando la sostanza
+    non c'è scrive il limite strumentale e mette il codice `**U**` (undetected) nel campo dei commenti, che la
+    pulizia (script 09) non leggeva; il valore riportato è sotto il limite di quantificazione nel 92% dei casi
+    (406.991 su 442.498 nel 2020–2025);
+  - **nel complesso**, dei campioni USA segnati come rilevati solo 812.897 erano quantificati almeno al limite del
+    laboratorio; 765.256 avevano un valore sotto il limite, 660.782 un valore ≤ 0 (corretti prima), 500.390 un
+    valore senza limite dichiarato, 458.815 nessun valore (presenza segnalata ma non quantificata);
+  - **l'Oregon**, sospetto per una frequenza di rilevamento apparente del 100%, è invece corretto: scrive i non
+    rilevati come testo ("<4.35"), che la pulizia trattava già come sotto il limite. L'apparente 100% veniva da
+    una media calcolata ignorando i valori vuoti del flag.
+- **Definizione armonizzata (04/11):** *rilevata* = **quantificata**, cioè valore > 0, non segnato sotto il limite,
+  e almeno pari al limite del laboratorio quando il limite è noto. È la stessa definizione per Europa e USA (in
+  Waterbase cambia appena 438 misure su 1,87 milioni). I campioni USA segnalati come presenti ma non quantificati
+  non spariscono: sono contati nel campo `tracce` (673.732 in tutto), utile per un'analisi di sensibilità.
+  Va riportata nella relazione: con una definizione più larga gli USA avrebbero frequenze più alte per ragioni
+  di codifica, non ambientali.
+- **Verifica dopo la correzione (MongoDB simulato):** 165.860 documenti, tutti conformi allo schema; rilevamenti
+  Europa 1.704.524, USA 586.971 (prima della correzione circa 1,9 milioni). Classifica 2018–2023 (almeno 1.000 campioni):
+  - **Europa:** AMPA 39,8%, desetilatrazina 28,9%, metolachlor 24,1%, glifosato 23,8%, diflufenican 20,2%,
+    atrazina 18,8%…
+  - **USA:** 2,6-diclorobenzammide 49,4%, atrazina 43,5%, metolachlor 42,2%, AMPA 39,9%, glifosato 36,0%, 2,4-D 29,9%,
+    desetilatrazina 29,2%, imidacloprid 27,8%, captan 27,3%, dicofol 25,5%.
+
+  L'atrazina, vietata in UE dal 2004–2007, è ancora rilevata nel 18,8% dei campioni europei (falde) contro il
+  43,5% negli USA, dove è in uso. Captan e dicofol negli USA restano da verificare (dicofol non è più registrato
+  negli USA dal 2013).
+- **Esito sul PC dopo la ricarica:** classifica USA identica a quella della prova (2,6-diclorobenzammide 49,4%,
+  atrazina 43,5%, metolachlor 42,2%…).
+- **Terza anomalia: captan e dicofol (04/11).** I rilevamenti di entrambi venivano da una sola agenzia, il
+  Dipartimento dell'agricoltura dello stato di Washington (WSDANRAS). Quell'agenzia scrive come valore il limite
+  di laboratorio e mette il codice `U` (o `J;U`) nel campo `MeasureQualifierCode`, che la pulizia non estraeva:
+  90.208 delle sue 106.953 "rilevazioni" dal 2018 avevano un valore identico al limite. Qui non bastava
+  correggere il caricamento, perché l'informazione mancava nei file puliti.
+- **Correzione della pulizia (script 09).** Ora riconosce tutti i modi trovati per scrivere "non rilevato":
+  - **testo nel campo condizione** ("Not Detected", …), già gestito;
+  - **valore come testo con "<"** (Oregon, "<4.35"), già gestito;
+  - **codice `U`, `UJ`, `ND` o `<`** nel qualificatore (Washington) o **`**U**`** all'inizio dei commenti (Florida), nuovo;
+  - **valore zero o negativo** (SRA, INSTOR, CEDEN), nuovo.
+
+  In tutti questi casi la misura è segnata sotto il limite e non rilevata, il valore resta vuoto e il limite va in
+  `loq_ug_l`. La nuova colonna `qualificatore` conserva il codice originale, e il report conta i non rilevati
+  riconosciuti dalla codifica.
+- **Prova della pulizia corretta** su 4 file (Florida, Washington e Oregon 2020–2025, California 2010–2019):
+  - 1.568.532 misure; 552.131 non rilevati riconosciuti dal codice U e 30.640 dal valore ≤ 0;
+  - captan nello stato di Washington: dal 61% allo 0% di rilevamenti; dicofol: dal 62% allo 0,4%;
+  - frequenze di rilevamento 2018+ per agenzia ora plausibili (Oregon 2,4%, Washington 10,9%, Florida 18–23%,
+    dove la regola "quantificata" dello script 32 toglie poi i valori sotto il limite pratico).
+- **Lezione per la relazione:** un portale che aggrega centinaia di agenzie non ha una sola convenzione per
+  "non rilevato". Le tre anomalie sono state scoperte dalla validazione dello schema e da risultati implausibili
+  delle query, non dalla pulizia iniziale: anche MongoDB ha fatto da strumento di controllo della qualità.
+- **Pulizia 09 rieseguita sul PC (04/11):** le misure finali restano 19.666.799 (nessuna riga persa o aggiunta);
+  cambia solo la loro classificazione:
+
+  | | Prima | Dopo |
+  |---|---|---|
+  | Sotto il limite di quantificazione | 16.910.647 | 18.059.709 |
+  | Con sostanza rilevata | 3.198.140 | 2.038.689 |
+  | Non rilevati riconosciuti dal codice U (qualificatore o commenti) | — | 2.118.445 |
+  | Non rilevati riconosciuti da un valore ≤ 0 | — | 661.025 |
+
+  Oltre un terzo dei "rilevamenti" USA della prima pulizia (1,16 milioni) era in realtà un non rilevamento.
+- **Ricaricamento completo dopo la pulizia corretta (04/11):** 30, 31 e 32 rieseguiti sul PC. Classifica USA
+  2018–2023 (almeno 1.000 campioni; i primi due verificati sul PC, il resto con lo stesso calcolo in prova):
+  2,6-diclorobenzammide 47,4%, atrazina 43,0%, metolachlor 41,6%, AMPA 39,9%, glifosato 36,0%, 2,4-D 29,3%,
+  desetilatrazina 27,9%, imidacloprid 26,7%, desisopropilatrazina 23,6%, diuron 21,0%. **Captan e dicofol: 0%**
+  (2.593 e 3.610 campioni). In entrambi i continenti in cima ci sono erbicidi e i loro metaboliti (glifosato/AMPA,
+  atrazina e derivati, metolachlor); l'unico insetticida tra i primi dieci negli USA è l'imidacloprid.
+
+## 04/11/2026 — Decisioni e manutenzione
+
+- **Perimetro USA:** solo i 48 stati contigui e il Distretto di Columbia (decisione D4 in `docs/decisioni_aperte.md`).
+  In `stazioni` era già pronto il campo `nel_perimetro`, quindi non serve ricaricare nulla.
+- **Pulizia della cartella:** eliminata `_da_eliminare/` (file temporanei di DuckDB lasciati da una prova).
+- **GitHub:** script 09 (corretto), 30, 31, 32, il diario e le decisioni caricati sul ramo `ordine-nuovo`.
+
+---
+
+## Punti aperti
+
+- Prossimo passo: pulizia unica delle lucciole (fase F2) e collezione `osservazioni`.
