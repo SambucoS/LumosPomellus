@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""
+Tabelle finali della parte luce e suolo, in Parquet: le stesse misure prodotte dagli script 20-24, gia' filtrate
+e pronte per il caricamento in MongoDB (script 34). Servono a condividere i risultati senza rieseguire gli script
+di download (ore di download da NASA ed ESA).
+
+Legge (CSV degli script 20, 21, 22, 24):
+  processed/celle_usa_europa.csv, processed/luce_celle.csv, processed/copertura_suolo.csv,
+  processed/perdita_alberi.csv, processed/osservazioni.csv,
+  processed/controllo/celle_controllo.csv, processed/controllo/luce_celle.csv,
+  processed/controllo/copertura_suolo.csv, processed/controllo/perdita_alberi.csv
+Scrive in processed/luce_suolo/:
+  celle_osservazioni.parquet   pixel con osservazioni nel perimetro (D18): cella_id, centro, zona
+  celle_controllo.parquet      pixel di controllo (D17): cella_id, centro, esagono H3, motivo, zona
+  luce_*.parquet               luce per pixel e anno, 2012-2023, solo misure riuscite
+  perdita_*.parquet            perdita di alberi per pixel e anno, 2012-2023
+  copertura_*.parquet          uso del suolo WorldCover 2021, una riga per pixel
+  legami_osservazioni.parquet  osservazione GBIF -> pixel (coordinate affidabili, solo presenze)
+  report_luce_suolo.json       righe e dimensione di ogni file
+I filtri sono gli stessi dello script 34: chi riceve la cartella carica MongoDB senza i CSV.
+
+Uso:  python scripts/25_luce_suolo_parquet.py
+"""
+import json
+from pathlib import Path
+
+import duckdb
+
+from comune import ROOT
+
+PROC = ROOT / "processed"
+CTRL = PROC / "controllo"
+OUT = PROC / "luce_suolo"
+ANNI = (2012, 2023)
+GRUPPI = ["bosco", "prati_arbusti", "agricolo", "urbano", "suolo_nudo_neve", "acqua", "zone_umide"]
+CLASSI = ["alberi", "arbusti", "prati", "coltivi", "urbano", "suolo_nudo", "neve_ghiaccio", "acqua",
+          "zone_umide", "mangrovie", "muschi_licheni"]
+
+
+def csv(f):
+    return f"read_csv('{Path(f).as_posix()}', header=true)"
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect()
+    con.execute("SET preserve_insertion_order = false")
+    con.execute(f"CREATE TABLE oss AS SELECT cella_id, lat_centro, lon_centro, zona FROM {csv(PROC / 'celle_usa_europa.csv')}")
+    con.execute(f"CREATE TABLE ctrl AS SELECT cella_id, lat_centro, lon_centro, h3, motivo, zona "
+                f"FROM {csv(CTRL / 'celle_controllo.csv')}")
+    copertura_col = ", ".join(["cella_id", "fonte", "stato", "pct_nodata"]
+                              + [f"pct_{c}" for c in CLASSI] + [f"g_{g}" for g in GRUPPI])
+    tabelle = {
+        "celle_osservazioni": "SELECT * FROM oss",
+        "celle_controllo": "SELECT * FROM ctrl",
+    }
+    for sigla, cartella, celle in (("osservazioni", PROC, "oss"), ("controllo", CTRL, "ctrl")):
+        tabelle[f"luce_{sigla}"] = f"""
+            SELECT cella_id, anno::INT AS anno, luce_nw_cm2_sr, luce_qualita::INT AS luce_qualita,
+                   luce_n_osservazioni::INT AS luce_n_osservazioni
+            FROM {csv(cartella / 'luce_celle.csv')} SEMI JOIN {celle} USING (cella_id)
+            WHERE luce_stato = 'ok' AND anno BETWEEN {ANNI[0]} AND {ANNI[1]}"""
+        tabelle[f"perdita_{sigla}"] = f"""
+            SELECT cella_id, anno::INT AS anno, pct_chioma_2000, pct_persa_anno, pct_persa_cumulata
+            FROM {csv(cartella / 'perdita_alberi.csv')} SEMI JOIN {celle} USING (cella_id)
+            WHERE stato = 'ok' AND anno BETWEEN {ANNI[0]} AND {ANNI[1]}"""
+        tabelle[f"copertura_{sigla}"] = f"""
+            SELECT {copertura_col}
+            FROM {csv(cartella / 'copertura_suolo.csv')} SEMI JOIN {celle} USING (cella_id)"""
+    tabelle["legami_osservazioni"] = f"""
+        SELECT 'GBIF:' || gbifID AS oss_id, cella_id
+        FROM read_csv('{(PROC / 'osservazioni.csv').as_posix()}', header=true, all_varchar=true)
+        SEMI JOIN oss USING (cella_id)
+        WHERE lower(coord_affidabile) = 'true' AND coalesce(upper(occurrenceStatus), 'PRESENT') <> 'ABSENT'"""
+
+    report = {"anni": list(ANNI), "file": {}}
+    for nome, sql in tabelle.items():
+        f = OUT / f"{nome}.parquet"
+        con.execute(f"COPY ({sql}) TO '{f.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")
+        righe = con.execute(f"SELECT count(*) FROM '{f.as_posix()}'").fetchone()[0]
+        report["file"][f.name] = {"righe": righe, "mb": round(f.stat().st_size / 1e6, 1)}
+        print(f"  {f.name:32s} {righe:>12,} righe  {f.stat().st_size / 1e6:8.1f} MB")
+    totale = sum(v["mb"] for v in report["file"].values())
+    report["totale_mb"] = round(totale, 1)
+    (OUT / "report_luce_suolo.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Totale {totale:.1f} MB in {OUT.relative_to(ROOT)}/")
+
+
+if __name__ == "__main__":
+    main()

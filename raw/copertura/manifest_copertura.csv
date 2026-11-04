@@ -1,0 +1,385 @@
+fonte,tessera,strato,url,dimensione_byte,data_lettura_utc
+ESA WorldCover 2021 v200,N24W081,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W081_Map.tif,24835511,2026-11-04T11:54:22+00:00
+ESA WorldCover 2021 v200,N24W084,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W084_Map.tif,20210905,2026-11-04T11:54:25+00:00
+ESA WorldCover 2021 v200,N24W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W099_Map.tif,60982577,2026-11-04T11:54:30+00:00
+ESA WorldCover 2021 v200,N24W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W102_Map.tif,82024521,2026-11-04T11:54:36+00:00
+ESA WorldCover 2021 v200,N27W081,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W081_Map.tif,16091725,2026-11-04T11:54:38+00:00
+ESA WorldCover 2021 v200,N27W084,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W084_Map.tif,68122888,2026-11-04T11:54:44+00:00
+ESA WorldCover 2021 v200,N27W087,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W087_Map.tif,3810106,2026-11-04T11:54:45+00:00
+ESA WorldCover 2021 v200,N27W090,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W090_Map.tif,6260773,2026-11-04T11:54:46+00:00
+ESA WorldCover 2021 v200,N27W093,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W093_Map.tif,19495138,2026-11-04T11:54:48+00:00
+ESA WorldCover 2021 v200,N27W096,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W096_Map.tif,28242961,2026-11-04T11:54:51+00:00
+ESA WorldCover 2021 v200,N27W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W099_Map.tif,99227273,2026-11-04T11:55:00+00:00
+ESA WorldCover 2021 v200,N27W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W102_Map.tif,89109429,2026-11-04T11:55:07+00:00
+ESA WorldCover 2021 v200,N27W105,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W105_Map.tif,96618168,2026-11-04T11:55:14+00:00
+ESA WorldCover 2021 v200,N30W081,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W081_Map.tif,9656925,2026-11-04T11:55:16+00:00
+ESA WorldCover 2021 v200,N30W084,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W084_Map.tif,79885576,2026-11-04T11:55:25+00:00
+ESA WorldCover 2021 v200,N30W087,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W087_Map.tif,79993384,2026-11-04T11:55:35+00:00
+ESA WorldCover 2021 v200,N30W090,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W090_Map.tif,63066696,2026-11-04T11:55:43+00:00
+ESA WorldCover 2021 v200,N30W093,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W093_Map.tif,74817887,2026-11-04T11:55:51+00:00
+ESA WorldCover 2021 v200,N30W096,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W096_Map.tif,82673564,2026-11-04T11:55:59+00:00
+ESA WorldCover 2021 v200,N30W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W099_Map.tif,123300471,2026-11-04T11:56:12+00:00
+ESA WorldCover 2021 v200,N30W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W102_Map.tif,125959266,2026-11-04T11:56:23+00:00
+ESA WorldCover 2021 v200,N30W105,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W105_Map.tif,122190126,2026-11-04T11:56:33+00:00
+ESA WorldCover 2021 v200,N30W108,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W108_Map.tif,142325903,2026-11-04T11:56:44+00:00
+ESA WorldCover 2021 v200,N30W111,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W111_Map.tif,120639410,2026-11-04T11:56:55+00:00
+ESA WorldCover 2021 v200,N30W114,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W114_Map.tif,82225875,2026-11-04T11:57:02+00:00
+ESA WorldCover 2021 v200,N30W117,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W117_Map.tif,60220002,2026-11-04T11:57:06+00:00
+ESA WorldCover 2021 v200,N30W120,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W120_Map.tif,4773432,2026-11-04T11:57:07+00:00
+ESA WorldCover 2021 v200,N33E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E012_Map.tif,2736870,2026-11-04T11:57:07+00:00
+ESA WorldCover 2021 v200,N33E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E030_Map.tif,8096546,2026-11-04T11:57:08+00:00
+ESA WorldCover 2021 v200,N33E033,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E033_Map.tif,31235439,2026-11-04T11:57:11+00:00
+ESA WorldCover 2021 v200,N33W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W006_Map.tif,111936362,2026-11-04T11:57:18+00:00
+ESA WorldCover 2021 v200,N33W078,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W078_Map.tif,28436622,2026-11-04T11:57:21+00:00
+ESA WorldCover 2021 v200,N33W081,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W081_Map.tif,94935925,2026-11-04T11:57:31+00:00
+ESA WorldCover 2021 v200,N33W084,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W084_Map.tif,85490658,2026-11-04T11:57:41+00:00
+ESA WorldCover 2021 v200,N33W087,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W087_Map.tif,97846414,2026-11-04T11:57:51+00:00
+ESA WorldCover 2021 v200,N33W090,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W090_Map.tif,84288534,2026-11-04T11:58:00+00:00
+ESA WorldCover 2021 v200,N33W093,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W093_Map.tif,71336403,2026-11-04T11:58:09+00:00
+ESA WorldCover 2021 v200,N33W096,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W096_Map.tif,79567605,2026-11-04T11:58:17+00:00
+ESA WorldCover 2021 v200,N33W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W099_Map.tif,108662821,2026-11-04T11:58:28+00:00
+ESA WorldCover 2021 v200,N33W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W102_Map.tif,73459239,2026-11-04T11:58:36+00:00
+ESA WorldCover 2021 v200,N33W105,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W105_Map.tif,48569393,2026-11-04T11:58:43+00:00
+ESA WorldCover 2021 v200,N33W108,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W108_Map.tif,105351254,2026-11-04T11:58:53+00:00
+ESA WorldCover 2021 v200,N33W111,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W111_Map.tif,109287105,2026-11-04T11:59:02+00:00
+ESA WorldCover 2021 v200,N33W114,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W114_Map.tif,120157309,2026-11-04T11:59:14+00:00
+ESA WorldCover 2021 v200,N33W117,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W117_Map.tif,90187464,2026-11-04T11:59:24+00:00
+ESA WorldCover 2021 v200,N33W120,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W120_Map.tif,101202142,2026-11-04T11:59:36+00:00
+ESA WorldCover 2021 v200,N33W123,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W123_Map.tif,18675884,2026-11-04T11:59:39+00:00
+ESA WorldCover 2021 v200,N36E000,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E000_Map.tif,29636760,2026-11-04T11:59:41+00:00
+ESA WorldCover 2021 v200,N36E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E006_Map.tif,41024625,2026-11-04T11:59:44+00:00
+ESA WorldCover 2021 v200,N36E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E009_Map.tif,29789027,2026-11-04T11:59:46+00:00
+ESA WorldCover 2021 v200,N36E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E012_Map.tif,39179639,2026-11-04T11:59:50+00:00
+ESA WorldCover 2021 v200,N36E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E015_Map.tif,17900043,2026-11-04T11:59:52+00:00
+ESA WorldCover 2021 v200,N36E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E018_Map.tif,6245527,2026-11-04T11:59:53+00:00
+ESA WorldCover 2021 v200,N36E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E021_Map.tif,65666104,2026-11-04T11:59:59+00:00
+ESA WorldCover 2021 v200,N36E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E024_Map.tif,20302054,2026-11-04T12:00:01+00:00
+ESA WorldCover 2021 v200,N36W003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W003_Map.tif,85376945,2026-11-04T12:00:10+00:00
+ESA WorldCover 2021 v200,N36W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W006_Map.tif,108471952,2026-11-04T12:00:21+00:00
+ESA WorldCover 2021 v200,N36W009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W009_Map.tif,88848530,2026-11-04T12:00:31+00:00
+ESA WorldCover 2021 v200,N36W012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W012_Map.tif,5877422,2026-11-04T12:00:32+00:00
+ESA WorldCover 2021 v200,N36W075,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W075_Map.tif,2161612,2026-11-04T12:00:32+00:00
+ESA WorldCover 2021 v200,N36W078,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W078_Map.tif,70022913,2026-11-04T12:00:39+00:00
+ESA WorldCover 2021 v200,N36W081,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W081_Map.tif,75802140,2026-11-04T12:00:47+00:00
+ESA WorldCover 2021 v200,N36W084,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W084_Map.tif,61807431,2026-11-04T12:00:54+00:00
+ESA WorldCover 2021 v200,N36W087,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W087_Map.tif,101295417,2026-11-04T12:01:04+00:00
+ESA WorldCover 2021 v200,N36W090,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W090_Map.tif,94466492,2026-11-04T12:01:15+00:00
+ESA WorldCover 2021 v200,N36W093,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W093_Map.tif,86822750,2026-11-04T12:01:25+00:00
+ESA WorldCover 2021 v200,N36W096,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W096_Map.tif,118121001,2026-11-04T12:01:39+00:00
+ESA WorldCover 2021 v200,N36W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W099_Map.tif,83431291,2026-11-04T12:01:52+00:00
+ESA WorldCover 2021 v200,N36W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W102_Map.tif,43372333,2026-11-04T12:02:02+00:00
+ESA WorldCover 2021 v200,N36W105,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W105_Map.tif,48203251,2026-11-04T12:02:10+00:00
+ESA WorldCover 2021 v200,N36W108,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W108_Map.tif,97176249,2026-11-04T12:02:21+00:00
+ESA WorldCover 2021 v200,N36W111,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W111_Map.tif,121204889,2026-11-04T12:02:31+00:00
+ESA WorldCover 2021 v200,N36W114,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W114_Map.tif,124750491,2026-11-04T12:02:43+00:00
+ESA WorldCover 2021 v200,N36W117,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W117_Map.tif,114433385,2026-11-04T12:02:53+00:00
+ESA WorldCover 2021 v200,N36W120,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W120_Map.tif,115482414,2026-11-04T12:03:07+00:00
+ESA WorldCover 2021 v200,N36W123,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W123_Map.tif,87597650,2026-11-04T12:03:15+00:00
+ESA WorldCover 2021 v200,N36W126,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W126_Map.tif,4056438,2026-11-04T12:03:16+00:00
+ESA WorldCover 2021 v200,N39E000,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E000_Map.tif,54214296,2026-11-04T12:04:03+00:00
+ESA WorldCover 2021 v200,N39E003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E003_Map.tif,7681487,2026-11-04T12:04:05+00:00
+ESA WorldCover 2021 v200,N39E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E006_Map.tif,23426377,2026-11-04T12:04:09+00:00
+ESA WorldCover 2021 v200,N39E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E009_Map.tif,26277576,2026-11-04T12:04:15+00:00
+ESA WorldCover 2021 v200,N39E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E012_Map.tif,41236803,2026-11-04T12:19:24+00:00
+ESA WorldCover 2021 v200,N39E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E015_Map.tif,66637135,2026-11-04T12:19:35+00:00
+ESA WorldCover 2021 v200,N39E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E018_Map.tif,60148624,2026-11-04T12:19:52+00:00
+ESA WorldCover 2021 v200,N39E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E021_Map.tif,87399010,2026-11-04T12:20:04+00:00
+ESA WorldCover 2021 v200,N39E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E024_Map.tif,55602696,2026-11-04T12:45:30+00:00
+ESA WorldCover 2021 v200,N39E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39E027_Map.tif,75565146,2026-11-04T12:45:41+00:00
+ESA WorldCover 2021 v200,N39W003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W003_Map.tif,127965948,2026-11-04T12:46:00+00:00
+ESA WorldCover 2021 v200,N39W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W006_Map.tif,110846692,2026-11-04T12:46:18+00:00
+ESA WorldCover 2021 v200,N39W009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W009_Map.tif,129131375,2026-11-04T12:50:14+00:00
+ESA WorldCover 2021 v200,N39W012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W012_Map.tif,5878044,2026-11-04T12:50:19+00:00
+ESA WorldCover 2021 v200,N39W072,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W072_Map.tif,12613790,2026-11-04T12:50:20+00:00
+ESA WorldCover 2021 v200,N39W075,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W075_Map.tif,56854532,2026-11-04T12:50:32+00:00
+ESA WorldCover 2021 v200,N39W078,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W078_Map.tif,102990452,2026-11-04T12:50:58+00:00
+ESA WorldCover 2021 v200,N39W081,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W081_Map.tif,82057227,2026-11-04T12:51:19+00:00
+ESA WorldCover 2021 v200,N39W084,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W084_Map.tif,92309684,2026-11-04T12:51:39+00:00
+ESA WorldCover 2021 v200,N39W087,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W087_Map.tif,98580896,2026-11-04T12:52:00+00:00
+ESA WorldCover 2021 v200,N39W090,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W090_Map.tif,74618789,2026-11-04T12:52:17+00:00
+ESA WorldCover 2021 v200,N39W093,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W093_Map.tif,100246099,2026-11-04T12:52:36+00:00
+ESA WorldCover 2021 v200,N39W096,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W096_Map.tif,107126889,2026-11-04T12:52:55+00:00
+ESA WorldCover 2021 v200,N39W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W099_Map.tif,75838757,2026-11-04T12:53:11+00:00
+ESA WorldCover 2021 v200,N39W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W102_Map.tif,47818807,2026-11-04T12:53:26+00:00
+ESA WorldCover 2021 v200,N39W105,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W105_Map.tif,51334941,2026-11-04T12:53:40+00:00
+ESA WorldCover 2021 v200,N39W108,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W108_Map.tif,81763842,2026-11-04T13:08:58+00:00
+ESA WorldCover 2021 v200,N39W111,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W111_Map.tif,140138121,2026-11-04T13:09:25+00:00
+ESA WorldCover 2021 v200,N39W114,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W114_Map.tif,98433488,2026-11-04T13:09:39+00:00
+ESA WorldCover 2021 v200,N39W117,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W117_Map.tif,106126091,2026-11-04T13:25:06+00:00
+ESA WorldCover 2021 v200,N39W120,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W120_Map.tif,113979712,2026-11-04T13:25:32+00:00
+ESA WorldCover 2021 v200,N39W123,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W123_Map.tif,69661638,2026-11-04T13:30:23+00:00
+ESA WorldCover 2021 v200,N39W126,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N39W126_Map.tif,17027638,2026-11-04T13:30:34+00:00
+ESA WorldCover 2021 v200,N42E000,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E000_Map.tif,117009669,2026-11-04T13:30:54+00:00
+ESA WorldCover 2021 v200,N42E003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E003_Map.tif,69615796,2026-11-04T13:31:10+00:00
+ESA WorldCover 2021 v200,N42E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E006_Map.tif,51160212,2026-11-04T13:31:21+00:00
+ESA WorldCover 2021 v200,N42E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E009_Map.tif,72420601,2026-11-04T13:31:37+00:00
+ESA WorldCover 2021 v200,N42E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E012_Map.tif,64880418,2026-11-04T13:31:53+00:00
+ESA WorldCover 2021 v200,N42E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E015_Map.tif,54463449,2026-11-04T13:32:03+00:00
+ESA WorldCover 2021 v200,N42E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E018_Map.tif,92152214,2026-11-04T13:32:16+00:00
+ESA WorldCover 2021 v200,N42E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E021_Map.tif,84628979,2026-11-04T13:32:29+00:00
+ESA WorldCover 2021 v200,N42E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E024_Map.tif,73278657,2026-11-04T13:32:39+00:00
+ESA WorldCover 2021 v200,N42E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E027_Map.tif,27924603,2026-11-04T13:32:44+00:00
+ESA WorldCover 2021 v200,N42E033,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E033_Map.tif,7704308,2026-11-04T13:32:46+00:00
+ESA WorldCover 2021 v200,N42E036,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E036_Map.tif,6900220,2026-11-04T13:32:47+00:00
+ESA WorldCover 2021 v200,N42E039,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E039_Map.tif,40890688,2026-11-04T13:32:50+00:00
+ESA WorldCover 2021 v200,N42E042,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E042_Map.tif,66035601,2026-11-04T13:32:54+00:00
+ESA WorldCover 2021 v200,N42W003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W003_Map.tif,78464251,2026-11-04T13:33:07+00:00
+ESA WorldCover 2021 v200,N42W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W006_Map.tif,49698929,2026-11-04T13:33:16+00:00
+ESA WorldCover 2021 v200,N42W009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W009_Map.tif,61877040,2026-11-04T13:33:34+00:00
+ESA WorldCover 2021 v200,N42W012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W012_Map.tif,3720808,2026-11-04T13:33:36+00:00
+ESA WorldCover 2021 v200,N42W069,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W069_Map.tif,11396839,2026-11-04T13:33:38+00:00
+ESA WorldCover 2021 v200,N42W072,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W072_Map.tif,49654974,2026-11-04T13:33:49+00:00
+ESA WorldCover 2021 v200,N42W075,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W075_Map.tif,64547072,2026-11-04T13:34:03+00:00
+ESA WorldCover 2021 v200,N42W078,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W078_Map.tif,88488748,2026-11-04T13:34:18+00:00
+ESA WorldCover 2021 v200,N42W081,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W081_Map.tif,85292588,2026-11-04T13:34:27+00:00
+ESA WorldCover 2021 v200,N42W084,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W084_Map.tif,64923355,2026-11-04T13:34:36+00:00
+ESA WorldCover 2021 v200,N42W087,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W087_Map.tif,76479652,2026-11-04T13:34:48+00:00
+ESA WorldCover 2021 v200,N42W090,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W090_Map.tif,92374613,2026-11-04T13:35:01+00:00
+ESA WorldCover 2021 v200,N42W093,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W093_Map.tif,96773435,2026-11-04T13:35:19+00:00
+ESA WorldCover 2021 v200,N42W096,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W096_Map.tif,65506565,2026-11-04T13:35:32+00:00
+ESA WorldCover 2021 v200,N42W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W099_Map.tif,66273933,2026-11-04T13:35:45+00:00
+ESA WorldCover 2021 v200,N42W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W102_Map.tif,41771740,2026-11-04T13:35:55+00:00
+ESA WorldCover 2021 v200,N42W105,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W105_Map.tif,46923410,2026-11-04T13:36:04+00:00
+ESA WorldCover 2021 v200,N42W108,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W108_Map.tif,58143706,2026-11-04T13:36:13+00:00
+ESA WorldCover 2021 v200,N42W111,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W111_Map.tif,105959600,2026-11-04T13:36:26+00:00
+ESA WorldCover 2021 v200,N42W114,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W114_Map.tif,81282877,2026-11-04T13:36:36+00:00
+ESA WorldCover 2021 v200,N42W117,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W117_Map.tif,83115147,2026-11-04T13:36:48+00:00
+ESA WorldCover 2021 v200,N42W120,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W120_Map.tif,64689719,2026-11-04T13:37:02+00:00
+ESA WorldCover 2021 v200,N42W123,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W123_Map.tif,59489797,2026-11-04T13:37:16+00:00
+ESA WorldCover 2021 v200,N42W126,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W126_Map.tif,23075528,2026-11-04T13:37:21+00:00
+ESA WorldCover 2021 v200,N45E000,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E000_Map.tif,105264979,2026-11-04T13:37:33+00:00
+ESA WorldCover 2021 v200,N45E003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E003_Map.tif,102017373,2026-11-04T13:37:47+00:00
+ESA WorldCover 2021 v200,N45E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E006_Map.tif,106497465,2026-11-04T13:37:59+00:00
+ESA WorldCover 2021 v200,N45E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E009_Map.tif,106906572,2026-11-04T13:38:14+00:00
+ESA WorldCover 2021 v200,N45E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E012_Map.tif,85040674,2026-11-04T13:38:29+00:00
+ESA WorldCover 2021 v200,N45E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E015_Map.tif,88855733,2026-11-04T13:38:40+00:00
+ESA WorldCover 2021 v200,N45E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E018_Map.tif,75430355,2026-11-04T13:38:51+00:00
+ESA WorldCover 2021 v200,N45E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E021_Map.tif,77098975,2026-11-04T13:38:58+00:00
+ESA WorldCover 2021 v200,N45E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E024_Map.tif,78606123,2026-11-04T13:39:04+00:00
+ESA WorldCover 2021 v200,N45E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E027_Map.tif,78839197,2026-11-04T13:39:08+00:00
+ESA WorldCover 2021 v200,N45E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E030_Map.tif,38379267,2026-11-04T13:39:11+00:00
+ESA WorldCover 2021 v200,N45E033,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E033_Map.tif,47142746,2026-11-04T13:39:14+00:00
+ESA WorldCover 2021 v200,N45E036,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E036_Map.tif,44420113,2026-11-04T13:39:17+00:00
+ESA WorldCover 2021 v200,N45E039,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E039_Map.tif,61767856,2026-11-04T13:39:21+00:00
+ESA WorldCover 2021 v200,N45W003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W003_Map.tif,78897844,2026-11-04T13:39:30+00:00
+ESA WorldCover 2021 v200,N45W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W006_Map.tif,7902372,2026-11-04T13:39:32+00:00
+ESA WorldCover 2021 v200,N45W069,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W069_Map.tif,50059719,2026-11-04T13:39:37+00:00
+ESA WorldCover 2021 v200,N45W072,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W072_Map.tif,53230648,2026-11-04T13:39:42+00:00
+ESA WorldCover 2021 v200,N45W075,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W075_Map.tif,61124658,2026-11-04T13:39:46+00:00
+ESA WorldCover 2021 v200,N45W078,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W078_Map.tif,47556011,2026-11-04T13:39:48+00:00
+ESA WorldCover 2021 v200,N45W084,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W084_Map.tif,31258315,2026-11-04T13:39:51+00:00
+ESA WorldCover 2021 v200,N45W087,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W087_Map.tif,24001778,2026-11-04T13:39:56+00:00
+ESA WorldCover 2021 v200,N45W090,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W090_Map.tif,31147165,2026-11-04T13:40:03+00:00
+ESA WorldCover 2021 v200,N45W093,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W093_Map.tif,58214626,2026-11-04T13:40:13+00:00
+ESA WorldCover 2021 v200,N45W096,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W096_Map.tif,95111917,2026-11-04T13:40:26+00:00
+ESA WorldCover 2021 v200,N45W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W099_Map.tif,61293228,2026-11-04T13:40:36+00:00
+ESA WorldCover 2021 v200,N45W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W102_Map.tif,51593626,2026-11-04T13:40:45+00:00
+ESA WorldCover 2021 v200,N45W105,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W105_Map.tif,53046791,2026-11-04T13:40:52+00:00
+ESA WorldCover 2021 v200,N45W108,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W108_Map.tif,58467497,2026-11-04T13:40:58+00:00
+ESA WorldCover 2021 v200,N45W111,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W111_Map.tif,57817056,2026-11-04T13:41:04+00:00
+ESA WorldCover 2021 v200,N45W114,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W114_Map.tif,70304858,2026-11-04T13:41:11+00:00
+ESA WorldCover 2021 v200,N45W117,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W117_Map.tif,67860903,2026-11-04T13:41:21+00:00
+ESA WorldCover 2021 v200,N45W120,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W120_Map.tif,65047528,2026-11-04T13:41:31+00:00
+ESA WorldCover 2021 v200,N45W123,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W123_Map.tif,64998919,2026-11-04T13:41:43+00:00
+ESA WorldCover 2021 v200,N45W126,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W126_Map.tif,18472488,2026-11-04T13:41:48+00:00
+ESA WorldCover 2021 v200,N48E000,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E000_Map.tif,74436493,2026-11-04T13:41:57+00:00
+ESA WorldCover 2021 v200,N48E003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E003_Map.tif,87433810,2026-11-04T13:42:09+00:00
+ESA WorldCover 2021 v200,N48E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E006_Map.tif,94225409,2026-11-04T13:42:22+00:00
+ESA WorldCover 2021 v200,N48E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E009_Map.tif,94851935,2026-11-04T13:42:36+00:00
+ESA WorldCover 2021 v200,N48E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E012_Map.tif,96828824,2026-11-04T13:42:49+00:00
+ESA WorldCover 2021 v200,N48E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E015_Map.tif,88575180,2026-11-04T13:43:01+00:00
+ESA WorldCover 2021 v200,N48E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E018_Map.tif,96378981,2026-11-04T13:43:15+00:00
+ESA WorldCover 2021 v200,N48E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E021_Map.tif,89998793,2026-11-04T13:43:25+00:00
+ESA WorldCover 2021 v200,N48E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E024_Map.tif,76912212,2026-11-04T13:43:33+00:00
+ESA WorldCover 2021 v200,N48E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E027_Map.tif,78787515,2026-11-04T13:43:38+00:00
+ESA WorldCover 2021 v200,N48E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E030_Map.tif,72139802,2026-11-04T13:43:44+00:00
+ESA WorldCover 2021 v200,N48E033,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E033_Map.tif,73662289,2026-11-04T13:43:49+00:00
+ESA WorldCover 2021 v200,N48E036,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E036_Map.tif,79416552,2026-11-04T13:43:55+00:00
+ESA WorldCover 2021 v200,N48E039,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E039_Map.tif,68183780,2026-11-04T13:43:58+00:00
+ESA WorldCover 2021 v200,N48E042,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E042_Map.tif,53844086,2026-11-04T13:44:01+00:00
+ESA WorldCover 2021 v200,N48W003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W003_Map.tif,61487913,2026-11-04T13:44:09+00:00
+ESA WorldCover 2021 v200,N48W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W006_Map.tif,34473529,2026-11-04T13:44:15+00:00
+ESA WorldCover 2021 v200,N48W090,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W090_Map.tif,41035417,2026-11-04T13:44:19+00:00
+ESA WorldCover 2021 v200,N48W093,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W093_Map.tif,49171031,2026-11-04T13:44:24+00:00
+ESA WorldCover 2021 v200,N48W096,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W096_Map.tif,53681700,2026-11-04T13:44:29+00:00
+ESA WorldCover 2021 v200,N48W099,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W099_Map.tif,63501655,2026-11-04T13:44:35+00:00
+ESA WorldCover 2021 v200,N48W102,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W102_Map.tif,68122707,2026-11-04T13:44:41+00:00
+ESA WorldCover 2021 v200,N48W105,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W105_Map.tif,56208913,2026-11-04T13:44:46+00:00
+ESA WorldCover 2021 v200,N48W108,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W108_Map.tif,41835862,2026-11-04T13:44:50+00:00
+ESA WorldCover 2021 v200,N48W111,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W111_Map.tif,33296074,2026-11-04T13:44:54+00:00
+ESA WorldCover 2021 v200,N48W114,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W114_Map.tif,48667193,2026-11-04T13:44:58+00:00
+ESA WorldCover 2021 v200,N48W117,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W117_Map.tif,64644492,2026-11-04T13:45:05+00:00
+ESA WorldCover 2021 v200,N48W120,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W120_Map.tif,64113378,2026-11-04T13:45:10+00:00
+ESA WorldCover 2021 v200,N48W123,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W123_Map.tif,74010155,2026-11-04T13:45:15+00:00
+ESA WorldCover 2021 v200,N48W126,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W126_Map.tif,50743200,2026-11-04T13:45:19+00:00
+ESA WorldCover 2021 v200,N51E000,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E000_Map.tif,37111787,2026-11-04T13:45:23+00:00
+ESA WorldCover 2021 v200,N51E003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E003_Map.tif,54556617,2026-11-04T13:45:30+00:00
+ESA WorldCover 2021 v200,N51E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E006_Map.tif,100981165,2026-11-04T13:45:42+00:00
+ESA WorldCover 2021 v200,N51E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E009_Map.tif,85525178,2026-11-04T13:45:54+00:00
+ESA WorldCover 2021 v200,N51E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E012_Map.tif,76097802,2026-11-04T13:46:04+00:00
+ESA WorldCover 2021 v200,N51E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E015_Map.tif,77299262,2026-11-04T13:46:14+00:00
+ESA WorldCover 2021 v200,N51E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E018_Map.tif,95618762,2026-11-04T13:46:37+00:00
+ESA WorldCover 2021 v200,N51E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E021_Map.tif,93342037,2026-11-04T13:46:48+00:00
+ESA WorldCover 2021 v200,N51E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E024_Map.tif,77901105,2026-11-04T13:46:54+00:00
+ESA WorldCover 2021 v200,N51E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E027_Map.tif,73065461,2026-11-04T13:46:58+00:00
+ESA WorldCover 2021 v200,N51E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E030_Map.tif,79281370,2026-11-04T13:47:03+00:00
+ESA WorldCover 2021 v200,N51E033,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E033_Map.tif,69131528,2026-11-04T13:47:07+00:00
+ESA WorldCover 2021 v200,N51E036,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E036_Map.tif,70739549,2026-11-04T13:47:12+00:00
+ESA WorldCover 2021 v200,N51E039,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E039_Map.tif,65108315,2026-11-04T13:47:15+00:00
+ESA WorldCover 2021 v200,N51E042,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E042_Map.tif,55977378,2026-11-04T13:47:18+00:00
+ESA WorldCover 2021 v200,N51E045,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E045_Map.tif,55620270,2026-11-04T13:47:21+00:00
+ESA WorldCover 2021 v200,N51W003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51W003_Map.tif,107959080,2026-11-04T13:47:33+00:00
+ESA WorldCover 2021 v200,N51W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51W006_Map.tif,29037566,2026-11-04T13:47:39+00:00
+ESA WorldCover 2021 v200,N51W009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51W009_Map.tif,49384347,2026-11-04T13:47:46+00:00
+ESA WorldCover 2021 v200,N51W012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51W012_Map.tif,15964742,2026-11-04T13:47:49+00:00
+ESA WorldCover 2021 v200,N54E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E006_Map.tif,19871851,2026-11-04T13:47:51+00:00
+ESA WorldCover 2021 v200,N54E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E009_Map.tif,59414886,2026-11-04T13:48:00+00:00
+ESA WorldCover 2021 v200,N54E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E012_Map.tif,41942876,2026-11-04T13:48:08+00:00
+ESA WorldCover 2021 v200,N54E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E015_Map.tif,24228739,2026-11-04T13:48:12+00:00
+ESA WorldCover 2021 v200,N54E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E018_Map.tif,21472387,2026-11-04T13:48:16+00:00
+ESA WorldCover 2021 v200,N54E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E021_Map.tif,80189596,2026-11-04T13:48:26+00:00
+ESA WorldCover 2021 v200,N54E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E024_Map.tif,87255570,2026-11-04T13:48:36+00:00
+ESA WorldCover 2021 v200,N54E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E027_Map.tif,75836417,2026-11-04T13:48:43+00:00
+ESA WorldCover 2021 v200,N54E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E030_Map.tif,65769227,2026-11-04T13:48:48+00:00
+ESA WorldCover 2021 v200,N54E033,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E033_Map.tif,67341629,2026-11-04T13:48:53+00:00
+ESA WorldCover 2021 v200,N54E036,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E036_Map.tif,85551822,2026-11-04T13:49:00+00:00
+ESA WorldCover 2021 v200,N54E039,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E039_Map.tif,66722913,2026-11-04T13:49:05+00:00
+ESA WorldCover 2021 v200,N54E042,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E042_Map.tif,62466121,2026-11-04T13:49:10+00:00
+ESA WorldCover 2021 v200,N54E045,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54E045_Map.tif,61125553,2026-11-04T13:49:13+00:00
+ESA WorldCover 2021 v200,N54W003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54W003_Map.tif,29871124,2026-11-04T13:49:17+00:00
+ESA WorldCover 2021 v200,N54W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54W006_Map.tif,39101570,2026-11-04T13:49:23+00:00
+ESA WorldCover 2021 v200,N54W009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54W009_Map.tif,26822712,2026-11-04T13:49:26+00:00
+ESA WorldCover 2021 v200,N54W012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N54W012_Map.tif,3844450,2026-11-04T13:49:27+00:00
+ESA WorldCover 2021 v200,N57E003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E003_Map.tif,9907342,2026-11-04T13:49:28+00:00
+ESA WorldCover 2021 v200,N57E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E006_Map.tif,55962688,2026-11-04T13:49:34+00:00
+ESA WorldCover 2021 v200,N57E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E009_Map.tif,40660208,2026-11-04T13:49:42+00:00
+ESA WorldCover 2021 v200,N57E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E012_Map.tif,63985648,2026-11-04T13:49:52+00:00
+ESA WorldCover 2021 v200,N57E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E015_Map.tif,55959247,2026-11-04T13:50:01+00:00
+ESA WorldCover 2021 v200,N57E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E018_Map.tif,14177835,2026-11-04T13:50:05+00:00
+ESA WorldCover 2021 v200,N57E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E021_Map.tif,20883401,2026-11-04T13:50:09+00:00
+ESA WorldCover 2021 v200,N57E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E024_Map.tif,66100445,2026-11-04T13:50:20+00:00
+ESA WorldCover 2021 v200,N57E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E027_Map.tif,52462986,2026-11-04T13:50:25+00:00
+ESA WorldCover 2021 v200,N57E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E030_Map.tif,48275095,2026-11-04T13:50:28+00:00
+ESA WorldCover 2021 v200,N57E033,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E033_Map.tif,50967338,2026-11-04T13:50:31+00:00
+ESA WorldCover 2021 v200,N57E036,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E036_Map.tif,54161331,2026-11-04T13:50:34+00:00
+ESA WorldCover 2021 v200,N57E039,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E039_Map.tif,58381140,2026-11-04T13:50:38+00:00
+ESA WorldCover 2021 v200,N57E042,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57E042_Map.tif,31861511,2026-11-04T13:50:40+00:00
+ESA WorldCover 2021 v200,N57W003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57W003_Map.tif,8979891,2026-11-04T13:50:41+00:00
+ESA WorldCover 2021 v200,N57W006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57W006_Map.tif,16919947,2026-11-04T13:50:42+00:00
+ESA WorldCover 2021 v200,N57W009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57W009_Map.tif,5829301,2026-11-04T13:50:42+00:00
+ESA WorldCover 2021 v200,N60E003,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E003_Map.tif,20486360,2026-11-04T13:50:44+00:00
+ESA WorldCover 2021 v200,N60E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E006_Map.tif,96750593,2026-11-04T13:50:50+00:00
+ESA WorldCover 2021 v200,N60E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E009_Map.tif,82806697,2026-11-04T13:50:56+00:00
+ESA WorldCover 2021 v200,N60E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E012_Map.tif,65657745,2026-11-04T13:51:02+00:00
+ESA WorldCover 2021 v200,N60E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E015_Map.tif,48064508,2026-11-04T13:51:09+00:00
+ESA WorldCover 2021 v200,N60E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E018_Map.tif,8594729,2026-11-04T13:51:11+00:00
+ESA WorldCover 2021 v200,N60E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E021_Map.tif,59950772,2026-11-04T13:51:21+00:00
+ESA WorldCover 2021 v200,N60E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E024_Map.tif,56675542,2026-11-04T13:51:30+00:00
+ESA WorldCover 2021 v200,N60E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E027_Map.tif,45637774,2026-11-04T13:51:38+00:00
+ESA WorldCover 2021 v200,N60E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E030_Map.tif,33435594,2026-11-04T13:51:41+00:00
+ESA WorldCover 2021 v200,N60E033,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E033_Map.tif,32133664,2026-11-04T13:51:44+00:00
+ESA WorldCover 2021 v200,N63E006,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E006_Map.tif,6617286,2026-11-04T13:51:44+00:00
+ESA WorldCover 2021 v200,N63E009,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E009_Map.tif,34496894,2026-11-04T13:51:47+00:00
+ESA WorldCover 2021 v200,N63E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E012_Map.tif,77157022,2026-11-04T13:51:52+00:00
+ESA WorldCover 2021 v200,N63E015,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E015_Map.tif,56445231,2026-11-04T13:51:55+00:00
+ESA WorldCover 2021 v200,N63E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E018_Map.tif,50862479,2026-11-04T13:51:59+00:00
+ESA WorldCover 2021 v200,N63E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E021_Map.tif,29208108,2026-11-04T13:52:02+00:00
+ESA WorldCover 2021 v200,N63E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E024_Map.tif,50191910,2026-11-04T13:52:07+00:00
+ESA WorldCover 2021 v200,N63E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E027_Map.tif,49557111,2026-11-04T13:52:12+00:00
+ESA WorldCover 2021 v200,N63E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63E030_Map.tif,49731032,2026-11-04T13:52:16+00:00
+ESA WorldCover 2021 v200,N63W018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63W018_Map.tif,38079044,2026-11-04T13:52:19+00:00
+ESA WorldCover 2021 v200,N63W021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63W021_Map.tif,58178203,2026-11-04T13:52:22+00:00
+ESA WorldCover 2021 v200,N63W024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63W024_Map.tif,36808962,2026-11-04T13:52:25+00:00
+ESA WorldCover 2021 v200,N66E012,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N66E012_Map.tif,28492238,2026-11-04T13:52:27+00:00
+ESA WorldCover 2021 v200,N66E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N66E018_Map.tif,73612865,2026-11-04T13:52:31+00:00
+ESA WorldCover 2021 v200,N66E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N66E021_Map.tif,68562547,2026-11-04T13:52:35+00:00
+ESA WorldCover 2021 v200,N66E024,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N66E024_Map.tif,55939608,2026-11-04T13:52:38+00:00
+ESA WorldCover 2021 v200,N66E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N66E027_Map.tif,50604336,2026-11-04T13:52:41+00:00
+ESA WorldCover 2021 v200,N69E018,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N69E018_Map.tif,27004616,2026-11-04T13:52:42+00:00
+ESA WorldCover 2021 v200,N69E021,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N69E021_Map.tif,43713094,2026-11-04T13:52:46+00:00
+ESA WorldCover 2021 v200,N69E027,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N69E027_Map.tif,49197069,2026-11-04T13:52:49+00:00
+ESA WorldCover 2021 v200,N69E030,Map,https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N69E030_Map.tif,29275165,2026-11-04T13:52:51+00:00
+Hansen Global Forest Change v1.12,30N_080W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_30N_080W.tif,59126677,2026-11-04T13:52:57+00:00
+Hansen Global Forest Change v1.12,30N_080W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_30N_080W.tif,17759278,2026-11-04T13:52:57+00:00
+Hansen Global Forest Change v1.12,30N_090W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_30N_090W.tif,158806717,2026-11-04T13:53:10+00:00
+Hansen Global Forest Change v1.12,30N_090W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_30N_090W.tif,33955261,2026-11-04T13:53:10+00:00
+Hansen Global Forest Change v1.12,30N_100W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_30N_100W.tif,190012309,2026-11-04T13:53:28+00:00
+Hansen Global Forest Change v1.12,30N_100W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_30N_100W.tif,28094518,2026-11-04T13:53:28+00:00
+Hansen Global Forest Change v1.12,30N_110W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_30N_110W.tif,342907644,2026-11-04T13:53:45+00:00
+Hansen Global Forest Change v1.12,30N_110W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_30N_110W.tif,20091896,2026-11-04T13:53:45+00:00
+Hansen Global Forest Change v1.12,40N_000E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_000E.tif,53411081,2026-11-04T13:53:51+00:00
+Hansen Global Forest Change v1.12,40N_000E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_000E.tif,17830921,2026-11-04T13:53:51+00:00
+Hansen Global Forest Change v1.12,40N_010E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_010E.tif,36170404,2026-11-04T13:53:58+00:00
+Hansen Global Forest Change v1.12,40N_010E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_010E.tif,16127623,2026-11-04T13:53:58+00:00
+Hansen Global Forest Change v1.12,40N_010W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_010W.tif,127008965,2026-11-04T13:54:12+00:00
+Hansen Global Forest Change v1.12,40N_010W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_010W.tif,29783819,2026-11-04T13:54:12+00:00
+Hansen Global Forest Change v1.12,40N_020E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_020E.tif,119669743,2026-11-04T13:54:31+00:00
+Hansen Global Forest Change v1.12,40N_020E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_020E.tif,21373511,2026-11-04T13:54:31+00:00
+Hansen Global Forest Change v1.12,40N_030E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_030E.tif,78548531,2026-11-04T13:54:38+00:00
+Hansen Global Forest Change v1.12,40N_030E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_030E.tif,18532939,2026-11-04T13:54:38+00:00
+Hansen Global Forest Change v1.12,40N_080W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_080W.tif,191808104,2026-11-04T13:54:58+00:00
+Hansen Global Forest Change v1.12,40N_080W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_080W.tif,42217473,2026-11-04T13:54:58+00:00
+Hansen Global Forest Change v1.12,40N_090W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_090W.tif,616691868,2026-11-04T13:56:04+00:00
+Hansen Global Forest Change v1.12,40N_090W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_090W.tif,123948454,2026-11-04T13:56:04+00:00
+Hansen Global Forest Change v1.12,40N_100W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_100W.tif,461677050,2026-11-04T13:57:30+00:00
+Hansen Global Forest Change v1.12,40N_100W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_100W.tif,79202710,2026-11-04T13:57:30+00:00
+Hansen Global Forest Change v1.12,40N_110W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_110W.tif,187933595,2026-11-04T13:58:20+00:00
+Hansen Global Forest Change v1.12,40N_110W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_110W.tif,22639563,2026-11-04T13:58:20+00:00
+Hansen Global Forest Change v1.12,40N_120W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_120W.tif,162409459,2026-11-04T13:58:51+00:00
+Hansen Global Forest Change v1.12,40N_120W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_120W.tif,27312584,2026-11-04T13:58:51+00:00
+Hansen Global Forest Change v1.12,40N_130W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_40N_130W.tif,98136096,2026-11-04T13:59:15+00:00
+Hansen Global Forest Change v1.12,40N_130W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_40N_130W.tif,23484389,2026-11-04T13:59:15+00:00
+Hansen Global Forest Change v1.12,50N_000E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_000E.tif,374428822,2026-11-04T13:59:55+00:00
+Hansen Global Forest Change v1.12,50N_000E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_000E.tif,37099485,2026-11-04T13:59:55+00:00
+Hansen Global Forest Change v1.12,50N_010E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_010E.tif,402885051,2026-11-04T14:01:03+00:00
+Hansen Global Forest Change v1.12,50N_010E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_010E.tif,46418030,2026-11-04T14:01:03+00:00
+Hansen Global Forest Change v1.12,50N_010W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_010W.tif,218786592,2026-11-04T14:01:55+00:00
+Hansen Global Forest Change v1.12,50N_010W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_010W.tif,45904887,2026-11-04T14:01:55+00:00
+Hansen Global Forest Change v1.12,50N_020E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_020E.tif,406010213,2026-11-04T14:02:42+00:00
+Hansen Global Forest Change v1.12,50N_020E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_020E.tif,36017634,2026-11-04T14:02:42+00:00
+Hansen Global Forest Change v1.12,50N_030E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_030E.tif,191021421,2026-11-04T14:03:01+00:00
+Hansen Global Forest Change v1.12,50N_030E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_030E.tif,19167116,2026-11-04T14:03:01+00:00
+Hansen Global Forest Change v1.12,50N_040E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_040E.tif,187235781,2026-11-04T14:03:10+00:00
+Hansen Global Forest Change v1.12,50N_040E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_040E.tif,14996709,2026-11-04T14:03:10+00:00
+Hansen Global Forest Change v1.12,50N_070W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_070W.tif,283979320,2026-11-04T14:03:28+00:00
+Hansen Global Forest Change v1.12,50N_070W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_070W.tif,49144451,2026-11-04T14:03:28+00:00
+Hansen Global Forest Change v1.12,50N_080W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_080W.tif,622488429,2026-11-04T14:04:05+00:00
+Hansen Global Forest Change v1.12,50N_080W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_080W.tif,64308141,2026-11-04T14:04:05+00:00
+Hansen Global Forest Change v1.12,50N_090W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_090W.tif,438457923,2026-11-04T14:04:49+00:00
+Hansen Global Forest Change v1.12,50N_090W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_090W.tif,42531475,2026-11-04T14:04:49+00:00
+Hansen Global Forest Change v1.12,50N_100W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_100W.tif,340179249,2026-11-04T14:05:34+00:00
+Hansen Global Forest Change v1.12,50N_100W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_100W.tif,35313758,2026-11-04T14:05:34+00:00
+Hansen Global Forest Change v1.12,50N_110W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_110W.tif,125474762,2026-11-04T14:06:14+00:00
+Hansen Global Forest Change v1.12,50N_110W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_110W.tif,24661907,2026-11-04T14:06:14+00:00
+Hansen Global Forest Change v1.12,50N_120W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_120W.tif,426162727,2026-11-04T14:07:03+00:00
+Hansen Global Forest Change v1.12,50N_120W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_120W.tif,55828607,2026-11-04T14:07:03+00:00
+Hansen Global Forest Change v1.12,50N_130W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_50N_130W.tif,314597555,2026-11-04T14:07:41+00:00
+Hansen Global Forest Change v1.12,50N_130W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_50N_130W.tif,61287904,2026-11-04T14:07:41+00:00
+Hansen Global Forest Change v1.12,60N_000E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_60N_000E.tif,162143636,2026-11-04T14:08:09+00:00
+Hansen Global Forest Change v1.12,60N_000E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_60N_000E.tif,28533151,2026-11-04T14:08:09+00:00
+Hansen Global Forest Change v1.12,60N_010E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_60N_010E.tif,338093733,2026-11-04T14:08:54+00:00
+Hansen Global Forest Change v1.12,60N_010E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_60N_010E.tif,70647115,2026-11-04T14:08:54+00:00
+Hansen Global Forest Change v1.12,60N_010W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_60N_010W.tif,127052673,2026-11-04T14:09:31+00:00
+Hansen Global Forest Change v1.12,60N_010W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_60N_010W.tif,25377539,2026-11-04T14:09:31+00:00
+Hansen Global Forest Change v1.12,60N_020E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_60N_020E.tif,416341309,2026-11-04T14:10:17+00:00
+Hansen Global Forest Change v1.12,60N_020E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_60N_020E.tif,71902899,2026-11-04T14:10:17+00:00
+Hansen Global Forest Change v1.12,60N_020W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_60N_020W.tif,13556839,2026-11-04T14:10:27+00:00
+Hansen Global Forest Change v1.12,60N_020W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_60N_020W.tif,13359845,2026-11-04T14:10:27+00:00
+Hansen Global Forest Change v1.12,60N_030E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_60N_030E.tif,452073716,2026-11-04T14:10:54+00:00
+Hansen Global Forest Change v1.12,60N_030E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_60N_030E.tif,48853450,2026-11-04T14:10:54+00:00
+Hansen Global Forest Change v1.12,60N_040E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_60N_040E.tif,381186934,2026-11-04T14:11:11+00:00
+Hansen Global Forest Change v1.12,60N_040E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_60N_040E.tif,45240028,2026-11-04T14:11:11+00:00
+Hansen Global Forest Change v1.12,70N_000E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_70N_000E.tif,72448315,2026-11-04T14:11:16+00:00
+Hansen Global Forest Change v1.12,70N_000E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_70N_000E.tif,16499274,2026-11-04T14:11:16+00:00
+Hansen Global Forest Change v1.12,70N_010E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_70N_010E.tif,352937172,2026-11-04T14:11:34+00:00
+Hansen Global Forest Change v1.12,70N_010E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_70N_010E.tif,53606881,2026-11-04T14:11:34+00:00
+Hansen Global Forest Change v1.12,70N_020E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_70N_020E.tif,461578241,2026-11-04T14:11:59+00:00
+Hansen Global Forest Change v1.12,70N_020E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_70N_020E.tif,81779125,2026-11-04T14:11:59+00:00
+Hansen Global Forest Change v1.12,70N_020W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_70N_020W.tif,13320378,2026-11-04T14:12:04+00:00
+Hansen Global Forest Change v1.12,70N_020W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_70N_020W.tif,13320548,2026-11-04T14:12:04+00:00
+Hansen Global Forest Change v1.12,70N_030E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_70N_030E.tif,392428473,2026-11-04T14:12:21+00:00
+Hansen Global Forest Change v1.12,70N_030E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_70N_030E.tif,35275727,2026-11-04T14:12:21+00:00
+Hansen Global Forest Change v1.12,70N_030W,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_70N_030W.tif,13320378,2026-11-04T14:12:24+00:00
+Hansen Global Forest Change v1.12,70N_030W,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_70N_030W.tif,13320548,2026-11-04T14:12:24+00:00
+Hansen Global Forest Change v1.12,80N_020E,treecover2000,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_80N_020E.tif,20638830,2026-11-04T14:12:26+00:00
+Hansen Global Forest Change v1.12,80N_020E,lossyear,https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_80N_020E.tif,13382907,2026-11-04T14:12:26+00:00
