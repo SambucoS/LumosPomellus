@@ -72,9 +72,11 @@ Da fare:
 - [ ] **Salvatore:** ricaricare `osservazioni` (`python scripts/33_mongo_osservazioni.py`); poi la query O1 di
   `05_osservazioni.mongodb.js` deve dare 45.196 e 19.283 righe per M2. Dopo, `python scripts/34_mongo_pixel.py
   --collega-osservazioni` per ricollegare i pixel (lo script 33 ricrea la collezione).
-- [ ] **Chi esegue lo script 23 (GBIF è di Salvatore; finora l'ha eseguito Gioia):** rieseguirlo con la nuova soglia
+- [x] **Chi esegue lo script 23 (GBIF è di Salvatore; finora l'ha eseguito Gioia):** rieseguirlo con la nuova soglia
   (`python scripts/23_sforzo_insetti.py`) e condividere `processed/sforzo/sforzo_insetti_h3.parquet`; l'altro non
   lo riesegue. Il report deve indicare `soglia_incertezza_m` = 10000.
+  Fatto il 04/11 da Salvatore e pubblicato su GitHub (eccezione in `.gitignore`): 460.561 righe esagono-anno,
+  70.969 esagoni, 120.835.734 osservazioni di insetti; sha256 `9abe7cbd…fea197524eb`. Gioia lo riceve con il pull.
 
 ## Firefly Watch nei pixel (D23) e disallineamenti 4–5 (risolti negli script, misure da fare)
 
