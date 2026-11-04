@@ -33,6 +33,29 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
 - **WorldCover è disponibile solo per il 2021:** per il cambiamento nel tempo servono Hansen (annuale) e,
   se necessario, MODIS (annuale, account NASA Earthdata già disponibile).
 
+### 11. Aggregazioni con DuckDB o con MongoDB (04/11/2026; da chiedere alla docente)
+- **Dubbio:** gli script di pulizia (05, 09, 11) e il caricamento delle misure annuali (32) usano DuckDB, cioè SQL,
+  per lavorare sui file grezzi. Il corso riguarda i database non relazionali: si può contestare soprattutto lo
+  script 32, che costruisce il pattern *bucket* fuori da MongoDB e lo carica già pronto.
+- **Argomenti per la scelta attuale:** DuckDB è uno strumento di preparazione dei dati (file piatti da decine di GB),
+  non il database del progetto; modello, validazione, indici e tutte le query di analisi sono in MongoDB (e poi in
+  Neo4j). La query del cubo GBIF è il linguaggio richiesto dal servizio di download, non una nostra scelta.
+- **Alternativa proposta:** un esperimento nella fase F6. Caricare le misure singole di un anno in una collezione
+  `misure`, costruire `misure_annuali` di quell'anno con l'aggregation pipeline (`$group`, poi `$merge`) e
+  confrontare risultato e tempi con DuckDB. La scelta diventa una conclusione motivata con i numeri.
+- **Da fare:** chiedere alla docente (settimana dell'11/11/2026) se l'uso di DuckDB nella preparazione è accettabile
+  e se vuole l'esperimento; in ogni caso dichiarare nella relazione quali strumenti preparano i dati e quali sono i
+  database del progetto.
+
+### 12. Specie diurne e notturne (04/11/2026)
+- **Problema:** non tutte le lucciole usano la luce. Tra le specie più osservate negli USA ci sono *Lucidota atra* e
+  *Photinus corruscus* (3.618 e 4.655 eventi nel 2012–2023), adulti diurni che comunicano con i feromoni. Per loro
+  l'ipotesi "la luce artificiale disturba la comunicazione" non vale allo stesso modo.
+- **Proposta:** una classificazione delle specie (notturna luminosa, diurna, non nota) da fonti bibliografiche, usata
+  per stimare l'effetto della luce anche sulle sole specie notturne. In Europa il problema è minore: prevale
+  *Lampyris noctiluca*, notturna (femmine luminose).
+- **Da decidere:** fonte della classificazione e trattamento dei record non identificati a specie.
+
 Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 10 è D5.
 
 ## Decise
@@ -249,8 +272,9 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   - codici paese: la Grecia è `GR` in GBIF ed `EL` in Waterbase, serve una tabella di corrispondenza nelle celle.
 
 ### D14. Doppioni GBIF segnalati, non tolti; conteggi coerenti con il cubo dello sforzo (04/11/2026)
-- **Problema:** stesso taxon, stesso giorno, stesso punto entro circa 1 km (coordinate arrotondate a 0,01°). Nel
-  2012–2023, nel perimetro, le righe in eccesso sono il 28% in Europa e il 13% negli USA. La parte più grande viene dalla
+- **Problema:** stesso taxon, stesso giorno, stesso punto entro circa 1 km (coordinate arrotondate a 0,01°); solo
+  date note al giorno, perché un intervallo ("giugno 2003") non identifica un evento. Nel 2012–2023, tra i record
+  usabili nelle celle, le righe in eccesso sono 12.523 in Europa (28%) e 1.929 negli USA (10%). La parte più grande viene dalla
   Svizzera: InfoSpecies pubblica gli stessi dati in due dataset.
 - **Scelta:**
   - ogni riga resta, con `gruppo_doppione` e `rappresentante` (la posizione più precisa del gruppo);
@@ -273,8 +297,10 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Scelta:** stessa tabella e stessa collezione di GBIF, con `fonte` e `tipo` = `rilievo`. I documenti sono
   eterogenei: conteggio, sito, habitat, sfalcio, diserbanti, pesticidi e luce del giardino solo per i rilievi.
 - **Armonizzazione:** i due protocolli hanno conteggi diversi (2008–2016: codice da 0 a 5; 2018–2023: classi 1–5,
-  6–10, 11–25, oltre 25). La misura comune è la **presenza**, compresi i rilievi senza lucciole (5.779): sono le uniche
+  6–10, 11–25, oltre 25). La misura comune è la **presenza**, compresi i rilievi senza lucciole (7.836): sono le uniche
   assenze vere del progetto. I conteggi originali restano nei loro campi.
-- **Casi dubbi segnalati:** 2.128 rilievi 2018–2023 con presenza non nota (conta vuota ma schema di lampi indicato),
-  71 righe con le colonne spostate, 13 date impossibili, 565 rilievi fuori perimetro (Canada e altri).
+- **Casi dubbi segnalati:** 71 righe 2018–2023 con le colonne spostate (presenza non nota), 13 date impossibili,
+  16 longitudini fuori scala (riportate in [-180, 180]), 551 rilievi fuori perimetro (Canada e altri).
+- **Correzione (04/11/2026):** nel protocollo 2018–2023 la risposta "None" (zero lucciole, nessuna luce) era letta
+  da pandas come cella vuota. Ora conta come risposta: i rilievi 2018–2023 senza lucciole passano da 1.011 a 3.068.
 - **Dove:** `scripts/11_lucciole_pulizia.py`, report in `processed/lucciole/report_pulizia.md`.

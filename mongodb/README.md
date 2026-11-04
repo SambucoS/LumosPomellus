@@ -11,6 +11,7 @@ Server locale (`mongodb://localhost:27017`, configurazione standalone), dalla ca
 python scripts/30_mongo_sostanze.py
 python scripts/31_mongo_stazioni.py
 python scripts/32_mongo_misure_annuali.py
+python scripts/33_mongo_osservazioni.py      # dopo la pulizia delle lucciole (scripts/11)
 ```
 
 Ogni script cancella e ricrea la propria collezione, con lo schema di validazione e gli indici.
@@ -24,6 +25,7 @@ Con `--prova` mostra cosa caricherebbe senza scrivere nulla.
 | `query/02_stazioni.mongodb.js` | `stazioni` | T1–T6 |
 | `query/03_misure_annuali.mongodb.js` | `misure_annuali` (con `$lookup` su `sostanze`) | M1–M6 |
 | `query/04_confronti_acque.mongodb.js` | `misure_annuali` + `sostanze` + `soglie_comuni` → scrive `sostanze_confrontabili` | M0: selezione delle sostanze confrontabili; M7–M9: confronti USA–Europa per categoria d'acqua, superamenti giudicabili, tendenze sulle stesse stazioni; M7b: M7 sopra una soglia comune di rilevamento |
+| `query/05_osservazioni.mongodb.js` | `osservazioni` (O5 legge anche `stazioni`) | O1–O6: controlli dopo il caricamento, doppioni per paese, specie, rilievi Firefly Watch e luce, ricerca geografica con `$geoNear` |
 
 Tre modi:
 - **VS Code**, con l'estensione *MongoDB for VS Code*: i file `.mongodb.js` sono "playground" dell'estensione.
@@ -122,6 +124,32 @@ I limiti di quantificazione ≤ 0 si trattano come non dichiarati (D7). `n_sc` e
 sostanze con una voce in `soglie_comuni` e almeno un campione confrontabile.
 
 Indici: univoco `{stazione_id, anno}`; `{area, anno}`; `{"sostanze.id", anno}` (multikey); 2dsphere su `posizione`.
+
+### `osservazioni` — un documento per record di lucciola (193.610)
+
+Presenze GBIF (Europa e USA) e rilievi Firefly Watch (USA) nella stessa collezione: campi comuni più un
+sotto-documento proprio della fonte. Nessun record del perimetro è scartato: i casi dubbi stanno in `problemi`
+e le regole di conteggio in `uso` (decisioni D13–D16 in `docs/decisioni_aperte.md`).
+
+| Campo | Tipo | Obbligatorio | Significato |
+|---|---|---|---|
+| `_id` | string | sì | `GBIF:<gbifID>`, `FFW1:<sito>:<data>:<n>`, `FFW2:<observationID>` |
+| `fonte`, `tipo` | string | sì | `GBIF` / `presenza`, `Firefly Watch` / `rilievo` |
+| `area`, `paese`, `stato`, `contea` | | `area` sì | Dove; `contea` = nome e codice GADM (solo GBIF) |
+| `posizione` | GeoJSON Point | | `[lon, lat]`, indice 2dsphere; assente senza coordinate |
+| `incertezza_m` | double | | Incertezza dichiarata della posizione |
+| `data`, `anno`, `mese` | date, int, int | | `data` solo se nota al giorno |
+| `presente` | bool | | Lucciole trovate; per i rilievi anche `false` (assenze vere) |
+| `nel_perimetro` | bool | sì | Dentro il perimetro (D3, D4, D13) |
+| `uso` | documento | sì | `risoluzione_5` (incertezza ≤ 10 km, D15), `evento` (rappresentante dei doppioni), `m2` (filtri del cubo, D14) |
+| `doppione` | documento | | `gruppo`, `rappresentante`: solo per i record in un gruppo di doppioni |
+| `coordinate_generalizzate` | bool | | Posizione oscurata o generalizzata dall'editore |
+| `problemi` | array di string | | Motivi di cautela, solo se ce ne sono |
+| `gbif` | documento | | Solo GBIF: specie, genere, rango, taxon, tipo di record, dataset, editore, licenza, osservatore pseudonimo |
+| `rilievo` | documento | | Solo Firefly Watch: protocollo, sito, conteggio (codice o classe), temperatura, habitat, sfalcio, fertilizzanti, diserbanti, pesticidi, luce artificiale |
+
+Indici: 2dsphere su `posizione`; `{area, anno}`; `{fonte, anno}`; `gbif.specie`; `{rilievo.sito, data}`;
+`doppione.gruppo` (sparse).
 
 ### `soglie_comuni` — collezione di riferimento (scritta dallo script 32)
 

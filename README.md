@@ -98,7 +98,8 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
 13. Esplorare i dati: `notebooks/01_esplora_gbif.ipynb`
 14. MongoDB (server locale su `localhost:27017`, database `lucciole`; servono i passi 5 e 8), in quest'ordine:
     `python scripts/30_mongo_sostanze.py`, `python scripts/31_mongo_stazioni.py`,
-    `python scripts/32_mongo_misure_annuali.py` (ognuno accetta `--prova` per controllare senza scrivere).
+    `python scripts/32_mongo_misure_annuali.py`, `python scripts/33_mongo_osservazioni.py` (dopo lo script 11;
+    ognuno accetta `--prova` per controllare senza scrivere).
     Schemi e query (playground `.mongodb.js`, eseguibili da VS Code o con `mongosh`) sono in `mongodb/`;
     modello, verifiche e anomalie trovate sono descritti in `docs/diario_mongodb.md`.
 
@@ -112,5 +113,5 @@ docker run --rm -v "$PWD":/app --env-file lumos.env lumos scripts/20_luce_blackm
 
 Vedi `docs/decisioni_aperte.md`, in particolare il punto 9 (collegare luce e suolo alle celle H3 su tutta l'area),
 e `docs/Percorso_query_relazione.pdf` per il percorso completo. Pulizia unica delle lucciole fatta (script 11);
-prossimo passo: collezione MongoDB `osservazioni`. Gli script 20–22 leggono ancora il vecchio `osservazioni.csv`:
+collezione MongoDB `osservazioni` pronta (script 33). Gli script 20–22 leggono ancora il vecchio `osservazioni.csv`:
 vanno adattati al nuovo file quando si fanno le celle H3.

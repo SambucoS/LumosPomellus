@@ -18,7 +18,7 @@ Scelte (decisioni D13-D16 in docs/decisioni_aperte.md):
     coordinate_generalizzate = posizione oscurata o generalizzata dall'editore (iNaturalist, quadrati da 5 km
     della Svizzera...), letta da informationWithheld e dataGeneralizations;
   - doppioni (D14): stesso taxon (specie, o taxon se la specie manca), stesso giorno, stesso punto arrotondato a
-    0,01 gradi (circa 1 km). Nessuna riga e' tolta: ogni gruppo ha un identificativo (gruppo_doppione) e un
+    0,01 gradi (circa 1 km). Solo date note al giorno: un intervallo ("giugno 2003") non forma gruppi. Nessuna riga e' tolta: ogni gruppo ha un identificativo (gruppo_doppione) e un
     rappresentante (la posizione piu' precisa). Presenza e numero di eventi si contano sui rappresentanti;
   - conteggio per la quota di lucciole sugli insetti (M2): conta_come_cubo = la riga passa gli stessi filtri del
     cubo dello sforzo (scripts/sql/02_gbif_cube_sforzo_insetti.sql), che conta le occorrenze senza togliere i
@@ -28,9 +28,11 @@ Scelte (decisioni D13-D16 in docs/decisioni_aperte.md):
   - Firefly Watch (D16): rilievi con conteggio, compreso lo zero. Le due versioni del protocollo si armonizzano
     sulla presenza (si/no), che e' l'unica misura comune; i conteggi originali restano nei loro campi:
       * 2008-2016: codice "Number Seen in 10 s" da 0 a 5 (0 = nessuna lucciola);
-      * 2018-2023: classi 1-5, 6-10, 11-25, oltre 25 nella prima conta; conta vuota e schema di lampi "none"
-        = nessuna lucciola; conta vuota e schema diverso = presenza non nota;
-    righe con i campi spostati (un orario nella colonna dei conteggi) e date impossibili: problemi, non cancellate.
+      * 2018-2023: classi None (= 0), 1-5, 6-10, 11-25, oltre 25 nella prima conta; conta vuota e schema di lampi
+        "none" = nessuna lucciola; conta vuota e schema diverso = presenza non nota. Attenzione: "None" e' una
+        risposta, non una cella vuota (correzione del 04/11/2026: pandas la leggeva come valore mancante);
+    righe con i campi spostati (un orario nella colonna dei conteggi) e date impossibili: problemi, non cancellate;
+    longitudini fuori scala (mappa web fatta scorrere oltre il bordo, es. -432,7): riportate in [-180, 180] e segnalate.
 
 Uso:    python scripts/11_lucciole_pulizia.py
 Output: processed/lucciole/osservazioni.parquet, report_pulizia.json, report_pulizia.md
@@ -54,6 +56,16 @@ EUROPA_ESCLUSI = ["RU", "UA", "BY", "GE"]
 INCERTEZZA_MAX_M = 10_000
 # rettangolo largo dei 48 stati contigui: serve solo a riconoscere Alaska e Hawaii senza stato indicato
 USA_CONTIGUI = dict(lat_min=24.0, lat_max=49.6, lon_min=-125.0, lon_max=-66.5)
+# sigle degli stati (Firefly Watch 2008-2016) -> nome, come in GBIF (GADM)
+STATI_USA = dict(AL="Alabama", AK="Alaska", AZ="Arizona", AR="Arkansas", CA="California", CO="Colorado",
+                 CT="Connecticut", DE="Delaware", DC="District of Columbia", FL="Florida", GA="Georgia",
+                 HI="Hawaii", ID="Idaho", IL="Illinois", IN="Indiana", IA="Iowa", KS="Kansas", KY="Kentucky",
+                 LA="Louisiana", ME="Maine", MD="Maryland", MA="Massachusetts", MI="Michigan", MN="Minnesota",
+                 MS="Mississippi", MO="Missouri", MT="Montana", NE="Nebraska", NV="Nevada", NH="New Hampshire",
+                 NJ="New Jersey", NM="New Mexico", NY="New York", NC="North Carolina", ND="North Dakota",
+                 OH="Ohio", OK="Oklahoma", OR="Oregon", PA="Pennsylvania", RI="Rhode Island",
+                 SC="South Carolina", SD="South Dakota", TN="Tennessee", TX="Texas", UT="Utah", VT="Vermont",
+                 VA="Virginia", WA="Washington", WV="West Virginia", WI="Wisconsin", WY="Wyoming")
 
 
 def sale():
@@ -126,7 +138,8 @@ def gbif(con, cartella_tmp, s):
                    round(lat, 2) as la, round(lon, 2) as lo, inc
             from g
             where nel_perimetro and occurrenceStatus = 'PRESENT' and lat is not null
-              and length(left(eventDate, 10)) = 10 and taxon is not null),
+              and giorno_ is not null and length(left(eventDate, 10)) = 10 and position('/' in eventDate) = 0
+              and taxon is not null),
         w as (
             select gbifID, count(*) over p as n_gruppo,
                    first_value(gbifID) over (partition by taxon, giorno_data, la, lo
@@ -199,8 +212,10 @@ def gbif(con, cartella_tmp, s):
 
 def ffw(s):
     print("4. Firefly Watch: due protocolli, armonizzati sulla presenza")
-    d1 = pd.read_excel(FFW_1, sheet_name="Observation Details", dtype=str)
-    d2 = pd.read_excel(FFW_2, sheet_name=0, dtype=str)
+    # keep_default_na=False: per pandas "None", "NA", "NULL" sarebbero celle vuote, ma qui sono risposte
+    # ("None" = nessuna lucciola, nessuna luce). Solo la cella davvero vuota e' un valore mancante.
+    d1 = pd.read_excel(FFW_1, sheet_name="Observation Details", dtype=str, keep_default_na=False, na_values=[""])
+    d2 = pd.read_excel(FFW_2, sheet_name=0, dtype=str, keep_default_na=False, na_values=[""])
 
     # 2008-2016: una riga per rilievo, con i dati del sito ripetuti
     cod = pd.to_numeric(d1["Number Seen in 10 s"], errors="coerce")
@@ -210,7 +225,7 @@ def ffw(s):
               + ":" + d1.groupby(["Habitat ID", "Observation Date"]).cumcount().astype(str),
         "protocollo": "FFW 2008-2016",
         "sito": "FFW1:" + d1["Habitat ID"].astype(str),
-        "paese": d1["Country"], "stato": d1["State"],
+        "paese": d1["Country"], "stato": d1["State"].str.strip().str.upper().map(STATI_USA).fillna(d1["State"]),
         "lat": pd.to_numeric(d1["Latitude"], errors="coerce"), "lon": pd.to_numeric(d1["Longitude"], errors="coerce"),
         "data_ora": data1,
         "presente": cod.gt(0).where(cod.notna()),
@@ -224,14 +239,14 @@ def ffw(s):
         "riga_disallineata": False,
     })
     # 2018-2023: classi di conteggio; colonne spostate in alcune righe
-    classi = {"1-5", "6-10", "11-25", "More than 25"}
+    classi = {"None", "1-5", "6-10", "11-25", "More than 25"}
     e1 = d2["Number of flashing fireflies - Entry 1"]
     schema = d2["Most common flash pattern"].str.strip().str.lower()
     disall = (e1.notna() & ~e1.isin(classi)) | ~d2["Habitat Type"].isin(
         ["Mowed Lawn", "Open Field", "Forest", "Other", "Wetlands", "Pavement"]) & d2["Habitat Type"].notna()
     presente2 = pd.Series(pd.NA, index=d2.index, dtype="boolean")
-    presente2[e1.isin(classi)] = True
-    presente2[e1.isna() & schema.isin(["none", "no answer"]) | e1.isna() & schema.isna()] = False
+    presente2[e1.isin(classi - {"None"})] = True
+    presente2[(e1 == "None") | e1.isna() & schema.isin(["none", "no answer"]) | e1.isna() & schema.isna()] = False
     presente2[disall] = pd.NA
     data2 = pd.to_datetime(d2["Date of Observation"].str.slice(0, 10) + " " + d2["Observation Start Time"].fillna(""),
                            errors="coerce")
@@ -245,14 +260,19 @@ def ffw(s):
         "data_ora": data2,
         "presente": presente2,
         "conteggio_codice": pd.Series(pd.NA, index=d2.index, dtype="Int64"),
-        "conteggio_classe": e1.where(e1.isin(classi)).replace({"More than 25": ">25"}).astype("string"),
+        "conteggio_classe": e1.where(e1.isin(classi)).replace({"More than 25": ">25", "None": "0"}).astype("string"),
         "habitat": d2["Habitat Type"], "sfalcio": d2["Habitat Mowing"],
         "fertilizzanti": pd.NA, "diserbanti": pd.NA, "pesticidi": pd.NA,
-        "luce_artificiale": d2["Artificial light source"],
+        "luce_artificiale": d2["Artificial light source"].replace({"None": "Nessuna"}),
         "temperatura_f": pd.to_numeric(d2["Temperature (F)"], errors="coerce"),
         "riga_disallineata": disall,
     })
     v = pd.concat([v1, v2], ignore_index=True)
+    # longitudini fuori scala (es. -432,7): mappa web fatta scorrere oltre il bordo del mondo; stesso punto spostato
+    # di giri interi, si riporta in [-180, 180] e si segnala
+    fuori_scala = v["lon"].abs() > 180
+    v.loc[fuori_scala, "lon"] = (v.loc[fuori_scala, "lon"] + 180) % 360 - 180
+    v["lon_normalizzata"] = fuori_scala
     b = USA_CONTIGUI
     v["nel_perimetro"] = ((v["paese"] == "US") & v["lat"].between(b["lat_min"], b["lat_max"])
                           & v["lon"].between(b["lon_min"], b["lon_max"]))
@@ -265,6 +285,7 @@ def ffw(s):
         if pd.isna(r.lat) or pd.isna(r.lon): p.append("senza_coordinate")
         if not ok: p.append("data_impossibile")
         if r.riga_disallineata: p.append("riga_disallineata")
+        if r.lon_normalizzata: p.append("longitudine_normalizzata")
         if pd.isna(r.presente): p.append("presenza_non_nota")
         return p
 
