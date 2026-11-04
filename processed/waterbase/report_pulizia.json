@@ -159,5 +159,24 @@
     }
   },
   "sovrapposizione_singole_medie": 393521,
-  "durata_minuti": 3.1
+  "durata_minuti": 3.1,
+  "chiavi": {
+    "misure_singole": {
+      "righe": 37908352,
+      "uid_eea_distinti": 37908352,
+      "combinazioni_stazione_schema_sostanza_data_ripetute": 150119,
+      "righe_in_combinazioni_ripetute": 352094
+    },
+    "medie_annuali": {
+      "righe": 928874,
+      "combinazioni_stazione_schema_sostanza_anno": 925955
+    },
+    "stazioni": {
+      "righe": 35449,
+      "codici_distinti": 34772,
+      "coppie_codice_schema": 35449,
+      "codici_in_due_schemi": 677,
+      "codici_con_misure_in_due_schemi": 484
+    }
+  }
 }

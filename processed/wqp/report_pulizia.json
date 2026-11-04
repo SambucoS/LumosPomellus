@@ -39,15 +39,16 @@
       "valore assente": 30957,
       "non riportato o contaminazione": 12975
     },
+    "duplicati_identici_rimossi": 281862,
     "non_rilevati_per_codifica": {
       "codice_U_qualificatore_o_commento": 2118445,
       "valore_zero_o_negativo": 661025
     },
     "finali": {
-      "misure": 19666799,
-      "sotto_loq": 18059709,
-      "rilevate": 2038689,
-      "abbinate_eea": 9981777,
+      "misure": 19384937,
+      "sotto_loq": 17785745,
+      "rilevate": 2027047,
+      "abbinate_eea": 9827456,
       "stazione_senza_coordinate": 0,
       "stazioni": 78913,
       "sostanze_wqp": 815,
@@ -57,39 +58,56 @@
       "anno_max": 2025
     },
     "per_fornitore": {
-      "NWIS": 10353284,
-      "STORET": 9274912,
-      "STEWARDS": 38603
+      "NWIS": 10352377,
+      "STORET": 8998124,
+      "STEWARDS": 34436
     },
     "per_categoria_acqua": {
-      "RW": 13011678,
-      "GW": 5324873,
-      "LW": 553640,
-      "altro": 550521,
-      "TW": 178252,
-      "WE": 36768,
-      "CW": 11067
+      "RW": 12826145,
+      "GW": 5239582,
+      "LW": 552588,
+      "altro": 545547,
+      "TW": 173737,
+      "WE": 36665,
+      "CW": 10673
     },
     "per_decennio": {
-      "1990s": 3130248,
-      "2000s": 4998915,
-      "2010s": 8387745,
-      "2020s": 3149891
+      "1990s": 3119295,
+      "2000s": 4816527,
+      "2010s": 8376390,
+      "2020s": 3072725
     },
     "unita_originali": {
-      "(nessuna: non rilevato)": 14378237,
-      "ug/L": 2260338,
-      "ng/L": 1708958,
-      "ug/l": 845385,
+      "(nessuna: non rilevato)": 14281107,
+      "ug/L": 2249003,
+      "ng/L": 1705516,
+      "ug/l": 676360,
       "ng/l": 331845,
-      "mg/L": 87810,
-      "ppb": 32213,
-      "pg/L": 20391,
-      "None": 864,
+      "mg/L": 87468,
+      "ppb": 31832,
+      "pg/L": 20222,
+      "None": 858,
       "ug": 300,
       "ng": 238,
-      "mg/l": 97
+      "mg/kg": 86
     }
   },
-  "durata_minuti": 1.4
+  "chiavi": {
+    "misure": {
+      "righe": 19384937,
+      "combinazioni_campione_sostanza": 19085810,
+      "combinazioni_campione_sostanza_frazione": 19127242,
+      "combinazioni_campione_sostanza_ripetute": 201629,
+      "righe_in_combinazioni_ripetute": 500756
+    },
+    "stazioni": {
+      "righe": 78913,
+      "codici_distinti": 78913
+    },
+    "sostanze": {
+      "nomi_distinti": 815,
+      "nomi_abbinati_eea": 189
+    }
+  },
+  "durata_minuti": 3.0
 }

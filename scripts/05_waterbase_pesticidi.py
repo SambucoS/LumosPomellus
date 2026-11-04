@@ -277,6 +277,7 @@ def main():
         TO '{(OUT / "stazioni.parquet").as_posix()}' (FORMAT PARQUET)
     """)
     report["stazioni"]["usate_nei_pesticidi"] = q(con, f"SELECT count(*) FROM read_parquet('{(OUT / 'stazioni.parquet').as_posix()}')")[0][0]
+    report["chiavi"] = analisi_chiavi(con, m, g, f"read_parquet('{(OUT / 'stazioni.parquet').as_posix()}')")
     report["durata_minuti"] = round((time.time() - t_inizio) / 60, 1)
     (OUT / "report_pulizia.json").write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     scrivi_report_md(report)
@@ -286,6 +287,46 @@ def main():
         try: f.unlink()
         except OSError: pass
     print(f"Fatto in {report['durata_minuti']} minuti. Vedi processed/waterbase/report_pulizia.md")
+
+
+def analisi_chiavi(con, m, g, s):
+    """Chiavi dei dati puliti: quali identificano una riga, e se sono davvero univoche (requisito 16)."""
+    r = q(con, f"SELECT count(*), count(DISTINCT uid_eea) FROM {m}")[0]
+    rip = q(con, f"""SELECT count(*), coalesce(sum(n), 0) FROM (
+                       SELECT count(*) AS n FROM {m} GROUP BY stazione, schema_id, sostanza, data HAVING count(*) > 1)""")[0]
+    rg = q(con, f"SELECT count(*), count(DISTINCT (stazione, schema_id, sostanza, anno)) FROM {g}")[0]
+    st = q(con, f"SELECT count(*), count(DISTINCT stazione), count(DISTINCT (stazione, schema_id)) FROM {s}")[0]
+    due = q(con, f"SELECT count(*) FROM (SELECT stazione FROM {s} GROUP BY 1 HAVING count(DISTINCT schema_id) > 1)")[0][0]
+    due_mis = q(con, f"SELECT count(*) FROM (SELECT stazione FROM {m} GROUP BY 1 HAVING count(DISTINCT schema_id) > 1)")[0][0]
+    return {
+        "misure_singole": {"righe": r[0], "uid_eea_distinti": r[1],
+                           "combinazioni_stazione_schema_sostanza_data_ripetute": rip[0],
+                           "righe_in_combinazioni_ripetute": int(rip[1])},
+        "medie_annuali": {"righe": rg[0], "combinazioni_stazione_schema_sostanza_anno": rg[1]},
+        "stazioni": {"righe": st[0], "codici_distinti": st[1], "coppie_codice_schema": st[2],
+                     "codici_in_due_schemi": due, "codici_con_misure_in_due_schemi": due_mis},
+    }
+
+
+def sezione_chiavi(k):
+    ms, ma, st = k["misure_singole"], k["medie_annuali"], k["stazioni"]
+    return ["## Chiavi dei dati", "",
+            "| Tabella | Chiave | Verifica |", "|---|---|---|",
+            f"| Misure singole | Nessuna chiave naturale; chiave artificiale dell'EEA `uid_eea` | "
+            f"{fmt(ms['uid_eea_distinti'])} valori distinti su {fmt(ms['righe'])} righe. La combinazione naturale "
+            f"(stazione, schema, sostanza, data) si ripete in {fmt(ms['combinazioni_stazione_schema_sostanza_data_ripetute'])} casi "
+            f"({fmt(ms['righe_in_combinazioni_ripetute'])} righe), per esempio più campioni nello stesso giorno, a profondità o con procedure diverse |",
+            f"| Medie annuali | Composta: (stazione, schema, sostanza, anno) | "
+            f"{fmt(ma['combinazioni_stazione_schema_sostanza_anno'])} combinazioni distinte su {fmt(ma['righe'])} righe "
+            "(le medie annuali non sono caricate in MongoDB) |",
+            f"| Stazioni | Composta: (codice, schema di codifica) | {fmt(st['coppie_codice_schema'])} coppie su {fmt(st['righe'])} righe, "
+            f"ma {fmt(st['codici_distinti'])} codici: {fmt(st['codici_in_due_schemi'])} codici compaiono in entrambi gli schemi "
+            f"(euMonitoringSiteCode, eionetMonitoringSiteCode), {fmt(st['codici_con_misure_in_due_schemi'])} con misure in entrambi |",
+            "",
+            "Chiavi esterne: le misure rimandano alla stazione con (codice, schema) e alla sostanza con il codice EEA "
+            "(`CAS_…`), che coincide esattamente con l'elenco delle sostanze. Le stazioni con misure in entrambi gli schemi "
+            "sono la stessa stazione (stessa posizione, anni di misura che non si sovrappongono): in MongoDB diventano un "
+            "solo documento con chiave = codice (vedi `docs/diario_mongodb.md`).", ""]
 
 
 def fmt(n):
@@ -318,6 +359,8 @@ def scrivi_report_md(r):
               "## Stazioni", "",
               f"Stazioni nel file: {fmt(r['stazioni']['totale'])}; con coordinate: {fmt(r['stazioni']['con_coordinate'])}; "
               f"usate dai dati sui pesticidi: {fmt(r['stazioni']['usate_nei_pesticidi'])}.", ""]
+    if "chiavi" in r:
+        righe += sezione_chiavi(r["chiavi"])
     (OUT / "report_pulizia.md").write_text("\n".join(righe), encoding="utf-8")
 
 

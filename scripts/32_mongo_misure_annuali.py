@@ -17,6 +17,11 @@ Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni_aperte.md 
     un valore anche per i campioni non rilevati (il limite strumentale, con il codice **U** nei commenti): con questa
     regola non contano piu' come rilevamenti. I campioni segnalati come presenti ma non quantificati restano nel
     campo `tracce` (solo WQP), per eventuali analisi di sensibilita';
+  - USA: si conta per CAMPIONE (ActivityIdentifier), non per riga: le analisi ripetute della stessa sostanza
+    sullo stesso campione (frazioni diverse, repliche, metodi) valgono un campione solo, rilevato se almeno una
+    analisi ha quantificato la sostanza; la concentrazione del campione e' il massimo quantificato, altrimenti
+    meta' del limite piu' basso (04/11/2026, decisione D5 in docs/decisioni_aperte.md). In Europa ogni riga
+    Waterbase e' gia' un campione distinto (identificativo EEA univoco);
   - un valore uguale a zero o negativo NON e' un rilevamento: nel WQP alcune organizzazioni (SRA, INSTOR, CEDEN)
     scrivono "non rilevato, sotto 0,01" come -0.01 (222.961 misure), e 438.064 misure sono "rilevate" con valore 0.
     Si trattano come non rilevate, con limite = valore assoluto se il limite manca (scoperto dalla validazione
@@ -113,22 +118,35 @@ def query(da, a):
              lateral (select not m.sotto_loq and m.valore_ug_l > 0
                              and (m.loq_ug_l is null or m.valore_ug_l >= m.loq_ug_l) as quant) q
         where m.anno between {da} and {a} and not coalesce(m.anomalo_eea, false)"""
+    # WQP: prima una riga per analisi, poi una per CAMPIONE (bottiglia, ActivityIdentifier): lo stesso campione puo'
+    # avere piu' analisi della stessa sostanza (frazione disciolta e totale, repliche, metodi diversi).
+    # Un campione conta una volta sola ed e' "rilevato" se almeno una delle sue analisi ha quantificato la sostanza.
     wqp = f"""
-        select 'WQP:' || m.stazione, m.anno::int, m.sostanza_eea, m.sostanza_nome,
-               q.quant,
-               coalesce(m.rilevato, false) and not q.quant and coalesce(m.valore_ug_l, 1) > 0,
-               case when q.quant then m.valore_ug_l
-                    else coalesce(m.loq_ug_l, case when m.valore_ug_l < 0 then -m.valore_ug_l end) / 2 end,
-               case when q.quant then m.valore_ug_l end,
-               coalesce(m.loq_ug_l, case when m.valore_ug_l < 0 then -m.valore_ug_l end)
-        from '{PROC / 'wqp' / 'misure_pesticidi.parquet'}' m,
-             lateral (select m.valore_ug_l > 0 and not coalesce(m.sotto_loq, false)
-                             and (m.loq_ug_l is null or m.valore_ug_l >= m.loq_ug_l) as quant) q
-        where m.anno between {da} and {a}
-          and (m.rilevato or m.loq_ug_l is not null or m.valore_ug_l is not null)
-    """   # l'ultima condizione esclude i campioni senza esito (ne' valore, ne' limite)
+        with analisi as (
+            select m.stazione, m.anno::int as anno, m.attivita, m.sostanza_eea, m.sostanza_nome,
+                   q.quant,
+                   coalesce(m.rilevato, false) and not q.quant and coalesce(m.valore_ug_l, 1) > 0 as traccia,
+                   case when q.quant then m.valore_ug_l
+                        else coalesce(m.loq_ug_l, case when m.valore_ug_l < 0 then -m.valore_ug_l end) / 2 end as conc,
+                   case when q.quant then m.valore_ug_l end as quantificato,
+                   coalesce(m.loq_ug_l, case when m.valore_ug_l < 0 then -m.valore_ug_l end) as loq
+            from '{PROC / 'wqp' / 'misure_pesticidi.parquet'}' m,
+                 lateral (select m.valore_ug_l > 0 and not coalesce(m.sotto_loq, false)
+                                 and (m.loq_ug_l is null or m.valore_ug_l >= m.loq_ug_l) as quant) q
+            where m.anno between {da} and {a}
+              and (m.rilevato or m.loq_ug_l is not null or m.valore_ug_l is not null))
+        select 'WQP:' || stazione, anno, any_value(sostanza_eea), any_value(sostanza_nome),
+               bool_or(quant),
+               bool_or(traccia) and not bool_or(quant),
+               case when bool_or(quant) then max(quantificato) else min(loq) / 2 end,
+               max(quantificato),
+               min(loq)
+        from analisi
+        group by stazione, anno, coalesce(sostanza_eea, 'nome:' || sostanza_nome),
+                 coalesce(attivita, 'riga:' || hash(stazione, anno, sostanza_nome, conc, loq)::varchar)
+    """   # in "analisi" l'ultima condizione esclude le righe senza esito (ne' valore, ne' limite)
     return f"""
-        with tutte as ({wb} union all {wqp}),
+        with tutte as ({wb} union all select * from ({wqp})),
         per_sostanza as (
             select t.stazione_id, t.anno, any_value(t.id) as id,
                    case when any_value(t.id) is null then any_value(t.nome) end as nome,

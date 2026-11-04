@@ -33,3 +33,13 @@ Combinazioni stazione–sostanza–anno presenti in entrambe le tabelle: 393.521
 ## Stazioni
 
 Stazioni nel file: 88.914; con coordinate: 69.821; usate dai dati sui pesticidi: 35.449.
+
+## Chiavi dei dati
+
+| Tabella | Chiave | Verifica |
+|---|---|---|
+| Misure singole | Nessuna chiave naturale; chiave artificiale dell'EEA `uid_eea` | 37.908.352 valori distinti su 37.908.352 righe. La combinazione naturale (stazione, schema, sostanza, data) si ripete in 150.119 casi (352.094 righe), per esempio più campioni nello stesso giorno, a profondità o con procedure diverse |
+| Medie annuali | Composta: (stazione, schema, sostanza, anno) | 925.955 combinazioni distinte su 928.874 righe (le medie annuali non sono caricate in MongoDB) |
+| Stazioni | Composta: (codice, schema di codifica) | 35.449 coppie su 35.449 righe, ma 34.772 codici: 677 codici compaiono in entrambi gli schemi (euMonitoringSiteCode, eionetMonitoringSiteCode), 484 con misure in entrambi |
+
+Chiavi esterne: le misure rimandano alla stazione con (codice, schema) e alla sostanza con il codice EEA (`CAS_…`), che coincide esattamente con l'elenco delle sostanze. Le stazioni con misure in entrambi gli schemi sono la stessa stazione (stessa posizione, anni di misura che non si sovrappongono): in MongoDB diventano un solo documento con chiave = codice (vedi `docs/diario_mongodb.md`).

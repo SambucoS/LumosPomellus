@@ -4,20 +4,26 @@
 // per ogni sostanza campioni, rilevamenti, frequenza, media, massimo, limite di quantificazione mediano,
 // superamenti delle soglie. Caricata da scripts/32_mongo_misure_annuali.py
 //
-// Esecuzione di tutto il file:   mongosh lucciole mongodb/query/03_misure_annuali.js
-// Oppure: copiare un blocco alla volta nella shell di Compass (dopo `use lucciole`).
-// "Risultato" = quanto ottenuto sul PC il 04/11/2026. I valori segnati con (*) sono stati ottenuti
-// PRIMA della correzione della pulizia del Water Quality Portal (codici U, valori <= 0): cambiano
-// i numeri degli USA, quelli dell'Europa no. Rieseguendo il file si ottengono i valori aggiornati.
+// Esecuzione:
+//   - VS Code, estensione "MongoDB for VS Code": aprire il file (e' un "playground") e premere Play;
+//     per una sola query, selezionarla e usare "Run Selected Lines From Playground";
+//   - terminale:  mongosh mongodb/query/03_misure_annuali.mongodb.js
+//   - Compass: copiare un blocco nella shell (dopo `use lucciole`).
+// "Risultato" = quanto ottenuto sul PC il 04/11/2026, dopo tutte le correzioni della pulizia del Water
+// Quality Portal (non rilevati con codice U o valore <= 0; copie identiche rimosse e conteggio per campione,
+// decisione D5). Dove utile e' indicato anche il valore precedente, per mostrare l'effetto delle correzioni.
 // =====================================================================================
+
+db = db.getSiblingDB("lucciole");   // il database del progetto, qualunque sia quello di partenza
 
 const IMIDACLOPRID = "CAS_138261-41-3";   // insetticida neonicotinoide; soglia AA-EQS 0,0083 ug/L
 
 // -------------------------------------------------------------------------------------
 // M1. Quante stazioni-anno per area e anno?
 // Concetti: $group su una chiave composta (documento come _id), $sort su due campi.
-// Risultato: Europa 2012: 8.275, 2013: 5.852, 2014: 6.056... Il numero di stazioni cambia molto da un
-//            anno all'altro: nei confronti si usano frequenze e quote, mai conteggi assoluti.
+// Risultato: Europa da 5.852 (2013) a 11.742 (2019) stazioni-anno; USA da 3.212 (2020) a 6.199 (2012).
+//            Il numero di stazioni cambia molto da un anno all'altro: nei confronti si usano frequenze e
+//            quote, mai conteggi assoluti.
 // -------------------------------------------------------------------------------------
 print("M1. Stazioni-anno per area e anno");
 printjson(db.misure_annuali.aggregate([
@@ -31,7 +37,8 @@ printjson(db.misure_annuali.aggregate([
 //           Senza $elemMatch ogni condizione puo' essere soddisfatta da un elemento diverso:
 //           la seconda query conta le stazioni-anno in cui l'imidacloprid e' stato cercato
 //           e una sostanza QUALSIASI e' stata rilevata.
-// Risultato (*): con $elemMatch 14.028; senza 47.459 (piu' di tre volte: risposta sbagliata).
+// Risultato: con $elemMatch 11.406; senza 46.122 (quattro volte tanto: risposta sbagliata).
+//            Prima delle correzioni della pulizia USA: 14.028 e 47.459.
 // -------------------------------------------------------------------------------------
 print("M2. Imidacloprid rilevato: con $elemMatch (giusto) e senza (sbagliato)");
 printjson(db.misure_annuali.countDocuments({
@@ -45,8 +52,11 @@ printjson(db.misure_annuali.countDocuments({
 // M3. Imidacloprid per area e anno: stazioni, rilevamenti, superamenti della soglia di media annua.
 // Concetti: $match preliminare (usa l'indice), $unwind dell'array, secondo $match sull'elemento,
 //           $group con $cond per contare solo i casi che soddisfano una condizione.
-// Risultato: Europa 2012: 261 stazioni, rilevato in 125, sopra soglia in 82;
-//            Europa 2013: 2.486 stazioni, rilevato in 173, sopra soglia in 128.
+// Risultato: Europa 2012: 261 stazioni, rilevato in 125, sopra soglia in 82; 2013: 2.486, 173, 128; ...;
+//            2023: 7.157, 729, 373. USA 2012: 979, 105, 97; ...; 2018: 1.396, 516, 477; 2023: 1.931, 362, 297.
+//            Quota di stazioni con almeno un rilevamento: Europa tra il 5% e il 27% a seconda dell'anno,
+//            USA tra l'11% e il 37%. Da leggere con M5: in 7 casi su 10 il limite di laboratorio e' sopra la
+//            soglia, quindi "sopra soglia" e' affidabile solo dove il limite e' basso.
 // -------------------------------------------------------------------------------------
 print("M3. Imidacloprid per area e anno");
 printjson(db.misure_annuali.aggregate([
@@ -74,7 +84,7 @@ printjson(db.misure_annuali.find({ "sostanze.id": IMIDACLOPRID })
 // M5. In quante stazioni-anno il limite di quantificazione del laboratorio supera la soglia
 //     dell'imidacloprid? (In quei casi non si puo' dire se la soglia e' rispettata.)
 // Concetti: $unwind + $group con $cond su un confronto numerico.
-// Risultato (*): USA 13.633 su 19.313 (71%); Europa 35.593 su 50.831 (70%).
+// Risultato: USA 13.628 su 19.313 (71%); Europa 35.593 su 50.831 (70%).
 // -------------------------------------------------------------------------------------
 print("M5. Limiti di laboratorio sopra la soglia dell'imidacloprid");
 printjson(db.misure_annuali.aggregate([
@@ -93,9 +103,9 @@ printjson(db.misure_annuali.aggregate([
 //           di centinaia di migliaia.
 // Risultato Europa: AMPA 39,8%, desetilatrazina 28,9%, metolachlor 24,1%, glifosato 23,8%,
 //   diflufenican 20,2%, atrazina 18,8%...
-// Risultato USA (dopo la correzione): 2,6-diclorobenzammide 47,4%, atrazina 43,0%, metolachlor 41,6%,
-//   AMPA 39,9%, glifosato 36,0%, 2,4-D 29,3%, desetilatrazina 27,9%, imidacloprid 26,7%,
-//   desisopropilatrazina 23,6%, diuron 21,0%.
+// Risultato USA: 2,6-diclorobenzammide 47,4%, atrazina 43,2%, metolachlor 41,6%, AMPA 39,9%,
+//   glifosato 36,1%, 2,4-D 29,4%, desetilatrazina 27,9%, imidacloprid 26,7%, desisopropilatrazina 23,6%,
+//   diuron 21,1%.
 //   (Prima della correzione in testa c'erano fluazifop-P-butile al 100% e carbofenotion al 94,8%: era un
 //   errore di codifica dei non rilevati, scoperto proprio da questa classifica.)
 // -------------------------------------------------------------------------------------

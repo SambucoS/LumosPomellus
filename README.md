@@ -96,7 +96,7 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
 14. MongoDB (server locale su `localhost:27017`, database `lucciole`; servono i passi 5 e 8), in quest'ordine:
     `python scripts/30_mongo_sostanze.py`, `python scripts/31_mongo_stazioni.py`,
     `python scripts/32_mongo_misure_annuali.py` (ognuno accetta `--prova` per controllare senza scrivere).
-    Schemi e query (eseguibili con `mongosh lucciole mongodb/query/<file>.js`) sono in `mongodb/`;
+    Schemi e query (playground `.mongodb.js`, eseguibili da VS Code o con `mongosh`) sono in `mongodb/`;
     modello, verifiche e anomalie trovate sono descritti in `docs/diario_mongodb.md`.
 
 Con Docker (stesse librerie per tutti):

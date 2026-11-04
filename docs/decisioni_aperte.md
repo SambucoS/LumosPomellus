@@ -161,3 +161,24 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
     varrà per osservazioni e celle;
   - nessun dato viene cancellato, e la decisione è reversibile cambiando il filtro;
   - territori come Porto Rico sono già esclusi, perché in GBIF hanno un codice paese proprio.
+
+### D5. Water Quality Portal: copie identiche rimosse, frequenze contate per campione (04/11/2026)
+- **Problema (era la questione aperta 10):** il portale non dà un identificativo al singolo risultato. La chiave
+  naturale (campione `ActivityIdentifier`, sostanza) si ripete in 259.894 casi, per 840.883 righe (4,3%), quasi
+  tutte STORET. Composizione dei casi:
+  - 41.052 con frazioni diverse (disciolta, totale…);
+  - 156.220 con la stessa frazione ma valori o limiti diversi (repliche, metodi);
+  - 62.622 identici in tutto, per 279.363 righe (circa 216.700 in eccesso);
+  - 12.453 con unità diverse.
+- **Scelta:**
+  1. **pulizia (script 09):** delle copie identiche della stessa analisi (stessa stazione, campione, sostanza,
+     frazione, esito, valore e limite) se ne tiene una sola; il report conta le righe rimosse;
+  2. **caricamento (script 32):** per gli USA si conta per **campione**, non per riga. Un campione vale uno solo
+     anche se ha più analisi della stessa sostanza, ed è "rilevato" se almeno una analisi ha quantificato la
+     sostanza. La sua concentrazione è il massimo quantificato, altrimenti metà del limite più basso.
+- **Effetto:** nel 2012–2023 le righe WQP considerate passano da 9.638.951 a 9.558.348 campioni (−0,8%). Le
+  classifiche cambiano di pochissimo (atrazina 43,0% → 43,2%), ma ora un campione pesa una volta sola.
+- **Europa:** nessun cambiamento. Le misure Waterbase hanno un identificativo EEA univoco, e le ripetizioni della
+  combinazione (stazione, sostanza, data) sono campioni diversi.
+- **Nota:** le medie annuali Waterbase hanno 2.919 righe ripetute sulla chiave (stazione, schema, sostanza, anno),
+  ma non sono usate nei caricamenti.

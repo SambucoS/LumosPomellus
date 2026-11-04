@@ -20,16 +20,21 @@ Con `--prova` mostra cosa caricherebbe senza scrivere nulla.
 
 | File | Collezione | Query |
 |---|---|---|
-| `query/01_sostanze.js` | `sostanze` | S1–S6 |
-| `query/02_stazioni.js` | `stazioni` | T1–T6 |
-| `query/03_misure_annuali.js` | `misure_annuali` (con `$lookup` su `sostanze`) | M1–M6 |
+| `query/01_sostanze.mongodb.js` | `sostanze` | S1–S6 |
+| `query/02_stazioni.mongodb.js` | `stazioni` | T1–T6 |
+| `query/03_misure_annuali.mongodb.js` | `misure_annuali` (con `$lookup` su `sostanze`) | M1–M6 |
 
-Due modi:
-- **Tutto il file**, con la MongoDB Shell installata a parte (`mongosh`):
-  `mongosh lucciole mongodb/query/03_misure_annuali.js`
-- **Un blocco alla volta:** si copia nella shell di Compass (*Open MongoDB shell*), dopo `use lucciole`.
-  Nei file ogni query è preceduta da un commento con la domanda, i concetti del corso che mostra e il
-  risultato ottenuto.
+Tre modi:
+- **VS Code**, con l'estensione *MongoDB for VS Code*: i file `.mongodb.js` sono "playground" dell'estensione.
+  Ci si collega a `mongodb://localhost:27017`, si apre il file e si preme ▶ (*Run All*); per una sola query
+  la si seleziona e si usa *Run Selected Lines From Playground*.
+- **Terminale**, con la MongoDB Shell installata a parte (`mongosh`):
+  `mongosh mongodb/query/03_misure_annuali.mongodb.js`
+- **Compass:** si copia un blocco nella shell (*Open MongoDB shell*), dopo `use lucciole`.
+
+Ogni file comincia con `db = db.getSiblingDB("lucciole")`, quindi lavora sul database del progetto in tutti e
+tre i casi. Ogni query è preceduta da un commento con la domanda, i concetti del corso che mostra e il
+risultato ottenuto.
 
 ## Schemi di validazione
 

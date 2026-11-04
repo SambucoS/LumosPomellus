@@ -2,10 +2,15 @@
 // Query sulla collezione `sostanze` (database `lucciole`)
 // Un documento = un pesticida dell'elenco EEA (302). Caricata da scripts/30_mongo_sostanze.py
 //
-// Esecuzione di tutto il file:   mongosh lucciole mongodb/query/01_sostanze.js
-// Oppure: copiare un blocco alla volta nella shell di Compass (dopo `use lucciole`).
+// Esecuzione:
+//   - VS Code, estensione "MongoDB for VS Code": aprire il file (e' un "playground") e premere Play;
+//     per una sola query, selezionarla e usare "Run Selected Lines From Playground";
+//   - terminale:  mongosh mongodb/query/01_sostanze.mongodb.js
+//   - Compass: copiare un blocco nella shell (dopo `use lucciole`).
 // "Risultato" = quanto ottenuto sul PC il 03-04/11/2026.
 // =====================================================================================
+
+db = db.getSiblingDB("lucciole");   // il database del progetto, qualunque sia quello di partenza
 
 // -------------------------------------------------------------------------------------
 // S1. Quante sostanze ci sono, e quante sono insetticidi?
