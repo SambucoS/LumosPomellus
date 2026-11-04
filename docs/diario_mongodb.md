@@ -479,8 +479,64 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
     risultato principale sulle acque è quindi doppio: più pesticidi nei fiumi USA, e neonicotinoidi molto più diffusi
     negli USA che in Europa (dove sono vietati all'aperto dal 2018), in tutte le categorie d'acqua.
 
+## 04/11/2026 — Collezione `osservazioni`
+
+- **Pulizia unica prima del modello** (`scripts/11_lucciole_pulizia.py`, decisioni D13–D16): GBIF e Firefly Watch
+  in una tabella, 193.610 righe. Nel 2012–2023, nel perimetro: GBIF Europa 45.958 presenze (45.260 usabili nelle
+  celle, 32.737 eventi), GBIF USA 21.571 (19.386; 17.457), Firefly Watch 29.722 rilievi con esito; in tutto il periodo
+  7.836 rilievi senza lucciole.
+- **Script:** `scripts/33_mongo_osservazioni.py` (opzione `--prova`, che qui non richiede il database).
+- **Un documento = un record di lucciola.** 193.610 documenti, uno per riga della pulizia.
+- **Scelte di modello:**
+  - **documenti eterogenei**: campi comuni più un sotto-documento proprio della fonte, `gbif` (specie, dataset,
+    osservatore pseudonimo) o `rilievo` (protocollo, sito, conteggio, habitat, pratiche del giardino). La validazione
+    controlla entrambe le forme;
+  - **`uso`** raccoglie le regole di conteggio (`risoluzione_5`, `evento`, `m2`): ogni query le legge da un campo,
+    invece di ripetere i filtri su incertezza, doppioni e filtri del cubo;
+  - **`doppione`** solo per i record in un gruppo (14.000 gruppi circa): un sotto-documento facoltativo, con indice
+    *sparse*;
+  - **`data`** di tipo `date` solo se nota al giorno; `anno` e `mese` restano anche senza giorno;
+  - **posizione** GeoJSON con indice 2dsphere, come per le stazioni: le due collezioni si incontrano nello spazio
+    (`$geoNear`, query O5), in attesa delle celle H3.
+- **Verifica prima del carico (senza MongoDB):** 193.610 `_id` distinti; schema simulato con `jsonschema` e controllo
+  dei tipi BSON (double, int, date). Al primo controllo 10 documenti non validi: 7 record europei senza codice paese
+  e 3 esemplari di museo anteriori al 1700. Il paese è diventato facoltativo (un valore sconosciuto non si scrive) e il
+  limite dell'anno è sceso a 1500. Dopo la correzione tutti validi; circa 800 byte per documento.
+- **Correzioni alla pulizia nate dal modello:** l'esempio stampato da `--prova` aveva come data un intervallo
+  ("giugno 2003") ed era in un gruppo di doppioni. I gruppi ora si fanno solo con date note al giorno (eventi in
+  eccesso USA dal 13% al 10%). Lo stato di Firefly Watch era una sigla ("MA"): ora è il nome, come in GBIF.
+- **Primo caricamento sul PC: l'indice 2dsphere rifiuta un documento.** I documenti erano entrati tutti, ma la
+  costruzione dell'indice si è fermata su `FFW2:308`: longitudine -432,7 (`GeoKeyExtractionFailed`). Sono 16 rilievi
+  Firefly Watch 2018–2023 con longitudini fuori scala (fino a -1.169,9), segnate da una mappa web fatta scorrere oltre
+  il bordo del mondo: lo stesso punto spostato di giri interi. Riportati in [-180, 180] cadono in Massachusetts,
+  Michigan e Illinois (14 nel perimetro). La pulizia ora li normalizza e li segnala (`longitudine_normalizzata`);
+  lo script 33 non scrive mai una posizione fuori scala. La validazione `$jsonSchema` non poteva accorgersene (controlla
+  il tipo delle coordinate, non l'intervallo): è stato l'indice geografico a fare da controllo di qualità.
+- **Query:** `mongodb/query/05_osservazioni.mongodb.js`, O1–O6. Esito sul PC (04/11):
+  - **O1:** conteggi identici al report della pulizia (GBIF Europa 45.958 / 45.260 / 32.737 eventi; USA 21.571 /
+    19.386 / 17.457);
+  - **O2:** la Svizzera ha il 72,5% di righe in eccesso (6.341 su 8.752): la doppia pubblicazione di InfoSpecies,
+    vista ora dal database. Gli altri paesi tra il 5% e il 23%;
+  - **O3:** Europa dominata da *Lampyris noctiluca* (23.865 eventi su 32.737); negli USA *Photinus pyralis*,
+    *Photinus corruscus* e *Lucidota atra*. Le ultime due sono diurne: nuova questione aperta 12;
+  - **O4, prima esecuzione:** lucciole nel 92–95% dei rilievi, e mancava la categoria "nessuna luce". **Terza anomalia
+    trovata da una query:** pandas legge la parola "None" di Excel come cella vuota. Nel protocollo 2018–2023 "None"
+    è una risposta (zero lucciole, nessuna luce): 3.069 conteggi e 2.526 risposte sulla luce perse. Corretta la
+    lettura (`keep_default_na=False`): i rilievi senza lucciole 2018–2023 passano da 1.011 a 3.068, e la quota con
+    lucciole scende al 79–83% in tutte le categorie di luce (nessuna 82,2%, luce dentro l'habitat 78,6%). Nessun
+    effetto evidente a questo livello descrittivo;
+  - **O5:** nessuna lucciola entro 10 km dalla stazione di Bologna; la query ora usa Zurigo (`WB:CHNTG35`), la
+    stazione europea con più lucciole vicine: 316 eventi (*Lampyris noctiluca* 182, *Phosphaenus hemipterus* 78,
+    *Luciola italica* 33, *Lamprohiza splendidula* 23), a circa 5 km in media;
+  - **O6:** `GEO_NEAR_2DSPHERE` sull'indice `posizione_2dsphere`.
+- **Lezione per la relazione:** anche qui i difetti sono emersi dal database, non dalla pulizia: l'indice
+  geografico ha rifiutato le longitudini fuori scala, e una query con un risultato troppo bello (95% di rilievi con
+  lucciole) ha portato alla lettura sbagliata di "None".
+- **Ricaricamento dopo la correzione (04/11):** 33 e 05 rieseguiti sul PC; O1 con Firefly Watch a 29.722 rilievi,
+  O4 e O5 come sopra.
+
 ---
 
 ## Punti aperti
 
-- Prossimo passo: pulizia unica delle lucciole (fase F2) e collezione `osservazioni`.
+- Poi: griglia H3 e collezione `celle` (fase F3).
