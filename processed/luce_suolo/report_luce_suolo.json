@@ -5,15 +5,15 @@
   ],
   "file": {
     "celle_osservazioni.parquet": {
-      "righe": 53063,
-      "mb": 0.6
+      "righe": 53066,
+      "mb": 0.4
     },
     "celle_controllo.parquet": {
       "righe": 564020,
       "mb": 5.1
     },
     "luce_osservazioni.parquet": {
-      "righe": 636756,
+      "righe": 636780,
       "mb": 3.0
     },
     "perdita_osservazioni.parquet": {
@@ -26,7 +26,7 @@
     },
     "luce_controllo.parquet": {
       "righe": 1692060,
-      "mb": 7.5
+      "mb": 7.6
     },
     "perdita_controllo.parquet": {
       "righe": 6768240,
@@ -37,9 +37,9 @@
       "mb": 9.1
     },
     "legami_osservazioni.parquet": {
-      "righe": 100908,
+      "righe": 100915,
       "mb": 1.0
     }
   },
-  "totale_mb": 35.8
+  "totale_mb": 35.7
 }
