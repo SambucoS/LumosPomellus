@@ -1,5 +1,5 @@
 {
-  "eseguito_il": "2026-11-04 12:38",
+  "eseguito_il": "2026-11-04 12:56",
   "durata_s": 16,
   "gbif": {
     "record_nel_download": 254425,
@@ -13,14 +13,14 @@
   "riepilogo": {
     "Firefly Watch USA": {
       "righe": 41976,
-      "nel_perimetro": 41411,
-      "con_coordinate_nel_perimetro (GBIF: presenze; FFW: rilievi con esito)": 39287,
-      "di_cui_2012_2023": 27655,
-      "usabili_risoluzione_5_2012_2023": 27655,
-      "eventi_2012_2023 (rappresentanti)": 27655,
+      "nel_perimetro": 41425,
+      "con_coordinate_nel_perimetro (GBIF: presenze; FFW: rilievi con esito)": 41355,
+      "di_cui_2012_2023": 29722,
+      "usabili_risoluzione_5_2012_2023": 29722,
+      "eventi_2012_2023 (rappresentanti)": 29722,
       "righe_per_M2_2012_2023 (filtri del cubo)": 0,
-      "rilievi_con_presenza_nota": 39848,
-      "rilievi_senza_lucciole": 5779
+      "rilievi_con_presenza_nota": 41905,
+      "rilievi_senza_lucciole": 7836
     },
     "GBIF Europa": {
       "righe": 94755,
@@ -28,7 +28,7 @@
       "con_coordinate_nel_perimetro (GBIF: presenze; FFW: rilievi con esito)": 92394,
       "di_cui_2012_2023": 45958,
       "usabili_risoluzione_5_2012_2023": 45260,
-      "eventi_2012_2023 (rappresentanti)": 32374,
+      "eventi_2012_2023 (rappresentanti)": 32737,
       "righe_per_M2_2012_2023 (filtri del cubo)": 45894
     },
     "GBIF USA": {
@@ -37,43 +37,44 @@
       "con_coordinate_nel_perimetro (GBIF: presenze; FFW: rilievi con esito)": 53094,
       "di_cui_2012_2023": 21571,
       "usabili_risoluzione_5_2012_2023": 19386,
-      "eventi_2012_2023 (rappresentanti)": 16471,
+      "eventi_2012_2023 (rappresentanti)": 17457,
       "righe_per_M2_2012_2023 (filtri del cubo)": 21461
     }
   },
   "doppioni": {
-    "gruppi": 14577,
-    "righe_nei_gruppi": 45858,
-    "righe_in_eccesso": 31281,
-    "righe_in_eccesso_Europa": 22727,
-    "righe_in_eccesso_USA": 8554
+    "gruppi": 13978,
+    "righe_nei_gruppi": 42397,
+    "righe_in_eccesso": 28419,
+    "righe_in_eccesso_Europa": 21947,
+    "righe_in_eccesso_USA": 6472
   },
   "problemi": {
     "Firefly Watch USA: data_impossibile": 13,
-    "Firefly Watch USA: fuori_perimetro": 565,
-    "Firefly Watch USA: presenza_non_nota": 2128,
+    "Firefly Watch USA: fuori_perimetro": 551,
+    "Firefly Watch USA: longitudine_normalizzata": 16,
+    "Firefly Watch USA: presenza_non_nota": 71,
     "Firefly Watch USA: riga_disallineata": 71,
     "GBIF Europa: assenza_dichiarata": 775,
     "GBIF Europa: coordinate_generalizzate": 22872,
     "GBIF Europa: data_senza_giorno": 7289,
-    "GBIF Europa: doppione": 22727,
+    "GBIF Europa: doppione": 21947,
     "GBIF Europa: fuori_filtri_cubo": 2916,
     "GBIF Europa: fuori_perimetro": 834,
     "GBIF Europa: incertezza_alta": 1759,
     "GBIF Europa: incertezza_ignota": 12022,
     "GBIF Europa: non_identificata_a_specie": 2161,
-    "GBIF Europa: rappresentante_doppioni": 11526,
+    "GBIF Europa: rappresentante_doppioni": 11123,
     "GBIF Europa: senza_anno": 1484,
     "GBIF Europa: senza_coordinate": 753,
     "GBIF USA: coordinate_generalizzate": 4311,
     "GBIF USA: data_senza_giorno": 4024,
-    "GBIF USA: doppione": 8554,
+    "GBIF USA: doppione": 6472,
     "GBIF USA: fuori_filtri_cubo": 7966,
     "GBIF USA: fuori_perimetro": 107,
     "GBIF USA: incertezza_alta": 6226,
     "GBIF USA: incertezza_ignota": 19524,
     "GBIF USA: non_identificata_a_specie": 9134,
-    "GBIF USA: rappresentante_doppioni": 3051,
+    "GBIF USA: rappresentante_doppioni": 2855,
     "GBIF USA: senza_anno": 5442,
     "GBIF USA: senza_coordinate": 3684
   },
