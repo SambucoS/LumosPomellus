@@ -6,6 +6,7 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
 ## Aperte
 
 ### 5. Stime USGS per contea: quale stima e quali anni (20/10/2026)
+
 - Due stime per ogni composto, contea e anno: bassa (EPEST_LOW_KG) e alta (EPEST_HIGH_KG).
   Circa un terzo delle righe ha la stima bassa vuota (nessun dato d'indagine per quella zona):
   vuoto non equivale a zero.
@@ -16,28 +17,19 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
   verifica; 2019 escluso dalle serie o limitato ai 69 composti presenti in tutti gli anni;
   integrare le stime definitive 2018–2022 se pubblicate (previste per dicembre 2026).
 
-### 9. Allineare il lavoro sulla luce e sul suolo (script 20–22) con le celle H3 (22/10/2026)
-- Gli script 20–22 misurano luce (NASA Black Marble VNP46A4) e suolo (ESA WorldCover 2021, Hansen
-  Global Forest Change) nel pixel di circa 500 m di ogni osservazione di lucciola.
-- **Limite:** misurano solo dove una lucciola è stata vista. Per confrontare zone con e senza
-  osservazioni (e per la correzione dello sforzo) servono i valori su tutta l'area di studio.
-- **Proposta:** due livelli spaziali.
-  - Celle H3 risoluzione 5 come unità di analisi, con luce e suolo calcolati su tutto il territorio
-    (tessere Black Marble complete, aggregate per cella).
-  - Pixel da 500 m come dettaglio della singola osservazione.
-  - In MongoDB e Neo4j le due scale sono collegate (osservazione → cella).
-- **Da fare:**
-  - manifest (fonte, data, versione, sha256) per Black Marble, WorldCover e Hansen, come per le altre fonti
-    (requisito 15);
-  - anni allineati al periodo D1 (gli script usano ancora 2012–2024 come predefinito).
-- **WorldCover è disponibile solo per il 2021:** per il cambiamento nel tempo servono Hansen (annuale) e,
-  se necessario, MODIS (annuale, account NASA Earthdata già disponibile).
+### 11. Qualità della luce Black Marble (04/11/2026)
 
-Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 10 è D5.
+- Ogni valore di luce ha un indice di qualità. Nei pixel con osservazioni: 97,9% qualità 0 (buona),
+  2,1% qualità 1 (più bassa), 45 valori qualità 2.
+- Da decidere: tenere i valori di qualità 1 segnandoli, oppure escluderli dai confronti.
+- Proposta: tenerli nel database con la qualità come attributo, ed escluderli nei confronti principali.
+
+Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 9 è D13; la 10 è D5; la 12 è D17.
 
 ## Decise
 
 ### D1. Periodo principale: valutazione A, 2012–2023, solo dati reali (21/10/2026)
+
 - **Scelta:** analisi principale 2012–2023 in due sottoperiodi di sei anni, 2012–2017 e 2018–2023.
 - **Motivazione:** è il periodo in cui tutte le variabili principali sono presenti sia negli USA sia in Europa.
   La luce notturna viene da un'unica serie satellitare (VIIRS / NASA Black Marble, dal 2012). Le lucciole negli
@@ -48,6 +40,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Stato:** da sottoporre alla docente insieme alla proposta.
 
 ### D2. Estensione: valutazione B, 2001–2023, dati reali con integrazione dichiarata (21/10/2026)
+
 - **Scelta:** valutazione di sensibilità 2001–2023 in quattro sottoperiodi: 2001–2006, 2007–2011,
   2012–2017, 2018–2023, allineati a CORINE 2000/2006/2012/2018. Si lavora prima su A; B si aggiunge come estensione.
 - **Motivazione:** verificare se le differenze tra i due sottoperiodi di A fanno parte di una tendenza più lunga.
@@ -70,23 +63,28 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   - **Riproducibilità:** le stime sono generate da uno script dedicato, salvate in file separati in processed/,
     e raw/ non viene toccato.
 - **Risultati presentati:**
+
   - A;
   - B-reali (escluse le coppie con valori imputati);
   - B-integrata;
   - controllo VIIRS contro serie armonizzata sul 2012–2023.
-  
+
   Una conclusione è solida solo se ha lo stesso segno in A e in entrambe le versioni di B.
+
 - **Scartato:** 1990–2023, perché prima del 2001 mancano MODIS e la serie di luce armonizzata e le pressioni sarebbero in gran parte stimate.
 - **Dettagli:** docs/Nota_periodo_di_studio.pdf (v3), sezione 5.
 
 ### D3. Perimetro: USA ed Europa; il Canada è escluso (22/10/2026)
+
 - **Scelta:** l'analisi confronta USA ed Europa. Il Canada esce dal progetto.
 - **Motivazione:** mancano dati per il Canada.
+
   - **Pesticidi misurati:** solo il programma CWMPP, 2022–2024, con dati provvisori.
   - **Pesticidi applicati:** nessuna stima per unità amministrativa paragonabile alle contee USA.
   - **Lucciole GBIF:** 7.585 record nel 2012–2023, contro 22.734 negli USA.
 
   Tenerlo avrebbe reso il "Nord America" un insieme disomogeneo.
+
 - **Cosa resta:**
   - **Dati e script del Canada:** spostati in `archivio/canada/`, non cancellati: la provenienza resta documentata.
     I problemi rilevati (siti con posizione protetta da riquadri di 5×5 km, dati provvisori, valori "T",
@@ -98,6 +96,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   - i numeri delle note sono aggiornati agli USA soli.
 
 ### D4. USA = 48 stati contigui; Alaska e Hawaii escluse (04/11/2026)
+
 - **Scelta:** il perimetro USA comprende i 48 stati contigui e il Distretto di Columbia. Alaska e Hawaii sono escluse.
 - **Motivazione:**
   - **le lucciole sono quasi assenti:** in GBIF l'Alaska ha 100 record su circa 57.000 per gli USA, le Hawaii nessuno
@@ -111,6 +110,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   - territori come Porto Rico sono già esclusi, perché in GBIF hanno un codice paese proprio.
 
 ### D5. Water Quality Portal: copie identiche rimosse, frequenze contate per campione (04/11/2026)
+
 - **Problema (era la questione aperta 10):** il portale non dà un identificativo al singolo risultato. La chiave
   naturale (campione `ActivityIdentifier`, sostanza) si ripete in 259.894 casi, per 840.883 righe (4,3%), quasi
   tutte STORET. Composizione dei casi:
@@ -132,6 +132,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   ma non sono usate nei caricamenti.
 
 ### D6. "Rilevata" = valore strettamente sopra il limite di quantificazione (04/11/2026)
+
 - **Problema:** il 57% delle misure europee contate come rilevate (971.361 su 1.704.524, 2012–2023) aveva valore
   esattamente uguale al limite di quantificazione, senza il codice "sotto il limite"; 870.454 sono italiane (86% dei
   rilevamenti italiani), seguono Francia (84.529) e Croazia (5.857). Le sostanze vietate da decenni (aldrin, dieldrin,
@@ -149,6 +150,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   prudente (sottostima), contro una sovrastima del doppio per le sostanze vietate.
 
 ### D7. Limite di quantificazione uguale a zero = limite non dichiarato (04/11/2026)
+
 - **Problema:** 33.631 misure Waterbase hanno limite di quantificazione 0, di cui 31.417 dei Paesi Bassi (soprattutto
   2015–2020); nel WQP sono 8.087. Nei campioni olandesi che le contengono, le righe con limite 0 sono tutte rilevate
   (58.804 nel 2012–2023), quelle con limite positivo quasi mai (267 su 552.324): l'Olanda lascia il limite a 0 per i
@@ -164,6 +166,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   dal 4,7% al 4,3% delle stazioni-anno giudicabili; M7 e M9 invariati.
 
 ### D8. Soglia comune di rilevamento come analisi di sensibilità (04/11/2026)
+
 - **Problema:** la frequenza di rilevamento dipende dalla sensibilità del laboratorio. Il lindano risultava al 20,9% nei
   laghi europei (2018–2023), contro lo 0–5% di fiumi e falde: quasi tutto dai Paesi Bassi (lindano 47,6%, beta-HCH
   43,8%, circa 70 stazioni). I valori olandesi sono reali (578 valori diversi) ma minuscoli: mediana 0,00014 µg/L,
@@ -187,6 +190,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   `mongodb/query/04_confronti_acque.mongodb.js` (M7b).
 
 ### D9. Misure usate e indicatori dei pesticidi misurati (04/11/2026; erano le questioni aperte 3 e 4)
+
 - **Misure singole e medie annuali (Waterbase):** 393.521 combinazioni stazione–sostanza–anno sono in entrambe le
   tabelle, quasi tutte prima del 2013. Come nella metodologia EEA, si usano solo le misure singole; le medie annuali
   trasmesse a parte non entrano nei caricamenti.
@@ -200,6 +204,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   stazioni cambia molto da un anno all'altro.
 
 ### D10. Categorie d'acqua nei confronti (04/11/2026; erano la questione 2 e parte della 7)
+
 - **Nei confronti** (M7–M9) e nell'aggregazione per cella entrano solo **fiumi (RW), laghi (LW) e falde (GW)**.
 - **Restano nel database ma fuori dai confronti:**
   - acque costiere (CW), di transizione (TW) e territoriali (TeW) di Waterbase, circa 770.000 misure, lontane dagli
@@ -209,6 +214,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - La scelta si cambia con un filtro su `categoria_acqua`, senza ricaricare.
 
 ### D11. Stazioni Waterbase senza coordinate (04/11/2026; era la questione aperta 1)
+
 - **Dimensione (2012–2023):** 7,3 milioni di misure su 28,7 (25,4%), da 5.226 stazioni; quasi tutte riservate.
   Slovacchia 98,5% delle sue misure, Belgio 40,4%, Francia 32,5%, Italia 11,0%. Soprattutto falde: il 63,5% delle
   misure in falda, contro l'1,9% nei fiumi e il 6,6% nei laghi.
@@ -222,6 +228,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   quindi l'estensione recupererebbe proprio la parte più colpita.
 
 ### D12. Water Quality Portal: periodo, sostanze, coordinate, unità (04/11/2026; erano le questioni 6 e 7)
+
 - **Dati USGS dopo l'11/03/2024**, assenti dal servizio WQX 2.2: il buco cade fuori dal periodo 2012–2023 (D1) e dalla
   valutazione B, quindi non serve integrarli. Resta la nota tecnica: per Oregon e Virginia le stazioni sono state
   richieste per identificativo, a lotti.
@@ -232,3 +239,68 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   di circa 250 km²; si dichiara.
 - **Unità di massa** ("ug", "ng"): le misure non hanno né valore né rilevamento, quindi non pesano su nessun indicatore.
 - **Codifiche di "non rilevato":** risolte (pulizia 09 e D6, dettagli in `docs/diario_mongodb.md`).
+
+### D13. Luce e suolo: due livelli, pixel con osservazioni e pixel di controllo (04/11/2026; era la questione aperta 9)
+
+- **Problema:** gli script 20–22 misurano luce e suolo solo nei pixel (circa 500 m) dove è stata vista una lucciola.
+  Senza un termine di confronto non si può dire se le lucciole stiano in posti più bui della zona.
+  Verifica sui dati: in un esagono H3 ci sono circa 1.640 pixel, ma ne erano misurati in media 2 (0,12% della
+  superficie); il 64% degli esagoni con stazioni dell'acqua (14.446 su 22.680) non aveva nessun dato di luce.
+- **Scelta:** invece di calcolare la luce su tutti i pixel di ogni esagono (tessere intere, 84 GB solo per la luce),
+  si scelgono a caso **20 pixel per esagono** come **pixel di controllo**, misurati con gli stessi script 20 e 22.
+  - Esagoni (H3 risoluzione 5): quelli con osservazioni nel perimetro e quelli con stazioni dell'acqua nel perimetro.
+  - Risultato: 564.020 pixel in 28.201 esagoni (5.684 solo con lucciole, 15.276 solo con stazioni, 7.241 con entrambi).
+  - I pixel con osservazioni sono esclusi dai controlli; ogni pixel appartiene a un solo esagono (conta il suo centro).
+  - Seme casuale fisso (2026): rilanciando lo script 24 escono gli stessi pixel.
+- **Cosa permette:** confrontare, esagono per esagono, la luce e l'ambiente dei posti con lucciole con quelli della
+  zona; dare una stima della luce anche agli esagoni con stazioni dell'acqua ma senza lucciole.
+- **Cosa non permette:** dire che in un pixel senza osservazioni le lucciole non ci sono. Un pixel di controllo
+  è "non osservato", non "senza lucciole" (stessa regola di D2).
+- **Dove:** `scripts/24_pixel_controllo.py`; risultati in `processed/controllo/`.
+
+### D14. Osservazioni usate per luce e suolo (04/11/2026)
+
+- **Scelta (script 21):** un pixel entra nell'analisi se contiene almeno un'osservazione:
+  - con coordinate **affidabili**: incertezza fino a 1.000 m, perché una posizione incerta di chilometri
+    non dice niente su un pixel da 500 m;
+  - di **presenza** (le assenze non sono avvistamenti);
+  - **nel perimetro**: USA 48 stati (D4) ed Europa;
+  - senza gli errori di posizione più gravi segnalati da GBIF.
+- **Effetto:** da 202.076 osservazioni a 101.542 (Europa 59.404, USA 42.138), in **53.514 pixel**.
+  Il calo più grande viene dall'incertezza: circa 49.000 osservazioni hanno una posizione incerta di oltre 1 km.
+- **Le tabelle già calcolate restano valide:** luce, uso del suolo e perdita di alberi erano state misurate su una
+  lista più ampia che contiene già tutti questi pixel. Non si ricalcolano: al caricamento si filtrano.
+
+### D15. Anni misurati per luce e suolo (04/11/2026)
+
+- **Pixel con osservazioni:** luce di tutti gli anni, al caricamento si tengono il 2012–2023 (D1);
+  perdita di alberi (Hansen) 2012–2023.
+- **Pixel di controllo:** luce solo per **2012, 2017 e 2023** (inizio, fine del primo sottoperiodo, fine del secondo).
+  Bastano per la luce tipica della zona e per il suo cambiamento nei due sottoperiodi, e riducono il download
+  da 686 file (84 GB) a 126 file (15 GB). Perdita di alberi 2012–2023.
+- **Uso del suolo (WorldCover):** esiste solo per il 2021, per tutti i pixel. Per il cambiamento nel tempo si usa Hansen.
+
+### D16. Provenienza dei dati satellitari (04/11/2026)
+
+- Le tessere satellitari (Black Marble, WorldCover, Hansen) sono troppo grandi per tenerle: vengono cancellate
+  subito dopo la lettura.
+- Per non perdere la provenienza (requisito 15), ogni tessera letta viene registrata in un manifest con fonte,
+  tessera, indirizzo di download, dimensione e data:
+  `raw/blackmarble/manifest_blackmarble.csv` e `raw/copertura/manifest_copertura.csv`.
+  Con questi file chiunque può riscaricare esattamente le stesse tessere.
+- Gli script 20 e 22 usano ora come predefiniti il periodo 2012–2023 e le cartelle del progetto (`raw/`, `processed/`).
+
+### D17. Pixel di controllo in acqua (04/11/2026; era la questione aperta 12)
+
+- **Problema:** i pixel di controllo sono scelti a caso, quindi alcuni cadono in acqua. Lì la luce è quasi zero e le
+  lucciole non possono esserci: includerli farebbe sembrare la zona più buia di com'è.
+- **Dati (WorldCover 2021, pixel di controllo):**
+  - Europa: 20.985 pixel su 246.780 (8,5%) per più di metà in acqua (soprattutto coste e grandi laghi);
+    834 (0,3%) su suolo nudo o neve; 6 senza dato.
+  - USA: 15.745 su 317.240 (5,0%) in acqua; 6.421 (2,0%) su suolo nudo o neve (soprattutto i deserti dell'Ovest);
+    35 senza dato.
+- **Decisione:**
+  - esclusi dai confronti i pixel di controllo con più del 50% d'acqua e quelli senza dato di uso del suolo;
+  - tenuti i pixel di suolo nudo o neve: sono terraferma e fanno parte della zona;
+  - nessun pixel viene cancellato: nel database restano tutti, con un campo che indica se entrano nei confronti.
+- **Da dichiarare:** con questa regola i pixel di controllo usati sono circa il 93,5% di quelli estratti.
