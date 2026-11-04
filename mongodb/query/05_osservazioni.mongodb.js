@@ -26,7 +26,7 @@ const PERIODO_A = { $gte: 2012, $lte: 2023 };
 // O1. Quanti record per fonte e area, e quanti sono usabili nelle celle (controllo dopo il caricamento)
 // Concetti: $group su chiave composta, somme condizionate ($cond) su campi booleani annidati ("uso.*").
 // Risultato: identico al report della pulizia. GBIF Europa 45.958 presenze nel 2012-2023, 45.260 usabili nelle
-//            celle, 32.737 eventi, 45.894 righe per M2; GBIF USA 21.571, 19.386, 17.457, 21.461; Firefly Watch
+//            celle, 32.737 eventi, 45.196 righe per M2; GBIF USA 21.571, 19.386, 17.457, 19.283; Firefly Watch
 //            29.722 rilievi con esito (27.666 prima della correzione: i conteggi "None" letti come celle vuote).
 // -------------------------------------------------------------------------------------
 print("O1. Record 2012-2023 nel perimetro, per fonte e area");

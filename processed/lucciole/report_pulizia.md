@@ -1,6 +1,6 @@
 # Pulizia delle lucciole: report
 
-Eseguito il 2026-11-04 15:10 da `scripts/11_lucciole_pulizia.py` (20 s).
+Eseguito il 2026-11-04 16:24 da `scripts/11_lucciole_pulizia.py` (17 s).
 
 ## Origine
 
@@ -20,7 +20,7 @@ Eseguito il 2026-11-04 15:10 da `scripts/11_lucciole_pulizia.py` (20 s).
 | di cui 2012 2023 | 29.722 | 45.958 | 21.571 |
 | usabili risoluzione 5 2012 2023 | 29.722 | 45.260 | 19.386 |
 | eventi 2012 2023 (rappresentanti) | 29.722 | 32.737 | 17.457 |
-| righe per M2 2012 2023 (filtri del cubo) | 0 | 45.894 | 21.461 |
+| righe per M2 2012 2023 (filtri del cubo, incertezza fino a 10 km) | 0 | 45.196 | 19.283 |
 | rilievi con presenza nota | 41.905 |  |  |
 | rilievi senza lucciole | 7.836 |  |  |
 
