@@ -18,6 +18,8 @@ Scrive in processed/luce_suolo/:
   legami_osservazioni.parquet  osservazione GBIF -> pixel (script 21, dalla pulizia unica dello script 11)
   report_luce_suolo.json       righe e dimensione di ogni file
 I filtri sono gli stessi dello script 34: chi riceve la cartella carica MongoDB senza i CSV.
+Misure aggiunte (script 26: pixel dei rilievi Firefly Watch, D23, ed esagoni che non avevano controlli): se esistono
+processed/aggiunte/osservazioni/ e processed/aggiunte/controllo/, i loro CSV si uniscono a quelli di prima.
 Pixel con osservazioni e legami vengono dallo script 21 (disallineamento 2): eseguire prima lo script 21.
 Con --solo-osservazioni riscrive solo questi due file: chi non ha i CSV di luce e suolo (non e' responsabile della
 fonte) puo' cosi' riallineare la cartella ricevuta alla propria pulizia delle lucciole.
@@ -35,6 +37,7 @@ from comune import ROOT
 PROC = ROOT / "processed"
 CTRL = PROC / "controllo"
 OUT = PROC / "luce_suolo"
+AGG = PROC / "aggiunte"
 ANNI = (2012, 2023)
 GRUPPI = ["bosco", "prati_arbusti", "agricolo", "urbano", "suolo_nudo_neve", "acqua", "zone_umide"]
 CLASSI = ["alberi", "arbusti", "prati", "coltivi", "urbano", "suolo_nudo", "neve_ghiaccio", "acqua",
@@ -43,6 +46,15 @@ CLASSI = ["alberi", "arbusti", "prati", "coltivi", "urbano", "suolo_nudo", "neve
 
 def csv(f):
     return f"read_csv('{Path(f).as_posix()}', header=true)"
+
+
+def csv_uniti(nome, *cartelle):
+    """Lo stesso CSV da piu' cartelle (misure di prima e aggiunte dello script 26), unito per nome di colonna."""
+    files = [Path(c) / nome for c in cartelle if (Path(c) / nome).exists()]
+    if not files:
+        raise SystemExit(f"Manca {nome} in {', '.join(str(c) for c in cartelle)}")
+    lista = ", ".join(f"'{f.as_posix()}'" for f in files)
+    return f"read_csv([{lista}], header=true, union_by_name=true)"
 
 
 def main():
@@ -57,8 +69,8 @@ def main():
     if a.solo_osservazioni:
         tabelle = {"celle_osservazioni": "SELECT * FROM oss"}
     else:
-        con.execute(f"CREATE TABLE ctrl AS SELECT cella_id, lat_centro, lon_centro, h3, motivo, zona "
-                    f"FROM {csv(CTRL / 'celle_controllo.csv')}")
+        con.execute(f"CREATE TABLE ctrl AS SELECT DISTINCT cella_id, lat_centro, lon_centro, h3, motivo, zona "
+                    f"FROM {csv_uniti('celle_controllo.csv', CTRL, AGG / 'controllo')}")
         tabelle = altre_tabelle()
     tabelle["legami_osservazioni"] = f"""
         SELECT oss_id, cella_id
@@ -75,18 +87,19 @@ def altre_tabelle():
         "celle_controllo": "SELECT * FROM ctrl",
     }
     for sigla, cartella, celle in (("osservazioni", PROC, "oss"), ("controllo", CTRL, "ctrl")):
+        cartelle = (cartella, AGG / sigla)
         tabelle[f"luce_{sigla}"] = f"""
             SELECT cella_id, anno::INT AS anno, luce_nw_cm2_sr, luce_qualita::INT AS luce_qualita,
                    luce_n_osservazioni::INT AS luce_n_osservazioni
-            FROM {csv(cartella / 'luce_celle.csv')} SEMI JOIN {celle} USING (cella_id)
+            FROM {csv_uniti('luce_celle.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)
             WHERE luce_stato = 'ok' AND anno BETWEEN {ANNI[0]} AND {ANNI[1]}"""
         tabelle[f"perdita_{sigla}"] = f"""
             SELECT cella_id, anno::INT AS anno, pct_chioma_2000, pct_persa_anno, pct_persa_cumulata
-            FROM {csv(cartella / 'perdita_alberi.csv')} SEMI JOIN {celle} USING (cella_id)
+            FROM {csv_uniti('perdita_alberi.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)
             WHERE stato = 'ok' AND anno BETWEEN {ANNI[0]} AND {ANNI[1]}"""
         tabelle[f"copertura_{sigla}"] = f"""
             SELECT {copertura_col}
-            FROM {csv(cartella / 'copertura_suolo.csv')} SEMI JOIN {celle} USING (cella_id)"""
+            FROM {csv_uniti('copertura_suolo.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)"""
     return tabelle
 
 

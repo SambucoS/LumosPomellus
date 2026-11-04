@@ -100,7 +100,11 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
 9. Luce notturna nel punto di ogni osservazione (token NASA in `LAADS_TOKEN`, vedi `lumos.env.esempio`):
    `python scripts/20_luce_blackmarble.py --input raw/gbif/0036638-260928105237408.zip --cartella-output processed --solo-controllo`,
    poi lo stesso comando senza `--solo-controllo`
-10. Celle del perimetro: `python scripts/21_celle_perimetro.py`
+10. Celle del perimetro: `python scripts/21_celle_perimetro.py` (osservazioni GBIF e rilievi Firefly Watch, D18 e D23)
+    - pixel da aggiungere senza rifare le misure già fatte: `python scripts/26_pixel_aggiunti.py` (D23, D17);
+      i comandi per misurarli sono nello script
+    - tabelle finali di luce e suolo in Parquet, da condividere: `python scripts/25_luce_suolo_parquet.py`;
+      caricamento in MongoDB: `python scripts/34_mongo_pixel.py --collega-osservazioni`
 11. Copertura del suolo e perdita di alberi: `python scripts/22_copertura_suolo.py --celle processed/celle_usa_europa.csv`
 12. Prime analisi: `python scripts/analisi/analizza_copertura.py`
 13. Esplorare i dati: `notebooks/01_esplora_gbif.ipynb`

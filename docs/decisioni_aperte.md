@@ -344,6 +344,11 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Cosa non permette:** dire che in un pixel senza osservazioni le lucciole non ci sono. Un pixel di controllo
   è "non osservato", non "senza lucciole" (stessa regola di D2).
 - **Dove:** `scripts/24_pixel_controllo.py`; risultati in `processed/controllo/`.
+- **Aggiunte (04/11/2026, disallineamenti 4 e 5, D23):** lo script 24 non si riesegue. Gli esagoni che dovrebbero avere
+  controlli e non li hanno (soli rilievi Firefly Watch, stazioni dell'acqua mancanti) li ricevono dallo script 26,
+  con lo stesso campionamento ma con un **seme per esagono** (seme 2026 e codice dell'esagono): ogni aggiunta è
+  indipendente dalle altre e non cambia i pixel già estratti. Le stazioni si prendono dalla collezione `stazioni`
+  (`nel_perimetro` e posizione, script 31), non più dai rettangoli dello script 24.
 
 ### D18. Osservazioni usate per luce e suolo (04/11/2026)
 
@@ -419,3 +424,24 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   e il passaggio ai LED. Non si tolgono.
 - **Limite da dichiarare:** il sensore VIIRS vede poco la luce blu dei LED bianchi. Un calo della luce misurata
   negli ultimi anni può dipendere dal tipo di lampade e non da una riduzione reale della luce.
+
+### D23. Firefly Watch anche nei pixel di luce e suolo (04/11/2026)
+
+- **Scelta:** i rilievi Firefly Watch (D16) entrano nella lista dei pixel con osservazioni (script 21), insieme alle
+  osservazioni GBIF di D18. Entrano anche i rilievi **senza lucciole**: sono assenze vere, rilevate con lo stesso
+  protocollo, e sono il confronto più diretto con la luce (GBIF ha solo presenze).
+- **Quali rilievi:** con esito noto, nel perimetro, nel 2012–2023 (D1), con coordinate precise almeno al terzo
+  decimale (circa 100 m) in latitudine o longitudine. Nel 2012–2023 la regola non ne esclude nessuno: le coordinate
+  con 1–2 decimali erano zeri finali (es. -87.1800). Resta come controllo.
+- **Numeri:** 29.722 rilievi (24.565 con lucciole) in 5.909 pixel, di cui 206 già con osservazioni GBIF:
+  **5.703 pixel nuovi**, tutti negli USA, in 15 tessere Black Marble già usate. In totale 58.766 pixel con
+  osservazioni; 349 hanno solo rilievi senza lucciole.
+- **Misure:** i pixel nuovi si misurano come gli altri pixel con osservazioni (luce in tutti gli anni 2012–2023,
+  uso del suolo, perdita di alberi), senza rifare quelli già misurati (script 26, poi 20, 22 e 25).
+- **Pixel di controllo:** gli esagoni con soli rilievi (243) ricevono 20 pixel di controllo come gli altri (D17),
+  con un seme per esagono (script 26). 69 pixel di controllo già estratti contengono ora rilievi: si caricano solo
+  come pixel con osservazioni.
+- **Nel database:** il documento `pixel` ha `n_rilievi` e `n_rilievi_lucciole` accanto a `n_osservazioni` e
+  `n_eventi` (GBIF); con `--collega-osservazioni` anche i rilievi ricevono il campo `pixel`.
+- **Da dichiarare:** Firefly Watch è solo USA, quindi i confronti presenza/assenza valgono solo per gli USA; i siti
+  sono scelti dai volontari (spesso giardini), non a caso.
