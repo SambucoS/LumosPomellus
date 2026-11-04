@@ -1,6 +1,6 @@
 {
-  "eseguito_il": "2026-11-04 15:10",
-  "durata_s": 20,
+  "eseguito_il": "2026-11-04 16:24",
+  "durata_s": 17,
   "gbif": {
     "record_nel_download": 254425,
     "record_usa_europa": 151634,
@@ -18,7 +18,7 @@
       "di_cui_2012_2023": 29722,
       "usabili_risoluzione_5_2012_2023": 29722,
       "eventi_2012_2023 (rappresentanti)": 29722,
-      "righe_per_M2_2012_2023 (filtri del cubo)": 0,
+      "righe_per_M2_2012_2023 (filtri del cubo, incertezza fino a 10 km)": 0,
       "rilievi_con_presenza_nota": 41905,
       "rilievi_senza_lucciole": 7836
     },
@@ -29,7 +29,7 @@
       "di_cui_2012_2023": 45958,
       "usabili_risoluzione_5_2012_2023": 45260,
       "eventi_2012_2023 (rappresentanti)": 32737,
-      "righe_per_M2_2012_2023 (filtri del cubo)": 45894
+      "righe_per_M2_2012_2023 (filtri del cubo, incertezza fino a 10 km)": 45196
     },
     "GBIF USA": {
       "righe": 56879,
@@ -38,7 +38,7 @@
       "di_cui_2012_2023": 21571,
       "usabili_risoluzione_5_2012_2023": 19386,
       "eventi_2012_2023 (rappresentanti)": 17457,
-      "righe_per_M2_2012_2023 (filtri del cubo)": 21461
+      "righe_per_M2_2012_2023 (filtri del cubo, incertezza fino a 10 km)": 19283
     }
   },
   "doppioni": {

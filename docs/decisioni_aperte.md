@@ -297,6 +297,18 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Scelta:** `incertezza_alta` = oltre 10 km. Quei record non entrano nelle celle H3 di risoluzione 5 (circa 253 km²),
   ma entrano in quelle di risoluzione 3 (circa 12.400 km²). L'incertezza non dichiarata non è un motivo di esclusione,
   ma si conta (`incertezza_ignota`). `coordinate_generalizzate` segnala le posizioni oscurate dall'editore.
+- **Anche per M2 (04/11/2026, disallineamento 3):** la quota di lucciole sugli insetti usa la stessa soglia di 10 km
+  sia al numeratore (`uso.m2` = filtri del cubo e niente `incertezza_alta`) sia al denominatore (script 23: quadrati
+  del cubo con incertezza minima fino a 10 km; prima 5 km). Nel 2012–2023, da 5 a 10 km gli insetti crescono
+  dell'1,8% in Europa e dello 0,7% in Nord America, le lucciole del 2,7% e dell'1,1%: proporzioni simili.
+  Righe per M2: Europa 45.196 (prima 45.894), USA 19.283 (prima 21.461).
+- **Da dichiarare:**
+  - il cubo conserva solo l'incertezza minima di ogni quadrato, anno e classe: un quadrato con almeno
+    un'osservazione precisa entra intero, anche con eventuali osservazioni più incerte. Il denominatore è quindi
+    leggermente più largo della regola applicata alle lucciole, una per una;
+  - oltre i 10 km restano fuori soprattutto le posizioni oscurate di iNaturalist (circa 27 km): negli USA il 10%
+    delle lucciole ma solo il 3,9% degli insetti. Le lucciole sono oscurate più spesso, quindi la loro quota
+    negli USA è un po' sottostimata.
 
 ### D16. Firefly Watch nella collezione `osservazioni`, come rilievi (04/11/2026)
 

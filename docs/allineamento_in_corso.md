@@ -31,8 +31,11 @@ Gioia ha rieseguito lo script 11 (04/11, 15:46) con il codice di prima: numeri i
 Da fare:
 - [ ] **Salvatore:** ricaricare la collezione `osservazioni` in MongoDB (`python scripts/33_mongo_osservazioni.py`),
   perché la pulizia ha un problema in più (`errore_grave_posizione`). Le query 05 non cambiano.
-- [ ] **Gioia:** avere `processed/lucciole/osservazioni.parquet` identico a quello di Salvatore (responsabile della
-  fonte: va copiato, non rigenerato; vedi la nota sotto).
+- [ ] **Gioia:** avere `processed/lucciole/osservazioni.parquet` identico a quello di Salvatore. Dal 04/11 lo
+  script 11 scrive le righe in ordine fisso, quindi il file è verificabile con `sha256sum`: quello di Salvatore è
+  `8fe8e940eda732d35ec57c6b8791c1c824d77f77687ff9a51708eaaed6bcfb4e` (pandas/pyarrow possono cambiarlo tra versioni
+  diverse; in quel caso confrontare il contenuto: 193.610 righe e la stessa somma di `hash` delle righe con DuckDB).
+  Salvatore è il responsabile della fonte: il file va copiato, non rigenerato (vedi la nota sotto).
 - [ ] **Gioia:** rinominare il proprio `processed/celle_usa_europa.csv` in `celle_usa_europa_vecchio.csv`, poi
   `python scripts/21_celle_perimetro.py --confronta processed/celle_usa_europa_vecchio.csv`. Atteso: 53.063 celle,
   0 differenze. Se compaiono celle da misurare, sono in `processed/celle_da_misurare.csv`: eseguire su quel file gli
@@ -61,9 +64,19 @@ Nota: `osservazioni.parquet` non è su GitHub (`processed/` è escluso). Chi non
 chi lo è; in alternativa, rieseguire lo script 11 dà lo stesso file solo con gli stessi file grezzi (verificabili con i
 manifest di GBIF e Firefly Watch) e con lo stesso sale degli pseudonimi in `lumos.env`.
 
-## Disallineamento 3 — soglia di incertezza per M2
+## Disallineamento 3 — soglia di incertezza per M2 (risolto negli script)
 
-(da affrontare)
+Deciso (D15, nota del 04/11): una sola soglia di 10 km per numeratore e denominatore di M2. Lo script 23 tiene i
+quadrati del cubo con incertezza minima fino a 10 km (prima 5 km); `uso.m2` (script 33) e il report dello script 11
+escludono `incertezza_alta`. Righe per M2 nel 2012–2023: Europa 45.196, USA 19.283.
+
+Da fare:
+- [ ] **Salvatore:** ricaricare `osservazioni` (`python scripts/33_mongo_osservazioni.py`); poi la query O1 di
+  `05_osservazioni.mongodb.js` deve dare 45.196 e 19.283 righe per M2. Dopo, `python scripts/34_mongo_pixel.py
+  --collega-osservazioni` per ricollegare i pixel (lo script 33 ricrea la collezione).
+- [ ] **Chi esegue lo script 23 (GBIF è di Salvatore; finora l'ha eseguito Gioia):** rieseguirlo con la nuova soglia
+  (`python scripts/23_sforzo_insetti.py`) e condividere `processed/sforzo/sforzo_insetti_h3.parquet`; l'altro non
+  lo riesegue. Il report deve indicare `soglia_incertezza_m` = 10000.
 
 ## Disallineamento 4 — esagoni con solo sforzo, senza pixel di controllo
 

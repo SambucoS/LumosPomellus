@@ -11,7 +11,8 @@ Fonte: occurrence cube GBIF 0036968-260928105237408 (servizio SQL), gia' in raw/
 Passi:
   1. estrae il CSV dallo ZIP in raw/gbif/estratti/ (copia identica, salta se gia' estratto);
   2. tiene gli anni richiesti (default 2012-2023, decisione D1) e scarta le righe in cui anche
-     l'incertezza MINIMA supera la soglia (default 5000 m, meta' circa del raggio di una cella H3 ris. 5);
+     l'incertezza MINIMA supera la soglia (default 10.000 m: la stessa soglia delle lucciole nelle celle H3 di
+     risoluzione 5, decisione D15; numeratore e denominatore di M2 seguono cosi' la stessa regola);
   3. calcola il centro di ogni quadrato MGRS e la cella H3 che lo contiene;
   4. somma le osservazioni per cella H3 e anno.
 Il perimetro (USA 48 stati + Europa, decisioni D3-D4) NON e' applicato qui: lo si applica unendo
@@ -72,7 +73,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--zip", default=str(RAW / "gbif" / f"{CHIAVE}.zip"))
     p.add_argument("--anni", default="2012-2023")
-    p.add_argument("--soglia-incertezza", type=float, default=5000, help="metri (default 5000)")
+    p.add_argument("--soglia-incertezza", type=float, default=10000, help="metri (default 10000, D15)")
     p.add_argument("--risoluzione", type=int, default=5)
     a = p.parse_args()
     anno0, anno1 = (int(x) for x in a.anni.split("-"))
