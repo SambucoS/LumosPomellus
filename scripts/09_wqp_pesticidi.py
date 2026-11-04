@@ -15,6 +15,14 @@ Scelte (da riportare nella documentazione):
   - unita' convertite in ug/L (ng/L, pg/L, mg/L, ppb, ppm); escluse percentuali di recupero e unita' su peso;
   - "non rilevato" e "sotto il limite di quantificazione": MAI zero; si conserva il limite
     (colonna loq_ug_l) e il flag sotto_loq, come per Waterbase;
+  - le agenzie scrivono "non rilevato" in modi diversi, tutti riconosciuti (correzione del 04/11/2026):
+      * testo nel campo condizione ("Not Detected", ...);
+      * valore come testo con "<" (es. Oregon: "<4.35"), che non e' un numero;
+      * codice U (undetected) nel campo MeasureQualifierCode (es. U, UJ, J;U: Washington State Dept. of Agriculture)
+        o all'inizio dei commenti ("**U**": Florida DEP), con il limite scritto come valore;
+      * valore zero o negativo (es. -0.01 = "< 0,01": SRA, INSTOR, CEDEN);
+    in tutti questi casi la misura e' sotto_loq, non e' rilevata, valore_ug_l e' vuoto e il limite e' in loq_ug_l;
+    la colonna qualificatore conserva il codice originale;
   - righe CSV illeggibili: scartate e contate (non dovrebbero esserci).
 
 Uso:   python scripts/09_wqp_pesticidi.py
@@ -154,6 +162,8 @@ def main():
                r.ActivityTypeCode AS tipo_attivita, r.CharacteristicName AS sostanza_nome,
                r.ResultSampleFractionText AS frazione, r.ResultStatusIdentifier AS stato_risultato,
                r.ResultValueTypeName AS tipo_valore, r.ResultDetectionConditionText AS condizione,
+               r.MeasureQualifierCode AS qualificatore,
+               coalesce(r.ResultCommentText LIKE '**U**%', false) AS commento_u,
                TRY_CAST(r.ActivityStartDate AS DATE) AS data,
                TRY_CAST(r.ResultMeasureValue AS DOUBLE) AS valore,
                r.ResultMeasureValue AS valore_testo,
@@ -173,9 +183,12 @@ def main():
     con.execute(f"""
         CREATE TABLE ris2 AS
         SELECT *, extract(year FROM data) AS anno,
-               condizione IN ({sotto}) OR (valore IS NULL AND condizione IS NULL AND limite IS NOT NULL) AS sotto_loq,
-               (valore IS NOT NULL AND coalesce(condizione, '') NOT IN ({sotto}))
-                 OR condizione IN ({lista_sql(COND_RILEVATO_SENZA_VALORE)}) AS rilevato,
+               coalesce(condizione IN ({sotto}), false)
+                 OR (valore IS NULL AND condizione IS NULL AND limite IS NOT NULL)
+                 OR codice_u OR coalesce(valore <= 0, false) AS sotto_loq,
+               ((valore > 0 AND coalesce(condizione, '') NOT IN ({sotto}))
+                 OR coalesce(condizione IN ({lista_sql(COND_RILEVATO_SENZA_VALORE)}), false))
+                 AND NOT codice_u AS rilevato,
                CASE
                  WHEN media IS DISTINCT FROM 'Water'                                    THEN 'matrice diversa da acqua'
                  WHEN tipo_acqua_campione IN ({lista_sql(SOTTODIVISIONI_ESCLUSE)})       THEN 'acqua non ambientale (pioggia, reflui, potabile...)'
@@ -189,7 +202,10 @@ def main():
                       OR condizione IN ({lista_sql(COND_RILEVATO_SENZA_VALORE)}))       THEN 'valore assente'
                  ELSE 'ok'
                END AS esito
-        FROM ris
+        FROM (SELECT *,
+                     regexp_matches(coalesce(qualificatore, ''), '(^|[;,])\\s*(U|UJ|ND|<)\\s*($|[;,])')
+                       OR commento_u AS codice_u
+              FROM ris)
     """)
     con.execute("DROP TABLE ris")
     report["misure"] = {"righe_lette": righe_lette, "righe_csv_illeggibili": scartate_csv,
@@ -210,8 +226,12 @@ def main():
         COPY (
           SELECT 'US' AS paese, st.stato_fips, r.stazione, st.categoria_acqua, r.tipo_acqua_campione,
                  r.sostanza_nome, a.sostanza_eea, r.data, r.anno,
-                 CASE WHEN r.valore IS NOT NULL THEN r.valore * r.f_valore END AS valore_ug_l,
-                 r.sotto_loq, r.rilevato, r.limite * r.f_limite AS loq_ug_l, r.tipo_limite,
+                 CASE WHEN r.valore > 0 AND NOT r.codice_u THEN r.valore * r.f_valore END AS valore_ug_l,
+                 r.sotto_loq, r.rilevato,
+                 coalesce(r.limite * r.f_limite,
+                          CASE WHEN (r.codice_u OR r.valore < 0) AND r.valore <> 0 THEN abs(r.valore) * r.f_valore END)
+                   AS loq_ug_l,
+                 r.tipo_limite, r.qualificatore,
                  r.unita AS unita_originale, r.frazione, r.tipo_valore, r.stato_risultato,
                  r.fornitore, r.organizzazione, r.usgs_pcode,
                  st.lat IS NOT NULL AND st.lon IS NOT NULL AS stazione_con_coordinate,
@@ -223,6 +243,9 @@ def main():
         ) TO '{(OUT / "misure_pesticidi.parquet").as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)
     """)
     m = f"read_parquet('{(OUT / 'misure_pesticidi.parquet').as_posix()}')"
+    report["misure"]["non_rilevati_per_codifica"] = dict(zip(
+        ["codice_U_qualificatore_o_commento", "valore_zero_o_negativo"],
+        q(con, "SELECT count(*) FILTER (WHERE codice_u), count(*) FILTER (WHERE valore <= 0) FROM ris2 WHERE esito = 'ok'")[0]))
     r = q(con, f"""SELECT count(*), count(*) FILTER (WHERE sotto_loq), count(*) FILTER (WHERE rilevato),
                           count(*) FILTER (WHERE sostanza_eea IS NOT NULL), count(*) FILTER (WHERE NOT stazione_con_coordinate),
                           count(DISTINCT stazione), count(DISTINCT sostanza_nome), count(DISTINCT sostanza_eea),
@@ -265,7 +288,10 @@ def scrivi_md(r):
               f"{fmt(f['sostanze_wqp'])} sostanze (di cui {f['sostanze_eea']} abbinate all'elenco EEA, "
               f"pari a {fmt(f['abbinate_eea'])} misure), anni {f['anno_min']}–{f['anno_max']}.",
               f"Sotto il limite di quantificazione: {fmt(f['sotto_loq'])}; con sostanza rilevata: {fmt(f['rilevate'])}; "
-              f"da stazioni senza coordinate: {fmt(f['stazione_senza_coordinate'])}.", "",
+              f"da stazioni senza coordinate: {fmt(f['stazione_senza_coordinate'])}.",
+              "Non rilevati riconosciuti dalla codifica: codice U nel qualificatore o nei commenti "
+              f"{fmt(ms['non_rilevati_per_codifica']['codice_U_qualificatore_o_commento'])}, "
+              f"valore zero o negativo {fmt(ms['non_rilevati_per_codifica']['valore_zero_o_negativo'])}.", "",
               "Per fornitore: " + ", ".join(f"{k} {fmt(v)}" for k, v in ms["per_fornitore"].items()) + ".",
               "Per categoria d'acqua (RW fiumi, LW laghi, GW falde, WE zone umide): "
               + ", ".join(f"{k} {fmt(v)}" for k, v in ms["per_categoria_acqua"].items()) + ".", "",

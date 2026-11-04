@@ -6,8 +6,9 @@ modellata con MongoDB e Neo4j.
 
 - Periodo di analisi: **2012–2023** (valutazione A, solo dati reali), con un'estensione **2001–2023**
   (valutazione B, integrazione dichiarata). Vedi `docs/Nota_periodo_di_studio.pdf`.
-- Il Canada è stato escluso il 22/10/2026 per mancanza di dati: vedi `docs/decisioni_aperte.md` (D3)
-  e `archivio/canada/`.
+- Perimetro: **48 stati contigui degli USA** (più il Distretto di Columbia) ed **Europa**. Il Canada è stato
+  escluso il 22/10/2026 per mancanza di dati (D3, `archivio/canada/`); Alaska e Hawaii il 04/11/2026 (D4).
+  Vedi `docs/decisioni_aperte.md`.
 - `docs/Proposta_progetto_lucciole.pdf` è la versione del 20/10/2026, precedente alle decisioni D1–D3
   (perimetro USA e Canada, periodo 1990–2025): da aggiornare.
 
@@ -19,12 +20,14 @@ LumosPomellus/
 ├── requirements.txt        librerie Python (pip install -r requirements.txt)
 ├── Dockerfile              ambiente riproducibile (vedi in fondo)
 ├── lumos.env.esempio       modello per il token NASA: copiarlo in lumos.env (escluso da Git)
-├── docs/                   proposta, nota sul periodo, guide, registro delle decisioni
+├── docs/                   proposta, nota sul periodo, percorso, guide, decisioni, diario MongoDB
 ├── scripts/                script numerati nell'ordine di esecuzione
 │   ├── comune.py           funzioni condivise (download, sha256, manifest)
 │   ├── sql/                query SQL inviate a GBIF (occurrence cube)
 │   ├── 01–09               lucciole, sforzo di osservazione, pesticidi (acquisizione e pulizia)
+│   ├── 10                  turismo (acquisizione)
 │   ├── 20–22               luce notturna e copertura del suolo nel punto di ogni osservazione
+│   ├── 30–32               caricamento in MongoDB (sostanze, stazioni, misure annuali)
 │   ├── strumenti/          correzioni e controlli una tantum
 │   └── analisi/            prime analisi descrittive
 ├── notebooks/              esplorazione dei dati (non necessari per rigenerare il dataset)
@@ -49,7 +52,8 @@ Regole:
 | Firefly Watch 2008–2016 e 2018–2023 (USA) | raw/fireflywatch/manifest.json | 2026-10-20 | ~25.000 + ~16.500 rilievi |
 | EEA Waterbase – Water Quality ICM 2026 (CC BY 4.0) | raw/waterbase/manifest.json | 2026-10-20 | 96,6 M misure; 37,9 M di pesticidi dopo la pulizia |
 | USGS, uso agricolo stimato di pesticidi per contea 1992–2019 (pubblico dominio) | raw/usgs_pesticidi/manifest.json | 2026-10-20 | ~9,5 M righe composto × contea × anno |
-| Water Quality Portal, pesticidi nelle acque USA 1990–2025 (servizio WQX 2.2) | raw/wqp/manifest.json | 2026-10-21 | 21,6 M misure, 85.537 stazioni; 19,7 M misure di pesticidi dopo la pulizia |
+| Water Quality Portal, pesticidi nelle acque USA 1990–2025 (servizio WQX 2.2) | raw/wqp/manifest.json | 2026-10-21 | 21,6 M misure, 85.537 stazioni; 19,7 M misure di pesticidi dopo la pulizia (pulizia corretta il 04/11/2026: vedi `docs/diario_mongodb.md`) |
+| Turismo: Eurostat notti per regione NUTS2, visite ai parchi nazionali USA, zone note per le lucciole | raw/turismo/manifest.json | 2026-10-28 | — |
 | NASA Black Marble VNP46A4 (luce notturna annuale, 500 m), solo nei pixel delle osservazioni | script 20 (manifest da aggiungere) | ott. 2026 (da registrare) | — |
 | ESA WorldCover 2021 (10 m) e Hansen Global Forest Change v1.12 (30 m) | script 22 (manifest da aggiungere) | ott. 2026 (da registrare) | — |
 
@@ -80,6 +84,7 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
 7. Water Quality Portal: `python scripts/07_wqp_ricognizione.py` (conteggi), poi `python scripts/08_wqp_download.py`
    (alcune ore; si può interrompere e riprendere)
 8. Pulizia WQP: `python scripts/09_wqp_pesticidi.py` (richiede il passo 5)
+   - Turismo: `python scripts/10_turismo_download.py` (in parte manuale, vedi lo script)
 9. Luce notturna nel punto di ogni osservazione (token NASA in `LAADS_TOKEN`, vedi `lumos.env.esempio`):
    `python scripts/20_luce_blackmarble.py --input raw/gbif/0036638-260928105237408.zip --cartella-output processed --solo-controllo`,
    poi lo stesso comando senza `--solo-controllo`
@@ -87,6 +92,10 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
 11. Copertura del suolo e perdita di alberi: `python scripts/22_copertura_suolo.py --celle processed/celle_usa_europa.csv`
 12. Prime analisi: `python scripts/analisi/analizza_copertura.py`
 13. Esplorare i dati: `notebooks/01_esplora_gbif.ipynb`
+14. MongoDB (server locale su `localhost:27017`, database `lucciole`; servono i passi 5 e 8), in quest'ordine:
+    `python scripts/30_mongo_sostanze.py`, `python scripts/31_mongo_stazioni.py`,
+    `python scripts/32_mongo_misure_annuali.py` (ognuno accetta `--prova` per controllare senza scrivere).
+    Modello, verifiche e query di prova sono descritti in `docs/diario_mongodb.md`.
 
 Con Docker (stesse librerie per tutti):
 ```
@@ -96,4 +105,6 @@ docker run --rm -v "$PWD":/app --env-file lumos.env lumos scripts/20_luce_blackm
 
 ## Lavoro in corso
 
-Vedi `docs/decisioni_aperte.md`: in particolare il punto 9 (collegare luce e suolo alle celle H3 su tutta l'area).
+Vedi `docs/decisioni_aperte.md`, in particolare il punto 9 (collegare luce e suolo alle celle H3 su tutta l'area),
+e `docs/Percorso_query_relazione.pdf` per il percorso completo. Prossimo passo: pulizia unica delle lucciole e
+collezione MongoDB `osservazioni`.
