@@ -41,6 +41,11 @@ Da fare:
 - [ ] **Gioia, dopo lo script 21:** ricaricare `pixel` con `python scripts/34_mongo_pixel.py --collega-osservazioni`
   (prima lo script 33 sullo stesso PC). Atteso: stessi documenti di prima; cambiano di poco i conteggi
   `n_osservazioni` e il numero di osservazioni collegate.
+- [ ] **Salvatore, per avere la stessa collezione `pixel`:** ricevere da Gioia (responsabile di luce e suolo) i file
+  `processed/luce_celle.csv`, `processed/copertura_suolo.csv`, `processed/perdita_alberi.csv` e
+  `processed/controllo/{celle_controllo,luce_celle,copertura_suolo,perdita_alberi}.csv` (non rieseguire gli script
+  20, 22 e 24); poi, in ordine: script 33, script 21 (produce `celle_usa_europa.csv` e `osservazioni_pixel.csv`),
+  `python scripts/34_mongo_pixel.py --collega-osservazioni`. Atteso: stessi conteggi che ottiene Gioia.
 - [ ] **Da decidere:** se e come aggiungere i rilievi Firefly Watch ai pixel con osservazioni (circa 24.000 pixel USA
   nuovi, luce nell'anno del rilievo, circa 10 GB di download).
 
