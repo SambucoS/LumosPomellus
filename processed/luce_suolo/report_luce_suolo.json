@@ -1,0 +1,45 @@
+{
+  "anni": [
+    2012,
+    2023
+  ],
+  "file": {
+    "celle_osservazioni.parquet": {
+      "righe": 53063,
+      "mb": 0.6
+    },
+    "celle_controllo.parquet": {
+      "righe": 564020,
+      "mb": 5.1
+    },
+    "luce_osservazioni.parquet": {
+      "righe": 636756,
+      "mb": 3.0
+    },
+    "perdita_osservazioni.parquet": {
+      "righe": 636756,
+      "mb": 0.8
+    },
+    "copertura_osservazioni.parquet": {
+      "righe": 53063,
+      "mb": 1.0
+    },
+    "luce_controllo.parquet": {
+      "righe": 1692060,
+      "mb": 7.5
+    },
+    "perdita_controllo.parquet": {
+      "righe": 6768240,
+      "mb": 7.7
+    },
+    "copertura_controllo.parquet": {
+      "righe": 564020,
+      "mb": 9.1
+    },
+    "legami_osservazioni.parquet": {
+      "righe": 100908,
+      "mb": 1.0
+    }
+  },
+  "totale_mb": 35.8
+}
