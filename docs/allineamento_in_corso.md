@@ -48,7 +48,7 @@ Da fare:
   I file del 04/11 alle 17:02 venivano ancora dalla vecchia pulizia: 53.066 pixel e 100.915 legami, cioè tutti quelli
   della pulizia unica (53.063 e 100.905, con luce, suolo e perdita di alberi per ognuno) più 3 pixel e 10
   osservazioni che la pulizia unica esclude. Le misure quindi vanno bene; cambiano solo i due file delle osservazioni.
-- [ ] **Gioia:** eseguire lo script 21 (nuovo) e poi `python scripts/25_luce_suolo_parquet.py`, che ora prende pixel e
+- [x] **Gioia:** eseguire lo script 21 (nuovo) e poi `python scripts/25_luce_suolo_parquet.py`, che ora prende pixel e
   legami dallo script 21; ricaricare la cartella su GitHub. Atteso dopo D23: `celle_osservazioni` 58.766 righe,
   `legami_osservazioni` 130.627 (100.905 GBIF, 29.722 rilievi).
 - [x] **Salvatore (ed eventualmente chiunque riceva la cartella):** script 33, script 21,
@@ -96,11 +96,18 @@ Da fare, in ordine:
   `processed/aggiunte/` (CSV piccoli e `report_aggiunte.json`) vanno su GitHub: c'è un'eccezione in `.gitignore`.
   Fatto il 04/11 con MongoDB: 5.703 pixel con osservazioni da misurare; 259 esagoni senza controlli (243 con soli
   rilievi, 16 con stazioni: il residuo del disallineamento 1), 5.180 nuovi pixel di controllo, tutti USA.
-- [ ] **Gioia:** ricevere `processed/lucciole/osservazioni.parquet` da Salvatore ed eseguire lo script 21 (atteso:
+- [x] **Gioia:** ricevere `processed/lucciole/osservazioni.parquet` da Salvatore ed eseguire lo script 21 (atteso:
   58.766 celle, 130.627 legami): lo script 25 legge i suoi due file.
-- [ ] **Gioia (luce e suolo):** misurare le aggiunte con i comandi scritti in testa allo script 26 (script 20 e 22:
+- [x] **Gioia (luce e suolo):** misurare le aggiunte con i comandi scritti in testa allo script 26 (script 20 e 22:
   pixel con osservazioni in tutti gli anni 2012–2023, controlli in 2012, 2017, 2023), poi
   `python scripts/25_luce_suolo_parquet.py` e caricare `processed/luce_suolo/` su GitHub.
+- [x] **Gioia, fatto il 05–06/11:** misure delle aggiunte e script 25 (commit `9e0f69a`, `4d3d49f`). Parquet completi:
+  58.766 pixel con osservazioni (luce in 12 anni per tutti), 569.200 di controllo (luce in 3 anni per tutti),
+  130.627 legami. Lo script 25 toglie le misure doppie di 18–21 pixel già misurati nei CSV di prima (identiche).
+  Correzione di Salvatore (06/11): lo script 25 scriveva i Parquet non ordinati (`preserve_insertion_order = false`
+  fa ignorare `ORDER BY` al COPY): file fino a 7 volte più grandi (perdita_controllo 50,3 MB) e diversi a ogni
+  esecuzione. Script corretto; i file su GitHub sono stati riscritti in ordine, con contenuto identico (stessa somma
+  di hash delle righe): totale da 95,8 a 33,2 MB.
 - [ ] **Entrambi:** `python scripts/34_mongo_pixel.py --collega-osservazioni` (dopo lo script 33). Atteso: 58.766 pixel
   con osservazioni e 130.627 tra osservazioni e rilievi collegati; 569.131 pixel di controllo
   (564.020 + 5.180 nuovi − 69 diventati osservazioni). Prima delle misure di Gioia, i pixel nuovi senza misure
