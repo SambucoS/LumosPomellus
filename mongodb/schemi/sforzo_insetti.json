@@ -1,0 +1,79 @@
+{
+  "collezione": "sforzo_insetti",
+  "script": "scripts/36_mongo_sforzo.py",
+  "validationLevel": "strict",
+  "validationAction": "error",
+  "validator": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "cella_h3_r3",
+        "anni",
+        "totale"
+      ],
+      "properties": {
+        "_id": {
+          "bsonType": "string",
+          "pattern": "^85[0-9a-f]{13}$"
+        },
+        "cella_h3_r3": {
+          "bsonType": "string",
+          "pattern": "^83[0-9a-f]{13}$"
+        },
+        "anni": {
+          "bsonType": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "anno",
+              "osservazioni",
+              "quadrati_1km"
+            ],
+            "properties": {
+              "anno": {
+                "bsonType": "int",
+                "minimum": 2012,
+                "maximum": 2023
+              },
+              "osservazioni": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 1
+              },
+              "quadrati_1km": {
+                "bsonType": "int",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "totale": {
+          "bsonType": "object",
+          "required": [
+            "osservazioni",
+            "anni_con_dati"
+          ],
+          "properties": {
+            "osservazioni": {
+              "bsonType": [
+                "int",
+                "long"
+              ],
+              "minimum": 1
+            },
+            "anni_con_dati": {
+              "bsonType": "int",
+              "minimum": 1,
+              "maximum": 12
+            }
+          }
+        }
+      }
+    }
+  }
+}

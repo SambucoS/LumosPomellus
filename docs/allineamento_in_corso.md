@@ -108,7 +108,7 @@ Da fare, in ordine:
   fa ignorare `ORDER BY` al COPY): file fino a 7 volte più grandi (perdita_controllo 50,3 MB) e diversi a ogni
   esecuzione. Script corretto; i file su GitHub sono stati riscritti in ordine, con contenuto identico (stessa somma
   di hash delle righe): totale da 95,8 a 33,2 MB.
-- [ ] **Entrambi:** `python scripts/34_mongo_pixel.py --collega-osservazioni` (dopo lo script 33). Atteso: 58.766 pixel
+- [x] **Entrambi:** `python scripts/34_mongo_pixel.py --collega-osservazioni` (dopo lo script 33). Atteso: 58.766 pixel
   con osservazioni e 130.627 tra osservazioni e rilievi collegati; 569.131 pixel di controllo
   (564.020 + 5.180 nuovi − 69 diventati osservazioni). Prima delle misure di Gioia, i pixel nuovi senza misure
   vengono saltati (lo script lo dice).
@@ -126,8 +126,12 @@ nuova collezione `sforzo_insetti` (script 36). Provati sul PC di Salvatore senza
 70.969 esagoni di sforzo.
 
 Da fare, su entrambi i PC (insieme al ricaricamento di MongoDB dopo le misure di Gioia), in quest'ordine:
-- [ ] `python scripts/31_mongo_stazioni.py` (un paio di minuti)
-- [ ] `python scripts/33_mongo_osservazioni.py`
-- [ ] `python scripts/34_mongo_pixel.py --collega-osservazioni`
-- [ ] `python scripts/36_mongo_sforzo.py`
+- [x] `python scripts/31_mongo_stazioni.py` (un paio di minuti)
+- [x] `python scripts/33_mongo_osservazioni.py`
+- [x] `python scripts/34_mongo_pixel.py --collega-osservazioni`
+- [x] `python scripts/36_mongo_sforzo.py`
+  Fatto da Salvatore il 06/11: stazioni 110.345 (21.684 esagoni nel perimetro), osservazioni 193.610, pixel 627.897
+  (58.766 con osservazioni, 569.131 di controllo; nel perimetro 27.679 esagoni, come in D24; 0 pixel senza misure),
+  130.627 collegamenti su 130.627, sforzo 70.969 esagoni. Resta da confermare la query O1 (45.196 e 19.283).
+  Gioia deve ottenere gli stessi numeri (script 31, 33, 34, 36).
 - [ ] **Da decidere:** come procurarsi i confini (vedi D24).

@@ -78,6 +78,14 @@
             }
           }
         },
+        "cella_h3": {
+          "bsonType": "string",
+          "pattern": "^85[0-9a-f]{13}$"
+        },
+        "cella_h3_r3": {
+          "bsonType": "string",
+          "pattern": "^83[0-9a-f]{13}$"
+        },
         "incertezza_m": {
           "bsonType": "double",
           "minimum": 0
