@@ -133,6 +133,10 @@ def scrivi(con, tabelle, solo_osservazioni, doppi):
     report = {"anni": list(ANNI), "file": {}}
     if solo_osservazioni and f_rep.exists():                     # tiene le righe degli altri file ricevuti
         report = json.loads(f_rep.read_text(encoding="utf-8"))
+    # l'ordine delle righe va rispettato nella scrittura: con preserve_insertion_order = false (impostato sopra per
+    # la memoria) DuckDB puo' ignorare ORDER BY nel COPY, e il file esce non ordinato (fino a 7 volte piu' grande,
+    # diverso a ogni esecuzione e non verificabile con sha256)
+    con.execute("SET preserve_insertion_order = true")
     for nome, sql in tabelle.items():
         f = OUT / f"{nome}.parquet"
         con.execute(f"COPY (SELECT * FROM ({sql}) ORDER BY ALL) TO '{f.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")

@@ -10,39 +10,39 @@
     },
     "celle_controllo.parquet": {
       "righe": 569200,
-      "mb": 6.9
+      "mb": 4.5
     },
     "luce_osservazioni.parquet": {
       "righe": 705192,
-      "mb": 6.7,
+      "mb": 3.1,
       "righe_doppie_tolte": 252
     },
     "perdita_osservazioni.parquet": {
       "righe": 705192,
-      "mb": 4.8,
+      "mb": 0.8,
       "righe_doppie_tolte": 216
     },
     "copertura_osservazioni.parquet": {
       "righe": 58766,
-      "mb": 1.2,
+      "mb": 1.1,
       "righe_doppie_tolte": 18
     },
     "luce_controllo.parquet": {
       "righe": 1707600,
-      "mb": 14.2
+      "mb": 6.2
     },
     "perdita_controllo.parquet": {
       "righe": 6830400,
-      "mb": 50.3
+      "mb": 7.2
     },
     "copertura_controllo.parquet": {
       "righe": 569200,
-      "mb": 10.1
+      "mb": 8.7
     },
     "legami_osservazioni.parquet": {
       "righe": 130627,
       "mb": 1.0
     }
   },
-  "totale_mb": 95.8
+  "totale_mb": 33.2
 }
