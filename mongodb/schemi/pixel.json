@@ -77,6 +77,14 @@
           "bsonType": "int",
           "minimum": 1
         },
+        "n_rilievi": {
+          "bsonType": "int",
+          "minimum": 1
+        },
+        "n_rilievi_lucciole": {
+          "bsonType": "int",
+          "minimum": 0
+        },
         "chioma_2000_pct": {
           "bsonType": "double",
           "minimum": 0,
