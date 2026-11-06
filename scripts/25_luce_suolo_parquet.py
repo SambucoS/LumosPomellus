@@ -20,6 +20,11 @@ Scrive in processed/luce_suolo/:
 I filtri sono gli stessi dello script 34: chi riceve la cartella carica MongoDB senza i CSV.
 Misure aggiunte (script 26: pixel dei rilievi Firefly Watch, D23, ed esagoni che non avevano controlli): se esistono
 processed/aggiunte/osservazioni/ e processed/aggiunte/controllo/, i loro CSV si uniscono a quelli di prima.
+Pixel misurati due volte (05/11/2026): alcuni pixel dei rilievi Firefly Watch erano gia' stati misurati nei CSV di
+prima (lo script 20 aveva misurato una lista piu' ampia del perimetro), ma lo script 26 li cercava solo nei Parquet,
+quindi sono stati rimisurati nelle aggiunte (18 pixel per suolo e perdita di alberi, 21 per la luce). Le due misure
+sono identiche (stesse tessere): si tiene una sola riga per pixel, e per pixel e anno, preferendo quella delle
+aggiunte. Il report conta le righe tolte.
 Pixel con osservazioni e legami vengono dallo script 21 (disallineamento 2): eseguire prima lo script 21.
 Con --solo-osservazioni riscrive solo questi due file: chi non ha i CSV di luce e suolo (non e' responsabile della
 fonte) puo' cosi' riallineare la cartella ricevuta alla propria pulizia delle lucciole.
@@ -49,12 +54,20 @@ def csv(f):
 
 
 def csv_uniti(nome, *cartelle):
-    """Lo stesso CSV da piu' cartelle (misure di prima e aggiunte dello script 26), unito per nome di colonna."""
+    """Lo stesso CSV da piu' cartelle (misure di prima e aggiunte dello script 26), unito per nome di colonna.
+    La colonna `aggiunta` (vero per le righe delle aggiunte) serve a scegliere una riga sola per i pixel doppi."""
     files = [Path(c) / nome for c in cartelle if (Path(c) / nome).exists()]
     if not files:
         raise SystemExit(f"Manca {nome} in {', '.join(str(c) for c in cartelle)}")
     lista = ", ".join(f"'{f.as_posix()}'" for f in files)
-    return f"read_csv([{lista}], header=true, union_by_name=true)"
+    agg = AGG.as_posix()
+    return (f"(SELECT *, starts_with(filename, '{agg}') AS aggiunta "
+            f"FROM read_csv([{lista}], header=true, union_by_name=true, filename=true))")
+
+
+def una_riga(*chiave):
+    """Una sola riga per chiave (pixel, o pixel e anno): per i pixel misurati due volte vince l'aggiunta."""
+    return f"QUALIFY row_number() OVER (PARTITION BY {', '.join(chiave)} ORDER BY aggiunta DESC) = 1"
 
 
 def main():
@@ -66,44 +79,56 @@ def main():
     con = duckdb.connect()
     con.execute("SET preserve_insertion_order = false")
     con.execute(f"CREATE TABLE oss AS SELECT * FROM {csv(PROC / 'celle_usa_europa.csv')}")
+    doppi = {}
     if a.solo_osservazioni:
         tabelle = {"celle_osservazioni": "SELECT * FROM oss"}
     else:
         con.execute(f"CREATE TABLE ctrl AS SELECT DISTINCT cella_id, lat_centro, lon_centro, h3, motivo, zona "
                     f"FROM {csv_uniti('celle_controllo.csv', CTRL, AGG / 'controllo')}")
-        tabelle = altre_tabelle()
+        tabelle, doppi = altre_tabelle(con)
     tabelle["legami_osservazioni"] = f"""
         SELECT oss_id, cella_id
         FROM read_csv('{(PROC / 'osservazioni_pixel.csv').as_posix()}', header=true, all_varchar=true)
         SEMI JOIN oss USING (cella_id)"""
-    scrivi(con, tabelle, a.solo_osservazioni)
+    scrivi(con, tabelle, a.solo_osservazioni, doppi)
 
 
-def altre_tabelle():
+def altre_tabelle(con):
     copertura_col = ", ".join(["cella_id", "fonte", "stato", "pct_nodata"]
                               + [f"pct_{c}" for c in CLASSI] + [f"g_{g}" for g in GRUPPI])
     tabelle = {
         "celle_osservazioni": "SELECT * FROM oss",
         "celle_controllo": "SELECT * FROM ctrl",
     }
+    doppi = {}
     for sigla, cartella, celle in (("osservazioni", PROC, "oss"), ("controllo", CTRL, "ctrl")):
         cartelle = (cartella, AGG / sigla)
-        tabelle[f"luce_{sigla}"] = f"""
-            SELECT cella_id, anno::INT AS anno, luce_nw_cm2_sr, luce_qualita::INT AS luce_qualita,
-                   luce_n_osservazioni::INT AS luce_n_osservazioni
-            FROM {csv_uniti('luce_celle.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)
-            WHERE luce_stato = 'ok' AND anno BETWEEN {ANNI[0]} AND {ANNI[1]}"""
-        tabelle[f"perdita_{sigla}"] = f"""
-            SELECT cella_id, anno::INT AS anno, pct_chioma_2000, pct_persa_anno, pct_persa_cumulata
-            FROM {csv_uniti('perdita_alberi.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)
-            WHERE stato = 'ok' AND anno BETWEEN {ANNI[0]} AND {ANNI[1]}"""
-        tabelle[f"copertura_{sigla}"] = f"""
-            SELECT {copertura_col}
-            FROM {csv_uniti('copertura_suolo.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)"""
-    return tabelle
+        fonti = {
+            f"luce_{sigla}": (f"""
+                SELECT cella_id, anno::INT AS anno, luce_nw_cm2_sr, luce_qualita::INT AS luce_qualita,
+                       luce_n_osservazioni::INT AS luce_n_osservazioni, aggiunta
+                FROM {csv_uniti('luce_celle.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)
+                WHERE luce_stato = 'ok' AND anno BETWEEN {ANNI[0]} AND {ANNI[1]}""", ("cella_id", "anno")),
+            f"perdita_{sigla}": (f"""
+                SELECT cella_id, anno::INT AS anno, pct_chioma_2000, pct_persa_anno, pct_persa_cumulata, aggiunta
+                FROM {csv_uniti('perdita_alberi.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)
+                WHERE stato = 'ok' AND anno BETWEEN {ANNI[0]} AND {ANNI[1]}""", ("cella_id", "anno")),
+            f"copertura_{sigla}": (f"""
+                SELECT {copertura_col}, aggiunta
+                FROM {csv_uniti('copertura_suolo.csv', *cartelle)} SEMI JOIN {celle} USING (cella_id)""",
+                                   ("cella_id",)),
+        }
+        for nome, (sql, chiave) in fonti.items():
+            tutte = con.execute(f"SELECT count(*) FROM ({sql})").fetchone()[0]
+            tabelle[nome] = f"SELECT * EXCLUDE (aggiunta) FROM ({sql}) {una_riga(*chiave)}"
+            uniche = con.execute(f"SELECT count(*) FROM ({tabelle[nome]})").fetchone()[0]
+            if tutte > uniche:
+                doppi[f"{nome}.parquet"] = tutte - uniche
+                print(f"  {nome}: {tutte - uniche:,} righe doppie tolte (pixel misurati due volte)")
+    return tabelle, doppi
 
 
-def scrivi(con, tabelle, solo_osservazioni):
+def scrivi(con, tabelle, solo_osservazioni, doppi):
     f_rep = OUT / "report_luce_suolo.json"
     report = {"anni": list(ANNI), "file": {}}
     if solo_osservazioni and f_rep.exists():                     # tiene le righe degli altri file ricevuti
@@ -113,6 +138,8 @@ def scrivi(con, tabelle, solo_osservazioni):
         con.execute(f"COPY ({sql}) TO '{f.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")
         righe = con.execute(f"SELECT count(*) FROM '{f.as_posix()}'").fetchone()[0]
         report["file"][f.name] = {"righe": righe, "mb": round(f.stat().st_size / 1e6, 1)}
+        if f.name in doppi:
+            report["file"][f.name]["righe_doppie_tolte"] = doppi[f.name]
         print(f"  {f.name:32s} {righe:>12,} righe  {f.stat().st_size / 1e6:8.1f} MB")
     totale = sum(v["mb"] for v in report["file"].values())
     report["totale_mb"] = round(totale, 1)
