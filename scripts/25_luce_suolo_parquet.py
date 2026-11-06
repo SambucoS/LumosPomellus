@@ -135,7 +135,7 @@ def scrivi(con, tabelle, solo_osservazioni, doppi):
         report = json.loads(f_rep.read_text(encoding="utf-8"))
     for nome, sql in tabelle.items():
         f = OUT / f"{nome}.parquet"
-        con.execute(f"COPY ({sql}) TO '{f.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")
+        con.execute(f"COPY (SELECT * FROM ({sql}) ORDER BY ALL) TO '{f.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")
         righe = con.execute(f"SELECT count(*) FROM '{f.as_posix()}'").fetchone()[0]
         report["file"][f.name] = {"righe": righe, "mb": round(f.stat().st_size / 1e6, 1)}
         if f.name in doppi:
