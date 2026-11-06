@@ -132,6 +132,6 @@ Da fare, su entrambi i PC (insieme al ricaricamento di MongoDB dopo le misure di
 - [x] `python scripts/36_mongo_sforzo.py`
   Fatto da Salvatore il 06/11: stazioni 110.345 (21.684 esagoni nel perimetro), osservazioni 193.610, pixel 627.897
   (58.766 con osservazioni, 569.131 di controllo; nel perimetro 27.679 esagoni, come in D24; 0 pixel senza misure),
-  130.627 collegamenti su 130.627, sforzo 70.969 esagoni. Resta da confermare la query O1 (45.196 e 19.283).
+  130.627 collegamenti su 130.627, sforzo 70.969 esagoni. Query O1 confermata: 45.196 e 19.283 righe per M2; O2–O6 come prima.
   Gioia deve ottenere gli stessi numeri (script 31, 33, 34, 36).
 - [ ] **Da decidere:** come procurarsi i confini (vedi D24).
