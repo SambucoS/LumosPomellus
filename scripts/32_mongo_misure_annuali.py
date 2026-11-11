@@ -96,6 +96,16 @@ SCHEMA_SOSTANZA = {
         "rilevate_sc": {"bsonType": ["int", "long"], "minimum": 0},   # quantificati sopra la soglia comune
     },
 }
+# Coerenza del riepilogo (D24): ogni conteggio deve essere uguale a quello ricalcolato dall'array `sostanze`.
+# $jsonSchema controlla la forma dei campi, non i rapporti tra loro: per questo serve $expr.
+COERENZA_RIEPILOGO = {"$and": [
+    {"$eq": ["$riepilogo.n_rilevate",
+             {"$size": {"$filter": {"input": "$sostanze", "as": "s", "cond": {"$gt": ["$$s.rilevate", 0]}}}}]},
+    {"$eq": [{"$ifNull": ["$riepilogo.superamenti_mac", 0]}, {"$sum": "$sostanze.superamenti_mac"}]},
+    {"$eq": [{"$ifNull": ["$riepilogo.sopra_eqs_media", 0]},
+             {"$size": {"$filter": {"input": "$sostanze", "as": "s",
+                                    "cond": {"$eq": ["$$s.supera_eqs_media", True]}}}}]},
+]}
 SCHEMA = {
     "$jsonSchema": {
         "bsonType": "object",
@@ -108,7 +118,7 @@ SCHEMA = {
             "fonte": {"enum": ["Waterbase", "WQP"]},
             "area": {"enum": ["Europa", "USA"]},
             "nel_perimetro": {"bsonType": "bool"},
-            "riepilogo": {
+            "riepilogo": {                     # solo i conteggi usati nei filtri delle query (D24)
                 "bsonType": "object",
                 "required": ["n_rilevate"],
                 "properties": {k: {"bsonType": ["int", "long"], "minimum": 0}
@@ -116,7 +126,8 @@ SCHEMA = {
             },
             "sostanze": {"bsonType": "array", "minItems": 1, "items": SCHEMA_SOSTANZA},
         },
-    }
+    },
+    "$expr": COERENZA_RIEPILOGO,
 }
 
 
