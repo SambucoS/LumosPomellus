@@ -49,25 +49,9 @@
         "riepilogo": {
           "bsonType": "object",
           "required": [
-            "n_campioni",
-            "n_sostanze",
             "n_rilevate"
           ],
           "properties": {
-            "n_campioni": {
-              "bsonType": [
-                "int",
-                "long"
-              ],
-              "minimum": 0
-            },
-            "n_sostanze": {
-              "bsonType": [
-                "int",
-                "long"
-              ],
-              "minimum": 0
-            },
             "n_rilevate": {
               "bsonType": [
                 "int",
