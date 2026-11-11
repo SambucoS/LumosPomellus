@@ -110,9 +110,9 @@ SCHEMA = {
             "nel_perimetro": {"bsonType": "bool"},
             "riepilogo": {
                 "bsonType": "object",
-                "required": ["n_campioni", "n_sostanze", "n_rilevate"],
+                "required": ["n_rilevate"],
                 "properties": {k: {"bsonType": ["int", "long"], "minimum": 0}
-                               for k in ["n_campioni", "n_sostanze", "n_rilevate", "superamenti_mac", "sopra_eqs_media"]},
+                               for k in ["n_rilevate", "superamenti_mac", "sopra_eqs_media"]},
             },
             "sostanze": {"bsonType": "array", "minItems": 1, "items": SCHEMA_SOSTANZA},
         },
@@ -244,8 +244,6 @@ def documento(stazione_id, anno, lista, stazione):
         if campo in stazione:
             doc[campo] = stazione[campo]
     doc["riepilogo"] = {
-        "n_campioni": sum(s["n"] for s in lista),
-        "n_sostanze": len(lista),
         "n_rilevate": sum(1 for s in lista if s["rilevate"] > 0),
         "superamenti_mac": sum(s.get("superamenti_mac", 0) for s in lista),
         "sopra_eqs_media": sum(1 for s in lista if s.get("supera_eqs_media")),

@@ -106,7 +106,7 @@ Indici: 2dsphere su `posizione`; `{area, paese, categoria_acqua}`; `corpo_idrico
 | `stazione_id` | string | sì | Riferimento a `stazioni._id` |
 | `anno` | int | sì | Anno |
 | `fonte`, `area`, `paese`, `categoria_acqua`, `nel_perimetro`, `posizione` | | sì (tranne `posizione`) | Copiati dalla stazione (extended reference) |
-| `riepilogo` | documento | sì | n_campioni, n_sostanze, n_rilevate, superamenti_mac, sopra_eqs_media |
+| `riepilogo` | documento | sì | n_rilevate, superamenti_mac, sopra_eqs_media |
 | `sostanze` | array di documenti | sì | Una voce per sostanza misurata (vedi sotto) |
 
 Ogni elemento di `sostanze`:
