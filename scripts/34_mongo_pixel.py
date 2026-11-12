@@ -53,8 +53,12 @@ COLLEZIONE = "pixel"
 LS = ROOT / "processed" / "luce_suolo"
 ANNI = (2012, 2023)
 RIS_H3 = 5
-LOTTO = 5_000
-GRUPPI = ["bosco", "prati_arbusti", "agricolo", "urbano", "suolo_nudo_neve", "acqua", "zone_umide"]
+LOTTO = 5_000 
+# gruppi di uso del suolo, calcolati dalle 11 classi WorldCover; prati e arbusti separati (habitat diversi per le lucciole)
+GRUPPI = {"bosco": ["alberi"], "prati": ["prati", "muschi_licheni"], "arbusti": ["arbusti"],
+          "agricolo": ["coltivi"], "urbano": ["urbano"], "suolo_nudo_neve": ["suolo_nudo", "neve_ghiaccio"],
+          "acqua": ["acqua"], "zone_umide": ["zone_umide", "mangrovie"]}
+
 CLASSI = ["alberi", "arbusti", "prati", "coltivi", "urbano", "suolo_nudo", "neve_ghiaccio", "acqua",
           "zone_umide", "mangrovie", "muschi_licheni"]
 
@@ -89,8 +93,7 @@ SCHEMA = {
                 "required": ["fonte", "gruppi"],
                 "properties": {
                     "fonte": {"enum": ["ESA WorldCover 2021 v200"]},
-                    "gruppi": {"bsonType": "object", "properties": {g: PERCENTUALE for g in GRUPPI}},
-                    "classi": {"bsonType": "object", "properties": {c: PERCENTUALE for c in CLASSI}},
+                    "gruppi": {"bsonType": "object", "properties": {g: PERCENTUALE for g in GRUPPI}}
                 },
             },
             "anni": {
@@ -202,9 +205,9 @@ def documento(cella_id, info, mis, cop):
         }) for x in m["anni"]]
     if cella_id in cop.index and cop.loc[cella_id, "stato"] == "ok":
         c = cop.loc[cella_id]
-        doc["copertura"] = {"fonte": c["fonte"],
-                            "gruppi": compatto({g: num(c[f"g_{g}"]) for g in GRUPPI}),
-                            "classi": compatto({k: num(c[f"pct_{k}"]) for k in CLASSI})}
+        doc["copertura"] = {"fonte": c["fonte"],         # solo i gruppi; le 11 classi restano nei Parquet
+                            "gruppi": {g: float(round(sum(num(c[f"pct_{k}"]) or 0.0 for k in classi), 2))
+                                       for g, classi in GRUPPI.items()}}
         if doc["copertura"]["gruppi"].get("acqua", 0) > 50:
             problemi.append("in_acqua")
     else:

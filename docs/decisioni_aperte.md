@@ -468,3 +468,48 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Perimetro geografico:** i siti di Census (stati e contee USA) e GISCO (paesi e regioni NUTS 2) non sono
   raggiungibili dalla rete del progetto (errore 403, 04/11). Da decidere: scaricarli a mano dal browser in
   `raw/confini/` (con manifest), oppure usare pacchetti npm (`us-atlas`, `world-atlas`), che però non hanno le NUTS 2.
+
+### D25. Celle delle stazioni: dalla posizione o dal corpo idrico (12/11/2026; estensione di D11)
+
+- **Problema:** l'analisi per cella mette insieme lucciole, luce, suolo e pesticidi nello stesso esagono H3.
+  Il 16% delle stazioni-anno (26.444 su 165.833, 2012–2023) viene da stazioni senza coordinate pubbliche, quasi
+  tutte riservate (prese d'acqua, pozzi) e in falda, soprattutto in Francia, Italia, Slovacchia e Belgio. Finora
+  non entravano in nessuna cella, proprio dove le falde pesano di più (D11).
+- **Scelta:** ogni stazione riceve un elenco di celle (`celle`) con un peso e la sua origine (script 14):
+  - con coordinate: la cella che contiene il punto, peso 1, origine "posizione";
+  - senza coordinate: le celle attraversate dal suo corpo idrico, origine "corpo_idrico". Peso = quota del corpo
+    idrico in ogni cella: lunghezza per i fiumi (un punto ogni 250 m lungo il tratto), superficie per laghi e falde.
+    I pesi di una stazione sommano a 1. Le coordinate nascoste non vengono ricostruite (per esempio dal nome della
+    stazione): si usa solo il livello di dettaglio che la fonte pubblica, cioè il corpo idrico.
+- **Confini dei corpi idrici:** EEA, WISE WFD Reference Spatial Datasets, versione pubblica 1.9 (settembre 2025),
+  licenza CC BY 4.0, scaricati dallo script 14 con il loro manifest (`raw/corpi_idrici/manifest_corpi_idrici.csv`).
+  Due cicli dei piani di gestione: 2016 e 2022. Per ogni codice vale il ciclo 2016; il 2022 serve per i codici
+  nuovi del terzo piano (per esempio le falde francesi `FRAG3xx` e `FRDG3xx`, che nel 2016 non esistono).
+- **Limite:** si usano i corpi idrici che coprono al massimo 49 celle, circa la superficie di un esagono di
+  risoluzione 3 (stessa logica di D15). Oltre, la misura sarebbe distribuita su un'area troppo grande per dire
+  qualcosa delle singole celle.
+- **Esclusi dall'analisi per cella, non dal database:** stazioni con corpo idrico oltre il limite, con codice non
+  presente nei confini EEA (codici di distretto come `IT003` o `DE001`, comuni fuori dall'Unione) o senza corpo
+  idrico. Restano nei confronti per continente e categoria d'acqua (D11). Il campo `celle_esito` dice per ogni
+  stazione perché ha o non ha celle: posizione, corpo_idrico, troppo_esteso, non_trovato, senza_corpo_idrico.
+- **Risultato:** delle 26.444 stazioni-anno senza coordinate se ne recuperano 24.861 (94%), di cui 23.453 in falda.
+  Restano escluse 1.462 per corpo idrico oltre 49 celle (tutte in falda, 1.326 in Francia), 100 per codice non
+  trovato e 21 senza corpo idrico. Corpi idrici trovati: 1.739 su 1.888 (1.579 nel ciclo 2016, 160 nel 2022).
+  Una stazione recuperata va in una mediana di 12 celle (massimo 49). Le stazioni-anno usabili per cella passano
+  dall'84% (139.389) al 99% (164.250 su 165.833).
+- **In MongoDB:**
+  - `stazioni`: `celle` ([{h3, h3_r3, peso, origine}]) solo per le stazioni usabili per cella, `celle_esito` per
+    tutte. La validazione controlla i campi e, con `$expr`, che i pesi di ogni stazione sommino a 1;
+  - `misure_annuali`: `celle` copiato in ogni stazione-anno (extended reference), per le query per cella senza
+    `$lookup`;
+  - `h3_r3` è la cella madre di risoluzione 3: permette le stesse analisi a risoluzione 3 (D2, D15) senza
+    ricalcolare niente.
+- **Come si usa il peso:** nelle aggregazioni per cella, campioni e rilevamenti di ogni stazione si moltiplicano
+  per il suo peso in quella cella prima di sommarli. La somma dei pesi di una cella (peso totale) dice quanto è
+  solida la sua stima.
+- **Da dichiarare:** un valore attribuito dal corpo idrico è meno preciso di quello di una stazione con coordinate.
+  Ogni peso porta la sua origine, e i confronti per cella si ripetono anche con le sole stazioni con coordinate:
+  se le conclusioni non cambiano, l'approssimazione regge.
+- **Dove:** `scripts/14_celle_stazioni.py` (confini, celle, pesi, report in `processed/acque/`), letti da
+  `scripts/31_mongo_stazioni.py` e copiati da `scripts/32_mongo_misure_annuali.py`. Il file
+  `processed/acque/celle_stazioni.parquet` è su GitHub: chi non ha i confini (7,4 GB) carica le stesse celle.

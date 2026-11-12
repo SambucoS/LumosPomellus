@@ -11,7 +11,8 @@ Celle H3 (risoluzione 5) di ogni stazione dell'acqua, con un peso: estensione de
     i corpi idrici che coprono piu' di --max-celle celle (predefinito 49, circa la superficie di un esagono di
     risoluzione 3: stessa logica di D15) non si usano (una misura "spalmata" su un'area troppo
     grande non dice niente delle singole celle): la stazione resta senza celle, con il motivo nel report;
-  - i pesi di ogni stazione sommano a 1. Le coordinate nascoste NON vengono ricostruite: si usa solo il livello di
+  - i pesi di ogni stazione sommano a 1; le celle con meno dello 0,1% del corpo idrico (schegge di bordo) si
+    scartano e i pesi si ridistribuiscono sulle altre, cosi' nessun peso vale zero dopo l'arrotondamento. Le coordinate nascoste NON vengono ricostruite: si usa solo il livello di
     dettaglio che la fonte pubblica (il corpo idrico).
 
 Fonti:
@@ -241,9 +242,19 @@ def celle_area(geom, verso_gradi, verso_metri, max_candidate):
     return Counter({c: a for c, a in aree.items() if a > 0})
 
 
+PESO_MINIMO = 0.001        # celle con meno dello 0,1% del corpo idrico: schegge di bordo, si scartano
+
+
 def pesi(conta):
+    """Quota del corpo idrico in ogni cella. Le celle sotto PESO_MINIMO si scartano e i pesi si ridistribuiscono:
+    sommano sempre a 1 e nessuno vale zero dopo l'arrotondamento (la validazione di `stazioni` lo richiede)."""
     tot = sum(conta.values())
-    return {c: v / tot for c, v in conta.items()} if tot > 0 else {}
+    if tot <= 0:
+        return {}
+    quote = {c: v / tot for c, v in conta.items()}
+    tenute = {c: q for c, q in quote.items() if q >= PESO_MINIMO} or {max(quote, key=quote.get): 1.0}
+    somma = sum(tenute.values())
+    return {c: q / somma for c, q in tenute.items()}
 
 
 def main():
