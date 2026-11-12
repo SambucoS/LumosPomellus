@@ -42,6 +42,25 @@ Quando una decisione viene presa, si sposta nella sezione "Decise" con la motiva
   _Lampyris noctiluca_, notturna (femmine luminose).
 - **Da decidere:** fonte della classificazione e trattamento dei record non identificati a specie.
 
+### 14. Esagoni raggiunti solo dai corpi idrici (12/11/2026; dopo D25)
+
+- **Problema:** D25 dà celle anche alle stazioni senza coordinate, tramite il loro corpo idrico, e le collezioni
+  `stazioni` e `misure_annuali` le contengono (campo `celle`). Ma l'elenco degli esagoni di D24, i pixel di controllo
+  (script 26) e il campo `nel_perimetro` dei controlli (script 34, `celle_valide_stazioni`) usano ancora solo le
+  stazioni **con posizione**.
+- **Numeri (parquet dello script 14):** i corpi idrici raggiungono 6.185 esagoni; 4.577 hanno già i pixel di
+  controllo (esagoni con lucciole o con stazioni con posizione), quindi lì le acque per cella usano già anche le
+  stazioni senza coordinate. **1.594 esagoni** sono raggiunti solo dai corpi idrici e non hanno controlli: in tutto
+  pesano come circa 925 stazioni. Non hanno lucciole, altrimenti avrebbero già i controlli.
+- **Opzioni:**
+  - lasciarli fuori dall'elenco degli esagoni: le loro acque restano nel database, ma senza luce e suolo;
+  - includerli: gli script 26 e 34 prendono gli esagoni con stazioni da `celle.h3` invece che dalla posizione
+    (poche righe); lo script 26 prepara circa 31.900 pixel di controllo; Gioia li misura (script 20 e 22, solo
+    2012, 2017, 2023) e riesegue lo script 25; entrambi rieseguono lo script 34.
+- **Da decidere:** insieme all'elenco definitivo degli esagoni della collezione `celle` (D24), quando ci saranno i
+  confini e gli esagoni con solo sforzo sugli insetti (M2 = 0). Fino ad allora: elenco degli esagoni dalle sole
+  posizioni, acque per cella anche dai corpi idrici.
+
 Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 9 è D17; la 10 è D5; la 13 è D22.
 
 ## Decise
