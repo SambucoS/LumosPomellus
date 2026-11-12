@@ -18,8 +18,11 @@ Scelte di modello:
     in `schemi_codice`, cosi' la serie storica della stazione resta intera;
   - posizione in formato GeoJSON (Point, [lon, lat]) con indice 2dsphere; assente se la stazione
     non ha coordinate pubbliche o ha coordinate impossibili (0,0 o fuori dagli USA);
-  - celle H3 (D24): `cella_h3` (risoluzione 5) e `cella_h3_r3` (risoluzione 3) per ogni stazione con posizione,
-    gli stessi codici di `osservazioni` e `pixel`, per costruire le celle con $group e $lookup nel database;
+  - celle per l'analisi (D25): `celle` = elenco di celle H3 (ris. 5 e 3, gli stessi codici di `osservazioni`
+    e `pixel`) con peso e origine, letto da processed/acque/celle_stazioni.parquet (script 14).
+    Stazioni con coordinate: la cella del punto, peso 1; senza coordinate: le celle del loro corpo idrico.
+    `celle_esito` dice per ogni stazione se ha celle o perche' no.
+    Ordine dei passi la prima volta: 31, 14, di nuovo 31, poi 32 (il parquet e' su GitHub: di solito bastano 31 e 32);
   - nessuna stazione viene scartata: i casi da decidere sono segnalati da campi
     (riservata, nel_perimetro, problemi) e si filtrano nelle query;
   - riepilogo delle misure (numero, anni, sostanze) calcolato una volta al caricamento
@@ -66,8 +69,14 @@ SCHEMA = {
                     "coordinates": {"bsonType": "array", "minItems": 2, "maxItems": 2, "items": {"bsonType": "double"}},
                 },
             },
-            "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$"},
-            "cella_h3_r3": {"bsonType": "string", "pattern": "^83[0-9a-f]{13}$"},
+            "celle": {"bsonType": "array", "minItems": 1, "items": {      # celle per l'analisi (D25)
+                "bsonType": "object", "required": ["h3", "h3_r3", "peso", "origine"],
+                "properties": {"h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$"},
+                               "h3_r3": {"bsonType": "string", "pattern": "^83[0-9a-f]{13}$"},
+                               "peso": {"bsonType": "double", "minimum": 0, "exclusiveMinimum": True, "maximum": 1},
+                               "origine": {"enum": ["posizione", "corpo_idrico"]}}}},
+            "celle_esito": {"enum": ["posizione", "corpo_idrico", "troppo_esteso", "non_trovato",
+                                     "senza_corpo_idrico", "non_valutata"]},
             "nel_perimetro": {"bsonType": "bool"},
             "riservata": {"bsonType": "bool"},
             "problemi": {"bsonType": "array", "items": {"bsonType": "string"}},
@@ -82,7 +91,9 @@ SCHEMA = {
                 },
             },
         },
-    }
+    },
+    "$expr": {"$or": [{"$eq": [{"$type": "$celle"}, "missing"]},               # i pesi sommano a 1 (D25)
+                      {"$lt": [{"$abs": {"$subtract": [{"$sum": "$celle.peso"}, 1]}}, 0.001]}]},
 }
 
 
@@ -205,19 +216,33 @@ def main():
     print("Leggo le stazioni e riassumo le misure (un paio di minuti)...")
     documenti = list(stazioni_waterbase(con)) + list(stazioni_wqp(con))
     import h3
-    for d in documenti:                                   # celle H3 dalla posizione (D24)
-        if "posizione" in d:
-            lon, lat = d["posizione"]["coordinates"]
-            d["cella_h3"], d["cella_h3_r3"] = h3.latlng_to_cell(lat, lon, 5), h3.latlng_to_cell(lat, lon, 3)
 
     from collections import Counter
     print(f"{len(documenti)} stazioni")
     print("  per fonte:", dict(Counter(d["fonte"] for d in documenti)))
     print("  con posizione:", sum("posizione" in d for d in documenti))
     print("  nel perimetro:", sum(d["nel_perimetro"] for d in documenti))
-    print("  esagoni H3 (ris. 5) con stazioni nel perimetro:",
-          len({d["cella_h3"] for d in documenti if d["nel_perimetro"] and "cella_h3" in d}))
     print("  problemi:", dict(Counter(x for d in documenti for x in d.get("problemi", []))))
+    celle_f = PROC / "acque" / "celle_stazioni.parquet"
+    esiti_f = PROC / "acque" / "celle_stazioni_esiti.parquet"
+    if celle_f.exists() and esiti_f.exists():            # celle per l'analisi dallo script 14 (D25)
+        import pandas as pd
+        celle = pd.read_parquet(celle_f)
+        esiti = pd.read_parquet(esiti_f).set_index("stazione_id")["esito"].to_dict()
+        per_staz = {sid: [{"h3": r.h3, "h3_r3": h3.cell_to_parent(r.h3, 3), "peso": float(r.peso),
+                           "origine": r.origine} for r in g.itertuples()]
+                    for sid, g in celle.groupby("stazione_id")}
+        for d in documenti:
+            if d["_id"] in per_staz:
+                d["celle"] = per_staz[d["_id"]]
+            d["celle_esito"] = esiti.get(d["_id"], "non_valutata")
+        
+        print("  celle (D25):", dict(Counter(d["celle_esito"] for d in documenti)))
+        print("  esagoni H3 (ris. 5) con stazioni nel perimetro:",
+        len({c["h3"] for d in documenti if d["nel_perimetro"] for c in d.get("celle", [])}))
+    else:
+        print("  ATTENZIONE: manca processed/acque/celle_stazioni.parquet: stazioni senza `celle` "
+              "(eseguire lo script 14 e poi di nuovo questo)")
     if a.prova:
         from pprint import pprint
         pprint(next(d for d in documenti if d["fonte"] == "Waterbase" and "posizione" in d), sort_dicts=False)
@@ -230,11 +255,12 @@ def main():
     db.create_collection(COLLEZIONE, validator=SCHEMA, validationLevel="strict", validationAction="error")
     for i in range(0, len(documenti), 10_000):
         db[COLLEZIONE].insert_many(documenti[i:i + 10_000], ordered=False)
-    db[COLLEZIONE].create_index([("posizione", GEOSPHERE)])
+        db[COLLEZIONE].create_index([("posizione", GEOSPHERE)])
     db[COLLEZIONE].create_index([("area", ASCENDING), ("paese", ASCENDING), ("categoria_acqua", ASCENDING)])
     db[COLLEZIONE].create_index([("corpo_idrico.codice", ASCENDING)])
-    db[COLLEZIONE].create_index([("cella_h3", ASCENDING)], sparse=True)
-    db[COLLEZIONE].create_index([("cella_h3_r3", ASCENDING)], sparse=True)
+    db[COLLEZIONE].create_index([("celle.h3", ASCENDING)])
+    db[COLLEZIONE].create_index([("celle.h3_r3", ASCENDING)])
+    db[COLLEZIONE].create_index([("celle_esito", ASCENDING)])
     print(f"Caricate {db[COLLEZIONE].count_documents({})} stazioni in {DATABASE}.{COLLEZIONE}")
 
 

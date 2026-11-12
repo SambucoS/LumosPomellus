@@ -110,7 +110,12 @@
                   "minimum": 0,
                   "maximum": 100
                 },
-                "prati_arbusti": {
+                "prati": {
+                  "bsonType": "double",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "arbusti": {
                   "bsonType": "double",
                   "minimum": 0,
                   "maximum": 100
@@ -136,66 +141,6 @@
                   "maximum": 100
                 },
                 "zone_umide": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                }
-              }
-            },
-            "classi": {
-              "bsonType": "object",
-              "properties": {
-                "alberi": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "arbusti": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "prati": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "coltivi": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "urbano": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "suolo_nudo": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "neve_ghiaccio": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "acqua": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "zone_umide": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "mangrovie": {
-                  "bsonType": "double",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "muschi_licheni": {
                   "bsonType": "double",
                   "minimum": 0,
                   "maximum": 100

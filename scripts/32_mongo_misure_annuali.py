@@ -6,7 +6,7 @@ ciascuna con numero di campioni, frequenza di rilevamento, concentrazione media 
 delle soglie europee (EQS). Invece di ~57 milioni di misure singole, ~167.000 documenti (2012-2023).
 
 Va eseguito DOPO 30_mongo_sostanze.py e 31_mongo_stazioni.py: legge le soglie EQS dal file delle sostanze
-e copia da `stazioni` i campi usati per filtrare (area, paese, categoria d'acqua, perimetro, posizione).
+e copia da `stazioni` i campi usati per filtrare (area, paese, categoria d'acqua, perimetro, posizione, celle).
 
 Fonti: processed/waterbase/misure_pesticidi.parquet, processed/wqp/misure_pesticidi.parquet,
        processed/waterbase/sostanze_eea.csv
@@ -52,8 +52,13 @@ Scelte di modello:
   - pattern "bucket": un documento raccoglie le sostanze di una stazione in un anno (array limitato: al massimo
     ~360 elementi), invece di un documento per misura;
   - riferimenti: stazione_id -> stazioni._id, sostanze[].id -> sostanze._id (codice EEA, se la sostanza e' nell'elenco);
-  - "extended reference": area, paese, categoria_acqua, nel_perimetro e posizione copiati dalla stazione, per
-    filtrare senza $lookup;
+  - "extended reference": area, paese, categoria_acqua, nel_perimetro, posizione e celle (D25) copiati dalla
+    stazione, per filtrare e aggregare per cella senza $lookup. `celle` c'e' solo per le stazioni usabili per cella;
+    la sua forma (pesi che sommano a 1) e' controllata dalla validazione della collezione `stazioni`;
+  - riepilogo (pattern "computed"): solo i conteggi usati nei filtri delle query, cioe' sostanze rilevate e
+    superamenti delle soglie. Numero di sostanze e di analisi non si salvano: si ricavano dall'array con $size e
+    $sum. La coerenza tra riepilogo e array e' controllata dal validatore con $expr: un inserimento o un
+    aggiornamento che li rende diversi viene rifiutato (decisione D24);
   - un valore sconosciuto non si scrive.
 
 Uso (dalla cartella del progetto):
@@ -118,6 +123,7 @@ SCHEMA = {
             "fonte": {"enum": ["Waterbase", "WQP"]},
             "area": {"enum": ["Europa", "USA"]},
             "nel_perimetro": {"bsonType": "bool"},
+            "celle": {"bsonType": "array"},       # copiate dalla stazione (D25); controllate in `stazioni`
             "riepilogo": {                     # solo i conteggi usati nei filtri delle query (D24)
                 "bsonType": "object",
                 "required": ["n_rilevate"],
@@ -251,7 +257,7 @@ def sostanza(r):
 
 def documento(stazione_id, anno, lista, stazione):
     doc = {"_id": f"{stazione_id}:{anno}", "stazione_id": stazione_id, "anno": int(anno)}
-    for campo in ("fonte", "area", "paese", "categoria_acqua", "nel_perimetro", "posizione"):
+    for campo in ("fonte", "area", "paese", "categoria_acqua", "nel_perimetro", "posizione", "celle"):
         if campo in stazione:
             doc[campo] = stazione[campo]
     doc["riepilogo"] = {
@@ -274,9 +280,13 @@ def main():
     db = MongoClient(URI)[DATABASE]
     print("Leggo le stazioni da MongoDB...")
     stazioni = {d["_id"]: d for d in db.stazioni.find(
-        {}, {"fonte": 1, "area": 1, "paese": 1, "categoria_acqua": 1, "nel_perimetro": 1, "posizione": 1})}
+        {}, {"fonte": 1, "area": 1, "paese": 1, "categoria_acqua": 1, "nel_perimetro": 1, "posizione": 1,
+             "celle": 1})}
     if not stazioni:
         raise SystemExit("La collezione `stazioni` e' vuota: eseguire prima scripts/31_mongo_stazioni.py")
+    if not any("celle" in s for s in stazioni.values()):
+        print("  ATTENZIONE: nessuna stazione ha il campo `celle` (D25): eseguire lo script 31 con "
+              "processed/acque/celle_stazioni.parquet presente")
 
     print(f"Calcolo le misure annuali {a.da}-{a.a} con DuckDB, un anno alla volta (qualche minuto)...")
     t0 = time.time()
@@ -349,7 +359,11 @@ def main():
     c.create_index([("area", ASCENDING), ("anno", ASCENDING)])
     c.create_index([("sostanze.id", ASCENDING), ("anno", ASCENDING)])     # multikey: cerca una sostanza
     c.create_index([("posizione", GEOSPHERE)])
-    print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s)")
+    c.create_index([("celle.h3", ASCENDING), ("anno", ASCENDING)])        # multikey: aggregazioni per cella (D25)
+    c.create_index([("celle.h3_r3", ASCENDING), ("anno", ASCENDING)])     # ... e a risoluzione 3
+    con_celle = c.count_documents({"celle": {"$exists": True}})
+    print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s); "
+          f"con celle: {con_celle:,}")
 
 
 if __name__ == "__main__":

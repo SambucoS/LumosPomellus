@@ -1,8 +1,8 @@
 # Celle delle stazioni (script 14)
 
-Stazioni: 109,605
+Stazioni: 109,591
 
-- posizione: 103,011
+- posizione: 102,997
 - corpo idrico (area): 5,203
 - corpo idrico non trovato nei confini EEA: 560
 - corpo idrico (linea): 315
@@ -10,7 +10,7 @@ Stazioni: 109,605
 - corpo idrico oltre 49 celle: 221
 
 Corpi idrici richiesti 1,888, trovati nei confini EEA 1,739.
-Celle per stazione (da corpo idrico): mediana 12, massimo 49.
+Celle per stazione (da corpo idrico): mediana 11, massimo 46.
 
 ## Stazioni-anno (documenti di misure_annuali) per esito e categoria d'acqua
 
@@ -19,7 +19,7 @@ categoria_acqua       CW     GW    LW     RW    TW  TeW   WE  altro  totale
 esito                                                                      
 corpo_idrico           0  23453   274   1103    31    0    0      0   24861
 non_trovato            0     73     5     22     0    0    0      0     100
-posizione           1725  73389  8831  51529  2625    7  315    968  139389
+posizione           1725  73389  8832  51564  2590    7  314    968  139389
 senza_corpo_idrico     0      1     2     18     0    0    0      0      21
 troppo_esteso          0   1462     0      0     0    0    0      0    1462
 ```
