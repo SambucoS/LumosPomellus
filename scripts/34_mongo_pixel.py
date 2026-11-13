@@ -16,11 +16,13 @@ Regole:
   - anni 2012-2023 (D1): le righe di altri anni nei file non entrano;
   - pixel con osservazioni: solo quelli della lista del perimetro (D18); gli altri pixel misurati dallo script 20
     (fuori perimetro o con coordinate incerte) restano nei file ma non entrano nel database;
-  - pixel di controllo: nel_perimetro = il loro esagono contiene ancora pixel con osservazioni o stazioni dell'acqua
-    nel perimetro (D17, dopo la definizione di Europa di D13);
-  - uso.confronto = il pixel entra nei confronti: falso per i controlli con piu' del 50% d'acqua o senza dato di
-    uso del suolo (D21) e per quelli fuori perimetro; i pixel con osservazioni entrano sempre;
-  - la qualita' della luce si conserva per ogni anno (questione aperta 13), non filtra nulla;
+  - pixel di controllo: si caricano solo quelli utili ai confronti (D21). Restano fuori, solo nei Parquet, quelli:
+      * il cui esagono non contiene piu' pixel con osservazioni o stazioni dell'acqua nel perimetro (D13, D17);
+      * con piu' del 50% d'acqua (luce quasi nulla, nessun habitat: farebbero sembrare la zona piu' buia);
+      * senza dato di uso del suolo (non si puo' sapere se sono in acqua).
+    I pixel con osservazioni si caricano sempre, anche in acqua: l'osservazione e' un dato vero. Quindi nella
+    collezione ogni documento e' nel perimetro e utilizzabile: non servono campi di perimetro o di esclusione;
+  - la qualita' della luce si conserva per ogni anno, non filtra nulla (i filtri si fanno nelle query, D22);
   - chioma nel 2000 sul pixel e non sulle misure annuali: non cambia negli anni;
   - un valore sconosciuto non si scrive (come negli script 30-33).
 
@@ -29,13 +31,19 @@ Scelte di modello:
   - misure annuali incorporate come array `anni` (pattern "bucket" su un insieme piccolo e limitato: 12 elementi);
   - riferimento alla cella H3 con `cella_h3` (risoluzione 5), lo stesso codice che collega stazioni e osservazioni;
   - posizione GeoJSON del centro del pixel, con indice 2dsphere;
-  - con --collega-osservazioni: scrive `pixel` nei documenti GBIF della collezione `osservazioni` (script 33),
-    cioe' il riferimento dal lato "molti" della relazione osservazione -> pixel.
+  - `lucciole`, solo nei pixel con osservazioni: quante volte sono state viste lucciole nel pixel, cioe'
+    osservazioni GBIF (doppioni compresi, come per M2 in D14) piu' rilievi Firefly Watch con lucciole.
+    > 0 presenti; 0 = solo rilievi senza lucciole, assenze vere (D23); campo assente = controllo, non osservato.
+    Gli altri conteggi (eventi senza doppioni, rilievi totali) restano nei Parquet e nella collezione `osservazioni`;
+  - uso del suolo: solo gli 8 gruppi, calcolati dalle 11 classi WorldCover (che restano nei Parquet);
+    prati e arbusti separati, perche' per le lucciole sono habitat diversi;
+  - con --collega-osservazioni: scrive `pixel` nei documenti della collezione `osservazioni` (script 33),
+    GBIF e Firefly Watch, cioe' il riferimento dal lato "molti" della relazione osservazione -> pixel.
 
 Uso (dalla cartella del progetto):
   python scripts/34_mongo_pixel.py --prova                    # conteggi e due esempi, senza scrivere
   python scripts/34_mongo_pixel.py                            # ricrea la collezione e la carica
-  python scripts/34_mongo_pixel.py --collega-osservazioni     # ... e collega le osservazioni GBIF ai pixel
+  python scripts/34_mongo_pixel.py --collega-osservazioni     # ... e collega osservazioni e rilievi ai pixel
 """
 import argparse
 import json
@@ -53,19 +61,34 @@ COLLEZIONE = "pixel"
 LS = ROOT / "processed" / "luce_suolo"
 ANNI = (2012, 2023)
 RIS_H3 = 5
-LOTTO = 5_000 
+LOTTO = 5_000
+
 # gruppi di uso del suolo, calcolati dalle 11 classi WorldCover; prati e arbusti separati (habitat diversi per le lucciole)
 GRUPPI = {"bosco": ["alberi"], "prati": ["prati", "muschi_licheni"], "arbusti": ["arbusti"],
           "agricolo": ["coltivi"], "urbano": ["urbano"], "suolo_nudo_neve": ["suolo_nudo", "neve_ghiaccio"],
           "acqua": ["acqua"], "zone_umide": ["zone_umide", "mangrovie"]}
-
 CLASSI = ["alberi", "arbusti", "prati", "coltivi", "urbano", "suolo_nudo", "neve_ghiaccio", "acqua",
           "zone_umide", "mangrovie", "muschi_licheni"]
+DESCRIZIONE_GRUPPI = {
+    "bosco": "Alberi (classe WorldCover 10)",
+    "prati": "Prati e pascoli, compresi muschi e licheni (classi 30 e 100)",
+    "arbusti": "Arbusteti (classe 20)",
+    "agricolo": "Coltivi (classe 40)",
+    "urbano": "Edificato (classe 50)",
+    "suolo_nudo_neve": "Suolo nudo o con vegetazione rada, neve e ghiaccio (classi 60 e 70)",
+    "acqua": "Acque permanenti (classe 80)",
+    "zone_umide": "Zone umide erbacee e mangrovie (classi 90 e 95)",
+}
 
-PERCENTUALE = {"bsonType": "double", "minimum": 0, "maximum": 100}
+
+def percentuale(descrizione):
+    return {"bsonType": "double", "minimum": 0, "maximum": 100, "description": descrizione}
+
+
 PUNTO = {
     "bsonType": "object",
     "required": ["type", "coordinates"],
+    "description": "Centro del pixel in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84",
     "properties": {
         "type": {"enum": ["Point"]},
         "coordinates": {"bsonType": "array", "minItems": 2, "maxItems": 2, "items": {"bsonType": "double"}},
@@ -74,47 +97,67 @@ PUNTO = {
 SCHEMA = {
     "$jsonSchema": {
         "bsonType": "object",
-        "required": ["_id", "tipo", "area", "cella_h3", "posizione", "nel_perimetro", "uso", "anni"],
+        "title": "Pixel NASA Black Marble (circa 500 m) con luce notturna, uso del suolo e perdita di alberi",
+        "required": ["_id", "tipo", "area", "cella_h3", "posizione", "anni"],
         "properties": {
-            "_id": {"bsonType": "string", "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$"},
-            "tipo": {"enum": ["osservazione", "controllo"]},
-            "area": {"enum": ["Europa", "USA"]},
-            "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$"},
+            "_id": {"bsonType": "string", "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$",
+                    "description": "Codice del pixel in Black Marble: tessera (hXXvYY), riga e colonna del pixel "
+                                   "nella tessera"},
+            "tipo": {"enum": ["osservazione", "controllo"],
+                     "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); "
+                                    "controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni "
+                                    "o stazioni dell'acqua, come termine di confronto (D17); i controlli in acqua, "
+                                    "senza uso del suolo o fuori perimetro non sono caricati (D21)"},
+            "area": {"enum": ["Europa", "USA"], "description": "Area di studio (D3, D4, D13)"},
+            "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$",
+                         "description": "Esagono H3 di risoluzione 5 (circa 250 km2) che contiene il centro del pixel"},
             "posizione": PUNTO,
-            "nel_perimetro": {"bsonType": "bool"},
-            "motivo": {"enum": ["lucciole", "stazioni", "entrambi"]},          # solo controlli: perche' l'esagono
-            "n_osservazioni": {"bsonType": "int", "minimum": 1},               # solo pixel con osservazioni
-            "n_eventi": {"bsonType": "int", "minimum": 1},                     # ... senza i doppioni (D14)
-            "n_rilievi": {"bsonType": "int", "minimum": 1},                    # rilievi Firefly Watch (D23)
-            "n_rilievi_lucciole": {"bsonType": "int", "minimum": 0},           # ... di cui con lucciole
-            "chioma_2000_pct": PERCENTUALE,
+            "motivo": {"enum": ["lucciole", "stazioni", "entrambi"],
+                       "description": "Solo controlli: perche' l'esagono e' stato scelto (osservazioni, stazioni "
+                                      "dell'acqua o entrambe)"},
+            "lucciole": {"bsonType": "int", "minimum": 0,
+                         "description": "Solo pixel con osservazioni: quante volte sono state viste lucciole, cioe' "
+                                        "osservazioni GBIF (doppioni compresi, D14) piu' rilievi Firefly Watch con "
+                                        "lucciole. 0 = solo rilievi Firefly Watch, tutti senza lucciole (assenze "
+                                        "vere, D23). I controlli non hanno il campo: sono non osservati, non assenze"},
+            "chioma_2000_pct": percentuale("Quota del pixel con chioma di alberi almeno al 30% nel 2000 "
+                                           "(Hansen Global Forest Change); base della perdita di alberi"),
             "copertura": {
                 "bsonType": "object",
                 "required": ["fonte", "gruppi"],
+                "description": "Uso del suolo nel 2021: quota della superficie del pixel per gruppo di classi. "
+                               "Le 11 classi originali restano nei Parquet di processed/luce_suolo/",
                 "properties": {
                     "fonte": {"enum": ["ESA WorldCover 2021 v200"]},
-                    "gruppi": {"bsonType": "object", "properties": {g: PERCENTUALE for g in GRUPPI}}
+                    "gruppi": {"bsonType": "object",
+                               "properties": {g: percentuale(DESCRIZIONE_GRUPPI[g]) for g in GRUPPI}},
                 },
             },
             "anni": {
                 "bsonType": "array", "minItems": 1, "maxItems": 12,
+                "description": "Misure annuali (2012-2023): luce (nei controlli solo 2012, 2017 e 2023, D19) e "
+                               "perdita di alberi in tutti gli anni",
                 "items": {
                     "bsonType": "object",
                     "required": ["anno"],
                     "properties": {
                         "anno": {"bsonType": "int", "minimum": ANNI[0], "maximum": ANNI[1]},
-                        "luce_nw_cm2_sr": {"bsonType": "double", "minimum": 0},
-                        "qualita_luce": {"bsonType": "int", "minimum": 0, "maximum": 2},
-                        "passaggi": {"bsonType": "int", "minimum": 0},
-                        "perdita_pct": PERCENTUALE,
-                        "perdita_cumulata_pct": PERCENTUALE,
+                        "luce_nw_cm2_sr": {"bsonType": "double", "minimum": 0,
+                                           "description": "Luce notturna media dell'anno in nW/cm2/sr "
+                                                          "(Black Marble VNP46A4, senza neve, vicino al nadir)"},
+                        "qualita_luce": {"bsonType": "int", "minimum": 0, "maximum": 2,
+                                         "description": "Qualita' della luce: 0 buona, 1 piu' bassa, 2 scarsa "
+                                                        "(nei confronti solo 0, D22)"},
+                        "passaggi": {"bsonType": "int", "minimum": 0,
+                                     "description": "Notti senza nuvole usate per la media dell'anno "
+                                                    "(nei confronti almeno 10, D22)"},
+                        "perdita_pct": percentuale("Quota del pixel in cui gli alberi presenti nel 2000 sono "
+                                                   "stati persi in quell'anno"),
+                        "perdita_cumulata_pct": percentuale("Perdita di alberi dal 2001 fino a quell'anno, "
+                                                            "sulla superficie del pixel"),
                     },
                 },
             },
-            "uso": {"bsonType": "object", "required": ["confronto"],
-                    "properties": {"confronto": {"bsonType": "bool"}}},
-            "problemi": {"bsonType": "array", "minItems": 1, "items": {
-                "enum": ["in_acqua", "senza_copertura", "esagono_fuori_perimetro"]}},
         },
     }
 }
@@ -179,21 +222,16 @@ def intero_positivo(x):
 
 
 def documento(cella_id, info, mis, cop):
+    """Il documento del pixel e, per i controlli da non caricare, il motivo dell'esclusione (altrimenti None)."""
     lat, lon = float(info["lat_centro"]), float(info["lon_centro"])
     doc = {
         "_id": cella_id, "tipo": info["tipo"], "area": info["zona"], "cella_h3": info["h3"],
         "posizione": {"type": "Point", "coordinates": [lon, lat]},
-        "nel_perimetro": bool(info["nel_perimetro"]),
         "motivo": info.get("motivo"),
-        "n_osservazioni": intero_positivo(info.get("n_osservazioni")),
-        "n_eventi": intero_positivo(info.get("n_eventi")),
-        "n_rilievi": intero_positivo(info.get("n_rilievi")),
     }
-    if doc["n_rilievi"]:
-        doc["n_rilievi_lucciole"] = int(info["n_rilievi_lucciole"])
-    problemi = []
-    if not doc["nel_perimetro"]:
-        problemi.append("esagono_fuori_perimetro")
+    if info["tipo"] == "osservazione":                  # quante volte viste; 0 = assenza vera (D23)
+        doc["lucciole"] = (intero_positivo(info.get("n_osservazioni")) or 0) \
+                          + (intero_positivo(info.get("n_rilievi_lucciole")) or 0)
     if cella_id in mis.index:
         m = mis.loc[cella_id]
         doc["chioma_2000_pct"] = num(m["chioma"])
@@ -208,21 +246,22 @@ def documento(cella_id, info, mis, cop):
         doc["copertura"] = {"fonte": c["fonte"],         # solo i gruppi; le 11 classi restano nei Parquet
                             "gruppi": {g: float(round(sum(num(c[f"pct_{k}"]) or 0.0 for k in classi), 2))
                                        for g, classi in GRUPPI.items()}}
-        if doc["copertura"]["gruppi"].get("acqua", 0) > 50:
-            problemi.append("in_acqua")
-    else:
-        problemi.append("senza_copertura")
-    confronto = doc["tipo"] == "osservazione" or not problemi
-    doc["uso"] = {"confronto": confronto}
-    doc["problemi"] = problemi or None
-    return compatto(doc)
+    esclusione = None
+    if info["tipo"] == "controllo":                     # i controlli problematici non si caricano (D21)
+        if not info["nel_perimetro"]:
+            esclusione = "esagono fuori perimetro"
+        elif "copertura" not in doc:
+            esclusione = "senza uso del suolo"
+        elif doc["copertura"]["gruppi"]["acqua"] > 50:
+            esclusione = "in acqua (oltre il 50%)"
+    return compatto(doc), esclusione
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--prova", action="store_true", help="conteggi ed esempi, senza scrivere nel database")
     p.add_argument("--collega-osservazioni", action="store_true",
-                   help="scrive il campo `pixel` nei documenti GBIF della collezione `osservazioni`")
+                   help="scrive il campo `pixel` nei documenti della collezione `osservazioni`")
     a = p.parse_args()
     t0 = time.time()
     con = duckdb.connect()
@@ -267,17 +306,24 @@ def main():
     mis_o, cop_o = misure(con, "osservazioni"), copertura(con, "osservazioni")
     mis_c, cop_c = misure(con, "controllo"), copertura(con, "controllo")
 
-    documenti = []
+    documenti, esclusi = [], []
     for tab, mis, cop in ((oss, mis_o, cop_o), (ctrl, mis_c, cop_c)):
         for info in tab.to_dict("records"):
-            d = documento(info["cella_id"], info, mis, cop)
-            if "anni" in d:                                       # senza nessuna misura il pixel non si carica
+            d, esclusione = documento(info["cella_id"], info, mis, cop)
+            if esclusione:
+                esclusi.append((d["area"], esclusione))
+            elif "anni" not in d:                                 # senza nessuna misura il pixel non si carica
+                esclusi.append((d["area"], "senza misure"))
+            else:
                 documenti.append(d)
-    senza = len(oss) + len(ctrl) - len(documenti)
-    tabella = pd.DataFrame([(d["tipo"], d["area"], d["nel_perimetro"], d["uso"]["confronto"]) for d in documenti],
-                           columns=["tipo", "area", "nel_perimetro", "confronto"])
-    print(f"Documenti: {len(documenti):,} (pixel senza nessuna misura, saltati: {senza:,})")
-    print(tabella.groupby(["tipo", "area", "nel_perimetro", "confronto"]).size().to_string())
+    stato = lambda d: "-" if "lucciole" not in d else ("presenti" if d["lucciole"] > 0 else "assenti (0)")
+    tabella = pd.DataFrame([(d["tipo"], stato(d), d["area"]) for d in documenti],
+                           columns=["tipo", "lucciole", "area"])
+    print(f"Documenti da caricare: {len(documenti):,}")
+    print(tabella.groupby(["tipo", "lucciole", "area"]).size().to_string())
+    if esclusi:
+        print(f"Pixel non caricati (restano nei Parquet): {len(esclusi):,}")
+        print(pd.DataFrame(esclusi, columns=["area", "motivo"]).value_counts().sort_index().to_string())
 
     if a.prova:
         from pprint import pprint
@@ -293,7 +339,7 @@ def main():
         db[COLLEZIONE].insert_many(documenti[i:i + LOTTO], ordered=False)
     c = db[COLLEZIONE]
     c.create_index([("cella_h3", ASCENDING), ("tipo", ASCENDING)])
-    c.create_index([("area", ASCENDING), ("tipo", ASCENDING), ("uso.confronto", ASCENDING)])
+    c.create_index([("area", ASCENDING), ("tipo", ASCENDING), ("lucciole", ASCENDING)])
     c.create_index([("posizione", GEOSPHERE)])
     print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s)")
 

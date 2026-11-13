@@ -6,36 +6,39 @@
   "validator": {
     "$jsonSchema": {
       "bsonType": "object",
+      "title": "Pixel NASA Black Marble (circa 500 m) con luce notturna, uso del suolo e perdita di alberi",
       "required": [
         "_id",
         "tipo",
         "area",
         "cella_h3",
         "posizione",
-        "nel_perimetro",
-        "uso",
         "anni"
       ],
       "properties": {
         "_id": {
           "bsonType": "string",
-          "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$"
+          "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$",
+          "description": "Codice del pixel in Black Marble: tessera (hXXvYY), riga e colonna del pixel nella tessera"
         },
         "tipo": {
           "enum": [
             "osservazione",
             "controllo"
-          ]
+          ],
+          "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni o stazioni dell'acqua, come termine di confronto (D17); i controlli in acqua, senza uso del suolo o fuori perimetro non sono caricati (D21)"
         },
         "area": {
           "enum": [
             "Europa",
             "USA"
-          ]
+          ],
+          "description": "Area di studio (D3, D4, D13)"
         },
         "cella_h3": {
           "bsonType": "string",
-          "pattern": "^85[0-9a-f]{13}$"
+          "pattern": "^85[0-9a-f]{13}$",
+          "description": "Esagono H3 di risoluzione 5 (circa 250 km2) che contiene il centro del pixel"
         },
         "posizione": {
           "bsonType": "object",
@@ -43,6 +46,7 @@
             "type",
             "coordinates"
           ],
+          "description": "Centro del pixel in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84",
           "properties": {
             "type": {
               "enum": [
@@ -59,36 +63,24 @@
             }
           }
         },
-        "nel_perimetro": {
-          "bsonType": "bool"
-        },
         "motivo": {
           "enum": [
             "lucciole",
             "stazioni",
             "entrambi"
-          ]
+          ],
+          "description": "Solo controlli: perche' l'esagono e' stato scelto (osservazioni, stazioni dell'acqua o entrambe)"
         },
-        "n_osservazioni": {
+        "lucciole": {
           "bsonType": "int",
-          "minimum": 1
-        },
-        "n_eventi": {
-          "bsonType": "int",
-          "minimum": 1
-        },
-        "n_rilievi": {
-          "bsonType": "int",
-          "minimum": 1
-        },
-        "n_rilievi_lucciole": {
-          "bsonType": "int",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Solo pixel con osservazioni: quante volte sono state viste lucciole, cioe' osservazioni GBIF (doppioni compresi, D14) piu' rilievi Firefly Watch con lucciole. 0 = solo rilievi Firefly Watch, tutti senza lucciole (assenze vere, D23). I controlli non hanno il campo: sono non osservati, non assenze"
         },
         "chioma_2000_pct": {
           "bsonType": "double",
           "minimum": 0,
-          "maximum": 100
+          "maximum": 100,
+          "description": "Quota del pixel con chioma di alberi almeno al 30% nel 2000 (Hansen Global Forest Change); base della perdita di alberi"
         },
         "copertura": {
           "bsonType": "object",
@@ -96,6 +88,7 @@
             "fonte",
             "gruppi"
           ],
+          "description": "Uso del suolo nel 2021: quota della superficie del pixel per gruppo di classi. Le 11 classi originali restano nei Parquet di processed/luce_suolo/",
           "properties": {
             "fonte": {
               "enum": [
@@ -108,42 +101,50 @@
                 "bosco": {
                   "bsonType": "double",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "Alberi (classe WorldCover 10)"
                 },
                 "prati": {
                   "bsonType": "double",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "Prati e pascoli, compresi muschi e licheni (classi 30 e 100)"
                 },
                 "arbusti": {
                   "bsonType": "double",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "Arbusteti (classe 20)"
                 },
                 "agricolo": {
                   "bsonType": "double",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "Coltivi (classe 40)"
                 },
                 "urbano": {
                   "bsonType": "double",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "Edificato (classe 50)"
                 },
                 "suolo_nudo_neve": {
                   "bsonType": "double",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "Suolo nudo o con vegetazione rada, neve e ghiaccio (classi 60 e 70)"
                 },
                 "acqua": {
                   "bsonType": "double",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "Acque permanenti (classe 80)"
                 },
                 "zone_umide": {
                   "bsonType": "double",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "Zone umide erbacee e mangrovie (classi 90 e 95)"
                 }
               }
             }
@@ -153,6 +154,7 @@
           "bsonType": "array",
           "minItems": 1,
           "maxItems": 12,
+          "description": "Misure annuali (2012-2023): luce (nei controlli solo 2012, 2017 e 2023, D19) e perdita di alberi in tutti gli anni",
           "items": {
             "bsonType": "object",
             "required": [
@@ -166,50 +168,33 @@
               },
               "luce_nw_cm2_sr": {
                 "bsonType": "double",
-                "minimum": 0
+                "minimum": 0,
+                "description": "Luce notturna media dell'anno in nW/cm2/sr (Black Marble VNP46A4, senza neve, vicino al nadir)"
               },
               "qualita_luce": {
                 "bsonType": "int",
                 "minimum": 0,
-                "maximum": 2
+                "maximum": 2,
+                "description": "Qualita' della luce: 0 buona, 1 piu' bassa, 2 scarsa (nei confronti solo 0, D22)"
               },
               "passaggi": {
                 "bsonType": "int",
-                "minimum": 0
+                "minimum": 0,
+                "description": "Notti senza nuvole usate per la media dell'anno (nei confronti almeno 10, D22)"
               },
               "perdita_pct": {
                 "bsonType": "double",
                 "minimum": 0,
-                "maximum": 100
+                "maximum": 100,
+                "description": "Quota del pixel in cui gli alberi presenti nel 2000 sono stati persi in quell'anno"
               },
               "perdita_cumulata_pct": {
                 "bsonType": "double",
                 "minimum": 0,
-                "maximum": 100
+                "maximum": 100,
+                "description": "Perdita di alberi dal 2001 fino a quell'anno, sulla superficie del pixel"
               }
             }
-          }
-        },
-        "uso": {
-          "bsonType": "object",
-          "required": [
-            "confronto"
-          ],
-          "properties": {
-            "confronto": {
-              "bsonType": "bool"
-            }
-          }
-        },
-        "problemi": {
-          "bsonType": "array",
-          "minItems": 1,
-          "items": {
-            "enum": [
-              "in_acqua",
-              "senza_copertura",
-              "esagono_fuori_perimetro"
-            ]
           }
         }
       }
