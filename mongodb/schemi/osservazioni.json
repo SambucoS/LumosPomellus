@@ -6,6 +6,7 @@
   "validator": {
     "$jsonSchema": {
       "bsonType": "object",
+      "title": "Osservazione di lucciole: presenza GBIF o rilievo Firefly Watch (pulizia unica, script 11)",
       "required": [
         "_id",
         "fonte",
@@ -17,47 +18,57 @@
       "properties": {
         "_id": {
           "bsonType": "string",
-          "pattern": "^(GBIF|FFW1|FFW2):"
+          "pattern": "^(GBIF|FFW1|FFW2):",
+          "description": "Codice unico: GBIF: e il codice GBIF, oppure FFW1:/FFW2: e sito, data e ora del rilievo"
         },
         "fonte": {
           "enum": [
             "GBIF",
             "Firefly Watch"
-          ]
+          ],
+          "description": "Banca dati di provenienza; dice quale sotto-documento c'e' (gbif o rilievo)"
         },
         "tipo": {
           "enum": [
             "presenza",
             "rilievo"
-          ]
+          ],
+          "description": "presenza: lucciola vista (GBIF); rilievo: serata di osservazione con o senza lucciole (D16)"
         },
         "area": {
           "enum": [
             "Europa",
             "USA"
-          ]
+          ],
+          "description": "Area di studio (D3, D4, D13)"
         },
         "paese": {
           "bsonType": "string",
           "minLength": 2,
-          "maxLength": 2
+          "maxLength": 2,
+          "description": "Paese, codice ISO a due lettere (Grecia GR, Regno Unito GB, come in GBIF)"
         },
         "stato": {
-          "bsonType": "string"
+          "bsonType": "string",
+          "description": "Stato USA o regione europea, come indicato dalla fonte"
         },
         "contea": {
           "bsonType": "object",
+          "description": "Contea o provincia",
           "properties": {
             "nome": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Nome"
             },
             "gadm": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Codice GADM dell'unita' amministrativa"
             }
           }
         },
         "posizione": {
           "bsonType": "object",
+          "description": "Punto in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84",
           "required": [
             "type",
             "coordinates"
@@ -66,7 +77,8 @@
             "type": {
               "enum": [
                 "Point"
-              ]
+              ],
+              "description": "Tipo di geometria GeoJSON: sempre Point"
             },
             "coordinates": {
               "bsonType": "array",
@@ -74,43 +86,57 @@
               "maxItems": 2,
               "items": {
                 "bsonType": "double"
-              }
+              },
+              "description": "[longitudine, latitudine] in gradi"
             }
           }
         },
         "cella_h3": {
           "bsonType": "string",
-          "pattern": "^85[0-9a-f]{13}$"
+          "pattern": "^85[0-9a-f]{13}$",
+          "description": "Esagono H3 di risoluzione 5 (circa 250 km2); solo con incertezza fino a 10 km (D15)"
         },
         "cella_h3_r3": {
           "bsonType": "string",
-          "pattern": "^83[0-9a-f]{13}$"
+          "pattern": "^83[0-9a-f]{13}$",
+          "description": "Esagono H3 di risoluzione 3 (circa 12.000 km2), per ogni record con posizione"
+        },
+        "pixel": {
+          "bsonType": "string",
+          "description": "Pixel Black Marble che contiene l'osservazione (_id in pixel); scritto dallo script 34"
         },
         "incertezza_m": {
           "bsonType": "double",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Incertezza della posizione dichiarata dalla fonte, in metri"
         },
         "data": {
-          "bsonType": "date"
+          "bsonType": "date",
+          "description": "Data dell'osservazione, solo se nota al giorno"
         },
         "anno": {
           "bsonType": "int",
           "minimum": 1500,
-          "maximum": 2026
+          "maximum": 2026,
+          "description": "Anno dell'osservazione (gli esemplari di museo arrivano al 1600)"
         },
         "mese": {
           "bsonType": "int",
           "minimum": 1,
-          "maximum": 12
+          "maximum": 12,
+          "description": "Mese, se noto"
         },
         "presente": {
-          "bsonType": "bool"
+          "bsonType": "bool",
+          "description": "Vero se sono state viste lucciole (per i rilievi puo' essere falso)"
         },
         "nel_perimetro": {
-          "bsonType": "bool"
+          "bsonType": "bool",
+          "description": "Vero se l'osservazione e' nell'area di studio"
         },
         "uso": {
           "bsonType": "object",
+          "description": "In quali analisi conta il record",
           "required": [
             "risoluzione_5",
             "evento",
@@ -118,21 +144,26 @@
           ],
           "properties": {
             "risoluzione_5": {
-              "bsonType": "bool"
+              "bsonType": "bool",
+              "description": "Entra nelle celle di risoluzione 5 (incertezza fino a 10 km, D15)"
             },
             "evento": {
-              "bsonType": "bool"
+              "bsonType": "bool",
+              "description": "Conta come evento: non e' un doppione, o ne e' il rappresentante (D14)"
             },
             "m2": {
-              "bsonType": "bool"
+              "bsonType": "bool",
+              "description": "Conta per la quota di lucciole sugli insetti (stessi filtri del cubo, D14, D15)"
             }
           }
         },
         "coordinate_generalizzate": {
-          "bsonType": "bool"
+          "bsonType": "bool",
+          "description": "Vero se la posizione e' stata spostata o arrotondata dall'editore"
         },
         "doppione": {
           "bsonType": "object",
+          "description": "Solo se il record ha doppioni (stesso taxon, giorno e luogo, D14)",
           "required": [
             "gruppo",
             "rappresentante"
@@ -140,10 +171,12 @@
           "properties": {
             "gruppo": {
               "bsonType": "string",
-              "pattern": "^GBIF:"
+              "pattern": "^GBIF:",
+              "description": "Codice del gruppo di doppioni"
             },
             "rappresentante": {
-              "bsonType": "bool"
+              "bsonType": "bool",
+              "description": "Vero per il record che rappresenta il gruppo"
             }
           }
         },
@@ -152,60 +185,76 @@
           "minItems": 1,
           "items": {
             "bsonType": "string"
-          }
+          },
+          "description": "Anomalie trovate nella pulizia (incertezza_alta, data_senza_giorno, ...)"
         },
         "gbif": {
           "bsonType": "object",
+          "description": "Solo GBIF: tassonomia, provenienza e licenza del record",
           "required": [
             "tipo_record",
             "dataset"
           ],
           "properties": {
             "specie": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Specie"
             },
             "genere": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Genere"
             },
             "rango": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Livello di identificazione (SPECIES, GENUS, ...)"
             },
             "taxon": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Codice del taxon in GBIF"
             },
             "nome_accettato": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Nome scientifico accettato, con autore"
             },
             "tipo_record": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Tipo di record (HUMAN_OBSERVATION, PRESERVED_SPECIMEN, ...)"
             },
             "individui": {
               "bsonType": "double",
-              "minimum": 0
+              "minimum": 0,
+              "description": "Numero di individui, se dichiarato"
             },
             "stadio": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Stadio di vita (Adult, Larva, ...)"
             },
             "dataset": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Codice del dataset di origine"
             },
             "nome_dataset": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Nome del dataset"
             },
             "editore": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Ente che pubblica il dataset"
             },
             "licenza": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Licenza del record (CC0, CC BY, ...)"
             },
             "osservatore": {
               "bsonType": "string",
-              "pattern": "^oss_[0-9a-f]{12}$"
+              "pattern": "^oss_[0-9a-f]{12}$",
+              "description": "Pseudonimo dell'osservatore (il nome non e' conservato)"
             }
           }
         },
         "rilievo": {
           "bsonType": "object",
+          "description": "Solo Firefly Watch: protocollo, sito e condizioni della serata",
           "required": [
             "protocollo",
             "sito"
@@ -215,16 +264,19 @@
               "enum": [
                 "FFW 2008-2016",
                 "FFW 2018-2023"
-              ]
+              ],
+              "description": "Versione del protocollo Firefly Watch"
             },
             "sito": {
               "bsonType": "string",
-              "pattern": "^FFW[12]:"
+              "pattern": "^FFW[12]:",
+              "description": "Codice del sito del volontario"
             },
             "conteggio_codice": {
               "bsonType": "int",
               "minimum": 0,
-              "maximum": 5
+              "maximum": 5,
+              "description": "Classe di lucciole contate, come codice da 0 a 5"
             },
             "conteggio_classe": {
               "enum": [
@@ -233,28 +285,36 @@
                 "6-10",
                 "11-25",
                 ">25"
-              ]
+              ],
+              "description": "Lucciole contate nella serata, per classi"
             },
             "temperatura_f": {
-              "bsonType": "double"
+              "bsonType": "double",
+              "description": "Temperatura della serata, in gradi Fahrenheit"
             },
             "habitat": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Habitat del sito dichiarato dal volontario"
             },
             "sfalcio": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Frequenza dello sfalcio dell'erba"
             },
             "fertilizzanti": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Uso di fertilizzanti nel sito"
             },
             "diserbanti": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Uso di diserbanti nel sito"
             },
             "pesticidi": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Uso di pesticidi nel sito"
             },
             "luce_artificiale": {
-              "bsonType": "string"
+              "bsonType": "string",
+              "description": "Luce artificiale dichiarata dal volontario (Nessuna, lontana, vicina, dentro l'habitat)"
             }
           }
         }

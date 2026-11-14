@@ -6,6 +6,7 @@
   "validator": {
     "$jsonSchema": {
       "bsonType": "object",
+      "title": "Misure di pesticidi di una stazione in un anno (bucket: tutte le sostanze dell'anno in un documento)",
       "required": [
         "_id",
         "stazione_id",
@@ -20,34 +21,57 @@
       ],
       "properties": {
         "_id": {
-          "bsonType": "string"
+          "bsonType": "string",
+          "description": "Codice della stazione seguito dall'anno (es. WB:FR123:2020)"
         },
         "stazione_id": {
           "bsonType": "string",
-          "pattern": "^(WB|WQP):"
+          "pattern": "^(WB|WQP):",
+          "description": "Riferimento alla stazione (_id in stazioni)"
         },
         "anno": {
           "bsonType": "int",
           "minimum": 1990,
-          "maximum": 2025
+          "maximum": 2025,
+          "description": "Anno delle misure"
         },
         "fonte": {
           "enum": [
             "Waterbase",
             "WQP"
-          ]
+          ],
+          "description": "Copiato dalla stazione (riferimento esteso)"
         },
         "area": {
           "enum": [
             "Europa",
             "USA"
-          ]
+          ],
+          "description": "Copiato dalla stazione (riferimento esteso)"
+        },
+        "paese": {
+          "bsonType": "string",
+          "description": "Copiato dalla stazione (riferimento esteso)"
+        },
+        "categoria_acqua": {
+          "bsonType": "string",
+          "description": "Copiato dalla stazione (riferimento esteso)"
         },
         "nel_perimetro": {
-          "bsonType": "bool"
+          "bsonType": "bool",
+          "description": "Copiato dalla stazione (riferimento esteso)"
+        },
+        "posizione": {
+          "bsonType": "object",
+          "description": "Copiato dalla stazione: punto GeoJSON, per le ricerche geografiche senza $lookup"
+        },
+        "celle": {
+          "bsonType": "array",
+          "description": "Copiato dalla stazione: esagoni H3 con peso (D25); la forma e' controllata in stazioni"
         },
         "riepilogo": {
           "bsonType": "object",
+          "description": "Conteggi dell'anno ricavati dall'array sostanze (pattern computed); la coerenza e' controllata dal validatore con $expr",
           "required": [
             "n_rilevate"
           ],
@@ -57,21 +81,24 @@
                 "int",
                 "long"
               ],
-              "minimum": 0
+              "minimum": 0,
+              "description": "Sostanze rilevate almeno una volta nell'anno"
             },
             "superamenti_mac": {
               "bsonType": [
                 "int",
                 "long"
               ],
-              "minimum": 0
+              "minimum": 0,
+              "description": "Campioni sopra la soglia massima ammissibile, tutte le sostanze"
             },
             "sopra_eqs_media": {
               "bsonType": [
                 "int",
                 "long"
               ],
-              "minimum": 0
+              "minimum": 0,
+              "description": "Sostanze con media annua sopra la soglia di media annua"
             }
           }
         },
@@ -80,6 +107,7 @@
           "minItems": 1,
           "items": {
             "bsonType": "object",
+            "description": "Misure di una sostanza nella stazione in quell'anno",
             "required": [
               "n",
               "rilevate",
@@ -88,77 +116,151 @@
             "properties": {
               "id": {
                 "bsonType": "string",
-                "pattern": "^(CAS|EEA)_"
+                "pattern": "^(CAS|EEA)_",
+                "description": "Codice della sostanza (_id in sostanze)"
               },
               "nome": {
-                "bsonType": "string"
+                "bsonType": "string",
+                "description": "Nome della sostanza (copiato da sostanze)"
               },
               "n": {
                 "bsonType": [
                   "int",
                   "long"
                 ],
-                "minimum": 1
+                "minimum": 1,
+                "description": "Numero di campioni analizzati"
               },
               "rilevate": {
                 "bsonType": [
                   "int",
                   "long"
                 ],
-                "minimum": 0
+                "minimum": 0,
+                "description": "Campioni con valore sopra il limite di quantificazione (D6)"
               },
               "freq": {
                 "bsonType": "double",
                 "minimum": 0,
-                "maximum": 1
+                "maximum": 1,
+                "description": "Frequenza di rilevamento: rilevate / n"
               },
               "media_ug_l": {
                 "bsonType": "double",
-                "minimum": 0
+                "minimum": 0,
+                "description": "Concentrazione media in microgrammi per litro; sotto il limite vale meta' del limite"
               },
               "max_ug_l": {
                 "bsonType": "double",
-                "minimum": 0
+                "minimum": 0,
+                "description": "Concentrazione massima misurata, microgrammi per litro"
               },
               "loq_mediano_ug_l": {
                 "bsonType": "double",
-                "minimum": 0
+                "minimum": 0,
+                "description": "Limite di quantificazione mediano dei laboratori (limiti <= 0 = non dichiarati, D7)"
               },
               "superamenti_mac": {
                 "bsonType": [
                   "int",
                   "long"
                 ],
-                "minimum": 0
+                "minimum": 0,
+                "description": "Campioni sopra la soglia massima ammissibile (MAC-EQS)"
               },
               "tracce": {
                 "bsonType": [
                   "int",
                   "long"
                 ],
-                "minimum": 1
+                "minimum": 1,
+                "description": "Solo WQP: campioni segnalati presenti ma non quantificati"
               },
               "supera_eqs_media": {
-                "bsonType": "bool"
+                "bsonType": "bool",
+                "description": "Vero se la media dell'anno supera la soglia di media annua (AA-EQS)"
               },
               "n_sc": {
                 "bsonType": [
                   "int",
                   "long"
                 ],
-                "minimum": 1
+                "minimum": 1,
+                "description": "Campioni confrontabili alla soglia comune Europa-USA (D8)"
               },
               "rilevate_sc": {
                 "bsonType": [
                   "int",
                   "long"
                 ],
-                "minimum": 0
+                "minimum": 0,
+                "description": "Campioni quantificati sopra la soglia comune (D8)"
               }
             }
-          }
+          },
+          "description": "Una voce per ogni sostanza misurata nell'anno"
         }
       }
+    },
+    "$expr": {
+      "$and": [
+        {
+          "$eq": [
+            "$riepilogo.n_rilevate",
+            {
+              "$size": {
+                "$filter": {
+                  "input": "$sostanze",
+                  "as": "s",
+                  "cond": {
+                    "$gt": [
+                      "$$s.rilevate",
+                      0
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$eq": [
+            {
+              "$ifNull": [
+                "$riepilogo.superamenti_mac",
+                0
+              ]
+            },
+            {
+              "$sum": "$sostanze.superamenti_mac"
+            }
+          ]
+        },
+        {
+          "$eq": [
+            {
+              "$ifNull": [
+                "$riepilogo.sopra_eqs_media",
+                0
+              ]
+            },
+            {
+              "$size": {
+                "$filter": {
+                  "input": "$sostanze",
+                  "as": "s",
+                  "cond": {
+                    "$eq": [
+                      "$$s.supera_eqs_media",
+                      true
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

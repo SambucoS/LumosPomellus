@@ -15,7 +15,20 @@ python scripts/33_mongo_osservazioni.py      # dopo la pulizia delle lucciole (s
 python scripts/34_mongo_pixel.py --collega-osservazioni   # luce e suolo (Parquet di processed/luce_suolo/), dopo il 33
 python scripts/35_mongo_turismo.py           # turismo (Parquet di processed/turismo/)
 python scripts/36_mongo_sforzo.py            # sforzo sugli insetti per esagono (denominatore di M2)
+python scripts/37_mongo_schemi.py --applica --dizionario   # schemi: controllo, collMod, export, dizionario dei dati
 ```
+
+Ogni schema ha un `title` e una `description` per ogni campo (annotazioni di JSON Schema: non vincolano i dati, ma si
+vedono in Compass e nei messaggi di errore della validazione). Lo script 37 controlla quanti documenti non rispettano
+lo schema, lo aggiorna nelle collezioni con `collMod` senza ricaricare i dati, lo esporta in `mongodb/schemi/` e
+genera il dizionario dei dati in `docs/dizionario_dati.md`.
+
+Differenze rispetto a JSON Schema "puro" (draft 2020-12, quello delle slide): `$jsonSchema` di MongoDB segue la
+draft 4 con in più `bsonType`. Non sono supportati `$schema`, `$id`, `$ref`, `definitions`, `format`, `default`;
+non esiste il tipo `integer` (si usa `bsonType` `int` o `long`); `exclusiveMinimum` e' un booleano accanto a
+`minimum`. Il ruolo di `$ref` lo svolgono i pezzi di schema riusati negli script (es. `PUNTO`, `SCHEMA_SOSTANZA`).
+I rapporti tra campi diversi (riepilogo di `misure_annuali`, pesi delle celle in `stazioni`) si controllano con
+`$expr` accanto a `$jsonSchema`.
 
 Le collezioni con dati nello spazio hanno lo stesso codice dell'esagono H3: `cella_h3` (risoluzione 5) e
 `cella_h3_r3` (risoluzione 3) in `osservazioni` e `stazioni`, `cella_h3` in `pixel`, l'`_id` in `sforzo_insetti`
