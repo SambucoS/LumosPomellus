@@ -37,31 +37,39 @@ CORREZIONI_USO = {"Herbicicde": "Herbicide"}          # refusi presenti nell'all
 SCHEMA = {
     "$jsonSchema": {
         "bsonType": "object",
+        "title": "Sostanza pesticida dell'elenco EEA, con approvazione UE e soglie di qualita' delle acque",
         "required": ["_id", "nome", "usi", "classe", "insetticida"],
         "properties": {
-            "_id": {"bsonType": "string", "pattern": "^(CAS|EEA)_", "description": "codice EEA della sostanza"},
-            "cas": {"bsonType": "string", "description": "numero CAS, se esiste"},
-            "nome": {"bsonType": "string"},
-            "usi": {"bsonType": "array", "minItems": 1, "items": {"bsonType": "string"}},
-            "classe": {"enum": ["insetticida", "erbicida", "fungicida", "acaricida", "nematicida", "metabolita", "altro"]},
-            "insetticida": {"bsonType": "bool"},
+            "_id": {"bsonType": "string", "pattern": "^(CAS|EEA)_",
+                    "description": "Codice della sostanza in Waterbase: CAS_ seguito dal numero CAS, oppure codice EEA_"},
+            "cas": {"bsonType": "string", "description": "Numero CAS (registro internazionale delle sostanze chimiche), se esiste"},
+            "nome": {"bsonType": "string", "description": "Nome della sostanza (in inglese, come nell'elenco EEA)"},
+            "usi": {"bsonType": "array", "minItems": 1, "items": {"bsonType": "string"},
+                    "description": "Usi dichiarati dall'EEA (Insecticide, Herbicide, ...): una sostanza puo' averne piu' d'uno"},
+            "classe": {"enum": ["insetticida", "erbicida", "fungicida", "acaricida", "nematicida", "metabolita", "altro"],
+                       "description": "Classe principale usata nei confronti (insetticida se tra gli usi c'e' Insecticide)"},
+            "insetticida": {"bsonType": "bool",
+                            "description": "Vero se la sostanza e' usata anche come insetticida: la classe piu' rilevante per le lucciole"},
             "ue": {
                 "bsonType": "object",
+                "description": "Stato di approvazione nell'Unione europea (banca dati UE dei pesticidi)",
                 "properties": {
-                    "approvata": {"bsonType": "bool"},
-                    "fino_a": {"bsonType": "date"},
+                    "approvata": {"bsonType": "bool", "description": "Vero se oggi approvata nell'UE"},
+                    "fino_a": {"bsonType": "date", "description": "Data di scadenza dell'approvazione"},
                 },
             },
             "eqs": {
                 "bsonType": "object",
-                "description": "soglie di qualita' ambientale UE, in microgrammi per litro",
+                "description": "Soglie di qualita' ambientale UE (EQS), in microgrammi per litro",
                 "properties": {
-                    "media_annua_ug_l": {"bsonType": "double", "minimum": 0},
-                    "massima_ug_l": {"bsonType": "double", "minimum": 0},
+                    "media_annua_ug_l": {"bsonType": "double", "minimum": 0,
+                                         "description": "Soglia per la media dell'anno (AA-EQS)"},
+                    "massima_ug_l": {"bsonType": "double", "minimum": 0,
+                                     "description": "Soglia per la singola misura (MAC-EQS)"},
                 },
             },
             "nomi_usa": {"bsonType": "array", "items": {"bsonType": "string"},
-                         "description": "nomi della sostanza nel Water Quality Portal"},
+                         "description": "Nomi della sostanza nel Water Quality Portal (USA), per collegare le misure WQP"},
         },
     }
 }

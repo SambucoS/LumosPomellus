@@ -38,27 +38,36 @@ FILE = ROOT / "processed" / "sforzo" / "sforzo_insetti_h3.parquet"
 SCHEMA = {
     "$jsonSchema": {
         "bsonType": "object",
+        "title": "Sforzo di osservazione sugli insetti per esagono H3 (denominatore di M2, cubo GBIF)",
         "required": ["_id", "cella_h3_r3", "anni", "totale"],
         "properties": {
-            "_id": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$"},
-            "cella_h3_r3": {"bsonType": "string", "pattern": "^83[0-9a-f]{13}$"},
+            "_id": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$",
+                    "description": "Esagono H3 di risoluzione 5 (circa 250 km2): lo stesso codice di cella_h3 nelle altre collezioni"},
+            "cella_h3_r3": {"bsonType": "string", "pattern": "^83[0-9a-f]{13}$",
+                            "description": "Esagono madre di risoluzione 3 (circa 12.000 km2)"},
             "anni": {
                 "bsonType": "array", "minItems": 1, "maxItems": 12,
+                "description": "Un elemento per ogni anno 2012-2023 con osservazioni di insetti nell'esagono",
                 "items": {
                     "bsonType": "object",
                     "required": ["anno", "osservazioni", "quadrati_1km"],
                     "properties": {
-                        "anno": {"bsonType": "int", "minimum": 2012, "maximum": 2023},
-                        "osservazioni": {"bsonType": ["int", "long"], "minimum": 1},
-                        "quadrati_1km": {"bsonType": "int", "minimum": 1},
+                        "anno": {"bsonType": "int", "minimum": 2012, "maximum": 2023, "description": "Anno"},
+                        "osservazioni": {"bsonType": ["int", "long"], "minimum": 1,
+                                         "description": "Osservazioni di insetti (classe Insecta) con incertezza fino a 10 km (D15)"},
+                        "quadrati_1km": {"bsonType": "int", "minimum": 1,
+                                         "description": "Quadrati MGRS da 1 km con osservazioni: dice quanto e' diffuso lo sforzo"},
                     },
                 },
             },
             "totale": {
                 "bsonType": "object",
+                "description": "Totali del periodo, calcolati una volta (pattern computed)",
                 "required": ["osservazioni", "anni_con_dati"],
-                "properties": {"osservazioni": {"bsonType": ["int", "long"], "minimum": 1},
-                               "anni_con_dati": {"bsonType": "int", "minimum": 1, "maximum": 12}},
+                "properties": {"osservazioni": {"bsonType": ["int", "long"], "minimum": 1,
+                                                "description": "Osservazioni di insetti nel 2012-2023"},
+                               "anni_con_dati": {"bsonType": "int", "minimum": 1, "maximum": 12,
+                                                 "description": "Anni con almeno un'osservazione"}},
             },
         },
     }
