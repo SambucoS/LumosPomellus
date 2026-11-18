@@ -6,6 +6,7 @@
   "validator": {
     "$jsonSchema": {
       "bsonType": "object",
+      "title": "Unita' del National Park System e zone note per le lucciole",
       "required": [
         "_id",
         "paese",
@@ -14,16 +15,81 @@
       "properties": {
         "_id": {
           "bsonType": "string",
-          "minLength": 2
+          "minLength": 2,
+          "description": "Nome dell'unita' come lo scrive il report NPS (nome attuale per quelle rinominate, es. Indiana Dunes NP, prima Indiana Dunes NL), o nome della zona"
         },
         "paese": {
-          "bsonType": "string"
+          "bsonType": "string",
+          "description": "Paese della zona (per i parchi NPS: USA)"
         },
         "nota_per_lucciole": {
-          "bsonType": "bool"
+          "bsonType": "bool",
+          "description": "Vero per le zone dell'elenco compilato a mano, con una fonte che documenta la presenza di lucciole"
+        },
+        "codice_nps": {
+          "bsonType": "string",
+          "pattern": "^[A-Z]{4}(\\+[A-Z]{4})*$",
+          "description": "Codice di quattro lettere dell'unita' nei confini NPS (es. GRSM); due codici uniti da + per le unita' doppie (es. CRMO+CRMP)"
         },
         "tipo_unita": {
-          "bsonType": "string"
+          "bsonType": "object",
+          "required": [
+            "sigla",
+            "nome",
+            "categoria"
+          ],
+          "description": "Tipo di unita' NPS, dalla sigla in fondo al nome",
+          "properties": {
+            "sigla": {
+              "enum": [
+                "NP",
+                "NP & PRES",
+                "NPRES",
+                "NM",
+                "NM & PRES",
+                "NM & HS",
+                "NHP",
+                "NHP & PRES",
+                "NHP & EPRES",
+                "NHS",
+                "IHS",
+                "EHP",
+                "NMEM",
+                "MEM",
+                "MEM PKWY",
+                "PKWY",
+                "NB",
+                "NBP",
+                "NMP",
+                "NL",
+                "NS",
+                "NR",
+                "NRA",
+                "NRRA",
+                "NRR",
+                "NSR",
+                "S&RR",
+                "W&SR",
+                "WR",
+                "NRES",
+                "NST"
+              ],
+              "description": "Sigla NPS (es. NP, NHS, PKWY)"
+            },
+            "nome": {
+              "bsonType": "string",
+              "description": "Sigla per esteso (es. National Historic Site)"
+            },
+            "categoria": {
+              "enum": [
+                "naturale",
+                "storico",
+                "lineare",
+                "misto"
+              ],
+              "description": "Per filtrare l'analisi: naturale (parchi, coste, fiumi, aree ricreative), storico (siti storici, memoriali, campi di battaglia), lineare (strade e sentieri), misto (tipo che comprende entrambi, es. National Monument)"
+            }
+          }
         },
         "posizione": {
           "bsonType": "object",
@@ -31,6 +97,7 @@
             "type",
             "coordinates"
           ],
+          "description": "Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84",
           "properties": {
             "type": {
               "enum": [
@@ -47,13 +114,59 @@
             }
           }
         },
+        "area_km2": {
+          "bsonType": "double",
+          "minimum": 0,
+          "description": "Superficie del confine in km2 (EPSG:6933)"
+        },
+        "celle": {
+          "bsonType": "array",
+          "minItems": 1,
+          "description": "Esagoni H3 coperti dal confine (script 15), con la quota di superficie in ciascuno; i pesi sommano a 1. Visite o notti attribuite a una cella = valore annuale x peso",
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "h3",
+              "h3_r3",
+              "peso"
+            ],
+            "properties": {
+              "h3": {
+                "bsonType": "string",
+                "pattern": "^85[0-9a-f]{13}$",
+                "description": "Esagono H3 di risoluzione 5 (circa 250 km2)"
+              },
+              "h3_r3": {
+                "bsonType": "string",
+                "pattern": "^83[0-9a-f]{13}$",
+                "description": "Esagono H3 di risoluzione 3 che contiene h3 (circa 12.400 km2)"
+              },
+              "peso": {
+                "bsonType": "double",
+                "minimum": 0,
+                "exclusiveMinimum": true,
+                "maximum": 1,
+                "description": "Quota della superficie della zona in questa cella (celle sotto lo 0,1% scartate e pesi ridistribuiti)"
+              }
+            }
+          }
+        },
+        "celle_origine": {
+          "enum": [
+            "confine",
+            "posizione"
+          ],
+          "description": "confine: celle dal confine (NPS o NUTS); posizione: una sola cella, quella del punto della zona (zone con lucciole senza confine NPS)"
+        },
         "cella_h3": {
           "bsonType": "string",
-          "pattern": "^85[0-9a-f]{13}$"
+          "pattern": "^85[0-9a-f]{13}$",
+          "description": "Esagono H3 di risoluzione 5 che contiene il punto della zona"
         },
         "pixel": {
           "bsonType": "string",
-          "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$"
+          "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$",
+          "description": "Codice del pixel Black Marble che contiene il punto (non sempre presente nella collezione pixel)"
         },
         "lucciole": {
           "bsonType": "object",
@@ -61,14 +174,17 @@
             "fonte",
             "url_fonte"
           ],
+          "description": "Fonte che documenta le lucciole nella zona (obbligatoria se nota_per_lucciole)",
           "properties": {
             "fonte": {
               "bsonType": "string",
-              "minLength": 3
+              "minLength": 3,
+              "description": "Ente o pubblicazione"
             },
             "url_fonte": {
               "bsonType": "string",
-              "pattern": "^https?://"
+              "pattern": "^https?://",
+              "description": "Indirizzo della pagina della fonte"
             }
           }
         },
@@ -76,6 +192,7 @@
           "bsonType": "array",
           "minItems": 1,
           "maxItems": 30,
+          "description": "Visite ricreative annuali (NPS Annual Park Ranking Report), 2012-2023",
           "items": {
             "bsonType": "object",
             "required": [
@@ -93,11 +210,13 @@
                   "int",
                   "long"
                 ],
-                "minimum": 0
+                "minimum": 0,
+                "description": "Visite ricreative registrate nell'anno"
               },
               "posizione_classifica": {
                 "bsonType": "int",
-                "minimum": 1
+                "minimum": 1,
+                "description": "Posizione del parco nella classifica NPS dell'anno per numero di visite"
               }
             }
           }
@@ -124,6 +243,33 @@
           "required": [
             "lucciole",
             "posizione"
+          ]
+        }
+      ]
+    },
+    "$expr": {
+      "$or": [
+        {
+          "$eq": [
+            {
+              "$type": "$celle"
+            },
+            "missing"
+          ]
+        },
+        {
+          "$lte": [
+            {
+              "$abs": {
+                "$subtract": [
+                  {
+                    "$sum": "$celle.peso"
+                  },
+                  1
+                ]
+              }
+            },
+            0.001
           ]
         }
       ]
