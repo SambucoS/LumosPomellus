@@ -218,43 +218,68 @@ Script: `scripts/34_mongo_pixel.py`
 
 ## `zone_turistiche`
 
-
+Unita' del National Park System e zone note per le lucciole
 
 Script: `scripts/35_mongo_turismo.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `_id` | string | sì |  |
-| `paese` | string | sì |  |
-| `nota_per_lucciole` | bool | sì |  |
-| `tipo_unita` | string |  |  |
-| `posizione` | object |  |  |
+| `_id` | string | sì | Nome dell'unita' come lo scrive il report NPS (nome attuale per quelle rinominate, es. Indiana Dunes NP, prima Indiana Dunes NL), o nome della zona |
+| `paese` | string | sì | Paese della zona (per i parchi NPS: USA) |
+| `nota_per_lucciole` | bool | sì | Vero per le zone dell'elenco compilato a mano, con una fonte che documenta la presenza di lucciole |
+| `codice_nps` | string |  | Codice di quattro lettere dell'unita' nei confini NPS (es. GRSM); due codici uniti da + per le unita' doppie (es. CRMO+CRMP) |
+| `tipo_unita` | object |  | Tipo di unita' NPS, dalla sigla in fondo al nome |
+| `tipo_unita.sigla` | uno tra: NP, NP & PRES, NPRES, NM, NM & PRES, NM & HS, NHP, NHP & PRES, NHP & EPRES, NHS, IHS, EHP, NMEM, MEM, MEM PKWY, PKWY, NB, NBP, NMP, NL, NS, NR, NRA, NRRA, NRR, NSR, S&RR, W&SR, WR, NRES, NST | sì | Sigla NPS (es. NP, NHS, PKWY) |
+| `tipo_unita.nome` | string | sì | Sigla per esteso (es. National Historic Site) |
+| `tipo_unita.categoria` | uno tra: naturale, storico, lineare, misto | sì | Per filtrare l'analisi: naturale (parchi, coste, fiumi, aree ricreative), storico (siti storici, memoriali, campi di battaglia), lineare (strade e sentieri), misto (tipo che comprende entrambi, es. National Monument) |
+| `posizione` | object |  | Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84 |
 | `posizione.type` | uno tra: Point | sì |  |
 | `posizione.coordinates` | array | sì |  |
-| `cella_h3` | string |  |  |
-| `pixel` | string |  |  |
-| `lucciole` | object |  |  |
-| `lucciole.fonte` | string | sì |  |
-| `lucciole.url_fonte` | string | sì |  |
-| `visite` | array |  |  |
+| `area_km2` | double |  | Superficie del confine in km2 (EPSG:6933) |
+| `celle` | array |  | Esagoni H3 coperti dal confine (script 15), con la quota di superficie in ciascuno; i pesi sommano a 1. Visite o notti attribuite a una cella = valore annuale x peso |
+| `celle[].h3` | string | sì | Esagono H3 di risoluzione 5 (circa 250 km2) |
+| `celle[].h3_r3` | string | sì | Esagono H3 di risoluzione 3 che contiene h3 (circa 12.400 km2) |
+| `celle[].peso` | double | sì | Quota della superficie della zona in questa cella (celle sotto lo 0,1% scartate e pesi ridistribuiti) |
+| `celle_origine` | uno tra: confine, posizione |  | confine: celle dal confine (NPS o NUTS); posizione: una sola cella, quella del punto della zona (zone con lucciole senza confine NPS) |
+| `cella_h3` | string |  | Esagono H3 di risoluzione 5 che contiene il punto della zona |
+| `pixel` | string |  | Codice del pixel Black Marble che contiene il punto (non sempre presente nella collezione pixel) |
+| `lucciole` | object |  | Fonte che documenta le lucciole nella zona (obbligatoria se nota_per_lucciole) |
+| `lucciole.fonte` | string | sì | Ente o pubblicazione |
+| `lucciole.url_fonte` | string | sì | Indirizzo della pagina della fonte |
+| `visite` | array |  | Visite ricreative annuali (NPS Annual Park Ranking Report), 2012-2023 |
 | `visite[].anno` | int | sì |  |
-| `visite[].visite` | int o long | sì |  |
-| `visite[].posizione_classifica` | int |  |  |
+| `visite[].visite` | int o long | sì | Visite ricreative registrate nell'anno |
+| `visite[].posizione_classifica` | int |  | Posizione del parco nella classifica NPS dell'anno per numero di visite |
+
+Controllo aggiuntivo con `$expr` (rapporti tra campi diversi dello stesso documento): vedi lo script.
 
 ## `regioni_turismo`
 
-
+Regioni NUTS 2 con le notti nelle strutture ricettive (Eurostat tour_occ_nin2)
 
 Script: `scripts/35_mongo_turismo.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
-| `_id` | string | sì |  |
-| `paese` | string | sì |  |
-| `notti` | array | sì |  |
+| `_id` | string | sì | Codice NUTS 2 della regione (le prime due lettere sono il paese, codici Eurostat: EL per la Grecia) |
+| `paese` | string | sì | Codice Eurostat del paese |
+| `nome` | string |  | Nome della regione (GISCO, in caratteri latini) |
+| `versione_nuts` | uno tra: 2010, 2013, 2016, 2021, 2024 |  | Versione NUTS del confine usato per le celle: la piu' recente che contiene il codice. I codici vecchi (es. le regioni francesi prima del 2016) hanno le notti solo degli anni in cui Eurostat le dava con loro |
+| `posizione` | object |  | Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84 |
+| `posizione.type` | uno tra: Point | sì |  |
+| `posizione.coordinates` | array | sì |  |
+| `area_km2` | double |  | Superficie del confine in km2 (EPSG:6933) |
+| `celle` | array |  | Esagoni H3 coperti dal confine (script 15), con la quota di superficie in ciascuno; i pesi sommano a 1. Visite o notti attribuite a una cella = valore annuale x peso |
+| `celle[].h3` | string | sì | Esagono H3 di risoluzione 5 (circa 250 km2) |
+| `celle[].h3_r3` | string | sì | Esagono H3 di risoluzione 3 che contiene h3 (circa 12.400 km2) |
+| `celle[].peso` | double | sì | Quota della superficie della zona in questa cella (celle sotto lo 0,1% scartate e pesi ridistribuiti) |
+| `celle_origine` | uno tra: confine, posizione |  | confine: celle dal confine (NPS o NUTS); posizione: una sola cella, quella del punto della zona (zone con lucciole senza confine NPS) |
+| `notti` | array | sì | Notti trascorse in tutte le strutture ricettive (hotel, case vacanza, campeggi) da residenti e non residenti, per anno, 2012-2023 |
 | `notti[].anno` | int | sì |  |
-| `notti[].notti` | int o long |  |  |
-| `notti[].codice` | string |  |  |
+| `notti[].notti` | int o long |  | Numero di notti; assente se il valore manca (mai zero al posto di un dato mancante) |
+| `notti[].codice` | string |  | Nota di Eurostat sul valore (OBS_FLAG): e stimato, u poco affidabile, b interruzione della serie, c riservato |
+
+Controllo aggiuntivo con `$expr` (rapporti tra campi diversi dello stesso documento): vedi lo script.
 
 ## `sforzo_insetti`
 

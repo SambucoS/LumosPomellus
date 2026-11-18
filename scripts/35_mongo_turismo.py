@@ -1,31 +1,45 @@
 """
 Carica in MongoDB il turismo (database `lucciole`), dalle tabelle di processed/turismo/ (script 13):
 
-  - `zone_turistiche`: un documento per parco NPS (circa 400) e per zona nota per le lucciole. I parchi hanno le
-    visite annuali; le zone con lucciole hanno in piu' la fonte che lo dice, la posizione, l'esagono H3 e il pixel
-    Black Marble. Un parco con lucciole e' un documento solo, con entrambe le parti;
-  - `regioni_turismo`: un documento per regione NUTS 2, con le notti nelle strutture ricettive per anno (Eurostat).
-    Il collegamento con gli esagoni si aggiunge quando ci saranno i confini delle regioni.
+  - `zone_turistiche`: un documento per unita' del National Park System (circa 400: parchi, ma anche siti storici,
+    memoriali, strade panoramiche, sentieri) e per zona nota per le lucciole. Le unita' NPS hanno le visite
+    annuali, il tipo (sigla, nome per esteso, categoria) e le celle H3 del loro confine; le zone con lucciole hanno
+    in piu' la fonte che lo dice, il punto, l'esagono H3 e il pixel Black Marble del punto. Un'unita' con lucciole
+    e' un documento solo, con entrambe le parti;
+  - `regioni_turismo`: un documento per regione NUTS 2, con le notti nelle strutture ricettive per anno (Eurostat)
+    e le celle H3 del confine.
+
+Celle (script 15, stesso metodo dei corpi idrici dello script 14): `celle` = esagoni H3 di risoluzione 5 coperti
+dal confine, con il peso = quota della superficie. Visite o notti di una cella = valore dell'anno x peso. Le zone
+note per le lucciole senza confine NPS hanno una cella sola, quella del punto, con peso 1. Si collega con `pixel`,
+`stazioni` e `misure_annuali` su `celle.h3` (o `celle.h3_r3`).
 
 Scelte di modello:
   - _id leggibili: il nome del parco come lo scrive l'NPS (con il nome attuale per i parchi rinominati) e il codice
     NUTS 2 della regione;
   - visite e notti incorporate come array per anno (insieme piccolo e limitato: al massimo 12 anni);
-  - documenti non uniformi: solo le zone con lucciole hanno `lucciole`, `posizione`, `cella_h3` e `pixel`; solo i
-    parchi NPS hanno `visite` e `tipo_unita`;
+  - documenti non uniformi: solo le zone con lucciole hanno `lucciole`, `cella_h3` e `pixel`; solo le unita' NPS
+    hanno `visite`, `codice_nps` e `tipo_unita`; `posizione` e' il punto della fonte per le zone con lucciole, un
+    punto interno al confine per le altre;
+  - `tipo_unita.categoria` (naturale, storico, lineare, misto) serve a filtrare l'analisi: le visite a un memoriale
+    in citta' non sono la stessa pressione delle visite a un parco naturale;
   - validazione condizionale: se `nota_per_lucciole` e' vero, fonte, link e posizione sono obbligatori (anyOf).
     Una zona senza fonte non puo' entrare: e' la regola dell'elenco fatto a mano;
   - un valore sconosciuto non si scrive; per Eurostat il codice del valore (stimato, poco affidabile, interruzione
     di serie, riservato) resta accanto al numero, e un valore mancante non diventa zero;
-  - le regioni "extra-regio" (codici che finiscono in ZZ) non sono luoghi e non entrano.
+  - le regioni "extra-regio" (codici che finiscono in ZZ) non sono luoghi e non entrano;
+  - ogni campo dello schema ha la sua `description`: MongoDB la mostra negli errori di validazione, e lo script 37
+    la usa per il dizionario dei dati (docs/dizionario_dati.md).
 
 Uso (dalla cartella del progetto):
+  python scripts/15_celle_turismo.py             # prima: celle dei confini (processed/turismo/)
   python scripts/35_mongo_turismo.py --prova     # conteggi ed esempi, senza scrivere
   python scripts/35_mongo_turismo.py             # ricrea le due collezioni e le carica (2012-2023)
 """
 import argparse
 import json
 
+import h3
 import pandas as pd
 
 from comune import ROOT
@@ -33,42 +47,107 @@ from comune import ROOT
 URI = "mongodb://localhost:27017"
 DATABASE = "lucciole"
 TUR = ROOT / "processed" / "turismo"
+# sigle NPS (le stesse di TIPI_UNITA nello script 15, che scrive nome e categoria in unita_nps.parquet)
+TIPI_UNITA = ["NP", "NP & PRES", "NPRES", "NM", "NM & PRES", "NM & HS", "NHP", "NHP & PRES", "NHP & EPRES", "NHS",
+              "IHS", "EHP", "NMEM", "MEM", "MEM PKWY", "PKWY", "NB", "NBP", "NMP", "NL", "NS", "NR", "NRA", "NRRA",
+              "NRR", "NSR", "S&RR", "W&SR", "WR", "NRES", "NST"]
 
 PUNTO = {
     "bsonType": "object",
     "required": ["type", "coordinates"],
+    "description": "Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84",
     "properties": {
         "type": {"enum": ["Point"]},
         "coordinates": {"bsonType": "array", "minItems": 2, "maxItems": 2, "items": {"bsonType": "double"}},
     },
 }
+CELLE = {
+    "bsonType": "array", "minItems": 1,
+    "description": "Esagoni H3 coperti dal confine (script 15), con la quota di superficie in ciascuno; i pesi "
+                   "sommano a 1. Visite o notti attribuite a una cella = valore annuale x peso",
+    "items": {
+        "bsonType": "object",
+        "required": ["h3", "h3_r3", "peso"],
+        "properties": {
+            "h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$",
+                   "description": "Esagono H3 di risoluzione 5 (circa 250 km2)"},
+            "h3_r3": {"bsonType": "string", "pattern": "^83[0-9a-f]{13}$",
+                      "description": "Esagono H3 di risoluzione 3 che contiene h3 (circa 12.400 km2)"},
+            "peso": {"bsonType": "double", "minimum": 0, "exclusiveMinimum": True, "maximum": 1,
+                     "description": "Quota della superficie della zona in questa cella (celle sotto lo 0,1% "
+                                    "scartate e pesi ridistribuiti)"},
+        },
+    },
+}
+ORIGINE_CELLE = {"enum": ["confine", "posizione"],
+                 "description": "confine: celle dal confine (NPS o NUTS); posizione: una sola cella, quella del "
+                                "punto della zona (zone con lucciole senza confine NPS)"}
+AREA = {"bsonType": "double", "minimum": 0, "description": "Superficie del confine in km2 (EPSG:6933)"}
+# i pesi delle celle sommano a 1, se le celle ci sono (stessa regola di `stazioni`)
+PESI_A_UNO = {"$or": [{"$eq": [{"$type": "$celle"}, "missing"]},
+                      {"$lte": [{"$abs": {"$subtract": [{"$sum": "$celle.peso"}, 1]}}, 0.001]}]}
+
 SCHEMA_ZONE = {
     "$jsonSchema": {
         "bsonType": "object",
+        "title": "Unita' del National Park System e zone note per le lucciole",
         "required": ["_id", "paese", "nota_per_lucciole"],
         "properties": {
-            "_id": {"bsonType": "string", "minLength": 2},
-            "paese": {"bsonType": "string"},
-            "nota_per_lucciole": {"bsonType": "bool"},
-            "tipo_unita": {"bsonType": "string"},                  # NP, NS, NRA, PKWY... (solo parchi NPS)
+            "_id": {"bsonType": "string", "minLength": 2,
+                    "description": "Nome dell'unita' come lo scrive il report NPS (nome attuale per quelle "
+                                   "rinominate, es. Indiana Dunes NP, prima Indiana Dunes NL), o nome della zona"},
+            "paese": {"bsonType": "string", "description": "Paese della zona (per i parchi NPS: USA)"},
+            "nota_per_lucciole": {"bsonType": "bool",
+                                  "description": "Vero per le zone dell'elenco compilato a mano, con una fonte che "
+                                                 "documenta la presenza di lucciole"},
+            "codice_nps": {"bsonType": "string", "pattern": "^[A-Z]{4}(\\+[A-Z]{4})*$",
+                           "description": "Codice di quattro lettere dell'unita' nei confini NPS (es. GRSM); due "
+                                          "codici uniti da + per le unita' doppie (es. CRMO+CRMP)"},
+            "tipo_unita": {
+                "bsonType": "object",
+                "required": ["sigla", "nome", "categoria"],
+                "description": "Tipo di unita' NPS, dalla sigla in fondo al nome",
+                "properties": {
+                    "sigla": {"enum": list(TIPI_UNITA), "description": "Sigla NPS (es. NP, NHS, PKWY)"},
+                    "nome": {"bsonType": "string", "description": "Sigla per esteso (es. National Historic Site)"},
+                    "categoria": {"enum": ["naturale", "storico", "lineare", "misto"],
+                                  "description": "Per filtrare l'analisi: naturale (parchi, coste, fiumi, aree "
+                                                 "ricreative), storico (siti storici, memoriali, campi di "
+                                                 "battaglia), lineare (strade e sentieri), misto (tipo che "
+                                                 "comprende entrambi, es. National Monument)"},
+                },
+            },
             "posizione": PUNTO,
-            "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$"},
-            "pixel": {"bsonType": "string", "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$"},
+            "area_km2": AREA,
+            "celle": CELLE,
+            "celle_origine": ORIGINE_CELLE,
+            "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$",
+                         "description": "Esagono H3 di risoluzione 5 che contiene il punto della zona"},
+            "pixel": {"bsonType": "string", "pattern": "^h[0-3][0-9]v[01][0-9]_[0-9]{4}_[0-9]{4}$",
+                      "description": "Codice del pixel Black Marble che contiene il punto (non sempre presente "
+                                     "nella collezione pixel)"},
             "lucciole": {
                 "bsonType": "object",
                 "required": ["fonte", "url_fonte"],
-                "properties": {"fonte": {"bsonType": "string", "minLength": 3},
-                               "url_fonte": {"bsonType": "string", "pattern": "^https?://"}},
+                "description": "Fonte che documenta le lucciole nella zona (obbligatoria se nota_per_lucciole)",
+                "properties": {"fonte": {"bsonType": "string", "minLength": 3,
+                                         "description": "Ente o pubblicazione"},
+                               "url_fonte": {"bsonType": "string", "pattern": "^https?://",
+                                             "description": "Indirizzo della pagina della fonte"}},
             },
             "visite": {
                 "bsonType": "array", "minItems": 1, "maxItems": 30,
+                "description": "Visite ricreative annuali (NPS Annual Park Ranking Report), 2012-2023",
                 "items": {
                     "bsonType": "object",
                     "required": ["anno", "visite"],
                     "properties": {
                         "anno": {"bsonType": "int", "minimum": 2000, "maximum": 2030},
-                        "visite": {"bsonType": ["int", "long"], "minimum": 0},
-                        "posizione_classifica": {"bsonType": "int", "minimum": 1},
+                        "visite": {"bsonType": ["int", "long"], "minimum": 0,
+                                   "description": "Visite ricreative registrate nell'anno"},
+                        "posizione_classifica": {"bsonType": "int", "minimum": 1,
+                                                 "description": "Posizione del parco nella classifica NPS "
+                                                                "dell'anno per numero di visite"},
                     },
                 },
             },
@@ -78,39 +157,67 @@ SCHEMA_ZONE = {
             {"properties": {"nota_per_lucciole": {"enum": [False]}}},
             {"properties": {"nota_per_lucciole": {"enum": [True]}}, "required": ["lucciole", "posizione"]},
         ],
-    }
+    },
+    "$expr": PESI_A_UNO,
 }
 SCHEMA_REGIONI = {
     "$jsonSchema": {
         "bsonType": "object",
+        "title": "Regioni NUTS 2 con le notti nelle strutture ricettive (Eurostat tour_occ_nin2)",
+        "description": "Le notti di una regione grande con una citta' sono soprattutto turismo urbano: la "
+                       "ripartizione per superficie e' uniforme, ed e' un limite da dichiarare",
         "required": ["_id", "paese", "notti"],
         "properties": {
-            "_id": {"bsonType": "string", "pattern": "^[A-Z]{2}[A-Z0-9]{2}$"},
-            "paese": {"bsonType": "string", "minLength": 2, "maxLength": 2},
+            "_id": {"bsonType": "string", "pattern": "^[A-Z]{2}[A-Z0-9]{2}$",
+                    "description": "Codice NUTS 2 della regione (le prime due lettere sono il paese, codici "
+                                   "Eurostat: EL per la Grecia)"},
+            "paese": {"bsonType": "string", "minLength": 2, "maxLength": 2,
+                      "description": "Codice Eurostat del paese"},
+            "nome": {"bsonType": "string", "description": "Nome della regione (GISCO, in caratteri latini)"},
+            "versione_nuts": {"enum": ["2010", "2013", "2016", "2021", "2024"],
+                              "description": "Versione NUTS del confine usato per le celle: la piu' recente che "
+                                             "contiene il codice. I codici vecchi (es. le regioni francesi prima del "
+                                             "2016) hanno le notti solo degli anni in cui Eurostat le dava con loro"},
+            "posizione": PUNTO,
+            "area_km2": AREA,
+            "celle": CELLE,
+            "celle_origine": ORIGINE_CELLE,
             "notti": {
                 "bsonType": "array", "minItems": 1, "maxItems": 30,
+                "description": "Notti trascorse in tutte le strutture ricettive (hotel, case vacanza, campeggi) "
+                               "da residenti e non residenti, per anno, 2012-2023",
                 "items": {
                     "bsonType": "object",
                     "required": ["anno"],
                     "properties": {
                         "anno": {"bsonType": "int", "minimum": 1990, "maximum": 2030},
-                        "notti": {"bsonType": ["int", "long"], "minimum": 0},
-                        "codice": {"bsonType": "string", "pattern": "^[a-z:]{1,4}$"},   # OBS_FLAG di Eurostat
+                        "notti": {"bsonType": ["int", "long"], "minimum": 0,
+                                  "description": "Numero di notti; assente se il valore manca (mai zero al "
+                                                 "posto di un dato mancante)"},
+                        "codice": {"bsonType": "string", "pattern": "^[a-z:]{1,4}$",
+                                   "description": "Nota di Eurostat sul valore (OBS_FLAG): e stimato, u poco "
+                                                  "affidabile, b interruzione della serie, c riservato"},
                     },
                 },
             },
         },
-    }
+    },
+    "$expr": PESI_A_UNO,
 }
 
 
-def tipo_unita(nome):
-    """La sigla finale del nome NPS (es. 'NP', 'NRA', 'NP & PRES')."""
-    parti = nome.split()
-    coda = []
-    while parti and (parti[-1].isupper() or parti[-1] == "&"):
-        coda.insert(0, parti.pop())
-    return " ".join(coda) or None
+def celle_per_id(collezione):
+    f = TUR / "celle_turismo.parquet"
+    if not f.exists():
+        raise SystemExit(f"Manca {f.relative_to(ROOT)}: lanciare prima scripts/15_celle_turismo.py")
+    c = pd.read_parquet(f)
+    c = c[c.collezione == collezione]
+    return {i: [{"h3": r.h3, "h3_r3": r.h3_r3, "peso": float(r.peso)} for r in g.itertuples()]
+            for i, g in c.groupby("id")}
+
+
+def punto(lon, lat):
+    return {"type": "Point", "coordinates": [float(lon), float(lat)]}
 
 
 def compatto(d):
@@ -120,11 +227,22 @@ def compatto(d):
 def documenti_zone(da, a):
     nps = pd.read_parquet(TUR / "nps_visite.parquet")
     zone = pd.read_parquet(TUR / "zone_lucciole.parquet")
+    unita = pd.read_parquet(TUR / "unita_nps.parquet").set_index("zona")
+    celle = celle_per_id("zone_turistiche")
     docs = {}
-    for nome, g in nps.groupby("zona"):                      # "zona" = nome attuale del parco (alias risolti)
+    for nome, g in nps.groupby("zona"):                      # "zona" = nome attuale dell'unita' (alias risolti)
         g = g[g.anno.between(da, a)].sort_values("anno")
+        u = unita.loc[nome] if nome in unita.index else None
+        con_confine = u is not None and u.esito == "confine" and nome in celle
         docs[nome] = compatto({
-            "_id": nome, "paese": "USA", "nota_per_lucciole": False, "tipo_unita": tipo_unita(nome),
+            "_id": nome, "paese": "USA", "nota_per_lucciole": False,
+            "codice_nps": u.codice_nps if u is not None and isinstance(u.codice_nps, str) else None,
+            "tipo_unita": {"sigla": u.sigla, "nome": u.tipo, "categoria": u.categoria}
+                          if u is not None and isinstance(u.sigla, str) else None,
+            "posizione": punto(u.lon, u.lat) if con_confine else None,
+            "area_km2": float(u.area_km2) if con_confine else None,
+            "celle": celle[nome] if con_confine else None,
+            "celle_origine": "confine" if con_confine else None,
             "visite": [compatto({"anno": int(r.anno), "visite": int(r.visite),
                                  "posizione_classifica": int(r.posizione_classifica)})
                        for r in g.itertuples() if pd.notna(r.visite)],
@@ -134,22 +252,57 @@ def documenti_zone(da, a):
         d.update({
             "paese": r.paese, "nota_per_lucciole": True,
             "lucciole": {"fonte": r.fonte, "url_fonte": r.url_fonte},
-            "posizione": {"type": "Point", "coordinates": [float(r.lon), float(r.lat)]},
+            "posizione": punto(r.lon, r.lat),                   # il punto della fonte vince su quello interno
             "cella_h3": r.cella_h3, "pixel": r.pixel,
         })
-    return list(docs.values())
+        if "celle" not in d:                                   # nessun confine NPS: la cella del punto
+            d["celle"] = [{"h3": r.cella_h3, "h3_r3": h3.cell_to_parent(r.cella_h3, 3), "peso": 1.0}]
+            d["celle_origine"] = "posizione"
+    # senza celle un'unita' non si collega a nessun esagono: resta in processed/turismo/, non nel database
+    fuori = sorted(z for z, d in docs.items() if "celle" not in d)
+    perim = set(unita.index[unita.esito == "fuori_perimetro"])
+    if fuori:
+        print(f"  unita' NPS non caricate: {len([z for z in fuori if z in perim])} fuori perimetro (Alaska, "
+              f"Hawaii, territori), {len([z for z in fuori if z not in perim])} senza confine: "
+              + "; ".join(z for z in fuori if z not in perim))
+    return [d for d in docs.values() if "celle" in d]
 
 
 def documenti_regioni(da, a):
     eu = pd.read_parquet(TUR / "eurostat_notti_nuts2.parquet")
-    eu = eu[eu.anno.between(da, a) & ~eu.nuts2.str.endswith("ZZ")]
-    docs = []
+    eu = eu[eu.anno.between(da, a) & ~eu.nuts2.str.endswith("ZZ") & ~eu.nuts2.str.startswith(("EU", "EA"))]
+    reg = pd.read_parquet(TUR / "regioni_nuts2.parquet").set_index("nuts2")
+    celle = celle_per_id("regioni_turismo")
+    # anni usati (script 15): in un anno con codici vecchi e nuovi della stessa zona si tiene solo il piu' recente
+    # un valore mancante resta (con il suo codice Eurostat) solo dentro gli anni in cui la regione e' usata
+    ua = pd.read_parquet(TUR / "regioni_nuts2_anni.parquet")
+    ua = ua[ua.usata]
+    usati = set(zip(ua.nuts2, ua.anno))
+    arco = ua.groupby("nuts2").anno.agg(["min", "max"])
+    eu = eu[[(c, int(y)) in usati or (pd.isna(n) and c in arco.index and arco.at[c, "min"] <= y <= arco.at[c, "max"])
+             for c, y, n in zip(eu.nuts2, eu.anno, eu.notti)]]
+    docs, esclusi = [], []
     for nuts2, g in eu.sort_values("anno").groupby("nuts2"):
         notti = [compatto({"anno": int(r.anno),
                            "notti": int(r.notti) if pd.notna(r.notti) else None,
                            "codice": r.codice if isinstance(r.codice, str) else None})
                  for r in g.itertuples()]
-        docs.append({"_id": nuts2, "paese": g.paese.iloc[0], "notti": notti})
+        r = reg.loc[nuts2] if nuts2 in reg.index else None
+        ok = r is not None and r.esito == "confine" and nuts2 in celle
+        if not ok:                       # fuori perimetro, o codice di un'altra versione NUTS
+            esclusi.append(nuts2)
+            continue
+        docs.append(compatto({
+            "_id": nuts2, "paese": g.paese.iloc[0],
+            "nome": r.nome if r is not None and isinstance(r.nome, str) else None,
+            "versione_nuts": r.versione_nuts if ok else None,
+            "posizione": punto(r.lon, r.lat) if ok else None,
+            "area_km2": float(r.area_km2) if ok else None,
+            "celle": celle[nuts2] if ok else None, "celle_origine": "confine" if ok else None,
+            "notti": notti}))
+    if esclusi:
+        print(f"  regioni non caricate ({len(esclusi)}: fuori perimetro o codici di altre versioni NUTS): "
+              + ", ".join(esclusi))
     return docs
 
 
@@ -163,15 +316,16 @@ def main():
     zone, regioni = documenti_zone(a.da, a.a), documenti_regioni(a.da, a.a)
     note = [d for d in zone if d["nota_per_lucciole"]]
     print(f"zone_turistiche: {len(zone)} documenti ({len(note)} note per le lucciole, "
-          f"{sum('visite' in d for d in zone)} con visite NPS)")
-    print(f"regioni_turismo: {len(regioni)} regioni NUTS 2 in {len({d['paese'] for d in regioni})} paesi")
+          f"{sum('visite' in d for d in zone)} con visite NPS, {sum('celle' in d for d in zone)} con celle)")
+    print(f"regioni_turismo: {len(regioni)} regioni NUTS 2 in {len({d['paese'] for d in regioni})} paesi, "
+          f"{sum('celle' in d for d in regioni)} con celle")
     if a.prova:
         from pprint import pprint
         for d in note[:1] + [d for d in zone if not d["nota_per_lucciole"]][:1] + regioni[:1]:
             d = dict(d)
-            for k in ("visite", "notti"):
+            for k in ("visite", "notti", "celle"):
                 if k in d and len(d[k]) > 3:
-                    d[k] = d[k][:3] + [f"... altri {len(d[k]) - 3} anni"]
+                    d[k] = d[k][:3] + [f"... altri {len(d[k]) - 3}"]
             pprint(d, sort_dicts=False, width=110)
         print("Prova: nulla scritto nel database.")
         return
@@ -192,7 +346,12 @@ def main():
     db.zone_turistiche.create_index([("posizione", GEOSPHERE)])
     db.zone_turistiche.create_index([("nota_per_lucciole", ASCENDING)])
     db.zone_turistiche.create_index([("cella_h3", ASCENDING)], sparse=True)
+    db.zone_turistiche.create_index([("tipo_unita.categoria", ASCENDING)], sparse=True)
     db.regioni_turismo.create_index([("paese", ASCENDING)])
+    db.regioni_turismo.create_index([("posizione", GEOSPHERE)])
+    for nome in ("zone_turistiche", "regioni_turismo"):
+        db[nome].create_index([("celle.h3", ASCENDING)])
+        db[nome].create_index([("celle.h3_r3", ASCENDING)])
 
 
 if __name__ == "__main__":

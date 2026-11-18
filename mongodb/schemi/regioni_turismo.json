@@ -6,6 +6,8 @@
   "validator": {
     "$jsonSchema": {
       "bsonType": "object",
+      "title": "Regioni NUTS 2 con le notti nelle strutture ricettive (Eurostat tour_occ_nin2)",
+      "description": "Le notti di una regione grande con una citta' sono soprattutto turismo urbano: la ripartizione per superficie e' uniforme, ed e' un limite da dichiarare",
       "required": [
         "_id",
         "paese",
@@ -14,17 +16,101 @@
       "properties": {
         "_id": {
           "bsonType": "string",
-          "pattern": "^[A-Z]{2}[A-Z0-9]{2}$"
+          "pattern": "^[A-Z]{2}[A-Z0-9]{2}$",
+          "description": "Codice NUTS 2 della regione (le prime due lettere sono il paese, codici Eurostat: EL per la Grecia)"
         },
         "paese": {
           "bsonType": "string",
           "minLength": 2,
-          "maxLength": 2
+          "maxLength": 2,
+          "description": "Codice Eurostat del paese"
+        },
+        "nome": {
+          "bsonType": "string",
+          "description": "Nome della regione (GISCO, in caratteri latini)"
+        },
+        "versione_nuts": {
+          "enum": [
+            "2010",
+            "2013",
+            "2016",
+            "2021",
+            "2024"
+          ],
+          "description": "Versione NUTS del confine usato per le celle: la piu' recente che contiene il codice. I codici vecchi (es. le regioni francesi prima del 2016) hanno le notti solo degli anni in cui Eurostat le dava con loro"
+        },
+        "posizione": {
+          "bsonType": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "description": "Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84",
+          "properties": {
+            "type": {
+              "enum": [
+                "Point"
+              ]
+            },
+            "coordinates": {
+              "bsonType": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "bsonType": "double"
+              }
+            }
+          }
+        },
+        "area_km2": {
+          "bsonType": "double",
+          "minimum": 0,
+          "description": "Superficie del confine in km2 (EPSG:6933)"
+        },
+        "celle": {
+          "bsonType": "array",
+          "minItems": 1,
+          "description": "Esagoni H3 coperti dal confine (script 15), con la quota di superficie in ciascuno; i pesi sommano a 1. Visite o notti attribuite a una cella = valore annuale x peso",
+          "items": {
+            "bsonType": "object",
+            "required": [
+              "h3",
+              "h3_r3",
+              "peso"
+            ],
+            "properties": {
+              "h3": {
+                "bsonType": "string",
+                "pattern": "^85[0-9a-f]{13}$",
+                "description": "Esagono H3 di risoluzione 5 (circa 250 km2)"
+              },
+              "h3_r3": {
+                "bsonType": "string",
+                "pattern": "^83[0-9a-f]{13}$",
+                "description": "Esagono H3 di risoluzione 3 che contiene h3 (circa 12.400 km2)"
+              },
+              "peso": {
+                "bsonType": "double",
+                "minimum": 0,
+                "exclusiveMinimum": true,
+                "maximum": 1,
+                "description": "Quota della superficie della zona in questa cella (celle sotto lo 0,1% scartate e pesi ridistribuiti)"
+              }
+            }
+          }
+        },
+        "celle_origine": {
+          "enum": [
+            "confine",
+            "posizione"
+          ],
+          "description": "confine: celle dal confine (NPS o NUTS); posizione: una sola cella, quella del punto della zona (zone con lucciole senza confine NPS)"
         },
         "notti": {
           "bsonType": "array",
           "minItems": 1,
           "maxItems": 30,
+          "description": "Notti trascorse in tutte le strutture ricettive (hotel, case vacanza, campeggi) da residenti e non residenti, per anno, 2012-2023",
           "items": {
             "bsonType": "object",
             "required": [
@@ -41,16 +127,45 @@
                   "int",
                   "long"
                 ],
-                "minimum": 0
+                "minimum": 0,
+                "description": "Numero di notti; assente se il valore manca (mai zero al posto di un dato mancante)"
               },
               "codice": {
                 "bsonType": "string",
-                "pattern": "^[a-z:]{1,4}$"
+                "pattern": "^[a-z:]{1,4}$",
+                "description": "Nota di Eurostat sul valore (OBS_FLAG): e stimato, u poco affidabile, b interruzione della serie, c riservato"
               }
             }
           }
         }
       }
+    },
+    "$expr": {
+      "$or": [
+        {
+          "$eq": [
+            {
+              "$type": "$celle"
+            },
+            "missing"
+          ]
+        },
+        {
+          "$lte": [
+            {
+              "$abs": {
+                "$subtract": [
+                  {
+                    "$sum": "$celle.peso"
+                  },
+                  1
+                ]
+              }
+            },
+            0.001
+          ]
+        }
+      ]
     }
   }
 }
