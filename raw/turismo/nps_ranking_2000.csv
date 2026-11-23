@@ -1,0 +1,347 @@
+﻿Title,ParkType
+Annual Park Ranking Report for Recreation Visits in: 2000,Park Type: (All)
+
+ParkName,Rank,Value,PercentOfTotal
+Blue Ridge PKWY,1,"19,153,081",6.71%
+Golden Gate NRA,2,"14,486,065",5.07%
+Great Smoky Mountains NP,3,"10,175,812",3.56%
+Lake Mead NRA,4,"8,755,005",3.07%
+Gateway NRA,5,"7,927,567",2.78%
+George Washington MEM PKWY,6,"7,897,161",2.77%
+Natchez Trace PKWY,7,"5,737,183",2.01%
+Statue of Liberty NM,8,"5,509,706",1.93%
+Delaware Water Gap NRA,9,"4,900,745",1.72%
+Gulf Islands NS,10,"4,590,595",1.61%
+Castle Clinton NM,11,"4,588,273",1.61%
+Cape Cod NS,12,"4,581,169",1.60%
+Grand Canyon NP,13,"4,460,228",1.56%
+Lincoln MEM,14,"4,009,145",1.40%
+Vietnam Veterans MEM,15,"3,782,445",1.32%
+Gateway Arch NP,16,"3,458,956",1.21%
+San Francisco Maritime NHP,17,"3,433,066",1.20%
+Yosemite NP,18,"3,400,903",1.19%
+Olympic NP,19,"3,327,722",1.17%
+Cuyahoga Valley NP,20,"3,324,918",1.16%
+Rocky Mountain NP,21,"3,185,392",1.12%
+Independence NHP,22,"3,179,157",1.11%
+Colonial NHP,23,"3,153,600",1.10%
+Chesapeake & Ohio Canal NHP,24,"3,115,654",1.09%
+Korean War Veterans MEM,25,"2,923,716",1.02%
+Franklin Delano Roosevelt MEM,26,"2,918,846",1.02%
+Yellowstone NP,27,"2,838,233",0.99%
+National Capital Parks Central,28,"2,816,985",0.99%
+Chattahoochee River NRA,29,"2,659,709",0.93%
+Cape Hatteras NS,30,"2,647,383",0.93%
+Grand Teton NP,31,"2,590,624",0.91%
+Glen Canyon NRA,32,"2,568,111",0.90%
+Acadia NP,33,"2,469,238",0.86%
+Boston NHP,34,"2,450,806",0.86%
+Zion NP,35,"2,432,348",0.85%
+Point Reyes NS,36,"2,325,336",0.81%
+Rock Creek Park,37,"2,039,559",0.71%
+Thomas Jefferson MEM,38,"1,976,325",0.69%
+Mount Rushmore NMEM,39,"1,868,876",0.65%
+Indiana Dunes NP,40,"1,820,228",0.64%
+Assateague Island NS,41,"1,810,501",0.63%
+Mammoth Cave NP,42,"1,749,268",0.61%
+Glacier NP,43,"1,728,693",0.61%
+Haleakala NP,44,"1,620,083",0.57%
+Lake Meredith NRA,45,"1,615,751",0.57%
+Fort Point NHS,46,"1,607,726",0.56%
+Ozark NSR,47,"1,568,758",0.55%
+Gettysburg NMP,48,"1,542,184",0.54%
+Cumberland Gap NHP,49,"1,520,386",0.53%
+Hawaii Volcanoes NP,50,"1,514,636",0.53%
+Pearl Harbor NMEM,51,"1,444,904",0.51%
+Shenandoah NP,52,"1,419,579",0.50%
+Lake Roosevelt NRA,53,"1,415,627",0.50%
+San Antonio Missions NHP,54,"1,393,894",0.49%
+Chickasaw NRA,55,"1,389,537",0.49%
+Valley Forge NHP,56,"1,350,434",0.47%
+Mount Rainier NP,57,"1,344,833",0.47%
+Kennesaw Mountain NBP,58,"1,341,712",0.47%
+Hot Springs NP,59,"1,338,156",0.47%
+National Capital Parks East,60,"1,263,838",0.44%
+Amistad NRA,61,"1,234,506",0.43%
+Joshua Tree NP,62,"1,233,935",0.43%
+President's Park,63,"1,219,143",0.43%
+"John D. Rockefeller, Jr. MEM PKWY",64,"1,210,790",0.42%
+Sleeping Bear Dunes NL,65,"1,195,084",0.42%
+Death Valley NP,66,"1,179,094",0.41%
+White House,67,"1,175,714",0.41%
+Ford's Theatre NHS,68,"1,164,176",0.41%
+Cabrillo NM,69,"1,136,296",0.40%
+New River Gorge NP & PRES,70,"1,132,531",0.40%
+Canaveral NS,71,"1,115,345",0.39%
+Badlands NP,72,"1,105,824",0.39%
+Bryce Canyon NP,73,"1,099,275",0.39%
+San Juan NHS,74,"1,086,104",0.38%
+Curecanti NRA,75,"1,022,320",0.36%
+Minute Man NHP,76,"1,004,195",0.35%
+Everglades NP,77,"995,390",0.35%
+Vicksburg NMP,78,"934,226",0.33%
+Muir Woods NM,79,"884,229",0.31%
+Jean Lafitte NHP & PRES,80,"878,759",0.31%
+Big South Fork NRRA,81,"864,200",0.30%
+Canyon de Chelly NM,82,"848,348",0.30%
+Sequoia NP,83,"838,947",0.29%
+Chickamauga & Chattanooga NMP,84,"838,350",0.29%
+Guilford Courthouse NMP,85,"822,948",0.29%
+Salem Maritime NHP,86,"796,318",0.28%
+Montezuma Castle NM,87,"789,131",0.28%
+Arches NP,88,"786,429",0.28%
+Saguaro NP,89,"765,195",0.27%
+Padre Island NS,90,"759,596",0.27%
+Buffalo NR,91,"731,783",0.26%
+Virgin Islands NP,92,"703,992",0.25%
+Whiskeytown NRA,93,"702,883",0.25%
+Klondike Gold Rush NHP Alaska,94,"697,051",0.24%
+Manassas NBP,95,"692,006",0.24%
+Fort McHenry NM & HS,96,"690,781",0.24%
+Wind Cave NP,97,"668,507",0.23%
+Timucuan EHP,98,"650,585",0.23%
+Castillo de San Marcos NM,99,"648,814",0.23%
+Fort Matanzas NM,100,"636,348",0.22%
+Capitol Reef NP,101,"612,656",0.21%
+"Martin Luther King, Jr. NHP",102,"612,065",0.21%
+Petrified Forest NP,103,"605,192",0.21%
+Lowell NHP,104,"604,787",0.21%
+Fire Island NS,105,"600,333",0.21%
+Cedar Breaks NM,106,"550,657",0.19%
+Kings Canyon NP,107,"528,987",0.19%
+Wolf Trap NP for the Performing Arts,108,"523,843",0.18%
+White Sands NP,109,"515,229",0.18%
+Catoctin Mountain Park,110,"508,539",0.18%
+Big Cypress NPRES,111,"505,062",0.18%
+Fredericksburg & Spotsylvania NMP,112,"489,833",0.17%
+LBJ Memorial Grove on the Potomac,113,"488,094",0.17%
+Channel Islands NP,114,"482,571",0.17%
+Santa Monica Mountains NRA,115,"469,344",0.16%
+Carlsbad Caverns NP,116,"469,303",0.16%
+Morristown NHP,117,"463,624",0.16%
+Mesa Verde NP,118,"452,287",0.16%
+Cape Lookout NS,119,"446,148",0.16%
+Mojave NPRES,120,"444,402",0.16%
+Theodore Roosevelt NP,121,"431,813",0.15%
+Wright Brothers NMEM,122,"429,472",0.15%
+Crater Lake NP,123,"426,883",0.15%
+Pictured Rocks NL,124,"422,683",0.15%
+Pu'uhonua o Honaunau NHP,125,"419,518",0.15%
+Vanderbilt Mansion NHS,126,"410,575",0.14%
+Canyonlands NP,127,"401,558",0.14%
+Dinosaur NM,128,"397,069",0.14%
+Boston African American NHS,129,"393,175",0.14%
+Biscayne NP,130,"393,151",0.14%
+Glacier Bay NP & PRES,131,"384,684",0.13%
+Devils Tower NM,132,"383,468",0.13%
+Redwood NP,133,"383,253",0.13%
+Arlington House The R.E. Lee MEM,134,"377,011",0.13%
+Fort Vancouver NHS,135,"376,688",0.13%
+Lassen Volcanic NP,136,"374,911",0.13%
+Saint Croix NSR,137,"369,736",0.13%
+Lincoln Home NHS,138,"367,968",0.13%
+Denali NP & PRES,139,"363,983",0.13%
+Fort Pulaski NM,140,"354,900",0.12%
+Natchez NHP,141,"334,745",0.12%
+Little Bighorn Battlefield NM,142,"330,329",0.12%
+Fort Sumter and Fort Moultrie NHP,143,"319,147",0.11%
+Harpers Ferry NHP,144,"317,699",0.11%
+Antietam NB,145,"286,896",0.10%
+Pennsylvania Avenue NHS,146,"278,472",0.10%
+Upper Delaware S&RR,147,"276,178",0.10%
+Ross Lake NRA,148,"273,696",0.10%
+New Bedford Whaling NHP,149,"272,506",0.10%
+Colorado NM,150,"269,301",0.09%
+San Juan Island NHP,151,"267,718",0.09%
+Big Bend NP,152,"262,320",0.09%
+Shiloh NMP,153,"261,472",0.09%
+Great Sand Dunes NP & PRES,154,"260,789",0.09%
+Fort Washington Park,155,"258,667",0.09%
+Organ Pipe Cactus NM,156,"258,306",0.09%
+Kings Mountain NMP,157,"257,499",0.09%
+Kenai Fjords NP,158,"254,790",0.09%
+De Soto NMEM,159,"253,421",0.09%
+Gauley River NRA,160,"253,375",0.09%
+Bandelier NM,161,"248,276",0.09%
+Fort Raleigh NHS,162,"244,750",0.09%
+Fort Frederica NM,163,"244,162",0.09%
+Wupatki NM,164,"243,270",0.09%
+Federal Hall NMEM,165,"241,897",0.08%
+Obed W&SR,166,"240,194",0.08%
+Bighorn Canyon NRA,167,"238,049",0.08%
+Abraham Lincoln Birthplace NHP,168,"236,180",0.08%
+Voyageurs NP,169,"227,371",0.08%
+Fort Donelson NB,170,"219,049",0.08%
+Hubbell Trading Post NHS,171,"216,407",0.08%
+Lewis & Clark NHP,172,"214,759",0.08%
+Cowpens NB,173,"212,876",0.07%
+Craters of the Moon NM & PRES,174,"211,642",0.07%
+Piscataway Park,175,"201,177",0.07%
+Guadalupe Mountains NP,176,"198,762",0.07%
+Rainbow Bridge NM,177,"197,614",0.07%
+Wilson's Creek NB,178,"196,502",0.07%
+Appomattox Court House NHP,179,"196,363",0.07%
+Sitka NHP,180,"194,053",0.07%
+Herbert Hoover NHS,181,"192,815",0.07%
+Black Canyon of the Gunnison NP,182,"191,506",0.07%
+Fort Caroline NMEM,183,"189,948",0.07%
+Stones River NB,184,"186,212",0.07%
+Washington Monument,185,"185,085",0.06%
+Chamizal NMEM,186,"183,418",0.06%
+Apostle Islands NL,187,"181,760",0.06%
+Theodore Roosevelt Island,188,"178,795",0.06%
+Prince William Forest Park,189,"175,581",0.06%
+Petersburg NB,190,"171,099",0.06%
+Greenbelt Park,191,"169,511",0.06%
+Sunset Crater Volcano NM,192,"167,988",0.06%
+Andersonville NHS,193,"167,373",0.06%
+Perry's Victory & Intl. Peace MEM,194,"164,223",0.06%
+Saratoga NHP,195,"163,914",0.06%
+Pinnacles NP,196,"162,110",0.06%
+Steamtown NHS,197,"160,421",0.06%
+War in the Pacific NHP,198,"155,789",0.05%
+Lincoln Boyhood NMEM,199,"154,031",0.05%
+Devils Postpile NM,200,"147,983",0.05%
+Nez Perce NHP,201,"145,970",0.05%
+George Washington Birthplace NM,202,"141,453",0.05%
+George Rogers Clark NHP,203,"134,241",0.05%
+Allegheny Portage Railroad NHS,204,"133,396",0.05%
+Home of Franklin D. Roosevelt NHS,205,"130,368",0.05%
+Jewel Cave NM,206,"128,960",0.05%
+Ocmulgee Mounds NHP,207,"127,705",0.04%
+Horseshoe Bend NMP,208,"125,372",0.04%
+Klondike Gold Rush NHP Seattle,209,"124,680",0.04%
+Casa Grande Ruins NM,210,"124,130",0.04%
+Johnstown Flood NMEM,211,"122,323",0.04%
+Scotts Bluff NM,212,"119,404",0.04%
+Timpanogos Cave NM,213,"115,115",0.04%
+Lava Beds NM,214,"114,337",0.04%
+Tuzigoot NM,215,"113,525",0.04%
+Walnut Canyon NM,216,"112,649",0.04%
+Natural Bridges NM,217,"112,573",0.04%
+General Grant NMEM,218,"111,299",0.04%
+Lyndon B. Johnson NHP,219,"108,728",0.04%
+John Day Fossil Beds NM,220,"100,522",0.04%
+Christiansted NHS,221,"98,947",0.03%
+Congaree NP,222,"95,619",0.03%
+Fort Necessity NB,223,"93,860",0.03%
+Grand Portage NM,224,"92,914",0.03%
+Pipestone NM,225,"92,391",0.03%
+Richmond NBP,226,"90,422",0.03%
+Moores Creek NB,227,"89,872",0.03%
+Oregon Caves NM & PRES,228,"89,230",0.03%
+Adams NHP,229,"87,347",0.03%
+Kalaupapa NHP,230,"86,989",0.03%
+Chiricahua NP,231,"85,562",0.03%
+Coronado NMEM,232,"84,898",0.03%
+Dry Tortugas NP,233,"83,704",0.03%
+Florissant Fossil Beds NM,234,"82,094",0.03%
+Great Basin NP,235,"81,045",0.03%
+Chaco Culture NHP,236,"81,015",0.03%
+Effigy Mounds NM,237,"77,563",0.03%
+Eleanor Roosevelt NHS,238,"76,958",0.03%
+Eisenhower NHS,239,"76,921",0.03%
+El Malpais NM,240,"76,557",0.03%
+Pea Ridge NMP,241,"76,495",0.03%
+Tonto NM,242,"76,059",0.03%
+Katmai NP & PRES,243,"71,389",0.03%
+Hopewell Furnace NHS,244,"69,152",0.02%
+El Morro NM,245,"67,707",0.02%
+Whitman Mission NHS,246,"67,035",0.02%
+City of Rocks NRES,247,"66,252",0.02%
+Navajo NM,248,"66,133",0.02%
+Capulin Volcano NM,249,"62,265",0.02%
+Big Thicket NPRES,250,"62,009",0.02%
+Petroglyph NM,251,"61,170",0.02%
+Andrew Johnson NHS,252,"59,897",0.02%
+Tuskegee Institute NHS,253,"57,954",0.02%
+Roger Williams NMEM,254,"56,240",0.02%
+Fort Davis NHS,255,"54,988",0.02%
+Pu'ukohola Heiau NHS,256,"54,256",0.02%
+Tumacacori NHP,257,"53,706",0.02%
+Fort Smith NHS,258,"53,628",0.02%
+Sagamore Hill NHS,259,"53,182",0.02%
+George Washington Carver NM,260,"52,517",0.02%
+Aztec Ruins NM,261,"52,136",0.02%
+Jimmy Carter NHP,262,"52,103",0.02%
+Pipe Spring NM,263,"51,993",0.02%
+Lake Chelan NRA,264,"51,825",0.02%
+Bluestone NSR,265,"51,738",0.02%
+Fort Laramie NHS,266,"47,298",0.02%
+Marsh-Billings-Rockefeller NHP,267,"46,289",0.02%
+Gila Cliff Dwellings NM,268,"46,194",0.02%
+Golden Spike NHP,269,"45,273",0.02%
+Harry S Truman NHS,270,"44,182",0.02%
+Kaloko Honokohau NHP,271,"44,150",0.02%
+Arkansas Post NMEM,272,"43,903",0.02%
+Homestead NHP,273,"43,892",0.02%
+Cumberland Island NS,274,"43,782",0.02%
+Hovenweep NM,275,"43,300",0.02%
+Hamilton Grange NMEM,276,"41,283",0.01%
+Big Hole NB,277,"40,470",0.01%
+Fort Larned NHS,278,"40,001",0.01%
+Fort Stanwix NM,279,"38,667",0.01%
+Manzanar NHS,280,"38,010",0.01%
+Pecos NHP,281,"37,127",0.01%
+Saint-Gaudens NHP,282,"37,030",0.01%
+Fort Scott NHS,283,"36,479",0.01%
+Dayton Aviation Heritage NHP,284,"36,038",0.01%
+Carl Sandburg Home NHS,285,"35,240",0.01%
+Salinas Pueblo Missions NM,286,"34,842",0.01%
+Knife River Indian Villages NHS,287,"33,048",0.01%
+John Muir NHS,288,"32,538",0.01%
+Frederick Douglass NHS,289,"32,458",0.01%
+Bent's Old Fort NHS,290,"30,461",0.01%
+Friendship Hill NHS,291,"29,913",0.01%
+Hopewell Culture NHP,292,"28,617",0.01%
+Ninety Six NHS,293,"28,492",0.01%
+Wrangell-St. Elias NP & PRES,294,"28,331",0.01%
+Women's Rights NHP,295,"26,501",0.01%
+North Cascades NP,296,"25,704",0.01%
+Charles Pinckney NHS,297,"24,055",0.01%
+Springfield Armory NHS,298,"23,987",0.01%
+James A. Garfield NHS,299,"23,629",0.01%
+Russell Cave NM,300,"23,465",0.01%
+Hampton NHS,301,"23,401",0.01%
+Fossil Butte NM,302,"21,915",0.01%
+Nicodemus NHS,303,"21,691",0.01%
+Booker T. Washington NM,304,"21,435",0.01%
+Isle Royale NP,305,"21,096",0.01%
+Grant-Kohrs Ranch NHS,306,"20,864",0.01%
+Theodore Roosevelt Birthplace NHS,307,"19,837",0.01%
+Fort Union Trading Post NHS,308,"19,381",0.01%
+Monocacy NB,309,"18,198",0.01%
+Tallgrass Prairie NPRES,310,"18,049",0.01%
+Agate Fossil Beds NM,311,"17,933",0.01%
+Ulysses S. Grant NHS,312,"17,894",0.01%
+Saugus Iron Works NHS,313,"17,713",0.01%
+New Orleans Jazz NHP,314,"16,711",0.01%
+Weir Farm NHP,315,"15,910",0.01%
+Theodore Roosevelt Inaugural NHS,316,"15,813",0.01%
+Fort Union NM,317,"14,258",0.00%
+Martin Van Buren NHS,318,"14,066",0.00%
+Clara Barton NHS,319,"13,759",0.00%
+Hagerman Fossil Beds NM,320,"13,609",0.00%
+Thomas Edison NHP,321,"12,863",0.00%
+John F. Kennedy NHS,322,"12,262",0.00%
+Gates of the Arctic NP & PRES,323,"11,278",0.00%
+Saint Paul's Church NHS,324,"9,771",0.00%
+Maggie L. Walker NHS,325,"9,514",0.00%
+Fort Bowie NHS,326,"8,898",0.00%
+Thaddeus Kosciuszko NMEM,327,"8,488",0.00%
+William Howard Taft NHS,328,"8,267",0.00%
+Frederick Law Olmsted NHS,329,"6,499",0.00%
+Lake Clark NP & PRES,330,"6,493",0.00%
+Mary McLeod Bethune Council House NHS,331,"5,696",0.00%
+Thomas Stone NHS,332,"4,414",0.00%
+Yukon-Charley Rivers NPRES,333,"3,677",0.00%
+Eugene O'Neill NHS,334,"3,579",0.00%
+Alibates Flint Quarries NM,335,"3,131",0.00%
+Bering Land Bridge NPRES,336,"3,025",0.00%
+Kobuk Valley NP,337,"2,646",0.00%
+Noatak NPRES,338,"2,257",0.00%
+Cape Krusenstern NM,339,"2,026",0.00%
+Rio Grande W&SR,340,909,0.00%
+Edgar Allan Poe NHS,341,630,0.00%
+Aniakchak NM & PRES,342,251,0.00%
+

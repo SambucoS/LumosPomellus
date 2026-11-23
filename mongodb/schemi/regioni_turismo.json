@@ -50,7 +50,8 @@
             "type": {
               "enum": [
                 "Point"
-              ]
+              ],
+              "description": "Tipo di geometria GeoJSON: sempre Point"
             },
             "coordinates": {
               "bsonType": "array",
@@ -58,7 +59,29 @@
               "maxItems": 2,
               "items": {
                 "bsonType": "double"
-              }
+              },
+              "description": "[longitudine, latitudine] in gradi decimali (WGS84)"
+            }
+          }
+        },
+        "confine": {
+          "bsonType": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "description": "Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), con indice 2dsphere: serve a dire in quale zona cade un punto ($geoIntersects) o quali osservazioni stanno dentro una zona ($geoWithin). Assente se MongoDB non ha accettato la geometria",
+          "properties": {
+            "type": {
+              "enum": [
+                "Polygon",
+                "MultiPolygon"
+              ],
+              "description": "Tipo di geometria GeoJSON"
+            },
+            "coordinates": {
+              "bsonType": "array",
+              "description": "Anelli di [longitudine, latitudine] in gradi WGS84"
             }
           }
         },
@@ -120,7 +143,8 @@
               "anno": {
                 "bsonType": "int",
                 "minimum": 1990,
-                "maximum": 2030
+                "maximum": 2030,
+                "description": "Anno delle notti"
               },
               "notti": {
                 "bsonType": [

@@ -29,6 +29,7 @@ Output in processed/turismo/ (letti dallo script 35):
   unita_nps.parquet     zona, sigla, tipo, categoria, codice_nps, nome_nps, nel_perimetro, area_km2, lon, lat,
                         n_celle, esito
   regioni_nuts2.parquet nuts2, nome, versione_nuts, nel_perimetro, area_km2, lon, lat, n_celle, esito
+  confini_turismo.parquet     collezione, id, geometry: confini semplificati per il campo `confine` (script 35)
   regioni_nuts2_anni.parquet  nuts2, anno, usata (False = doppione di regioni piu' recenti nello stesso anno)
 
 Perimetro (come lo script 21, D3, D4, D13): le celle si calcolano solo per le unita' nei 48 stati contigui e per
@@ -290,6 +291,32 @@ def calcola(gdf, collezione, colonna_id):
     return righe, info
 
 
+# ---------------------------------------------------------------- confini per MongoDB
+
+# confini semplificati da salvare nei documenti (campo `confine`, indice 2dsphere): bastano per dire in quale
+# parco o regione cade un punto, senza pesare megabyte. Tolleranza in gradi: ~100 m per i parchi, ~1 km regioni.
+TOLLERANZA = {"zone_turistiche": 0.001, "regioni_turismo": 0.01}
+CONFINI = []                     # righe {collezione, id, geometry}, riempite da unita_nps e regioni_nuts
+
+
+def per_mongo(g, tolleranza):
+    """Semplifica senza rompere la topologia, arrotonda a 1e-6 gradi (~10 cm) e ripara: MongoDB rifiuta i
+    poligoni con lati che si incrociano o vertici doppi."""
+    g = solo_aree(shapely.make_valid(g))
+    if g is None:
+        return None
+    s = shapely.set_precision(g.simplify(tolleranza, preserve_topology=True), 1e-6)
+    s = solo_aree(shapely.make_valid(s))
+    return s if s is not None and not s.is_empty else g
+
+
+def salva_confini(collezione, geometrie):
+    for ident, g in geometrie.items():
+        c = per_mongo(g, TOLLERANZA[collezione])
+        if c is not None:
+            CONFINI.append({"collezione": collezione, "id": ident, "geometry": c})
+
+
 # ---------------------------------------------------------------- collegamento nomi NPS
 
 def sigla(nome):
@@ -417,6 +444,7 @@ def unita_nps():
     dentro_ = {z: g for z, g in geometrie.items() if nel.get(z)}
     gdf = gpd.GeoDataFrame({"zona": list(dentro_)}, geometry=list(dentro_.values()), crs="EPSG:4326")
     righe, info = calcola(gdf, "zone_turistiche", "zona")
+    salva_confini("zone_turistiche", dentro_)
     for k in ("area_km2", "lon", "lat", "n_celle"):
         tab[k] = tab.zona.map(lambda z: info.get(z, {}).get(k))
     tab["esito"] = tab.esito.fillna(tab.zona.map(lambda z: info.get(z, {}).get("esito")))
@@ -504,6 +532,7 @@ def regioni_nuts():
     gdf.loc[gdf.nel_perimetro.eq(True) & ~gdf.nuts2.isin(usate), "esito"] = "solo_doppioni"
 
     righe, info = calcola(gdf[gdf.nuts2.isin(usate)], "regioni_turismo", "nuts2")
+    salva_confini("regioni_turismo", dict(zip(gdf.nuts2[gdf.nuts2.isin(usate)], gdf.geometry[gdf.nuts2.isin(usate)])))
     tab = pd.DataFrame(gdf.drop(columns="geometry"))
     for k in ("area_km2", "lon", "lat", "n_celle"):
         tab[k] = tab.nuts2.map(lambda c: info.get(c, {}).get(k))
@@ -530,6 +559,7 @@ def main():
     unita.to_parquet(OUT / "unita_nps.parquet", index=False)
     regioni.to_parquet(OUT / "regioni_nuts2.parquet", index=False)
     anni_regioni.to_parquet(OUT / "regioni_nuts2_anni.parquet", index=False)
+    gpd.GeoDataFrame(CONFINI, geometry="geometry", crs="EPSG:4326").to_parquet(OUT / "confini_turismo.parquet")
     celle.to_parquet(OUT / "celle_turismo.parquet", index=False)
 
     visite = pd.read_parquet(OUT / "nps_visite.parquet")

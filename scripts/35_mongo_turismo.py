@@ -57,8 +57,9 @@ PUNTO = {
     "required": ["type", "coordinates"],
     "description": "Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84",
     "properties": {
-        "type": {"enum": ["Point"]},
-        "coordinates": {"bsonType": "array", "minItems": 2, "maxItems": 2, "items": {"bsonType": "double"}},
+        "type": {"enum": ["Point"], "description": "Tipo di geometria GeoJSON: sempre Point"},
+        "coordinates": {"bsonType": "array", "minItems": 2, "maxItems": 2, "items": {"bsonType": "double"},
+                        "description": "[longitudine, latitudine] in gradi decimali (WGS84)"},
     },
 }
 CELLE = {
@@ -82,6 +83,17 @@ CELLE = {
 ORIGINE_CELLE = {"enum": ["confine", "posizione"],
                  "description": "confine: celle dal confine (NPS o NUTS); posizione: una sola cella, quella del "
                                 "punto della zona (zone con lucciole senza confine NPS)"}
+CONFINE = {
+    "bsonType": "object",
+    "required": ["type", "coordinates"],
+    "description": "Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script "
+                   "15), con indice 2dsphere: serve a dire in quale zona cade un punto ($geoIntersects) o quali "
+                   "osservazioni stanno dentro una zona ($geoWithin). Assente se MongoDB non ha accettato la geometria",
+    "properties": {
+        "type": {"enum": ["Polygon", "MultiPolygon"], "description": "Tipo di geometria GeoJSON"},
+        "coordinates": {"bsonType": "array", "description": "Anelli di [longitudine, latitudine] in gradi WGS84"},
+    },
+}
 AREA = {"bsonType": "double", "minimum": 0, "description": "Superficie del confine in km2 (EPSG:6933)"}
 # i pesi delle celle sommano a 1, se le celle ci sono (stessa regola di `stazioni`)
 PESI_A_UNO = {"$or": [{"$eq": [{"$type": "$celle"}, "missing"]},
@@ -91,6 +103,10 @@ SCHEMA_ZONE = {
     "$jsonSchema": {
         "bsonType": "object",
         "title": "Unita' del National Park System e zone note per le lucciole",
+        "description": "Un documento per unita' NPS nei 48 stati (parchi, siti storici, memoriali, strade, "
+                       "sentieri) con le visite annuali, e per zona nota per le lucciole. Le celle H3 vengono dal "
+                       "confine (script 15): visite di una cella = visite x peso. Per l'analisi del turismo "
+                       "naturale si usano solo le unita' con tipo_unita.categoria = naturale",
         "required": ["_id", "paese", "nota_per_lucciole"],
         "properties": {
             "_id": {"bsonType": "string", "minLength": 2,
@@ -118,6 +134,7 @@ SCHEMA_ZONE = {
                 },
             },
             "posizione": PUNTO,
+            "confine": CONFINE,
             "area_km2": AREA,
             "celle": CELLE,
             "celle_origine": ORIGINE_CELLE,
@@ -142,7 +159,8 @@ SCHEMA_ZONE = {
                     "bsonType": "object",
                     "required": ["anno", "visite"],
                     "properties": {
-                        "anno": {"bsonType": "int", "minimum": 2000, "maximum": 2030},
+                        "anno": {"bsonType": "int", "minimum": 2000, "maximum": 2030,
+                                 "description": "Anno delle visite"},
                         "visite": {"bsonType": ["int", "long"], "minimum": 0,
                                    "description": "Visite ricreative registrate nell'anno"},
                         "posizione_classifica": {"bsonType": "int", "minimum": 1,
@@ -179,6 +197,7 @@ SCHEMA_REGIONI = {
                                              "contiene il codice. I codici vecchi (es. le regioni francesi prima del "
                                              "2016) hanno le notti solo degli anni in cui Eurostat le dava con loro"},
             "posizione": PUNTO,
+            "confine": CONFINE,
             "area_km2": AREA,
             "celle": CELLE,
             "celle_origine": ORIGINE_CELLE,
@@ -190,7 +209,8 @@ SCHEMA_REGIONI = {
                     "bsonType": "object",
                     "required": ["anno"],
                     "properties": {
-                        "anno": {"bsonType": "int", "minimum": 1990, "maximum": 2030},
+                        "anno": {"bsonType": "int", "minimum": 1990, "maximum": 2030,
+                                 "description": "Anno delle notti"},
                         "notti": {"bsonType": ["int", "long"], "minimum": 0,
                                   "description": "Numero di notti; assente se il valore manca (mai zero al "
                                                  "posto di un dato mancante)"},
@@ -216,6 +236,15 @@ def celle_per_id(collezione):
             for i, g in c.groupby("id")}
 
 
+def confini(collezione):
+    """{id: geometria GeoJSON} dai confini semplificati dello script 15."""
+    import geopandas as gpd
+    from shapely.geometry import mapping
+    c = gpd.read_parquet(TUR / "confini_turismo.parquet")
+    c = c[c.collezione == collezione]
+    return {i: json.loads(json.dumps(mapping(g))) for i, g in zip(c.id, c.geometry)}   # tuple -> liste
+
+
 def punto(lon, lat):
     return {"type": "Point", "coordinates": [float(lon), float(lat)]}
 
@@ -229,6 +258,7 @@ def documenti_zone(da, a):
     zone = pd.read_parquet(TUR / "zone_lucciole.parquet")
     unita = pd.read_parquet(TUR / "unita_nps.parquet").set_index("zona")
     celle = celle_per_id("zone_turistiche")
+    geo = confini("zone_turistiche")
     docs = {}
     for nome, g in nps.groupby("zona"):                      # "zona" = nome attuale dell'unita' (alias risolti)
         g = g[g.anno.between(da, a)].sort_values("anno")
@@ -240,6 +270,7 @@ def documenti_zone(da, a):
             "tipo_unita": {"sigla": u.sigla, "nome": u.tipo, "categoria": u.categoria}
                           if u is not None and isinstance(u.sigla, str) else None,
             "posizione": punto(u.lon, u.lat) if con_confine else None,
+            "confine": geo.get(nome) if con_confine else None,
             "area_km2": float(u.area_km2) if con_confine else None,
             "celle": celle[nome] if con_confine else None,
             "celle_origine": "confine" if con_confine else None,
@@ -273,6 +304,7 @@ def documenti_regioni(da, a):
     eu = eu[eu.anno.between(da, a) & ~eu.nuts2.str.endswith("ZZ") & ~eu.nuts2.str.startswith(("EU", "EA"))]
     reg = pd.read_parquet(TUR / "regioni_nuts2.parquet").set_index("nuts2")
     celle = celle_per_id("regioni_turismo")
+    geo = confini("regioni_turismo")
     # anni usati (script 15): in un anno con codici vecchi e nuovi della stessa zona si tiene solo il piu' recente
     # un valore mancante resta (con il suo codice Eurostat) solo dentro gli anni in cui la regione e' usata
     ua = pd.read_parquet(TUR / "regioni_nuts2_anni.parquet")
@@ -297,6 +329,7 @@ def documenti_regioni(da, a):
             "nome": r.nome if r is not None and isinstance(r.nome, str) else None,
             "versione_nuts": r.versione_nuts if ok else None,
             "posizione": punto(r.lon, r.lat) if ok else None,
+            "confine": geo.get(nuts2) if ok else None,
             "area_km2": float(r.area_km2) if ok else None,
             "celle": celle[nuts2] if ok else None, "celle_origine": "confine" if ok else None,
             "notti": notti}))
@@ -323,6 +356,8 @@ def main():
         from pprint import pprint
         for d in note[:1] + [d for d in zone if not d["nota_per_lucciole"]][:1] + regioni[:1]:
             d = dict(d)
+            if "confine" in d:
+                d["confine"] = f"{d['confine']['type']} ({len(json.dumps(d['confine'])) / 1e3:.0f} kB)"
             for k in ("visite", "notti", "celle"):
                 if k in d and len(d[k]) > 3:
                     d[k] = d[k][:3] + [f"... altri {len(d[k]) - 3}"]
@@ -331,11 +366,24 @@ def main():
         return
 
     from pymongo import MongoClient, ASCENDING, GEOSPHERE
+    from pymongo.errors import BulkWriteError
     db = MongoClient(URI)[DATABASE]
     for nome, schema, docs in (("zone_turistiche", SCHEMA_ZONE, zone), ("regioni_turismo", SCHEMA_REGIONI, regioni)):
         db.drop_collection(nome)
         db.create_collection(nome, validator=schema, validationLevel="strict", validationAction="error")
-        db[nome].insert_many(docs, ordered=False)
+        # l'indice 2dsphere prima dei dati: cosi' MongoDB controlla ogni confine all'inserimento e rifiuta solo
+        # quelli che non accetta (lati che si incrociano sulla sfera), invece di far fallire l'indice alla fine
+        db[nome].create_index([("confine", GEOSPHERE)], sparse=True)
+        try:
+            db[nome].insert_many(docs, ordered=False)
+        except BulkWriteError as e:
+            rifiutati = [docs[w["index"]] for w in e.details["writeErrors"]]
+            for d in rifiutati:
+                d.pop("confine", None)
+            db[nome].insert_many(rifiutati, ordered=False)
+            print(f"  {nome}: {len(rifiutati)} confini rifiutati da MongoDB, documenti caricati senza confine: "
+                  + ", ".join(str(d["_id"]) for d in rifiutati) + " (primo errore: "
+                  + e.details["writeErrors"][0]["errmsg"][:150] + ")")
         f = ROOT / "mongodb" / "schemi" / f"{nome}.json"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps({"collezione": nome, "script": "scripts/35_mongo_turismo.py",
@@ -348,7 +396,6 @@ def main():
     db.zone_turistiche.create_index([("cella_h3", ASCENDING)], sparse=True)
     db.zone_turistiche.create_index([("tipo_unita.categoria", ASCENDING)], sparse=True)
     db.regioni_turismo.create_index([("paese", ASCENDING)])
-    db.regioni_turismo.create_index([("posizione", GEOSPHERE)])
     for nome in ("zone_turistiche", "regioni_turismo"):
         db[nome].create_index([("celle.h3", ASCENDING)])
         db[nome].create_index([("celle.h3_r3", ASCENDING)])
