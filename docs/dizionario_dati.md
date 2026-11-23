@@ -233,8 +233,11 @@ Script: `scripts/35_mongo_turismo.py`
 | `tipo_unita.nome` | string | sì | Sigla per esteso (es. National Historic Site) |
 | `tipo_unita.categoria` | uno tra: naturale, storico, lineare, misto | sì | Per filtrare l'analisi: naturale (parchi, coste, fiumi, aree ricreative), storico (siti storici, memoriali, campi di battaglia), lineare (strade e sentieri), misto (tipo che comprende entrambi, es. National Monument) |
 | `posizione` | object |  | Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84 |
-| `posizione.type` | uno tra: Point | sì |  |
-| `posizione.coordinates` | array | sì |  |
+| `posizione.type` | uno tra: Point | sì | Tipo di geometria GeoJSON: sempre Point |
+| `posizione.coordinates` | array | sì | [longitudine, latitudine] in gradi decimali (WGS84) |
+| `confine` | object |  | Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), con indice 2dsphere: serve a dire in quale zona cade un punto ($geoIntersects) o quali osservazioni stanno dentro una zona ($geoWithin). Assente se MongoDB non ha accettato la geometria |
+| `confine.type` | uno tra: Polygon, MultiPolygon | sì | Tipo di geometria GeoJSON |
+| `confine.coordinates` | array | sì | Anelli di [longitudine, latitudine] in gradi WGS84 |
 | `area_km2` | double |  | Superficie del confine in km2 (EPSG:6933) |
 | `celle` | array |  | Esagoni H3 coperti dal confine (script 15), con la quota di superficie in ciascuno; i pesi sommano a 1. Visite o notti attribuite a una cella = valore annuale x peso |
 | `celle[].h3` | string | sì | Esagono H3 di risoluzione 5 (circa 250 km2) |
@@ -247,7 +250,7 @@ Script: `scripts/35_mongo_turismo.py`
 | `lucciole.fonte` | string | sì | Ente o pubblicazione |
 | `lucciole.url_fonte` | string | sì | Indirizzo della pagina della fonte |
 | `visite` | array |  | Visite ricreative annuali (NPS Annual Park Ranking Report), 2012-2023 |
-| `visite[].anno` | int | sì |  |
+| `visite[].anno` | int | sì | Anno delle visite |
 | `visite[].visite` | int o long | sì | Visite ricreative registrate nell'anno |
 | `visite[].posizione_classifica` | int |  | Posizione del parco nella classifica NPS dell'anno per numero di visite |
 
@@ -266,8 +269,11 @@ Script: `scripts/35_mongo_turismo.py`
 | `nome` | string |  | Nome della regione (GISCO, in caratteri latini) |
 | `versione_nuts` | uno tra: 2010, 2013, 2016, 2021, 2024 |  | Versione NUTS del confine usato per le celle: la piu' recente che contiene il codice. I codici vecchi (es. le regioni francesi prima del 2016) hanno le notti solo degli anni in cui Eurostat le dava con loro |
 | `posizione` | object |  | Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84 |
-| `posizione.type` | uno tra: Point | sì |  |
-| `posizione.coordinates` | array | sì |  |
+| `posizione.type` | uno tra: Point | sì | Tipo di geometria GeoJSON: sempre Point |
+| `posizione.coordinates` | array | sì | [longitudine, latitudine] in gradi decimali (WGS84) |
+| `confine` | object |  | Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), con indice 2dsphere: serve a dire in quale zona cade un punto ($geoIntersects) o quali osservazioni stanno dentro una zona ($geoWithin). Assente se MongoDB non ha accettato la geometria |
+| `confine.type` | uno tra: Polygon, MultiPolygon | sì | Tipo di geometria GeoJSON |
+| `confine.coordinates` | array | sì | Anelli di [longitudine, latitudine] in gradi WGS84 |
 | `area_km2` | double |  | Superficie del confine in km2 (EPSG:6933) |
 | `celle` | array |  | Esagoni H3 coperti dal confine (script 15), con la quota di superficie in ciascuno; i pesi sommano a 1. Visite o notti attribuite a una cella = valore annuale x peso |
 | `celle[].h3` | string | sì | Esagono H3 di risoluzione 5 (circa 250 km2) |
@@ -275,7 +281,7 @@ Script: `scripts/35_mongo_turismo.py`
 | `celle[].peso` | double | sì | Quota della superficie della zona in questa cella (celle sotto lo 0,1% scartate e pesi ridistribuiti) |
 | `celle_origine` | uno tra: confine, posizione |  | confine: celle dal confine (NPS o NUTS); posizione: una sola cella, quella del punto della zona (zone con lucciole senza confine NPS) |
 | `notti` | array | sì | Notti trascorse in tutte le strutture ricettive (hotel, case vacanza, campeggi) da residenti e non residenti, per anno, 2012-2023 |
-| `notti[].anno` | int | sì |  |
+| `notti[].anno` | int | sì | Anno delle notti |
 | `notti[].notti` | int o long |  | Numero di notti; assente se il valore manca (mai zero al posto di un dato mancante) |
 | `notti[].codice` | string |  | Nota di Eurostat sul valore (OBS_FLAG): e stimato, u poco affidabile, b interruzione della serie, c riservato |
 
