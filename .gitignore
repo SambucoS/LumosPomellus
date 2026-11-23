@@ -61,7 +61,7 @@ desktop.ini
 # Il token NASA va in lumos.env (copiato da lumos.env.esempio), che resta solo sul proprio PC.
 .env
 *.env
-
+.venv*/
 # --- Eccezione: stazioni delle acque, piccole e condivise (un nuovo download del portale non da' gli stessi dati)
 !processed/wqp/stazioni.parquet
 !processed/waterbase/stazioni.parquet
