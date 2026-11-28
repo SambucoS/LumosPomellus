@@ -87,8 +87,8 @@ CONFINE = {
     "bsonType": "object",
     "required": ["type", "coordinates"],
     "description": "Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script "
-                   "15), con indice 2dsphere: serve a dire in quale zona cade un punto ($geoIntersects) o quali "
-                   "osservazioni stanno dentro una zona ($geoWithin). Assente se MongoDB non ha accettato la geometria",
+                   "15), conservato con la zona. Nessuna operazione lo interroga: le celle (`celle`) sono "
+                   "calcolate in anticipo dallo script 15. Assente per le zone senza confine",
     "properties": {
         "type": {"enum": ["Polygon", "MultiPolygon"], "description": "Tipo di geometria GeoJSON"},
         "coordinates": {"bsonType": "array", "description": "Anelli di [longitudine, latitudine] in gradi WGS84"},
@@ -365,13 +365,12 @@ def main():
         print("Prova: nulla scritto nel database.")
         return
 
-    from pymongo import MongoClient, ASCENDING, GEOSPHERE
+    from pymongo import MongoClient, ASCENDING
     from pymongo.errors import BulkWriteError
     db = MongoClient(URI)[DATABASE]
     for nome, schema, docs in (("zone_turistiche", SCHEMA_ZONE, zone), ("regioni_turismo", SCHEMA_REGIONI, regioni)):
         db.drop_collection(nome)
         db.create_collection(nome, validator=schema, validationLevel="strict", validationAction="error")
-        db[nome].create_index([("confine", GEOSPHERE)], sparse=True)
         try:
             db[nome].insert_many(docs, ordered=False)
         except BulkWriteError as e:
