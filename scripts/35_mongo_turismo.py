@@ -391,10 +391,6 @@ def main():
                                 indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Caricati {db[nome].count_documents({}):,} documenti in {DATABASE}.{nome}; schema in "
               f"{f.relative_to(ROOT)}")
-    db.zone_turistiche.create_index([("posizione", GEOSPHERE)])
-    db.zone_turistiche.create_index([("nota_per_lucciole", ASCENDING)])
-    db.zone_turistiche.create_index([("cella_h3", ASCENDING)], sparse=True)
-    db.zone_turistiche.create_index([("tipo_unita.categoria", ASCENDING)], sparse=True)
     db.regioni_turismo.create_index([("paese", ASCENDING)])
     for nome in ("zone_turistiche", "regioni_turismo"):
         db[nome].create_index([("celle.h3", ASCENDING)])
