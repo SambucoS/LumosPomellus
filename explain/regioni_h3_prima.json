@@ -1,0 +1,85 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.regioni_turismo",
+    "parsedQuery": {
+      "celle.h3": {
+        "$eq": "851ed413fffffff"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "4FC6CF6F",
+    "planCacheShapeHash": "4FC6CF6F",
+    "planCacheKey": "EB8ED852",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 143,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "celle.h3": {
+          "$eq": "851ed413fffffff"
+        }
+      },
+      "nss": "lucciole.regioni_turismo",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2,
+    "executionTimeMillis": 19,
+    "executionTimeMicros": 19431,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 343,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "celle.h3": {
+          "$eq": "851ed413fffffff"
+        }
+      },
+      "nReturned": 2,
+      "executionTimeMillisEstimate": 19,
+      "works": 344,
+      "advanced": 2,
+      "needTime": 341,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "nss": "lucciole.regioni_turismo",
+      "direction": "forward",
+      "docsExamined": 343,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "365A7D39A501CC1A27E39F91FF0B425F423E2D66E8F3122AB9EA7B82F02BEE26",
+  "command": {
+    "find": "regioni_turismo",
+    "filter": {
+      "celle.h3": "851ed413fffffff"
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

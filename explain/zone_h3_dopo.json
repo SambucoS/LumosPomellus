@@ -1,0 +1,136 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.zone_turistiche",
+    "parsedQuery": {
+      "celle.h3": {
+        "$eq": "85266953fffffff"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "4FC6CF6F",
+    "planCacheShapeHash": "4FC6CF6F",
+    "planCacheKey": "EB8ED852",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 195,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nss": "lucciole.zone_turistiche",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "lucciole.zone_turistiche",
+        "keyPattern": {
+          "celle.h3": 1
+        },
+        "indexName": "celle.h3_1",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "celle.h3": [
+            "celle"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "celle.h3": [
+            "[\"85266953fffffff\", \"85266953fffffff\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 0,
+    "executionTimeMicros": 345,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 0,
+      "works": 2,
+      "advanced": 1,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "lucciole.zone_turistiche",
+      "docsExamined": 1,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "lucciole.zone_turistiche",
+        "keyPattern": {
+          "celle.h3": 1
+        },
+        "indexName": "celle.h3_1",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "celle.h3": [
+            "celle"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "celle.h3": [
+            "[\"85266953fffffff\", \"85266953fffffff\"]"
+          ]
+        },
+        "keysExamined": 1,
+        "seeks": 1,
+        "dupsTested": 1,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 8
+      }
+    }
+  },
+  "queryShapeHash": "58B88FC659CC761E562AADCD0CB977CB8604C230357479F928BAD1D0505F7DD1",
+  "peakTrackedMemBytes": 8,
+  "command": {
+    "find": "zone_turistiche",
+    "filter": {
+      "celle.h3": "85266953fffffff"
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

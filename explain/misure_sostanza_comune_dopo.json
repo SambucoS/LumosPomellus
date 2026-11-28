@@ -1,0 +1,164 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.misure_annuali",
+    "parsedQuery": {
+      "$and": [
+        {
+          "sostanze.id": {
+            "$eq": "CAS_122-34-9"
+          }
+        },
+        {
+          "anno": {
+            "$lte": 2023
+          }
+        },
+        {
+          "anno": {
+            "$gte": 2012
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "79A049FD",
+    "planCacheShapeHash": "79A049FD",
+    "planCacheKey": "4C06533C",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 227,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nss": "lucciole.misure_annuali",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "lucciole.misure_annuali",
+        "keyPattern": {
+          "sostanze.id": 1,
+          "anno": 1
+        },
+        "indexName": "sostanze.id_1_anno_1",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "sostanze.id": [
+            "sostanze"
+          ],
+          "anno": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "sostanze.id": [
+            "[\"CAS_122-34-9\", \"CAS_122-34-9\"]"
+          ],
+          "anno": [
+            "[2012, 2023]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 117540,
+    "executionTimeMillis": 224,
+    "executionTimeMicros": 224098,
+    "totalKeysExamined": 117540,
+    "totalDocsExamined": 117540,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 117540,
+      "executionTimeMillisEstimate": 186,
+      "works": 117541,
+      "advanced": 117540,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 13,
+      "restoreState": 13,
+      "isEOF": 1,
+      "nss": "lucciole.misure_annuali",
+      "docsExamined": 117540,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 117540,
+        "executionTimeMillisEstimate": 118,
+        "works": 117541,
+        "advanced": 117540,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 13,
+        "restoreState": 13,
+        "isEOF": 1,
+        "nss": "lucciole.misure_annuali",
+        "keyPattern": {
+          "sostanze.id": 1,
+          "anno": 1
+        },
+        "indexName": "sostanze.id_1_anno_1",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "sostanze.id": [
+            "sostanze"
+          ],
+          "anno": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "sostanze.id": [
+            "[\"CAS_122-34-9\", \"CAS_122-34-9\"]"
+          ],
+          "anno": [
+            "[2012, 2023]"
+          ]
+        },
+        "keysExamined": 117540,
+        "seeks": 1,
+        "dupsTested": 117540,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 1202462
+      }
+    }
+  },
+  "queryShapeHash": "419E157B8C69A419E5B3441B8633242F0D353F3A39BF7C51C014D905CEBE5C40",
+  "peakTrackedMemBytes": 1202462,
+  "command": {
+    "find": "misure_annuali",
+    "filter": {
+      "sostanze.id": "CAS_122-34-9",
+      "anno": {
+        "$gte": 2012,
+        "$lte": 2023
+      }
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

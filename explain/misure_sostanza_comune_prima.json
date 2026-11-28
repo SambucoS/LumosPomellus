@@ -1,0 +1,131 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.misure_annuali",
+    "parsedQuery": {
+      "$and": [
+        {
+          "sostanze.id": {
+            "$eq": "CAS_122-34-9"
+          }
+        },
+        {
+          "anno": {
+            "$lte": 2023
+          }
+        },
+        {
+          "anno": {
+            "$gte": 2012
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "79A049FD",
+    "planCacheShapeHash": "79A049FD",
+    "planCacheKey": "4C06533C",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 200,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "sostanze.id": {
+              "$eq": "CAS_122-34-9"
+            }
+          },
+          {
+            "anno": {
+              "$lte": 2023
+            }
+          },
+          {
+            "anno": {
+              "$gte": 2012
+            }
+          }
+        ]
+      },
+      "nss": "lucciole.misure_annuali",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 117540,
+    "executionTimeMillis": 553,
+    "executionTimeMicros": 553562,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 165833,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "sostanze.id": {
+              "$eq": "CAS_122-34-9"
+            }
+          },
+          {
+            "anno": {
+              "$lte": 2023
+            }
+          },
+          {
+            "anno": {
+              "$gte": 2012
+            }
+          }
+        ]
+      },
+      "nReturned": 117540,
+      "executionTimeMillisEstimate": 544,
+      "works": 165834,
+      "advanced": 117540,
+      "needTime": 48293,
+      "needYield": 0,
+      "saveState": 33,
+      "restoreState": 33,
+      "isEOF": 1,
+      "nss": "lucciole.misure_annuali",
+      "direction": "forward",
+      "docsExamined": 165833,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "419E157B8C69A419E5B3441B8633242F0D353F3A39BF7C51C014D905CEBE5C40",
+  "command": {
+    "find": "misure_annuali",
+    "filter": {
+      "sostanze.id": "CAS_122-34-9",
+      "anno": {
+        "$gte": 2012,
+        "$lte": 2023
+      }
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

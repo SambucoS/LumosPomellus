@@ -1,0 +1,113 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.misure_annuali",
+    "parsedQuery": {
+      "$and": [
+        {
+          "anno": {
+            "$eq": 2012
+          }
+        },
+        {
+          "celle.h3": {
+            "$eq": "851e14affffffff"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "29DF4B9E",
+    "planCacheShapeHash": "29DF4B9E",
+    "planCacheKey": "C28A852D",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 162,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "anno": {
+              "$eq": 2012
+            }
+          },
+          {
+            "celle.h3": {
+              "$eq": "851e14affffffff"
+            }
+          }
+        ]
+      },
+      "nss": "lucciole.misure_annuali",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 3,
+    "executionTimeMillis": 1161,
+    "executionTimeMicros": 1161707,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 165833,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "anno": {
+              "$eq": 2012
+            }
+          },
+          {
+            "celle.h3": {
+              "$eq": "851e14affffffff"
+            }
+          }
+        ]
+      },
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 1131,
+      "works": 165834,
+      "advanced": 3,
+      "needTime": 165830,
+      "needYield": 0,
+      "saveState": 71,
+      "restoreState": 71,
+      "isEOF": 1,
+      "nss": "lucciole.misure_annuali",
+      "direction": "forward",
+      "docsExamined": 165833,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "5180E399C79BF841E2E7C210E83C037E5A2C2C23D20FCF2405DE11EE7B7EAE7C",
+  "command": {
+    "find": "misure_annuali",
+    "filter": {
+      "celle.h3": "851e14affffffff",
+      "anno": 2012
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}
