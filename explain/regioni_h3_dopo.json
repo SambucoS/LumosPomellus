@@ -1,0 +1,136 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.regioni_turismo",
+    "parsedQuery": {
+      "celle.h3": {
+        "$eq": "851ed413fffffff"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "4FC6CF6F",
+    "planCacheShapeHash": "4FC6CF6F",
+    "planCacheKey": "EB8ED852",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 176,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nss": "lucciole.regioni_turismo",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "lucciole.regioni_turismo",
+        "keyPattern": {
+          "celle.h3": 1
+        },
+        "indexName": "celle.h3_1",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "celle.h3": [
+            "celle"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "celle.h3": [
+            "[\"851ed413fffffff\", \"851ed413fffffff\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2,
+    "executionTimeMillis": 1,
+    "executionTimeMicros": 1722,
+    "totalKeysExamined": 2,
+    "totalDocsExamined": 2,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 2,
+      "executionTimeMillisEstimate": 0,
+      "works": 3,
+      "advanced": 2,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "lucciole.regioni_turismo",
+      "docsExamined": 2,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 2,
+        "executionTimeMillisEstimate": 0,
+        "works": 3,
+        "advanced": 2,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "lucciole.regioni_turismo",
+        "keyPattern": {
+          "celle.h3": 1
+        },
+        "indexName": "celle.h3_1",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "celle.h3": [
+            "celle"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "celle.h3": [
+            "[\"851ed413fffffff\", \"851ed413fffffff\"]"
+          ]
+        },
+        "keysExamined": 2,
+        "seeks": 1,
+        "dupsTested": 2,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 18
+      }
+    }
+  },
+  "queryShapeHash": "365A7D39A501CC1A27E39F91FF0B425F423E2D66E8F3122AB9EA7B82F02BEE26",
+  "peakTrackedMemBytes": 18,
+  "command": {
+    "find": "regioni_turismo",
+    "filter": {
+      "celle.h3": "851ed413fffffff"
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}
