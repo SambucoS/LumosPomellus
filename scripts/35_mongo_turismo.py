@@ -371,8 +371,6 @@ def main():
     for nome, schema, docs in (("zone_turistiche", SCHEMA_ZONE, zone), ("regioni_turismo", SCHEMA_REGIONI, regioni)):
         db.drop_collection(nome)
         db.create_collection(nome, validator=schema, validationLevel="strict", validationAction="error")
-        # l'indice 2dsphere prima dei dati: cosi' MongoDB controlla ogni confine all'inserimento e rifiuta solo
-        # quelli che non accetta (lati che si incrociano sulla sfera), invece di far fallire l'indice alla fine
         db[nome].create_index([("confine", GEOSPHERE)], sparse=True)
         try:
             db[nome].insert_many(docs, ordered=False)
@@ -391,10 +389,8 @@ def main():
                                 indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Caricati {db[nome].count_documents({}):,} documenti in {DATABASE}.{nome}; schema in "
               f"{f.relative_to(ROOT)}")
-    db.regioni_turismo.create_index([("paese", ASCENDING)])
     for nome in ("zone_turistiche", "regioni_turismo"):
         db[nome].create_index([("celle.h3", ASCENDING)])
-        db[nome].create_index([("celle.h3_r3", ASCENDING)])
 
 
 if __name__ == "__main__":
