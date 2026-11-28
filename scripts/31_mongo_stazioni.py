@@ -313,12 +313,6 @@ def main():
     db.create_collection(COLLEZIONE, validator=SCHEMA, validationLevel="strict", validationAction="error")
     for i in range(0, len(documenti), 10_000):
         db[COLLEZIONE].insert_many(documenti[i:i + 10_000], ordered=False)
-        db[COLLEZIONE].create_index([("posizione", GEOSPHERE)])
-    db[COLLEZIONE].create_index([("area", ASCENDING), ("paese", ASCENDING), ("categoria_acqua", ASCENDING)])
-    db[COLLEZIONE].create_index([("corpo_idrico.codice", ASCENDING)])
-    db[COLLEZIONE].create_index([("celle.h3", ASCENDING)])
-    db[COLLEZIONE].create_index([("celle.h3_r3", ASCENDING)])
-    db[COLLEZIONE].create_index([("celle_esito", ASCENDING)])
     print(f"Caricate {db[COLLEZIONE].count_documents({})} stazioni in {DATABASE}.{COLLEZIONE}")
 
 
