@@ -382,11 +382,8 @@ def main():
 
     c = db[COLLEZIONE]
     c.create_index([("stazione_id", ASCENDING), ("anno", ASCENDING)], unique=True)
-    c.create_index([("area", ASCENDING), ("anno", ASCENDING)])
     c.create_index([("sostanze.id", ASCENDING), ("anno", ASCENDING)])     # multikey: cerca una sostanza
-    c.create_index([("posizione", GEOSPHERE)])
     c.create_index([("celle.h3", ASCENDING), ("anno", ASCENDING)])        # multikey: aggregazioni per cella (D25)
-    c.create_index([("celle.h3_r3", ASCENDING), ("anno", ASCENDING)])     # ... e a risoluzione 3
     con_celle = c.count_documents({"celle": {"$exists": True}})
     print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s); "
           f"con celle: {con_celle:,}")
