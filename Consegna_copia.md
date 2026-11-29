@@ -277,17 +277,17 @@ Vincoli NON imposti e motivo: `posizione` obbligatoria: 6.568 stazioni e 4.437 o
 
 ## 4. CRUD (max 80 parole)
 
-| Operazione                                                                                 | File                                 | OP di riferimento (sezione 1) |
-| ------------------------------------------------------------------------------------------ | ------------------------------------ | ----------------------------- |
-| Create: invio di un rilievo (osservazione in un pixel esistente, con `$inc` su `lucciole`) | `crud/C1_invio_rilievo.js`           | OP6                           |
-| Create: nuova misura annuale di una stazione                                               | `crud/C2_nuova_misura_annuale.js`    | OP5                           |
-| Create: nuova stazione che copre più celle                                                 | `crud/C3_nuova_stazione.js`          | OP5                           |
-| Read: lucciole vicino a me                                                                 | `queries/Q1_lucciole_vicine.js`      | OP2                           |
-| Read: ricerca per vicinanza (cella e 6 vicine, con `$geoWithin`)                           | `queries/P3b_pressioni_geowithin.js` | OP4                           |
-| Read: statistiche OLAP su pressioni e osservazioni                                         | `queries/P4_statistiche_olap.js`     | OP7                           |
-| Update: aggiunta di una sostanza a una misura annuale esistente (`$push`, `$inc`)          | `crud/U1_aggiungi_sostanza.js`       | OP5                           |
-| Delete: ritiro di un rilievo sbagliato (con correzione di `lucciole`)                      | `crud/D1_ritiro_rilievo.js`          | OP6                           |
-| Delete: rimozione di una cella da una stazione (con rinormalizzazione dei pesi)            | `crud/D2_rimuovi_cella.js`           | OP8                           |
+| Operazione                                                                                                             | File                                 | OP di riferimento (sezione 1) |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------------------------- |
+| Create: invio di un rilievo (osservazione in un pixel esistente, con `$inc` su `lucciole`)                             | `crud/C1_invio_rilievo.js`           | OP6                           |
+| Create o aggiornamento: misura annuale di una stazione (se l'anno c'è già viene sostituito: `replaceOne` con `upsert`) | `crud/C2_misura_annuale_upsert.js`   | OP5                           |
+| Create: nuova stazione che copre più celle                                                                             | `crud/C3_nuova_stazione.js`          | OP5                           |
+| Read: lucciole vicino a me                                                                                             | `queries/Q1_lucciole_vicine.js`      | OP2                           |
+| Read: ricerca per vicinanza (cella e 6 vicine, con `$geoWithin`)                                                       | `queries/P3b_pressioni_geowithin.js` | OP4                           |
+| Read: statistiche OLAP su pressioni e osservazioni                                                                     | `queries/P4_statistiche_olap.js`     | OP7                           |
+| Update: aggiunta di una sostanza a una misura annuale esistente (`$push`, `$inc`)                                      | `crud/U1_aggiungi_sostanza.js`       | OP5                           |
+| Delete: ritiro di un rilievo sbagliato (con correzione di `lucciole`)                                                  | `crud/D1_ritiro_rilievo.js`          | OP6                           |
+| Delete: rimozione di una cella da una stazione (con rinormalizzazione dei pesi)                                        | `crud/D2_rimuovi_cella.js`           | OP8                           |
 
 Coerenza dei dati duplicati. Alcuni dati sono copiati in più punti e vanno tenuti allineati:
 
@@ -295,12 +295,11 @@ Coerenza dei dati duplicati. Alcuni dati sono copiati in più punti e vanno tenu
 - **`riepilogo`** (conteggi sulle sostanze) dentro la misura: si aggiorna nello stesso update che modifica `sostanze`. Il validatore rifiuta i valori incoerenti.
 - **`lucciole`** sul pixel: `$inc` a ogni invio o ritiro di un rilievo (OP6). Il server è singolo e non ha transazioni, ma il contatore si può ricalcolare dalle osservazioni.
 
-Nota:
-`sforzo_insetti`: collezione di supporto, non usata dalle operazioni.
+Nota: `sforzo_insetti` è una collezione di supporto, non usata dalle operazioni.
 
-Cosa contiene: un documento per esagono H3, con lo sforzo di osservazione sugli insetti per anno (numero di osservazioni e quadrati da 1 km coperti).
-A cosa serve: a controllare, a parità di condizioni di osservazione, se i problemi delle lucciole si vedono anche negli altri insetti. È un'analisi statistica fatta una volta, non una funzione dell'applicazione.
-Nessuna OP la interroga, quindi gli indici extra costerebbero spazio senza servire a niente.
+- **Cosa contiene:** un documento per esagono H3, con lo sforzo di osservazione sugli insetti per anno (numero di osservazioni e quadrati da 1 km coperti).
+- **A cosa serve:** a controllare, a parità di condizioni di osservazione, se i problemi delle lucciole si vedono anche negli altri insetti. È un'analisi statistica fatta una volta, non una funzione dell'applicazione.
+- Nessuna OP la interroga, quindi gli indici extra costerebbero spazio senza servire a niente.
 
 ## 5. Indici (max 100 parole per indice)
 
@@ -335,7 +334,7 @@ Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{ce
 2. `osservazioni.pixel`
    - **Nessuno cerca le osservazioni per pixel:** il flusso va sempre dall'osservazione al pixel, mai al contrario.
    - **Inserimento (OP6):** l'osservazione porta il codice del suo pixel; si incrementa `lucciole` sul pixel con una ricerca per `_id` (indice predefinito di `pixel`).
-   - **Statistiche e schede annuali:** per sapere quanti pixel di una cella hanno osservazioni si legge `pixel` (campo `lucciole`, condizione`lucciole > 0`), senza contare le osservazioni una per una.
+   - **Statistiche e schede annuali:** per sapere quanti pixel di una cella hanno osservazioni si legge `pixel` (campo `lucciole`, condizione `lucciole > 0`), senza contare le osservazioni una per una.
    - **Ricalcolo del contatore:** manutenzione rara che legge comunque tutta la collezione.
 3. `pixel {cella_h3, tipo}` (si tiene solo `cella_h3`)
    - **Test:** stessa ricerca (cella + tipo `osservazione`) sulla cella più grande provata, 265 pixel.
