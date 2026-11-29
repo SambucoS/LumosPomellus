@@ -1,0 +1,151 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.osservazioni",
+    "parsedQuery": {
+      "$and": [
+        {
+          "anno": {
+            "$eq": 2022
+          }
+        },
+        {
+          "cella_h3": {
+            "$eq": "852640d7fffffff"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "E9E8504F",
+    "planCacheShapeHash": "E9E8504F",
+    "planCacheKey": "E90A4E6B",
+    "optimizationTimeMillis": 1,
+    "optimizationTimeMicros": 1076,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "filter": {
+        "anno": {
+          "$eq": 2022
+        }
+      },
+      "nss": "lucciole.osservazioni",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "lucciole.osservazioni",
+        "keyPattern": {
+          "cella_h3": 1
+        },
+        "indexName": "prova_cella_h3_1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "cella_h3": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "cella_h3": [
+            "[\"852640d7fffffff\", \"852640d7fffffff\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 353,
+    "executionTimeMillis": 8,
+    "executionTimeMicros": 8026,
+    "totalKeysExamined": 3289,
+    "totalDocsExamined": 3289,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "filter": {
+        "anno": {
+          "$eq": 2022
+        }
+      },
+      "nReturned": 353,
+      "executionTimeMillisEstimate": 0,
+      "works": 3290,
+      "advanced": 353,
+      "needTime": 2936,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "lucciole.osservazioni",
+      "docsExamined": 3289,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 3289,
+        "executionTimeMillisEstimate": 0,
+        "works": 3290,
+        "advanced": 3289,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "lucciole.osservazioni",
+        "keyPattern": {
+          "cella_h3": 1
+        },
+        "indexName": "prova_cella_h3_1",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "cella_h3": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "cella_h3": [
+            "[\"852640d7fffffff\", \"852640d7fffffff\"]"
+          ]
+        },
+        "keysExamined": 3289,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+      }
+    }
+  },
+  "queryShapeHash": "5933C08E8B906F450A0B5D879F76722C44EDCFE9B6DF1E8FB869E5564A97E567",
+  "command": {
+    "find": "osservazioni",
+    "filter": {
+      "cella_h3": "852640d7fffffff",
+      "anno": 2022
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

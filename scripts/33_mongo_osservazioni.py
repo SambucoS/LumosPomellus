@@ -278,12 +278,6 @@ def main():
     c = db[COLLEZIONE]
     c.create_index([("posizione", GEOSPHERE)])
     c.create_index([("cella_h3", ASCENDING), ("anno", ASCENDING)], sparse=True)
-    c.create_index([("cella_h3_r3", ASCENDING), ("anno", ASCENDING)], sparse=True)
-    c.create_index([("area", ASCENDING), ("anno", ASCENDING)])
-    c.create_index([("fonte", ASCENDING), ("anno", ASCENDING)])
-    c.create_index([("gbif.specie", ASCENDING)])
-    c.create_index([("rilievo.sito", ASCENDING), ("data", ASCENDING)])
-    c.create_index([("doppione.gruppo", ASCENDING)], sparse=True)
     print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE}")
 
 

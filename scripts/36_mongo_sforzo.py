@@ -107,8 +107,6 @@ def main():
     db.create_collection(COLLEZIONE, validator=SCHEMA, validationLevel="strict", validationAction="error")
     for i in range(0, len(docs), 10_000):
         db[COLLEZIONE].insert_many(docs[i:i + 10_000], ordered=False)
-    db[COLLEZIONE].create_index([("cella_h3_r3", ASCENDING)])
-    db[COLLEZIONE].create_index([("anni.anno", ASCENDING)])
     f = ROOT / "mongodb" / "schemi" / f"{COLLEZIONE}.json"
     f.write_text(json.dumps({"collezione": COLLEZIONE, "script": "scripts/36_mongo_sforzo.py",
                              "validationLevel": "strict", "validationAction": "error", "validator": SCHEMA},

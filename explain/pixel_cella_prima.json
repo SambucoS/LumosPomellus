@@ -1,0 +1,85 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.pixel",
+    "parsedQuery": {
+      "cella_h3": {
+        "$eq": "852a3067fffffff"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "CA3C983D",
+    "planCacheShapeHash": "CA3C983D",
+    "planCacheKey": "6CCCAE5D",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 149,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "cella_h3": {
+          "$eq": "852a3067fffffff"
+        }
+      },
+      "nss": "lucciole.pixel",
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 265,
+    "executionTimeMillis": 345,
+    "executionTimeMicros": 345501,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 575654,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "cella_h3": {
+          "$eq": "852a3067fffffff"
+        }
+      },
+      "nReturned": 265,
+      "executionTimeMillisEstimate": 263,
+      "works": 575655,
+      "advanced": 265,
+      "needTime": 575389,
+      "needYield": 0,
+      "saveState": 22,
+      "restoreState": 22,
+      "isEOF": 1,
+      "nss": "lucciole.pixel",
+      "direction": "forward",
+      "docsExamined": 575654,
+      "seeks": 0
+    }
+  },
+  "queryShapeHash": "69E91118F2BB13A048CEFAD9253D735E50910D3EAAEFE26B4E45F6F8E0790277",
+  "command": {
+    "find": "pixel",
+    "filter": {
+      "cella_h3": "852a3067fffffff"
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}
