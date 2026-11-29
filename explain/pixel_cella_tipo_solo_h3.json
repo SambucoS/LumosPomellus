@@ -1,0 +1,151 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "lucciole.pixel",
+    "parsedQuery": {
+      "$and": [
+        {
+          "cella_h3": {
+            "$eq": "852a3067fffffff"
+          }
+        },
+        {
+          "tipo": {
+            "$eq": "osservazione"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "A29C65BF",
+    "planCacheShapeHash": "A29C65BF",
+    "planCacheKey": "BF1108C3",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 232,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "filter": {
+        "tipo": {
+          "$eq": "osservazione"
+        }
+      },
+      "nss": "lucciole.pixel",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "lucciole.pixel",
+        "keyPattern": {
+          "cella_h3": 1
+        },
+        "indexName": "prova_cella_h3",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "cella_h3": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "cella_h3": [
+            "[\"852a3067fffffff\", \"852a3067fffffff\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 247,
+    "executionTimeMillis": 0,
+    "executionTimeMicros": 824,
+    "totalKeysExamined": 265,
+    "totalDocsExamined": 265,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "filter": {
+        "tipo": {
+          "$eq": "osservazione"
+        }
+      },
+      "nReturned": 247,
+      "executionTimeMillisEstimate": 0,
+      "works": 266,
+      "advanced": 247,
+      "needTime": 18,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nss": "lucciole.pixel",
+      "docsExamined": 265,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 265,
+        "executionTimeMillisEstimate": 0,
+        "works": 266,
+        "advanced": 265,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "nss": "lucciole.pixel",
+        "keyPattern": {
+          "cella_h3": 1
+        },
+        "indexName": "prova_cella_h3",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "cella_h3": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "cella_h3": [
+            "[\"852a3067fffffff\", \"852a3067fffffff\"]"
+          ]
+        },
+        "keysExamined": 265,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+      }
+    }
+  },
+  "queryShapeHash": "512D3F897EE50CA9D88397C32AF148B0A9BBB04FB8E0A7DBC4BE153085701402",
+  "command": {
+    "find": "pixel",
+    "filter": {
+      "cella_h3": "852a3067fffffff",
+      "tipo": "osservazione"
+    },
+    "$db": "lucciole"
+  },
+  "serverInfo": {
+    "host": "MacBookPro.Home",
+    "port": 27017,
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196"
+  },
+  "serverParameters": {
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

@@ -106,9 +106,9 @@ SCHEMA = {
             "tipo": {"enum": ["osservazione", "controllo"],
                      "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); "
                                     "controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni "
-                                    "o stazioni dell'acqua, come termine di confronto (D17); i controlli in acqua, "
-                                    "senza uso del suolo o fuori perimetro non sono caricati (D21)"},
-            "area": {"enum": ["Europa", "USA"], "description": "Area di studio (D3, D4, D13)"},
+                                    "o stazioni dell'acqua, come termine di confronto; i controlli in acqua, "
+                                    "senza uso del suolo o fuori perimetro non sono caricati"},
+            "area": {"enum": ["Europa", "USA"], "description": "Area di studio"},
             "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$",
                          "description": "Esagono H3 di risoluzione 5 (circa 250 km2) che contiene il centro del pixel"},
             "posizione": PUNTO,
@@ -117,9 +117,9 @@ SCHEMA = {
                                       "dell'acqua o entrambe)"},
             "lucciole": {"bsonType": "int", "minimum": 0,
                          "description": "Solo pixel con osservazioni: quante volte sono state viste lucciole, cioe' "
-                                        "osservazioni GBIF (doppioni compresi, D14) piu' rilievi Firefly Watch con "
+                                        "osservazioni GBIF (doppioni compresi) piu' rilievi Firefly Watch con "
                                         "lucciole. 0 = solo rilievi Firefly Watch, tutti senza lucciole (assenze "
-                                        "vere, D23). I controlli non hanno il campo: sono non osservati, non assenze"},
+                                        "vere). I controlli non hanno il campo: sono non osservati, non assenze"},
             "chioma_2000_pct": percentuale("Quota del pixel con chioma di alberi almeno al 30% nel 2000 "
                                            "(Hansen Global Forest Change); base della perdita di alberi"),
             "copertura": {
@@ -338,9 +338,7 @@ def main():
     for i in range(0, len(documenti), LOTTO):
         db[COLLEZIONE].insert_many(documenti[i:i + LOTTO], ordered=False)
     c = db[COLLEZIONE]
-    c.create_index([("cella_h3", ASCENDING), ("tipo", ASCENDING)])
-    c.create_index([("area", ASCENDING), ("tipo", ASCENDING), ("lucciole", ASCENDING)])
-    c.create_index([("posizione", GEOSPHERE)])
+    c.create_index([("cella_h3", ASCENDING)])
     print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s)")
 
     schema_file = ROOT / "mongodb" / "schemi" / "pixel.json"
@@ -357,7 +355,6 @@ def main():
         trovati = 0
         for i in range(0, len(ops), LOTTO):
             trovati += db.osservazioni.bulk_write(ops[i:i + LOTTO], ordered=False).matched_count
-        db.osservazioni.create_index([("pixel", ASCENDING)], sparse=True)
         print(f"Osservazioni collegate ai pixel: {trovati:,} su {len(ops):,} "
               "(le altre non sono nella collezione `osservazioni`, per esempio doppioni o fuori dalla pulizia 11)")
 

@@ -141,8 +141,6 @@ def main():
     db.drop_collection(COLLEZIONE)                       # lo script si puo' rieseguire da capo
     db.create_collection(COLLEZIONE, validator=SCHEMA, validationLevel="strict", validationAction="error")
     db[COLLEZIONE].insert_many(documenti)
-    db[COLLEZIONE].create_index([("nome", ASCENDING)])
-    db[COLLEZIONE].create_index([("nomi_usa", ASCENDING)])   # indice su array (multikey)
     print(f"Caricati {db[COLLEZIONE].count_documents({})} documenti in {DATABASE}.{COLLEZIONE}")
 
 
