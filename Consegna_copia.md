@@ -295,19 +295,65 @@ Coerenza dei dati duplicati. Alcuni dati sono copiati in più punti e vanno tenu
 - **`riepilogo`** (conteggi sulle sostanze) dentro la misura: si aggiorna nello stesso update che modifica `sostanze`. Il validatore rifiuta i valori incoerenti.
 - **`lucciole`** sul pixel: `$inc` a ogni invio o ritiro di un rilievo (OP6). Il server è singolo e non ha transazioni, ma il contatore si può ricalcolare dalle osservazioni.
 
+Nota:
+`sforzo_insetti`: collezione di supporto, non usata dalle operazioni.
+
+Cosa contiene: un documento per esagono H3, con lo sforzo di osservazione sugli insetti per anno (numero di osservazioni e quadrati da 1 km coperti).
+A cosa serve: a controllare, a parità di condizioni di osservazione, se i problemi delle lucciole si vedono anche negli altri insetti. È un'analisi statistica fatta una volta, non una funzione dell'applicazione.
+Nessuna OP la interroga, quindi gli indici extra costerebbero spazio senza servire a niente.
+
 ## 5. Indici (max 100 parole per indice)
 
-| Indice                                                   | OP servite | Stage prima → dopo            | docsExamined prima → dopo | keysExamined prima → dopo | nReturned | ms prima → dopo | File explain                                                                        |
-| -------------------------------------------------------- | ---------- | ----------------------------- | ------------------------- | ------------------------- | --------- | --------------- | ----------------------------------------------------------------------------------- |
-| `stazioni._id` (predefinito)                             | OP5, OP8   | `COLLSCAN` → `EXPRESS_IXSCAN` | 109.591 → 1               | 0 → 1                     | 1         | ≈70 → 0,2       | `explain/stazioni_id_prima.json`, `explain/stazioni_id_dopo.json`                   |
-| `misure_annuali {stazione_id, anno}` (unico)             | OP8, OP5   | `COLLSCAN` → `IXSCAN`         | 165.833 → 1               | 0 → 1                     | 1         | 2.734 → 2,2     | `explain/misure_stazione_prima.json`, `explain/misure_stazione_dopo.json`           |
-| `misure_annuali {celle.h3, anno}`                        | OP1        | `COLLSCAN` → `IXSCAN`         | 165.833 → 3               | 0 → 3                     | 3         | 1.162 → 5,2     | `explain/misure_cella_prima.json`, `explain/misure_cella_dopo.json`                 |
-| `misure_annuali {sostanze.id, anno}` (sostanza rara, 7%) | OP3        | `COLLSCAN` → `IXSCAN`         | 165.833 → 12.104          | 0 → 12.104                | 12.104    | ≈1.690 → 25     | `explain/misure_sostanza_rara_prima.json`, `explain/misure_sostanza_rara_dopo.json` |
-| `zone_turistiche.celle.h3_1`                             | OP1, OP4   | `COLLSCAN` → `IXSCAN`         | 367 → 1                   | 0 → 1                     | 1         | 1,3 → 0,35      | `explain/zone_h3_prima.json`, `explain/zone_h3_dopo.json`                           |
-| `regioni_turismo.celle.h3_1`                             | OP1        | `COLLSCAN` → `IXSCAN`         | 343 → 2                   | 0 → 2                     | 2         | 19,4 → 1,7      | `explain/regioni_h3_prima.json`, `explain/regioni_h3_dopo.json`                     |
+| Indice                                                   | OP servite | Stage prima → dopo            | docsExamined prima → dopo | keysExamined prima → dopo | nReturned | ms prima → dopo | File explain                                                                            |
+| -------------------------------------------------------- | ---------- | ----------------------------- | ------------------------- | ------------------------- | --------- | --------------- | --------------------------------------------------------------------------------------- |
+| `stazioni._id` (predefinito)                             | OP5, OP8   | `COLLSCAN` → `EXPRESS_IXSCAN` | 109.591 → 1               | 0 → 1                     | 1         | ≈70 → 0,2       | `explain/stazioni_id_prima.json`, `explain/stazioni_id_dopo.json`                       |
+| `misure_annuali {stazione_id, anno}` (unico)             | OP8, OP5   | `COLLSCAN` → `IXSCAN`         | 165.833 → 1               | 0 → 1                     | 1         | 2.734 → 2,2     | `explain/misure_stazione_prima.json`, `explain/misure_stazione_dopo.json`               |
+| `misure_annuali {celle.h3, anno}`                        | OP1        | `COLLSCAN` → `IXSCAN`         | 165.833 → 3               | 0 → 3                     | 3         | 1.162 → 5,2     | `explain/misure_cella_prima.json`, `explain/misure_cella_dopo.json`                     |
+| `misure_annuali {sostanze.id, anno}` (sostanza rara, 7%) | OP3        | `COLLSCAN` → `IXSCAN`         | 165.833 → 12.104          | 0 → 12.104                | 12.104    | ≈1.690 → 25     | `explain/misure_sostanza_rara_prima.json`, `explain/misure_sostanza_rara_dopo.json`     |
+| `zone_turistiche.celle.h3_1`                             | OP1, OP4   | `COLLSCAN` → `IXSCAN`         | 367 → 1                   | 0 → 1                     | 1         | 1,3 → 0,35      | `explain/zone_h3_prima.json`, `explain/zone_h3_dopo.json`                               |
+| `regioni_turismo.celle.h3_1`                             | OP1        | `COLLSCAN` → `IXSCAN`         | 343 → 2                   | 0 → 2                     | 2         | 19,4 → 1,7      | `explain/regioni_h3_prima.json`, `explain/regioni_h3_dopo.json`                         |
+| `osservazioni.posizione_2dsphere`                        | OP2        | `COLLSCAN` → `IXSCAN`         | 193.610 → 189             | 0 → 197                   | 174       | ≈369 → 7        | `explain/osservazioni_posizione_prima.json`, `explain/osservazioni_posizione_dopo.json` |
+| `osservazioni {cella_h3, anno}`                          | OP1        | `COLLSCAN` → `IXSCAN`         | 193.610 → 1               | 0 → 1                     | 1         | ≈81 → 0,26      | `explain/osservazioni_cella_prima.json`, `explain/osservazioni_cella_dopo.json`         |
+| `pixel.cella_h3`                                         | OP4        | `COLLSCAN` → `IXSCAN`         | 575.654 → 265             | 0 → 265                   | 265       | ≈343 → 0,7      | `explain/pixel_cella_prima.json`, `explain/pixel_cella_dopo.json`                       |
 
-Indici composti – ordine dei campi (se ESR):
-Indice scartato (e perchè):
+**Indici composti – ordine dei campi (se ESR)**
+
+Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{cella_h3, anno}`.
+
+- **Filtro:** uguaglianza su entrambi i campi, senza Sort né Range. Di ESR resta solo la E.
+- **Ordine:** prima il campo che scarta di più (stazione, cella o sostanza), poi l'anno, che rifinisce.
+- **Vantaggio del prefisso:** lo stesso indice serve anche le ricerche sul solo primo campo (OP8 cerca per stazione, senza anno).
+- **Array:** `celle.h3` e `sostanze.id` sono array, quindi questi indici sono multikey.
+
+**Indici scartati (e perché)**
+
+1. `osservazioni.cella_h3` da solo
+   - **Test:** stessa ricerca (cella + anno) con l'indice singolo e con il composto `{cella_h3, anno}`.
+     - Solo `cella_h3`: legge 3.289 documenti per restituirne 353 (8,0 ms), perché poi deve filtrare per anno. File: `explain/osservazioni_cella_solo_h3.json`.
+     - Composto `{cella_h3, anno}`: ne legge 353 su 353 (0,9 ms). File: `explain/osservazioni_cella_composto.json`.
+   - **Ridondante:** il composto serve già anche le ricerche per sola cella.
+2. `osservazioni.pixel`
+   - **Nessuno cerca le osservazioni per pixel:** il flusso va sempre dall'osservazione al pixel, mai al contrario.
+   - **Inserimento (OP6):** l'osservazione porta il codice del suo pixel; si incrementa `lucciole` sul pixel con una ricerca per `_id` (indice predefinito di `pixel`).
+   - **Statistiche e schede annuali:** per sapere quanti pixel di una cella hanno osservazioni si legge `pixel` (campo `lucciole`, condizione`lucciole > 0`), senza contare le osservazioni una per una.
+   - **Ricalcolo del contatore:** manutenzione rara che legge comunque tutta la collezione.
+3. `pixel {cella_h3, tipo}` (si tiene solo `cella_h3`)
+   - **Test:** stessa ricerca (cella + tipo `osservazione`) sulla cella più grande provata, 265 pixel.
+     - Solo `cella_h3`: legge 265 pixel e ne restituisce 247 (circa 0,8 ms). File: `explain/pixel_cella_tipo_solo_h3.json`.
+     - Composto `{cella_h3, tipo}`: ne legge 247 su 247 (circa 0,7-0,9 ms). File: `explain/pixel_cella_tipo_composto.json`.
+   - `tipo` scarta poco, perché in quella cella 247 pixel su 265 sono di tipo `osservazione`. Una cella ha pochi pixel, quindi filtrarli a mano costa quasi niente.
+   - **Differenza da `osservazioni`:** lì una cella contiene migliaia di documenti e il secondo campo serve; qui no.
+4. `pixel {area, tipo, lucciole}`
+   - **Chi lo userebbe:** solo P4 (statistiche OLAP), che calcola un trend generale su tutti i pixel e quindi legge quasi tutta la collezione. Un indice non fa risparmiare lettura.
+   - **Poco selettivo:** `controllo` è il 90% dei 575.654 pixel (516.888) e `area` divide la collezione quasi a metà (Europa e USA).
+   - **`lucciole` non aggiunge nulla:** su 58.766 pixel di osservazione, 58.417 hanno `lucciole > 0` (il 99%), quindi la condizione coincide quasi con `tipo = osservazione`.
+   - **Costo:** 2,9 MB di spazio e un aggiornamento in più a ogni incremento del contatore `lucciole` (OP6).
+5. `sostanze.nome` e `sostanze.nomi_usa`
+   - **Collezione piccola:** 302 documenti.
+   - **Test (senza indice):** la ricerca per nome fa un `COLLSCAN` su 302 documenti e restituisce 1 documento in circa 381 µs.
+   - **Perché non servono:** a questa dimensione la scansione completa costa meno di quanto costerebbe mantenere due indici da aggiornare ad ogni scrittura.
+
+**Perché ne teniamo pochi:** ogni inserimento in `osservazioni` (OP6, frequenza A in estate) aggiorna tutti gli indici. Per lo stesso motivo su `stazioni` non c'è nessun indice oltre a `_id`: nessuna OP li usa.
 
 ## 6. Query e aggregation
 
