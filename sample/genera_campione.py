@@ -17,10 +17,13 @@ MONGO_DB = "lucciole"
 N = 1000
 CARTELLA = Path(__file__).resolve().parent
 
+NOMI = ["sostanze", "stazioni", "misure_annuali", "osservazioni", "pixel",
+        "zone_turistiche", "regioni_turismo", "sforzo_insetti", "soglie_comuni"]
+
 
 def main():
     db = MongoClient(MONGO_URI)[MONGO_DB]
-    for nome in sorted(db.list_collection_names()):
+    for nome in NOMI:
         docs = list(db[nome].aggregate([{"$sample": {"size": N}}], allowDiskUse=True))
         (CARTELLA / f"{nome}.json").write_text(
             json_util.dumps(docs, indent=1, ensure_ascii=False), encoding="utf-8")
