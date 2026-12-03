@@ -22,8 +22,8 @@ Da documentare:
   - il numero di composti stimati varia da un anno all'altro.
 
 Uso:
-  python scripts/06_usgs_pesticidi_contee.py            # scarica e scrive il manifest
-  python scripts/06_usgs_pesticidi_contee.py verifica   # controlla gli sha256
+  python import/06_usgs_pesticidi_contee.py            # scarica e scrive il manifest
+  python import/06_usgs_pesticidi_contee.py verifica   # controlla gli sha256
 Output: raw/usgs_pesticidi/  +  manifest.json
 """
 import json, re, sys, time, urllib.error, urllib.request

@@ -2,12 +2,12 @@
 // Query sulla collezione `misure_annuali` (database `lucciole`)
 // Un documento = una stazione in un anno (2012-2023, 165.860 documenti), con l'array `sostanze`:
 // per ogni sostanza campioni, rilevamenti, frequenza, media, massimo, limite di quantificazione mediano,
-// superamenti delle soglie. Caricata da scripts/32_mongo_misure_annuali.py
+// superamenti delle soglie. Caricata da import/32_mongo_misure_annuali.py
 //
 // Esecuzione:
 //   - VS Code, estensione "MongoDB for VS Code": aprire il file (e' un "playground") e premere Play;
 //     per una sola query, selezionarla e usare "Run Selected Lines From Playground";
-//   - terminale:  mongosh mongodb/query/03_misure_annuali.mongodb.js
+//   - terminale:  mongosh queries/03_misure_annuali.mongodb.js
 //   - Compass: copiare un blocco nella shell (dopo `use lucciole`).
 // "Risultato" = quanto ottenuto sul PC il 04/11/2026, dopo tutte le correzioni: pulizia del Water Quality Portal
 // (non rilevati con codice U o valore <= 0; copie identiche rimosse e conteggio per campione, decisione D5) e

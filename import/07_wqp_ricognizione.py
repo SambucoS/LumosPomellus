@@ -16,7 +16,7 @@ Il confronto serve a scegliere da quale servizio scaricare.
 Filtri: gruppi di sostanze del vocabolario WQP che contengono "pesticide",
 campioni d'acqua, anni 1990-2025.
 
-Uso:   python scripts/07_wqp_ricognizione.py
+Uso:   python import/07_wqp_ricognizione.py
 Output: raw/wqp/ricognizione/conteggi_per_stato.csv  e  tipi_caratteristica.json
 Durata: da qualche minuto a mezz'ora (i conteggi sono calcolati dal server).
 """

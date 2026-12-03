@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Corregge processed/copertura_suolo.csv prodotto dalla prima versione di scripts/22_copertura_suolo.py, SENZA riscaricare niente.
+Corregge processed/copertura_suolo.csv prodotto dalla prima versione di import/22_copertura_suolo.py, SENZA riscaricare niente.
 
 Il problema: i gruppi comuni avevano lo stesso nome di alcune classi (urbano, acqua, zone_umide). In particolare
 `pct_zone_umide` conteneva zone umide + mangrovie, e le mangrovie erano contate due volte nella somma delle classi
@@ -13,7 +13,7 @@ Cosa fa:
   - toglie i vecchi nomi di gruppo (pct_bosco, pct_prati_arbusti, pct_agricolo, pct_suolo_nudo_neve);
   - controlla che la somma delle 11 classi faccia 100.
 
-Uso:  python scripts/strumenti/correggi_copertura.py [--file processed/copertura_suolo.csv]
+Uso:  python import/strumenti/correggi_copertura.py [--file processed/copertura_suolo.csv]
 """
 import argparse
 import shutil

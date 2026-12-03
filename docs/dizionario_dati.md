@@ -1,12 +1,12 @@
 # Dizionario dei dati (database `lucciole`)
 
-Generato da `scripts/37_mongo_schemi.py` dalle `description` degli schemi di validazione: per cambiare un testo si modifica lo schema nello script di caricamento, non questo file.
+Generato da `import/37_mongo_schemi.py` dalle `description` degli schemi di validazione: per cambiare un testo si modifica lo schema nello script di caricamento, non questo file.
 
 ## `sostanze`
 
 Sostanza pesticida dell'elenco EEA, con approvazione UE e soglie di qualita' delle acque
 
-Script: `scripts/30_mongo_sostanze.py`
+Script: `import/30_mongo_sostanze.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Script: `scripts/30_mongo_sostanze.py`
 
 Stazione di monitoraggio delle acque con misure di pesticidi (Waterbase per l'Europa, WQP per gli USA)
 
-Script: `scripts/31_mongo_stazioni.py`
+Script: `import/31_mongo_stazioni.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Controllo aggiuntivo con `$expr` (rapporti tra campi diversi dello stesso docume
 
 Misure di pesticidi di una stazione in un anno (bucket: tutte le sostanze dell'anno in un documento)
 
-Script: `scripts/32_mongo_misure_annuali.py`
+Script: `import/32_mongo_misure_annuali.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
@@ -118,7 +118,7 @@ Controllo aggiuntivo con `$expr` (rapporti tra campi diversi dello stesso docume
 
 Osservazione di lucciole: presenza GBIF o rilievo Firefly Watch (pulizia unica, script 11)
 
-Script: `scripts/33_mongo_osservazioni.py`
+Script: `import/33_mongo_osservazioni.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
@@ -183,19 +183,19 @@ Script: `scripts/33_mongo_osservazioni.py`
 
 Pixel NASA Black Marble (circa 500 m) con luce notturna, uso del suolo e perdita di alberi
 
-Script: `scripts/34_mongo_pixel.py`
+Script: `import/34_mongo_pixel.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
 | `_id` | string | sì | Codice del pixel in Black Marble: tessera (hXXvYY), riga e colonna del pixel nella tessera |
-| `tipo` | uno tra: osservazione, controllo | sì | osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni o stazioni dell'acqua, come termine di confronto (D17); i controlli in acqua, senza uso del suolo o fuori perimetro non sono caricati (D21) |
-| `area` | uno tra: Europa, USA | sì | Area di studio (D3, D4, D13) |
+| `tipo` | uno tra: osservazione, controllo | sì | osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni o stazioni dell'acqua, come termine di confronto; i controlli in acqua, senza uso del suolo o fuori perimetro non sono caricati |
+| `area` | uno tra: Europa, USA | sì | Area di studio |
 | `cella_h3` | string | sì | Esagono H3 di risoluzione 5 (circa 250 km2) che contiene il centro del pixel |
 | `posizione` | object | sì | Centro del pixel in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84 |
 | `posizione.type` | uno tra: Point | sì |  |
 | `posizione.coordinates` | array | sì |  |
 | `motivo` | uno tra: lucciole, stazioni, entrambi |  | Solo controlli: perche' l'esagono e' stato scelto (osservazioni, stazioni dell'acqua o entrambe) |
-| `lucciole` | int |  | Solo pixel con osservazioni: quante volte sono state viste lucciole, cioe' osservazioni GBIF (doppioni compresi, D14) piu' rilievi Firefly Watch con lucciole. 0 = solo rilievi Firefly Watch, tutti senza lucciole (assenze vere, D23). I controlli non hanno il campo: sono non osservati, non assenze |
+| `lucciole` | int |  | Solo pixel con osservazioni: quante volte sono state viste lucciole, cioe' osservazioni GBIF (doppioni compresi) piu' rilievi Firefly Watch con lucciole. 0 = solo rilievi Firefly Watch, tutti senza lucciole (assenze vere). I controlli non hanno il campo: sono non osservati, non assenze |
 | `chioma_2000_pct` | double |  | Quota del pixel con chioma di alberi almeno al 30% nel 2000 (Hansen Global Forest Change); base della perdita di alberi |
 | `copertura` | object |  | Uso del suolo nel 2021: quota della superficie del pixel per gruppo di classi. Le 11 classi originali restano nei Parquet di processed/luce_suolo/ |
 | `copertura.fonte` | uno tra: ESA WorldCover 2021 v200 | sì |  |
@@ -220,7 +220,7 @@ Script: `scripts/34_mongo_pixel.py`
 
 Unita' del National Park System e zone note per le lucciole
 
-Script: `scripts/35_mongo_turismo.py`
+Script: `import/35_mongo_turismo.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
@@ -235,7 +235,7 @@ Script: `scripts/35_mongo_turismo.py`
 | `posizione` | object |  | Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84 |
 | `posizione.type` | uno tra: Point | sì | Tipo di geometria GeoJSON: sempre Point |
 | `posizione.coordinates` | array | sì | [longitudine, latitudine] in gradi decimali (WGS84) |
-| `confine` | object |  | Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), con indice 2dsphere: serve a dire in quale zona cade un punto ($geoIntersects) o quali osservazioni stanno dentro una zona ($geoWithin). Assente se MongoDB non ha accettato la geometria |
+| `confine` | object |  | Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), conservato con la zona. Nessuna operazione lo interroga: le celle (`celle`) sono calcolate in anticipo dallo script 15. Assente per le zone senza confine |
 | `confine.type` | uno tra: Polygon, MultiPolygon | sì | Tipo di geometria GeoJSON |
 | `confine.coordinates` | array | sì | Anelli di [longitudine, latitudine] in gradi WGS84 |
 | `area_km2` | double |  | Superficie del confine in km2 (EPSG:6933) |
@@ -260,7 +260,7 @@ Controllo aggiuntivo con `$expr` (rapporti tra campi diversi dello stesso docume
 
 Regioni NUTS 2 con le notti nelle strutture ricettive (Eurostat tour_occ_nin2)
 
-Script: `scripts/35_mongo_turismo.py`
+Script: `import/35_mongo_turismo.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|
@@ -271,7 +271,7 @@ Script: `scripts/35_mongo_turismo.py`
 | `posizione` | object |  | Punto della zona in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84 |
 | `posizione.type` | uno tra: Point | sì | Tipo di geometria GeoJSON: sempre Point |
 | `posizione.coordinates` | array | sì | [longitudine, latitudine] in gradi decimali (WGS84) |
-| `confine` | object |  | Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), con indice 2dsphere: serve a dire in quale zona cade un punto ($geoIntersects) o quali osservazioni stanno dentro una zona ($geoWithin). Assente se MongoDB non ha accettato la geometria |
+| `confine` | object |  | Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), conservato con la zona. Nessuna operazione lo interroga: le celle (`celle`) sono calcolate in anticipo dallo script 15. Assente per le zone senza confine |
 | `confine.type` | uno tra: Polygon, MultiPolygon | sì | Tipo di geometria GeoJSON |
 | `confine.coordinates` | array | sì | Anelli di [longitudine, latitudine] in gradi WGS84 |
 | `area_km2` | double |  | Superficie del confine in km2 (EPSG:6933) |
@@ -291,7 +291,7 @@ Controllo aggiuntivo con `$expr` (rapporti tra campi diversi dello stesso docume
 
 Sforzo di osservazione sugli insetti per esagono H3 (denominatore di M2, cubo GBIF)
 
-Script: `scripts/36_mongo_sforzo.py`
+Script: `import/36_mongo_sforzo.py`
 
 | Campo | Tipo | Obbligatorio | Descrizione |
 |---|---|---|---|

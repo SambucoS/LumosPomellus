@@ -39,8 +39,8 @@ fuori_perimetro, nessuna cella, e lo script 35 non le carica.
   report_celle_turismo.md
 
 Uso (dalla cartella del progetto):
-  python scripts/15_celle_turismo.py --scarica     # confini NPS e NUTS in raw/turismo/ (solo i file mancanti)
-  python scripts/15_celle_turismo.py               # celle e report
+  python import/15_celle_turismo.py --scarica     # confini NPS e NUTS in raw/turismo/ (solo i file mancanti)
+  python import/15_celle_turismo.py               # celle e report
 """
 import argparse
 import csv

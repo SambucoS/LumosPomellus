@@ -16,8 +16,8 @@ Scelte di modello:
   - schema di validazione $jsonSchema: i documenti che non lo rispettano vengono rifiutati.
 
 Uso (dalla cartella del progetto):
-  python scripts/30_mongo_sostanze.py            # ricrea la collezione e la carica
-  python scripts/30_mongo_sostanze.py --prova    # mostra due documenti senza toccare il database
+  python import/30_mongo_sostanze.py            # ricrea la collezione e la carica
+  python import/30_mongo_sostanze.py --prova    # mostra due documenti senza toccare il database
 """
 import argparse
 import csv

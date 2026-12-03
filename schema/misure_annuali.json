@@ -1,6 +1,6 @@
 {
   "collezione": "misure_annuali",
-  "script": "scripts/32_mongo_misure_annuali.py",
+  "script": "import/32_mongo_misure_annuali.py",
   "validationLevel": "strict",
   "validationAction": "error",
   "validator": {

@@ -7,16 +7,16 @@ Servizio: WQP "legacy" (formato WQX 2.2), https://www.waterqualitydata.us
   - contiene i dati di EPA e agenzie statali (STORET) fino ad oggi;
   - NON contiene i dati USGS (NWIS) aggiunti dopo l'11 marzo 2024 (limite da dichiarare).
 Filtri: characteristicType = "Organics, Pesticide", sampleMedia = Water, countrycode = US.
-Ricognizione dei volumi: scripts/07_wqp_ricognizione.py (21,6 milioni di misure attese).
+Ricognizione dei volumi: import/07_wqp_ricognizione.py (21,6 milioni di misure attese).
 
 Organizzazione: una richiesta per stato e per periodo, cosi' ogni file resta gestibile;
 se una richiesta fallisce si ripete solo quella. Lo script si puo' interrompere e
 rilanciare: i file gia' completi non vengono riscaricati.
 
 Uso:
-  python scripts/08_wqp_download.py            # scarica tutto (alcune ore)
-  python scripts/08_wqp_download.py CA FL      # solo alcuni stati
-  python scripts/08_wqp_download.py verifica   # controlla gli sha256 del manifest
+  python import/08_wqp_download.py            # scarica tutto (alcune ore)
+  python import/08_wqp_download.py CA FL      # solo alcuni stati
+  python import/08_wqp_download.py verifica   # controlla gli sha256 del manifest
 Output:
   raw/wqp/stazioni/<STATO>.zip                  stazioni con coordinate
   raw/wqp/risultati/<STATO>_<anni>.zip          misure

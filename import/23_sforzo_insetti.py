@@ -20,7 +20,7 @@ questa tabella con l'elenco delle celle del perimetro.
 
 Output: processed/sforzo/sforzo_insetti_h3.parquet (h3, anno, osservazioni_insetti, quadrati_1km)
         processed/sforzo/report_sforzo.json
-Uso:    python scripts/23_sforzo_insetti.py
+Uso:    python import/23_sforzo_insetti.py
 Dipendenze: pip install duckdb pandas h3 mgrs
 """
 import argparse

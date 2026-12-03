@@ -9,8 +9,8 @@ Risponde a quattro domande:
   3. quante celle H3 con stazioni dell'acqua hanno anche pixel misurati;
   4. per quanti anni e con quale esito e' stata misurata la luce.
 
-Uso:  python scripts/verifica_celle.py
-      python scripts/verifica_celle.py --luce output/luce_celle.csv     (se i CSV sono altrove)
+Uso:  python import/verifica_celle.py
+      python import/verifica_celle.py --luce output/luce_celle.csv     (se i CSV sono altrove)
 Dipendenze: pip install duckdb pandas h3
 """
 import argparse

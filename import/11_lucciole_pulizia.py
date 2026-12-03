@@ -22,7 +22,7 @@ Scelte (decisioni D13-D16 in docs/decisioni_aperte.md):
     0,01 gradi (circa 1 km). Solo date note al giorno: un intervallo ("giugno 2003") non forma gruppi. Nessuna riga e' tolta: ogni gruppo ha un identificativo (gruppo_doppione) e un
     rappresentante (la posizione piu' precisa). Presenza e numero di eventi si contano sui rappresentanti;
   - conteggio per la quota di lucciole sugli insetti (M2): conta_come_cubo = la riga passa gli stessi filtri del
-    cubo dello sforzo (scripts/sql/02_gbif_cube_sforzo_insetti.sql), che conta le occorrenze senza togliere i
+    cubo dello sforzo (import/sql/02_gbif_cube_sforzo_insetti.sql), che conta le occorrenze senza togliere i
     doppioni, e con incertezza fino a 10 km (incertezza_alta = falso; lo script 23 tiene i quadrati del cubo con
     incertezza minima fino a 10 km, D15). Numeratore e denominatore si contano cosi' nello stesso modo;
   - osservatori: recordedBy sostituito da uno pseudonimo stabile (sha256 con un sale segreto in lumos.env,
@@ -36,7 +36,7 @@ Scelte (decisioni D13-D16 in docs/decisioni_aperte.md):
     righe con i campi spostati (un orario nella colonna dei conteggi) e date impossibili: problemi, non cancellate;
     longitudini fuori scala (mappa web fatta scorrere oltre il bordo, es. -432,7): riportate in [-180, 180] e segnalate.
 
-Uso:    python scripts/11_lucciole_pulizia.py
+Uso:    python import/11_lucciole_pulizia.py
 Output: processed/lucciole/osservazioni.parquet, report_pulizia.json, report_pulizia.md
 """
 import hashlib, json, os, secrets, sys, tempfile, time, zipfile
@@ -346,7 +346,7 @@ def riepilogo(df):
 
 def report_md(rep):
     righe = ["# Pulizia delle lucciole: report", "",
-             f"Eseguito il {rep['eseguito_il']} da `scripts/11_lucciole_pulizia.py` ({rep['durata_s']} s).", "",
+             f"Eseguito il {rep['eseguito_il']} da `import/11_lucciole_pulizia.py` ({rep['durata_s']} s).", "",
              "## Origine", ""]
     righe += [f"- {k.replace('_', ' ')}: {v:,}".replace(",", ".") for k, v in {**rep["gbif"], **rep["ffw"]}.items()]
     righe += ["", "## Conteggi per fonte e area", ""]

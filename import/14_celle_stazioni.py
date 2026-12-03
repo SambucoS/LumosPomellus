@@ -33,10 +33,10 @@ e categoria d'acqua (D11), con il motivo dell'esclusione;
 con --anche-misure lo copia anche nei documenti di `misure_annuali` (extended reference, per evitare il $lookup).
 
 Uso:
-  python scripts/14_celle_stazioni.py --scarica 2016          # 3,6 GB (ciclo 2022: 3,8 GB); riprende se interrotto
-  python scripts/14_celle_stazioni.py --elenca-strati         # strati e colonne riconosciuti nei geopackage
-  python scripts/14_celle_stazioni.py                         # calcolo, senza toccare MongoDB
-  python scripts/14_celle_stazioni.py --aggiorna-mongo --anche-misure
+  python import/14_celle_stazioni.py --scarica 2016          # 3,6 GB (ciclo 2022: 3,8 GB); riprende se interrotto
+  python import/14_celle_stazioni.py --elenca-strati         # strati e colonne riconosciuti nei geopackage
+  python import/14_celle_stazioni.py                         # calcolo, senza toccare MongoDB
+  python import/14_celle_stazioni.py --aggiorna-mongo --anche-misure
 Senza --gpkg si usano tutti i .gpkg di raw/corpi_idrici/, in ordine di nome (prima il 2016, poi il 2022).
 Dipendenze: pip install geopandas pyogrio h3 pymongo
 """

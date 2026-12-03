@@ -1,6 +1,6 @@
 """Esegue un explain("executionStats") di una find e lo salva in un file JSON.
 
-Uso: python scripts/explain_indice.py <collezione> '<filtro JSON>' <file_di_uscita>
+Uso: python explain/explain_indice.py <collezione> '<filtro JSON>' <file_di_uscita>
 """
 import json
 import sys

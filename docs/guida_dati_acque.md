@@ -13,7 +13,7 @@ Obiettivo: per ogni area, due tipi di dato sui pesticidi.
 
 Regole valide per tutte le fonti:
 - i file scaricati vanno in `raw/<fonte>/` e **non si modificano mai**;
-- ogni fonte ha un `manifest.json` (URL, data, dimensione, sha256), scritto dagli script con `scripts/comune.py`;
+- ogni fonte ha un `manifest.json` (URL, data, dimensione, sha256), scritto dagli script con `import/comune.py`;
 - filtri e trasformazioni producono file nuovi in `processed/`, mai sovrascrivendo i grezzi;
 - ogni scelta (sostanze incluse, anni, matrici) va annotata nella documentazione con il numero di misure escluse.
 
@@ -45,10 +45,10 @@ https://water.europa.eu/freshwater/europe-freshwater/pesticides/documentation .
 Serve per decidere quali codici CAS sono pesticidi in modo documentato, non arbitrario.
 Salvarlo in `raw/waterbase/`.
 
-**A3. Download** – `scripts/04_waterbase_download.py` (da scrivere con i link di A1).
+**A3. Download** – `import/04_waterbase_download.py` (da scrivere con i link di A1).
 Scarica i file in `raw/waterbase/` e scrive il manifest. Spazio su disco disponibile: ~900 GB.
 
-**A4. Filtro dei pesticidi** – `scripts/05_waterbase_pesticidi.py` (DuckDB). Tiene solo:
+**A4. Filtro dei pesticidi** – `import/05_waterbase_pesticidi.py` (DuckDB). Tiene solo:
 - sostanze dell'elenco EEA (A2), tramite `observedPropertyDeterminandCode`;
 - matrice acqua (`procedureAnalysedMatrix = 'W'`; esclusi sedimenti, organismi, particolato);
 - anni 1990–2025;
@@ -84,7 +84,7 @@ Rilasci da coprire (anni diversi in pubblicazioni diverse):
 - 2018 e successivi: rilasci "preliminary" annuali.
 Tabelle 1992–2012 anche sulla pagina del Pesticide National Synthesis Project: https://doi.org/10.5066/F7NP22KM
 
-**B1. Download** – `scripts/06_usgs_pesticidi_contee.py`: tutti i rilasci in `raw/usgs_pesticidi/`, un manifest.
+**B1. Download** – `import/06_usgs_pesticidi_contee.py`: tutti i rilasci in `raw/usgs_pesticidi/`, un manifest.
 **B2. Armonizzazione** – unione degli anni in un'unica tabella; anni sovrapposti (2008–2009) presi
 dal rilascio più recente; nomi dei composti uniformati.
 **Da documentare:** i metodi di stima cambiano tra i rilasci (per esempio sul trattamento dei semi
@@ -101,11 +101,11 @@ viene ripartito sugli esagoni in proporzione alla superficie (fase di aggregazio
 - Parametri utili: `countrycode=US`, `statecode=US:XX`, `characteristicType=...`, `sampleMedia=Water`,
   `startDateLo=01-01-1990`, `startDateHi=12-31-2025` (formato MM-GG-AAAA), `mimeType=csv`, `zip=yes`.
 
-**B4. Ricognizione** – `scripts/07_wqp_riepilogo.py`: prima di scaricare, chiede il **numero** di misure
+**B4. Ricognizione** – `import/07_wqp_riepilogo.py`: prima di scaricare, chiede il **numero** di misure
 di pesticidi per stato (servizio di riepilogo) e lo salva in un CSV. Serve a stimare il volume e a
 verificare il nome esatto del gruppo di sostanze "pesticidi" nel vocabolario WQP (da confermare con
 la prima esecuzione; l'elenco dei valori ammessi è su https://www.waterqualitydata.us/Codes/characteristictype).
-**B5. Download** – `scripts/08_wqp_download.py`: uno stato alla volta, file separati in
+**B5. Download** – `import/08_wqp_download.py`: uno stato alla volta, file separati in
 `raw/wqp/<stato>.zip` (misure) e `raw/wqp/stazioni/<stato>.zip`; se una richiesta fallisce si ripete
 solo quella; manifest unico.
 **B6. Filtro e armonizzazione** – come per Waterbase: sostanze allineate tramite codice CAS
@@ -123,7 +123,7 @@ Pagina dei file: https://data-donnees.az.ec.gc.ca/data/sites/assess/Canadian-Wat
 **Limite da dichiarare:** programma recente (pilota di due anni, piena attività dal 2024), quindi
 utile come dato recente, non per le tendenze di lungo periodo; i siti cambiano di anno in anno.
 
-**C2. Script** – `archivio/canada/scripts/10_cwmpp_download.py` e `11_cwmpp_pesticidi.py`.
+**C2. Script** – `archivio/canada/import/10_cwmpp_download.py` e `11_cwmpp_pesticidi.py`.
 
 **C3. Cosa non c'è.** Il monitoraggio federale di lungo periodo (ECCC, dal 2000) copre soprattutto
 nutrienti, metalli e parametri fisici, non i pesticidi in modo regolare. Non esiste un equivalente

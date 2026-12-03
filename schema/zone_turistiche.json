@@ -1,6 +1,6 @@
 {
   "collezione": "zone_turistiche",
-  "script": "scripts/35_mongo_turismo.py",
+  "script": "import/35_mongo_turismo.py",
   "validationLevel": "strict",
   "validationAction": "error",
   "validator": {
@@ -123,7 +123,7 @@
             "type",
             "coordinates"
           ],
-          "description": "Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), con indice 2dsphere: serve a dire in quale zona cade un punto ($geoIntersects) o quali osservazioni stanno dentro una zona ($geoWithin). Assente se MongoDB non ha accettato la geometria",
+          "description": "Confine semplificato in GeoJSON (circa 100 m per le unita' NPS, 1 km per le regioni; script 15), conservato con la zona. Nessuna operazione lo interroga: le celle (`celle`) sono calcolate in anticipo dallo script 15. Assente per le zone senza confine",
           "properties": {
             "type": {
               "enum": [

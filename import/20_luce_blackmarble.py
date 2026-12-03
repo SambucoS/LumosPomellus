@@ -25,11 +25,11 @@ Modifiche del 04/11/2026:
     con --elimina-h5, resta la provenienza esatta per riscaricarla (requisito 15).
 
 Uso tipico:
-  python scripts/20_luce_blackmarble.py --input osservazioni.csv --token IL_TUO_TOKEN
+  python import/20_luce_blackmarble.py --input osservazioni.csv --token IL_TUO_TOKEN
 Prima di scaricare, per vedere quante tessere e quanti GB servono:
-  python scripts/20_luce_blackmarble.py --input osservazioni.csv --solo-controllo
+  python import/20_luce_blackmarble.py --input osservazioni.csv --solo-controllo
 Pixel di controllo (script 24), solo tre anni:
-  python scripts/20_luce_blackmarble.py --input processed/controllo/punti_controllo.csv \\
+  python import/20_luce_blackmarble.py --input processed/controllo/punti_controllo.csv \\
          --cartella-output processed/controllo --tutti-gli-anni --anni 2012,2017,2023 --elimina-h5
 
 Dipendenze: pip install pandas numpy h5py requests openpyxl

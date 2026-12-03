@@ -11,8 +11,8 @@ singole misure (DisaggregatedData), altri solo le medie annuali (AggregatedData)
 Servono quindi entrambe. AggregatedDataByWaterBody e' quasi solo storica e non si usa.
 
 Uso:
-  python scripts/04_waterbase_download.py            # scarica (~1,7 GB) e scrive il manifest
-  python scripts/04_waterbase_download.py verifica   # controlla gli sha256
+  python import/04_waterbase_download.py            # scarica (~1,7 GB) e scrive il manifest
+  python import/04_waterbase_download.py verifica   # controlla gli sha256
 
 Output: raw/waterbase/*  +  raw/waterbase/manifest.json
 """

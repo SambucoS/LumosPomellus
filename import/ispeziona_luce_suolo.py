@@ -4,8 +4,8 @@ Ispeziona le tabelle prodotte dagli script 20 (luce), 21 (celle del perimetro) e
 per ognuna mostra righe, colonne, tipi, valori mancanti, se la chiave e' davvero univoca
 e come si distribuiscono le colonne di stato. Solo lettura: non modifica nessun file.
 
-Uso:  python scripts/ispeziona_luce_suolo.py
-      python scripts/ispeziona_luce_suolo.py --cartella output      (se i CSV sono altrove)
+Uso:  python import/ispeziona_luce_suolo.py
+      python import/ispeziona_luce_suolo.py --cartella output      (se i CSV sono altrove)
 """
 import argparse
 from pathlib import Path

@@ -62,9 +62,9 @@ Scelte di modello:
   - un valore sconosciuto non si scrive.
 
 Uso (dalla cartella del progetto):
-  python scripts/32_mongo_misure_annuali.py --prova          # conteggi e un documento di esempio
-  python scripts/32_mongo_misure_annuali.py                  # carica il 2012-2023 (valutazione A)
-  python scripts/32_mongo_misure_annuali.py --da 2001        # carica il 2001-2023 (valutazione B)
+  python import/32_mongo_misure_annuali.py --prova          # conteggi e un documento di esempio
+  python import/32_mongo_misure_annuali.py                  # carica il 2012-2023 (valutazione A)
+  python import/32_mongo_misure_annuali.py --da 2001        # carica il 2001-2023 (valutazione B)
 """
 import argparse
 import tempfile
@@ -309,7 +309,7 @@ def main():
         {}, {"fonte": 1, "area": 1, "paese": 1, "categoria_acqua": 1, "nel_perimetro": 1, "posizione": 1,
              "celle": 1})}
     if not stazioni:
-        raise SystemExit("La collezione `stazioni` e' vuota: eseguire prima scripts/31_mongo_stazioni.py")
+        raise SystemExit("La collezione `stazioni` e' vuota: eseguire prima import/31_mongo_stazioni.py")
     if not any("celle" in s for s in stazioni.values()):
         print("  ATTENZIONE: nessuna stazione ha il campo `celle` (D25): eseguire lo script 31 con "
               "processed/acque/celle_stazioni.parquet presente")

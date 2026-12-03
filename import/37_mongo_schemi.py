@@ -6,15 +6,15 @@ per ogni campo, piu' eventuali controlli $expr tra campi diversi). Questo script
   - controlla quanti documenti gia' caricati NON rispettano lo schema (query con $nor sul validatore);
   - con --applica, sostituisce lo schema nelle collezioni esistenti con collMod: i dati non si ricaricano
     (utile quando cambiano solo descrizioni o vincoli compatibili con i documenti presenti);
-  - esporta ogni schema in mongodb/schemi/<collezione>.json, la copia leggibile per la relazione;
+  - esporta ogni schema in schema/<collezione>.json, la copia leggibile per la relazione;
   - con --dizionario, scrive docs/dizionario_dati.md: per ogni collezione una tabella campo, tipo, obbligatorio,
     descrizione, generata dalle description degli schemi.
 
 Uso (dalla cartella del progetto, MongoDB acceso):
-  python scripts/37_mongo_schemi.py                  # controllo ed esportazione, senza toccare le collezioni
-  python scripts/37_mongo_schemi.py --applica        # anche collMod sulle collezioni
-  python scripts/37_mongo_schemi.py --dizionario     # anche il dizionario dei dati
-  python scripts/37_mongo_schemi.py --senza-mongo --dizionario   # solo file, senza database
+  python import/37_mongo_schemi.py                  # controllo ed esportazione, senza toccare le collezioni
+  python import/37_mongo_schemi.py --applica        # anche collMod sulle collezioni
+  python import/37_mongo_schemi.py --dizionario     # anche il dizionario dei dati
+  python import/37_mongo_schemi.py --senza-mongo --dizionario   # solo file, senza database
 """
 import argparse
 import importlib
@@ -70,11 +70,11 @@ def righe(props, richiesti, prefisso=""):
 
 def dizionario(schemi):
     md = ["# Dizionario dei dati (database `lucciole`)", "",
-          "Generato da `scripts/37_mongo_schemi.py` dalle `description` degli schemi di validazione: per cambiare "
+          "Generato da `import/37_mongo_schemi.py` dalle `description` degli schemi di validazione: per cambiare "
           "un testo si modifica lo schema nello script di caricamento, non questo file.", ""]
     for coll, (modulo, schema) in schemi.items():
         js = schema["$jsonSchema"]
-        md += [f"## `{coll}`", "", js.get("title", ""), "", f"Script: `scripts/{modulo}.py`", "",
+        md += [f"## `{coll}`", "", js.get("title", ""), "", f"Script: `import/{modulo}.py`", "",
                "| Campo | Tipo | Obbligatorio | Descrizione |", "|---|---|---|---|"]
         for campo, t, obbl, descr in righe(js["properties"], js.get("required", [])):
             md.append(f"| `{campo}` | {t} | {obbl} | {descr.replace('|', '/')} |")
@@ -115,11 +115,11 @@ def main():
                         db.command({"collMod": coll, "validator": schema,
                                     "validationLevel": "strict", "validationAction": "error"})
                         print("    schema aggiornato (collMod)")
-        f = ROOT / "mongodb" / "schemi" / f"{coll}.json"
-        f.write_text(json.dumps({"collezione": coll, "script": f"scripts/{modulo}.py", "validationLevel": "strict",
+        f = ROOT / "schema" / f"{coll}.json"
+        f.write_text(json.dumps({"collezione": coll, "script": f"import/{modulo}.py", "validationLevel": "strict",
                                  "validationAction": "error", "validator": schema},
                                 indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
-    print(f"Schemi esportati in mongodb/schemi/ ({len(schemi)})")
+    print(f"Schemi esportati in schema/ ({len(schemi)})")
     if a.dizionario:
         dizionario(schemi)
 

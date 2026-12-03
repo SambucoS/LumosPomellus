@@ -1,6 +1,6 @@
 {
   "collezione": "stazioni",
-  "script": "scripts/31_mongo_stazioni.py",
+  "script": "import/31_mongo_stazioni.py",
   "validationLevel": "strict",
   "validationAction": "error",
   "validator": {

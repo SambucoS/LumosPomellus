@@ -20,8 +20,8 @@ non serve elencare i campi uno per uno. Gli oggetti annidati e gli array diventa
 Uso (con MongoDB e Neo4j accesi):
   pip install neo4j pymongo h3
   export NEO4J_PASSWORD=la_tua_password
-  python scripts/40_neo4j_carica.py
-  python scripts/40_neo4j_carica.py --senza-vicine      # salta le relazioni VICINA tra celle
+  python import/40_neo4j_carica.py
+  python import/40_neo4j_carica.py --senza-vicine      # salta le relazioni VICINA tra celle
 
 Lo script si puo' rilanciare: usa MERGE sulle chiavi con vincolo di unicita', quindi non crea duplicati.
 """

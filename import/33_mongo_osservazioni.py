@@ -2,7 +2,7 @@
 Carica in MongoDB la collezione `osservazioni` (database `lucciole`).
 
 Un documento per record di lucciola: le presenze GBIF (Lampyridae, USA ed Europa) e i rilievi di Firefly Watch
-(USA), dalla tabella prodotta dalla pulizia unica (scripts/11_lucciole_pulizia.py, decisioni D13-D16).
+(USA), dalla tabella prodotta dalla pulizia unica (import/11_lucciole_pulizia.py, decisioni D13-D16).
 
 Fonte: processed/lucciole/osservazioni.parquet
 
@@ -29,8 +29,8 @@ Scelte di modello:
     restano con nel_perimetro: false, come nelle stazioni (D4).
 
 Uso (dalla cartella del progetto):
-  python scripts/33_mongo_osservazioni.py --prova    # conteggi, verifica dello schema e due esempi, senza database
-  python scripts/33_mongo_osservazioni.py            # ricrea la collezione e la carica
+  python import/33_mongo_osservazioni.py --prova    # conteggi, verifica dello schema e due esempi, senza database
+  python import/33_mongo_osservazioni.py            # ricrea la collezione e la carica
 """
 import argparse
 import math

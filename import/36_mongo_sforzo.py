@@ -16,8 +16,8 @@ Scelte di modello:
     un campo `nel_perimetro`.
 
 Uso (dalla cartella del progetto):
-  python scripts/36_mongo_sforzo.py --prova     # conteggi e un esempio, senza database
-  python scripts/36_mongo_sforzo.py             # ricrea la collezione e la carica
+  python import/36_mongo_sforzo.py --prova     # conteggi e un esempio, senza database
+  python import/36_mongo_sforzo.py             # ricrea la collezione e la carica
 """
 import argparse
 import json
@@ -107,8 +107,8 @@ def main():
     db.create_collection(COLLEZIONE, validator=SCHEMA, validationLevel="strict", validationAction="error")
     for i in range(0, len(docs), 10_000):
         db[COLLEZIONE].insert_many(docs[i:i + 10_000], ordered=False)
-    f = ROOT / "mongodb" / "schemi" / f"{COLLEZIONE}.json"
-    f.write_text(json.dumps({"collezione": COLLEZIONE, "script": "scripts/36_mongo_sforzo.py",
+    f = ROOT / "schema" / f"{COLLEZIONE}.json"
+    f.write_text(json.dumps({"collezione": COLLEZIONE, "script": "import/36_mongo_sforzo.py",
                              "validationLevel": "strict", "validationAction": "error", "validator": SCHEMA},
                             indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Caricati {db[COLLEZIONE].count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE}; "

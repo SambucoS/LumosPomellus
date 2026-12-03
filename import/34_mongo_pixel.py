@@ -41,9 +41,9 @@ Scelte di modello:
     GBIF e Firefly Watch, cioe' il riferimento dal lato "molti" della relazione osservazione -> pixel.
 
 Uso (dalla cartella del progetto):
-  python scripts/34_mongo_pixel.py --prova                    # conteggi e due esempi, senza scrivere
-  python scripts/34_mongo_pixel.py                            # ricrea la collezione e la carica
-  python scripts/34_mongo_pixel.py --collega-osservazioni     # ... e collega osservazioni e rilievi ai pixel
+  python import/34_mongo_pixel.py --prova                    # conteggi e due esempi, senza scrivere
+  python import/34_mongo_pixel.py                            # ricrea la collezione e la carica
+  python import/34_mongo_pixel.py --collega-osservazioni     # ... e collega osservazioni e rilievi ai pixel
 """
 import argparse
 import json
@@ -184,7 +184,7 @@ def celle_valide_stazioni(db):
 def pq(nome):
     f = LS / f"{nome}.parquet"
     if not f.exists():
-        raise SystemExit(f"Manca {f.relative_to(ROOT)}: eseguire prima scripts/25_luce_suolo_parquet.py "
+        raise SystemExit(f"Manca {f.relative_to(ROOT)}: eseguire prima import/25_luce_suolo_parquet.py "
                          "(oppure copiare la cartella processed/luce_suolo ricevuta)")
     return f"read_parquet('{f.as_posix()}')"
 
@@ -341,16 +341,16 @@ def main():
     c.create_index([("cella_h3", ASCENDING)])
     print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s)")
 
-    schema_file = ROOT / "mongodb" / "schemi" / "pixel.json"
+    schema_file = ROOT / "schema" / "pixel.json"
     schema_file.parent.mkdir(parents=True, exist_ok=True)
-    schema_file.write_text(json.dumps({"collezione": COLLEZIONE, "script": "scripts/34_mongo_pixel.py",
+    schema_file.write_text(json.dumps({"collezione": COLLEZIONE, "script": "import/34_mongo_pixel.py",
                                        "validationLevel": "strict", "validationAction": "error",
                                        "validator": SCHEMA}, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Schema esportato in {schema_file.relative_to(ROOT)}")
 
     if a.collega_osservazioni:
         if "osservazioni" not in db.list_collection_names():
-            raise SystemExit("Manca la collezione `osservazioni`: eseguire prima scripts/33_mongo_osservazioni.py")
+            raise SystemExit("Manca la collezione `osservazioni`: eseguire prima import/33_mongo_osservazioni.py")
         ops = [UpdateOne({"_id": r.oss_id}, {"$set": {"pixel": r.cella_id}}) for r in legami.itertuples()]
         trovati = 0
         for i in range(0, len(ops), LOTTO):

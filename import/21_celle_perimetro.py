@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Prepara la lista delle celle (pixel Black Marble, ~500 m) con osservazioni di lucciole nel perimetro di lavoro.
-Serve a scripts/20_luce_blackmarble.py (luce), 22_copertura_suolo.py (suolo) e 24_pixel_controllo.py (controlli).
+Serve a import/20_luce_blackmarble.py (luce), 22_copertura_suolo.py (suolo) e 24_pixel_controllo.py (controlli).
 
 Fonte (04/11/2026, disallineamento 2): la tabella della pulizia unica delle lucciole,
-processed/lucciole/osservazioni.parquet (scripts/11_lucciole_pulizia.py, decisioni D13-D16). Perimetro, presenze,
+processed/lucciole/osservazioni.parquet (import/11_lucciole_pulizia.py, decisioni D13-D16). Perimetro, presenze,
 doppioni ed errori di posizione sono quindi gli stessi delle celle H3 e di MongoDB. Prima lo script leggeva
 processed/osservazioni.csv dello script 20: gli insiemi di pixel coincidono quasi del tutto (differenze di 1-2 pixel).
 
@@ -31,10 +31,10 @@ e processed/osservazioni_pixel.csv: un'osservazione per riga (oss_id = _id della
 cella_id), usata dallo script 34 per collegare osservazioni e rilievi ai pixel.
 
 Uso:
-  python scripts/21_celle_perimetro.py
-  python scripts/21_celle_perimetro.py --anche-incerte      # tiene anche le incertezze oltre 1000 m
-  python scripts/21_celle_perimetro.py --senza-rilievi      # solo GBIF, come prima di D23
-  python scripts/21_celle_perimetro.py --confronta processed/celle_usa_europa_vecchio.csv   # differenze con una lista
+  python import/21_celle_perimetro.py
+  python import/21_celle_perimetro.py --anche-incerte      # tiene anche le incertezze oltre 1000 m
+  python import/21_celle_perimetro.py --senza-rilievi      # solo GBIF, come prima di D23
+  python import/21_celle_perimetro.py --confronta processed/celle_usa_europa_vecchio.csv   # differenze con una lista
 """
 import argparse
 import sys

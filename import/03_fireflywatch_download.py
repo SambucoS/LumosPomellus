@@ -11,8 +11,8 @@ La pagina non indica una licenza: i dati sono usati a fini didattici citando la 
 e la mancanza di una licenza esplicita e' dichiarata nella documentazione.
 
 Uso:
-  python scripts/03_fireflywatch_download.py            # scarica e scrive il manifest
-  python scripts/03_fireflywatch_download.py verifica   # controlla gli sha256
+  python import/03_fireflywatch_download.py            # scarica e scrive il manifest
+  python import/03_fireflywatch_download.py verifica   # controlla gli sha256
 
 Output: raw/fireflywatch/*.xlsx + raw/fireflywatch/manifest.json
 """

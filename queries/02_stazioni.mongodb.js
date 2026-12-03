@@ -1,12 +1,12 @@
 // =====================================================================================
 // Query sulla collezione `stazioni` (database `lucciole`)
 // Un documento = una stazione di misura delle acque con almeno una misura di pesticidi (110.345):
-// Europa da EEA Waterbase, USA dal Water Quality Portal. Caricata da scripts/31_mongo_stazioni.py
+// Europa da EEA Waterbase, USA dal Water Quality Portal. Caricata da import/31_mongo_stazioni.py
 //
 // Esecuzione:
 //   - VS Code, estensione "MongoDB for VS Code": aprire il file (e' un "playground") e premere Play;
 //     per una sola query, selezionarla e usare "Run Selected Lines From Playground";
-//   - terminale:  mongosh mongodb/query/02_stazioni.mongodb.js
+//   - terminale:  mongosh queries/02_stazioni.mongodb.js
 //   - Compass: copiare un blocco nella shell (dopo `use lucciole`).
 // "Risultato" = quanto ottenuto sul PC il 04/11/2026.
 // =====================================================================================

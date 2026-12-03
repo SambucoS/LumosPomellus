@@ -1,6 +1,6 @@
 {
   "collezione": "sforzo_insetti",
-  "script": "scripts/36_mongo_sforzo.py",
+  "script": "import/36_mongo_sforzo.py",
   "validationLevel": "strict",
   "validationAction": "error",
   "validator": {

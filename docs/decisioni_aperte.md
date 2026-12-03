@@ -181,7 +181,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   atrazina da 18,6% a 12,2%; imidacloprid da 11,2% a 7,4%; AMPA da 39,6% a 36,1%; glifosato da 23,5% a 21,0%.
   Nel WQP i valori uguali al limite sono 7.182 su 505.886 quantificati (1,4%). Nel WQP una misura segnalata come
   rilevata ma uguale al limite finisce nel campo `tracce`.
-- **Dove:** `scripts/32_mongo_misure_annuali.py` (condizione `valore > limite`). I file puliti non cambiano: la regola
+- **Dove:** `import/32_mongo_misure_annuali.py` (condizione `valore > limite`). I file puliti non cambiano: la regola
   si applica al calcolo delle misure annuali.
 - **Limite da dichiarare:** si perde anche qualche misura vera che cadeva proprio sul limite. È un errore piccolo e
   prudente (sottostima), contro una sovrastima del doppio per le sostanze vietate.
@@ -196,7 +196,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   `loq_mediano_ug_l` scendeva a 0 in 5.685 sostanze-stazioni-anno, che risultavano "giudicabili" rispetto alla soglia
   (M8) anche senza esserlo; 120 medie annue valevano 0, contro la regola "mai zero".
 - **Decisione:** un limite ≤ 0 si tratta come mancante, in entrambe le fonti.
-- **Dove:** `scripts/32_mongo_misure_annuali.py`; i file puliti non cambiano.
+- **Dove:** `import/32_mongo_misure_annuali.py`; i file puliti non cambiano.
 - **Effetto (2012–2023, prima → dopo):** rilevamenti invariati (1.228.515); sostanze-stazioni-anno giudicabili e sopra
   la soglia di media annua da 21.622 a 20.976 (−3%); imidacloprid da 2.164 a 2.084. Sul PC (query 03 e 04): M5 Europa
   da 35.593 a 35.636 stazioni-anno con limite sopra la soglia dell'imidacloprid; M8 imidacloprid sopra soglia in Europa
@@ -223,8 +223,8 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   molto più frequenti negli USA in ogni categoria; deboli le falde più contaminate in Europa (differenze di millesimi);
   non solidi i laghi europei più contaminati (era la sensibilità dei laboratori olandesi). Dettagli in
   `docs/diario_mongodb.md`.
-- **Dove:** `scripts/32_mongo_misure_annuali.py` (campi `n_sc`, `rilevate_sc`, collezione `soglie_comuni`) e
-  `mongodb/query/04_confronti_acque.mongodb.js` (M7b).
+- **Dove:** `import/32_mongo_misure_annuali.py` (campi `n_sc`, `rilevate_sc`, collezione `soglie_comuni`) e
+  `queries/04_confronti_acque.mongodb.js` (M7b).
 
 ### D9. Misure usate e indicatori dei pesticidi misurati (04/11/2026; erano le questioni aperte 3 e 4)
 
@@ -340,7 +340,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   16 longitudini fuori scala (riportate in [-180, 180]), 551 rilievi fuori perimetro (Canada e altri).
 - **Correzione (04/11/2026):** nel protocollo 2018–2023 la risposta "None" (zero lucciole, nessuna luce) era letta
   da pandas come cella vuota. Ora conta come risposta: i rilievi 2018–2023 senza lucciole passano da 1.011 a 3.068.
-- **Dove:** `scripts/11_lucciole_pulizia.py`, report in `processed/lucciole/report_pulizia.md`.
+- **Dove:** `import/11_lucciole_pulizia.py`, report in `processed/lucciole/report_pulizia.md`.
 
 ### D17. Luce e suolo: due livelli, pixel con osservazioni e pixel di controllo (04/11/2026; era la questione aperta 9)
 
@@ -362,7 +362,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   zona; dare una stima della luce anche agli esagoni con stazioni dell'acqua ma senza lucciole.
 - **Cosa non permette:** dire che in un pixel senza osservazioni le lucciole non ci sono. Un pixel di controllo
   è "non osservato", non "senza lucciole" (stessa regola di D2).
-- **Dove:** `scripts/24_pixel_controllo.py`; risultati in `processed/controllo/`.
+- **Dove:** `import/24_pixel_controllo.py`; risultati in `processed/controllo/`.
 - **Aggiunte (04/11/2026, disallineamenti 4 e 5, D23):** lo script 24 non si riesegue. Gli esagoni che dovrebbero avere
   controlli e non li hanno (soli rilievi Firefly Watch, stazioni dell'acqua mancanti) li ricevono dallo script 26,
   con lo stesso campionamento ma con un **seme per esagono** (seme 2026 e codice dell'esagono): ogni aggiunta è
@@ -529,6 +529,6 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Da dichiarare:** un valore attribuito dal corpo idrico è meno preciso di quello di una stazione con coordinate.
   Ogni peso porta la sua origine, e i confronti per cella si ripetono anche con le sole stazioni con coordinate:
   se le conclusioni non cambiano, l'approssimazione regge.
-- **Dove:** `scripts/14_celle_stazioni.py` (confini, celle, pesi, report in `processed/acque/`), letti da
-  `scripts/31_mongo_stazioni.py` e copiati da `scripts/32_mongo_misure_annuali.py`. Il file
+- **Dove:** `import/14_celle_stazioni.py` (confini, celle, pesi, report in `processed/acque/`), letti da
+  `import/31_mongo_stazioni.py` e copiati da `import/32_mongo_misure_annuali.py`. Il file
   `processed/acque/celle_stazioni.parquet` è su GitHub: chi non ha i confini (7,4 GB) carica le stesse celle.

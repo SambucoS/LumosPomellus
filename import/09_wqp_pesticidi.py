@@ -2,7 +2,7 @@
 """
 Pulizia del Water Quality Portal: misure di pesticidi nelle acque degli Stati Uniti,
 1990-2025, da raw/wqp/ a processed/wqp/, con report di qualita'.
-Richiede di aver eseguito prima scripts/05_waterbase_pesticidi.py (usa l'elenco EEA
+Richiede di aver eseguito prima import/05_waterbase_pesticidi.py (usa l'elenco EEA
 delle sostanze in processed/waterbase/sostanze_eea.csv).
 
 Scelte (da riportare nella documentazione):
@@ -35,7 +35,7 @@ Scelte (da riportare nella documentazione):
         come 'ok' (NOT di un confronto con NULL e' NULL, non vero) e 'rilevato' poteva restare NULL.
         Ora sono 'valore assente' e 'rilevato' e' sempre vero o falso.
 
-Uso:   python scripts/09_wqp_pesticidi.py
+Uso:   python import/09_wqp_pesticidi.py
 Output: processed/wqp/misure_pesticidi.parquet, stazioni.parquet, sostanze_wqp.csv, report_pulizia.md/.json
 """
 import json, sys, time, zipfile
@@ -104,7 +104,7 @@ def q(con, sql):
 
 def main():
     if not EEA.exists():
-        sys.exit("Manca processed/waterbase/sostanze_eea.csv: esegui prima scripts/05_waterbase_pesticidi.py")
+        sys.exit("Manca processed/waterbase/sostanze_eea.csv: esegui prima import/05_waterbase_pesticidi.py")
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     report = {"fonte": "Water Quality Portal (WQX 2.2)", "anni": list(ANNI)}

@@ -21,7 +21,7 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
 
 ## 03/11/2026 — Collezione `sostanze`
 
-- **Script:** `scripts/30_mongo_sostanze.py` (opzione `--prova` per vedere i documenti senza scrivere).
+- **Script:** `import/30_mongo_sostanze.py` (opzione `--prova` per vedere i documenti senza scrivere).
 - **Fonti:** `processed/waterbase/sostanze_eea.csv` (elenco EEA, 302 pesticidi) e
   `processed/wqp/sostanze_wqp.csv` (abbinamento dei nomi del Water Quality Portal).
 - **Un documento = una sostanza.** 302 documenti.
@@ -63,7 +63,7 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
 
 ## 04/11/2026 — Collezione `stazioni`
 
-- **Script:** `scripts/31_mongo_stazioni.py` (opzione `--prova`).
+- **Script:** `import/31_mongo_stazioni.py` (opzione `--prova`).
 - **Fonti:** stazioni e misure di Waterbase e del Water Quality Portal (`processed/…/stazioni.parquet`,
   `processed/…/misure_pesticidi.parquet`).
 - **Un documento = una stazione con almeno una misura di pesticidi.** 110.345 documenti nella versione
@@ -127,7 +127,7 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
 
 ## 04/11/2026 — Collezione `misure_annuali`
 
-- **Script:** `scripts/32_mongo_misure_annuali.py` (opzioni `--prova`, `--da`, `--a`; predefinito 2012–2023).
+- **Script:** `import/32_mongo_misure_annuali.py` (opzioni `--prova`, `--da`, `--a`; predefinito 2012–2023).
   Va eseguito dopo 30 e 31: copia campi da `stazioni` e usa le soglie EQS dell'elenco EEA.
 - **Un documento = una stazione in un anno.** Contiene l'elenco delle sostanze misurate, ciascuna con campioni,
   rilevamenti, frequenza, media, massimo, limite di quantificazione mediano e superamenti delle soglie.
@@ -158,7 +158,7 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
      `not anomalo_eea` le escludeva quasi tutte (vuoto ≠ falso). Corretto con `coalesce(anomalo_eea, false)`.
   2. **Memoria:** far costruire a DuckDB direttamente gli array annidati richiedeva troppa memoria. Soluzione:
      DuckDB produce righe piatte (stazione, anno, sostanza) ordinate, Python compone i documenti, un anno alla volta.
-  3. **File temporanei:** in una prova DuckDB ha lasciato file temporanei nella cartella `scripts/`, spostati in
+  3. **File temporanei:** in una prova DuckDB ha lasciato file temporanei nella cartella `import/`, spostati in
      `_da_eliminare/`. Ora lo script li manda nella cartella temporanea di sistema.
   4. **Valori negativi e nulli, scoperti dalla validazione.** Al primo caricamento sul PC MongoDB ha rifiutato
      un documento (`WQP:CEDEN-ASBS-TRI000_ORW:2012`) con l'errore `Document failed validation`: in `errInfo`, la
@@ -287,8 +287,8 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
 - **Pulizia della cartella:** eliminata `_da_eliminare/` (file temporanei di DuckDB lasciati da una prova).
 - **GitHub:** script 09 (corretto), 30, 31, 32, il diario e le decisioni caricati sul ramo `ordine-nuovo`.
 - **Schemi e query salvati come file** (cartella `mongodb/`): gli schemi `$jsonSchema` delle tre collezioni
-  esportati in JSON (`mongodb/schemi/`); le query eseguite finora in tre script mongosh commentati
-  (`mongodb/query/01_sostanze.mongodb.js` S1–S6, `02_stazioni.mongodb.js` T1–T6, `03_misure_annuali.mongodb.js` M1–M6), ciascuna con domanda,
+  esportati in JSON (`schema/`); le query eseguite finora in tre script mongosh commentati
+  (`queries/01_sostanze.mongodb.js` S1–S6, `02_stazioni.mongodb.js` T1–T6, `03_misure_annuali.mongodb.js` M1–M6), ciascuna con domanda,
   concetti del corso e risultato ottenuto; un README con le tabelle dei campi di ogni collezione.
   Le query di `misure_annuali` sugli USA segnate con (*) vanno rieseguite: sono state ottenute prima della
   correzione della pulizia del Water Quality Portal.
@@ -334,7 +334,7 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
   - **M6:** classifiche 2018–2023 confermate (Europa: AMPA 39,8%, desetilatrazina 28,9%, metolachlor 24,1%…;
     USA: 2,6-diclorobenzammide 47,4%, atrazina 43,2%, metolachlor 41,6%, …, imidacloprid 26,7%).
 - **Commenti dei file delle query aggiornati** con questi valori, compresi quelli precedenti alle correzioni.
-- **Query di confronto sulle acque (04/11), file `mongodb/query/04_confronti_acque.mongodb.js`.** Le prime
+- **Query di confronto sulle acque (04/11), file `queries/04_confronti_acque.mongodb.js`.** Le prime
   classifiche mescolavano acque diverse e soglie non giudicabili; tre query le rendono confrontabili, per otto
   sostanze di riferimento (imidacloprid, clorpirifos, atrazina, desetilatrazina, metolachlor, glifosato, diuron, 2,4-D):
   - **M7:** frequenza di rilevamento 2018–2023 per categoria d'acqua (fiumi, laghi, falde) e area;
@@ -388,7 +388,7 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
     AMPA da 39,6% a 36,1%; glifosato da 23,5% a 21,0%. Le sostanze davvero diffuse cambiano poco, quelle vietate crollano:
     conferma che si tratta di una codifica e non di contaminazione.
   - **Decisione D6 (04/11):** in entrambe le fonti "rilevata" significa valore strettamente sopra il limite. Modificato
-    `scripts/32_mongo_misure_annuali.py` (condizione `>` invece di `>=`); i file puliti non cambiano.
+    `import/32_mongo_misure_annuali.py` (condizione `>` invece di `>=`); i file puliti non cambiano.
 - **Caricamento 32 rieseguito con D6, query 03 e 04 rieseguite (04/11).** Risultati definitivi, riportati anche nei
   commenti dei file delle query:
   - **03:** M1, M4, M5 invariati (non dipendono dalla definizione di rilevata). M2: imidacloprid con `$elemMatch`
@@ -481,11 +481,11 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
 
 ## 04/11/2026 — Collezione `osservazioni`
 
-- **Pulizia unica prima del modello** (`scripts/11_lucciole_pulizia.py`, decisioni D13–D16): GBIF e Firefly Watch
+- **Pulizia unica prima del modello** (`import/11_lucciole_pulizia.py`, decisioni D13–D16): GBIF e Firefly Watch
   in una tabella, 193.610 righe. Nel 2012–2023, nel perimetro: GBIF Europa 45.958 presenze (45.260 usabili nelle
   celle, 32.737 eventi), GBIF USA 21.571 (19.386; 17.457), Firefly Watch 29.722 rilievi con esito; in tutto il periodo
   7.836 rilievi senza lucciole.
-- **Script:** `scripts/33_mongo_osservazioni.py` (opzione `--prova`, che qui non richiede il database).
+- **Script:** `import/33_mongo_osservazioni.py` (opzione `--prova`, che qui non richiede il database).
 - **Un documento = un record di lucciola.** 193.610 documenti, uno per riga della pulizia.
 - **Scelte di modello:**
   - **documenti eterogenei**: campi comuni più un sotto-documento proprio della fonte, `gbif` (specie, dataset,
@@ -512,7 +512,7 @@ Ogni voce: cosa si è fatto, perché, con quali numeri, cosa resta aperto.
   Michigan e Illinois (14 nel perimetro). La pulizia ora li normalizza e li segnala (`longitudine_normalizzata`);
   lo script 33 non scrive mai una posizione fuori scala. La validazione `$jsonSchema` non poteva accorgersene (controlla
   il tipo delle coordinate, non l'intervallo): è stato l'indice geografico a fare da controllo di qualità.
-- **Query:** `mongodb/query/05_osservazioni.mongodb.js`, O1–O6. Esito sul PC (04/11):
+- **Query:** `queries/05_osservazioni.mongodb.js`, O1–O6. Esito sul PC (04/11):
   - **O1:** conteggi identici al report della pulizia (GBIF Europa 45.958 / 45.260 / 32.737 eventi; USA 21.571 /
     19.386 / 17.457);
   - **O2:** la Svizzera ha il 72,5% di righe in eccesso (6.341 su 8.752): la doppia pubblicazione di InfoSpecies,

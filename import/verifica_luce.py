@@ -7,7 +7,7 @@ Due verifiche sull'affidabilita' della luce Black Marble (questione aperta 13). 
   2. poche notti utili: misure basate su meno di 10 notti senza nuvole, sopra e sotto i 60 gradi nord
      (pixel con osservazioni e pixel di controllo).
 
-Uso:  python scripts/verifica_luce.py
+Uso:  python import/verifica_luce.py
 """
 import duckdb
 

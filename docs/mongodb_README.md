@@ -8,19 +8,19 @@ raccontati in ordine cronologico in `docs/diario_mongodb.md`.
 Server locale (`mongodb://localhost:27017`, configurazione standalone), dalla cartella del progetto:
 
 ```
-python scripts/30_mongo_sostanze.py
-python scripts/31_mongo_stazioni.py
-python scripts/32_mongo_misure_annuali.py
-python scripts/33_mongo_osservazioni.py      # dopo la pulizia delle lucciole (scripts/11)
-python scripts/34_mongo_pixel.py --collega-osservazioni   # luce e suolo (Parquet di processed/luce_suolo/), dopo il 33
-python scripts/35_mongo_turismo.py           # turismo (Parquet di processed/turismo/)
-python scripts/36_mongo_sforzo.py            # sforzo sugli insetti per esagono (denominatore di M2)
-python scripts/37_mongo_schemi.py --applica --dizionario   # schemi: controllo, collMod, export, dizionario dei dati
+python import/30_mongo_sostanze.py
+python import/31_mongo_stazioni.py
+python import/32_mongo_misure_annuali.py
+python import/33_mongo_osservazioni.py      # dopo la pulizia delle lucciole (import/11)
+python import/34_mongo_pixel.py --collega-osservazioni   # luce e suolo (Parquet di processed/luce_suolo/), dopo il 33
+python import/35_mongo_turismo.py           # turismo (Parquet di processed/turismo/)
+python import/36_mongo_sforzo.py            # sforzo sugli insetti per esagono (denominatore di M2)
+python import/37_mongo_schemi.py --applica --dizionario   # schemi: controllo, collMod, export, dizionario dei dati
 ```
 
 Ogni schema ha un `title` e una `description` per ogni campo (annotazioni di JSON Schema: non vincolano i dati, ma si
 vedono in Compass e nei messaggi di errore della validazione). Lo script 37 controlla quanti documenti non rispettano
-lo schema, lo aggiorna nelle collezioni con `collMod` senza ricaricare i dati, lo esporta in `mongodb/schemi/` e
+lo schema, lo aggiorna nelle collezioni con `collMod` senza ricaricare i dati, lo esporta in `schema/` e
 genera il dizionario dei dati in `docs/dizionario_dati.md`.
 
 Differenze rispetto a JSON Schema "puro" (draft 2020-12, quello delle slide): `$jsonSchema` di MongoDB segue la
@@ -52,7 +52,7 @@ Tre modi:
   Ci si collega a `mongodb://localhost:27017`, si apre il file e si preme ▶ (*Run All*); per una sola query
   la si seleziona e si usa *Run Selected Lines From Playground*.
 - **Terminale**, con la MongoDB Shell installata a parte (`mongosh`):
-  `mongosh mongodb/query/03_misure_annuali.mongodb.js`
+  `mongosh queries/03_misure_annuali.mongodb.js`
 - **Compass:** si copia un blocco nella shell (*Open MongoDB shell*), dopo `use lucciole`.
 
 Ogni file comincia con `db = db.getSiblingDB("lucciole")`, quindi lavora sul database del progetto in tutti e

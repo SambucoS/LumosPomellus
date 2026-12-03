@@ -27,7 +27,7 @@ Nessun file in raw/ viene modificato.
 
 Uso (dalla cartella del progetto):
   pip install -r requirements.txt
-  python scripts/05_waterbase_pesticidi.py
+  python import/05_waterbase_pesticidi.py
 Durata indicativa: 15-40 minuti (il file delle misure estratto pesa ~28 GB).
 """
 import json, struct, sys, time, zipfile

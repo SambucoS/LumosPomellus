@@ -14,7 +14,7 @@
 //
 // Esecuzione:
 //   - VS Code, estensione "MongoDB for VS Code": aprire il file (e' un "playground") e premere Play;
-//   - terminale:  mongosh mongodb/query/04_confronti_acque.mongodb.js
+//   - terminale:  mongosh queries/04_confronti_acque.mongodb.js
 //   - Compass: copiare nella shell la parte iniziale (costanti e M0), poi un blocco alla volta.
 // "Risultato" = quanto ottenuto sul PC il 04/11/2026 dopo le decisioni D6 (rilevata = valore strettamente sopra
 // il limite), D7 (limiti <= 0 = non dichiarati) e D8 (soglia comune, per M7b). M7 e M9 non cambiano con D7. La prima esecuzione, prima di D6, aveva fatto scoprire il problema: aldrin "rilevato" nel 4% delle falde

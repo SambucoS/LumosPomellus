@@ -1,10 +1,10 @@
 // =====================================================================================
 // Query sulla collezione `osservazioni` (database `lucciole`)
 // Un documento = un record di lucciola: presenza GBIF o rilievo Firefly Watch (fonti con campi diversi nella
-// stessa collezione). Caricata da scripts/33_mongo_osservazioni.py dopo la pulizia (scripts/11, decisioni D13-D16).
+// stessa collezione). Caricata da import/33_mongo_osservazioni.py dopo la pulizia (import/11, decisioni D13-D16).
 //
 // Esecuzione: VS Code ("MongoDB for VS Code", pulsante Play), oppure
-//   mongosh mongodb/query/05_osservazioni.mongodb.js
+//   mongosh queries/05_osservazioni.mongodb.js
 // "Risultato" = quanto ottenuto sul PC il 04/11/2026 (O4 e O5 dopo la correzione della lettura di Firefly Watch).
 // =====================================================================================
 
@@ -124,7 +124,7 @@ if (stazione && stazione.posizione) {
     { $sort: { eventi: -1 } }
   ]).toArray().map(r => ({ specie: r._id ?? "(non a specie)", eventi: r.eventi,
                            km_medi: Math.round(r.km_medi / 100) / 10 })), ["specie", "eventi", "km_medi"]);
-} else { print("stazione non trovata: caricare prima scripts/31_mongo_stazioni.py\n"); }
+} else { print("stazione non trovata: caricare prima import/31_mongo_stazioni.py\n"); }
 
 // -------------------------------------------------------------------------------------
 // O6. Piano di esecuzione di O5: MongoDB usa l'indice 2dsphere?

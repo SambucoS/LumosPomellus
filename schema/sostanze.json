@@ -1,6 +1,6 @@
 {
   "collezione": "sostanze",
-  "script": "scripts/30_mongo_sostanze.py",
+  "script": "import/30_mongo_sostanze.py",
   "validationLevel": "strict",
   "validationAction": "error",
   "validator": {

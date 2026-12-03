@@ -26,17 +26,17 @@ Scrive: processed/aggiunte/osservazioni/celle.csv e punti.csv
 I file "punti" hanno le colonne lette dallo script 20; i file "celle" quelle lette dallo script 22.
 
 Uso:
-  python scripts/26_pixel_aggiunti.py
+  python import/26_pixel_aggiunti.py
 poi (chi e' responsabile di luce e suolo):
-  python scripts/20_luce_blackmarble.py --input processed/aggiunte/osservazioni/punti.csv \\
+  python import/20_luce_blackmarble.py --input processed/aggiunte/osservazioni/punti.csv \\
          --cartella-output processed/aggiunte/osservazioni --tutti-gli-anni --anni 2012-2023 --elimina-h5
-  python scripts/22_copertura_suolo.py --celle processed/aggiunte/osservazioni/celle.csv \\
+  python import/22_copertura_suolo.py --celle processed/aggiunte/osservazioni/celle.csv \\
          --cartella-output processed/aggiunte/osservazioni
-  python scripts/20_luce_blackmarble.py --input processed/aggiunte/controllo/punti_controllo.csv \\
+  python import/20_luce_blackmarble.py --input processed/aggiunte/controllo/punti_controllo.csv \\
          --cartella-output processed/aggiunte/controllo --tutti-gli-anni --anni 2012,2017,2023 --elimina-h5
-  python scripts/22_copertura_suolo.py --celle processed/aggiunte/controllo/celle_controllo.csv \\
+  python import/22_copertura_suolo.py --celle processed/aggiunte/controllo/celle_controllo.csv \\
          --cartella-output processed/aggiunte/controllo
-  python scripts/25_luce_suolo_parquet.py          # unisce misure vecchie e aggiunte
+  python import/25_luce_suolo_parquet.py          # unisce misure vecchie e aggiunte
 """
 import argparse
 import importlib

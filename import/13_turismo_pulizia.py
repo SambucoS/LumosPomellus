@@ -24,7 +24,7 @@ Regole:
 Output in processed/turismo/:
   zone_lucciole.parquet, nps_visite.parquet, eurostat_notti_nuts2.parquet, report_turismo.md
 
-Uso:  python scripts/13_turismo_pulizia.py
+Uso:  python import/13_turismo_pulizia.py
 """
 import re
 import sys

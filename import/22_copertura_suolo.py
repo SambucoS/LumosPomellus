@@ -26,8 +26,8 @@ Modifiche del 04/11/2026:
     con --elimina-tif (requisito 15).
 
 Uso tipico:
-  python scripts/22_copertura_suolo.py --celle processed/celle_usa_europa.csv --solo-controllo   # quanti file e GB
-  python scripts/22_copertura_suolo.py --celle processed/celle_usa_europa.csv --elimina-tif
+  python import/22_copertura_suolo.py --celle processed/celle_usa_europa.csv --solo-controllo   # quanti file e GB
+  python import/22_copertura_suolo.py --celle processed/celle_usa_europa.csv --elimina-tif
 
 Se si interrompe, rilanciando lo stesso comando riprende dai file mancanti.
 Dipendenze: pip install pandas numpy requests rasterio

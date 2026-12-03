@@ -1,6 +1,6 @@
 {
   "collezione": "pixel",
-  "script": "scripts/34_mongo_pixel.py",
+  "script": "import/34_mongo_pixel.py",
   "validationLevel": "strict",
   "validationAction": "error",
   "validator": {
@@ -26,14 +26,14 @@
             "osservazione",
             "controllo"
           ],
-          "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni o stazioni dell'acqua, come termine di confronto (D17); i controlli in acqua, senza uso del suolo o fuori perimetro non sono caricati (D21)"
+          "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni o stazioni dell'acqua, come termine di confronto; i controlli in acqua, senza uso del suolo o fuori perimetro non sono caricati"
         },
         "area": {
           "enum": [
             "Europa",
             "USA"
           ],
-          "description": "Area di studio (D3, D4, D13)"
+          "description": "Area di studio"
         },
         "cella_h3": {
           "bsonType": "string",
@@ -74,7 +74,7 @@
         "lucciole": {
           "bsonType": "int",
           "minimum": 0,
-          "description": "Solo pixel con osservazioni: quante volte sono state viste lucciole, cioe' osservazioni GBIF (doppioni compresi, D14) piu' rilievi Firefly Watch con lucciole. 0 = solo rilievi Firefly Watch, tutti senza lucciole (assenze vere, D23). I controlli non hanno il campo: sono non osservati, non assenze"
+          "description": "Solo pixel con osservazioni: quante volte sono state viste lucciole, cioe' osservazioni GBIF (doppioni compresi) piu' rilievi Firefly Watch con lucciole. 0 = solo rilievi Firefly Watch, tutti senza lucciole (assenze vere). I controlli non hanno il campo: sono non osservati, non assenze"
         },
         "chioma_2000_pct": {
           "bsonType": "double",

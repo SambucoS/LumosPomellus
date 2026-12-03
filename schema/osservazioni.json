@@ -1,6 +1,6 @@
 {
   "collezione": "osservazioni",
-  "script": "scripts/33_mongo_osservazioni.py",
+  "script": "import/33_mongo_osservazioni.py",
   "validationLevel": "strict",
   "validationAction": "error",
   "validator": {

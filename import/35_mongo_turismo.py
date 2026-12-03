@@ -32,9 +32,9 @@ Scelte di modello:
     la usa per il dizionario dei dati (docs/dizionario_dati.md).
 
 Uso (dalla cartella del progetto):
-  python scripts/15_celle_turismo.py             # prima: celle dei confini (processed/turismo/)
-  python scripts/35_mongo_turismo.py --prova     # conteggi ed esempi, senza scrivere
-  python scripts/35_mongo_turismo.py             # ricrea le due collezioni e le carica (2012-2023)
+  python import/15_celle_turismo.py             # prima: celle dei confini (processed/turismo/)
+  python import/35_mongo_turismo.py --prova     # conteggi ed esempi, senza scrivere
+  python import/35_mongo_turismo.py             # ricrea le due collezioni e le carica (2012-2023)
 """
 import argparse
 import json
@@ -229,7 +229,7 @@ SCHEMA_REGIONI = {
 def celle_per_id(collezione):
     f = TUR / "celle_turismo.parquet"
     if not f.exists():
-        raise SystemExit(f"Manca {f.relative_to(ROOT)}: lanciare prima scripts/15_celle_turismo.py")
+        raise SystemExit(f"Manca {f.relative_to(ROOT)}: lanciare prima import/15_celle_turismo.py")
     c = pd.read_parquet(f)
     c = c[c.collezione == collezione]
     return {i: [{"h3": r.h3, "h3_r3": r.h3_r3, "peso": float(r.peso)} for r in g.itertuples()]
@@ -381,9 +381,9 @@ def main():
             print(f"  {nome}: {len(rifiutati)} confini rifiutati da MongoDB, documenti caricati senza confine: "
                   + ", ".join(str(d["_id"]) for d in rifiutati) + " (primo errore: "
                   + e.details["writeErrors"][0]["errmsg"][:150] + ")")
-        f = ROOT / "mongodb" / "schemi" / f"{nome}.json"
+        f = ROOT / "schema" / f"{nome}.json"
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps({"collezione": nome, "script": "scripts/35_mongo_turismo.py",
+        f.write_text(json.dumps({"collezione": nome, "script": "import/35_mongo_turismo.py",
                                  "validationLevel": "strict", "validationAction": "error", "validator": schema},
                                 indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Caricati {db[nome].count_documents({}):,} documenti in {DATABASE}.{nome}; schema in "

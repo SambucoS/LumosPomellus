@@ -29,8 +29,8 @@ Scelte di modello:
     (pattern "computed"), per non dover rileggere milioni di misure.
 
 Uso (dalla cartella del progetto):
-  python scripts/31_mongo_stazioni.py --prova    # conteggi e due documenti di esempio, senza scrivere
-  python scripts/31_mongo_stazioni.py            # ricrea la collezione e la carica
+  python import/31_mongo_stazioni.py --prova    # conteggi e due documenti di esempio, senza scrivere
+  python import/31_mongo_stazioni.py            # ricrea la collezione e la carica
 """
 import argparse
 import math

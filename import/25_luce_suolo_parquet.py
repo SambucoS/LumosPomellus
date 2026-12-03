@@ -29,7 +29,7 @@ Pixel con osservazioni e legami vengono dallo script 21 (disallineamento 2): ese
 Con --solo-osservazioni riscrive solo questi due file: chi non ha i CSV di luce e suolo (non e' responsabile della
 fonte) puo' cosi' riallineare la cartella ricevuta alla propria pulizia delle lucciole.
 
-Uso:  python scripts/25_luce_suolo_parquet.py [--solo-osservazioni]
+Uso:  python import/25_luce_suolo_parquet.py [--solo-osservazioni]
 """
 import argparse
 import json

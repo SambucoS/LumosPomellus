@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 NON RIESEGUIRE (04/11/2026): i pixel estratti sono gia' misurati e con un elenco di esagoni diverso cambierebbero
-tutti. Le aggiunte (esagoni nuovi) si fanno con scripts/26_pixel_aggiunti.py, con un seme per esagono; il perimetro
+tutti. Le aggiunte (esagoni nuovi) si fanno con import/26_pixel_aggiunti.py, con un seme per esagono; il perimetro
 delle stazioni e' quello della collezione `stazioni` (script 31), non i rettangoli qui sotto.
 
 Pixel di controllo: pixel Black Marble scelti a caso negli stessi esagoni H3 delle osservazioni di
@@ -23,10 +23,10 @@ Output (in processed/controllo/):
   celle_controllo.csv   input per lo script 22 (cella_id, lat_centro, lon_centro, h3, motivo)
 
 Uso:
-  python scripts/24_pixel_controllo.py
-  python scripts/20_luce_blackmarble.py --input processed/controllo/punti_controllo.csv \\
+  python import/24_pixel_controllo.py
+  python import/20_luce_blackmarble.py --input processed/controllo/punti_controllo.csv \\
          --cartella-output processed/controllo --tutti-gli-anni --solo-controllo
-  python scripts/22_copertura_suolo.py --celle processed/controllo/celle_controllo.csv \\
+  python import/22_copertura_suolo.py --celle processed/controllo/celle_controllo.csv \\
          --cartella-output processed/controllo --solo-controllo
   (poi gli stessi comandi senza --solo-controllo, con --elimina-h5 / --elimina-tif)
 Dipendenze: pip install duckdb pandas numpy h3
