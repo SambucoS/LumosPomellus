@@ -8,7 +8,7 @@ Fonte: processed/sforzo/sforzo_insetti_h3.parquet (su GitHub)
 
 Scelte di modello:
   - _id = codice dell'esagono, lo stesso campo `cella_h3` di `osservazioni`, `stazioni` e `pixel`: le celle si
-    costruiscono con $lookup sull'_id; `cella_h3_r3` (risoluzione 3) per la valutazione B;
+    costruiscono con $lookup sull'_id; `cella_h3_r3` (risoluzione 3) per le analisi a risoluzione 3;
   - anni incorporati come array (bucket, al massimo 12 elementi): {anno, osservazioni, quadrati_1km};
   - totale del periodo calcolato una volta (pattern "computed");
   - nessun perimetro: il cubo copre anche Canada e paesi europei fuori dal perimetro e non dice il paese. Il filtro

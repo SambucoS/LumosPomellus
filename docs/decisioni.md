@@ -1,54 +1,16 @@
 # Decisioni di preprocessing e modellazione
 
-Scelte fatte durante l'acquisizione, la pulizia e il caricamento dei dati, ciascuna con il problema che risolve e il motivo. I riferimenti `D1`, `D2`… nei commenti del codice e nella relazione rimandano a questo documento.
+Scelte fatte durante l'acquisizione, la pulizia e il caricamento dei dati, ciascuna con il problema che risolve e il motivo. I riferimenti `D1`…`D25` nei commenti del codice e nella relazione rimandano a questo documento.
 
-## Decise
 
-### D1. Periodo principale: valutazione A, 2012–2023, solo dati reali (21/10/2026)
+### D1. Periodo di studio: 2012–2023, solo dati reali (21/10/2026)
 
-- **Scelta:** analisi principale 2012–2023 in due sottoperiodi di sei anni, 2012–2017 e 2018–2023.
+- **Scelta:** analisi 2012–2023 in due sottoperiodi di sei anni, 2012–2017 e 2018–2023.
 - **Motivazione:** è il periodo in cui tutte le variabili principali sono presenti sia negli USA sia in Europa.
   La luce notturna viene da un'unica serie satellitare (VIIRS / NASA Black Marble, dal 2012). Le lucciole negli
   USA sono 3.704 record nel 2012–2017 e 19.030 nel 2018–2023 (dopo l'esclusione del Canada, D3):
   bastano per i sottoperiodi, non per un'analisi anno per anno prima del 2018. Il confine al 2018 coincide con CORINE 2018 e con l'interruzione di Firefly Watch
   nel 2017. Il 2024 e il 2025 sono esclusi perché incompleti in più fonti.
-- **Dettagli:** docs/Nota_periodo_di_studio.pdf (v3), sezioni 2–4.
-- **Stato:** da sottoporre alla docente insieme alla proposta.
-
-### D2. Estensione: valutazione B, 2001–2023, dati reali con integrazione dichiarata (21/10/2026)
-
-- **Scelta:** valutazione di sensibilità 2001–2023 in quattro sottoperiodi: 2001–2006, 2007–2011,
-  2012–2017, 2018–2023, allineati a CORINE 2000/2006/2012/2018. Si lavora prima su A; B si aggiunge come estensione.
-- **Motivazione:** verificare se le differenze tra i due sottoperiodi di A fanno parte di una tendenza più lunga.
-  Il requisito 9 ammette dati sintetici solo a integrazione di quelli reali, con giustificazione.
-- **Regole:**
-  - **Lucciole mai stimate:** solo osservazioni reali. Una cella senza osservazioni è "non osservata", non "senza lucciole".
-  - **Celle più grandi negli USA:** per B le lucciole statunitensi si aggregano a H3 risoluzione 3
-    (circa 12.400 km²), perché prima del 2012 ci sono 1.457 (2001–2006) e 1.066 (2007–2011) record. L'Europa resta a risoluzione 5.
-  - **Fonti reali alternative, dove esistono:**
-    - luce: serie armonizzata NPP-VIIRS-like 2000–2023 (Chen et al., ESSD 2021, CC0);
-    - uso del suolo: MODIS dal 2001 e CORINE 2000 e 2006.
-  - **Stime solo per le pressioni e solo per coppia cella–sottoperiodo:**
-    - pesticidi applicati USA 2019–2023: valori 2018 scalati con l'andamento FAOSTAT degli USA, oppure le stime
-      definitive USGS se pubblicate;
-    - pesticidi misurati in Europa: interpolazione lineare solo tra due sottoperiodi con dati reali, senza estrapolazione.
-  - **Limite:** se per una variabile, in un continente, più del 30% delle coppie cella–sottoperiodo sarebbe stimato,
-    quella variabile esce da B per quel continente.
-  - **Provenienza:** ogni valore di pressione ha i campi `origine` (misurato / fonte_alternativa / imputato),
-    `metodo` e `basato_su`. Sono attributi dei sotto-documenti in MongoDB e proprietà delle relazioni in Neo4j.
-  - **Riproducibilità:** le stime sono generate da uno script dedicato, salvate in file separati in processed/,
-    e raw/ non viene toccato.
-- **Risultati presentati:**
-
-  - A;
-  - B-reali (escluse le coppie con valori imputati);
-  - B-integrata;
-  - controllo VIIRS contro serie armonizzata sul 2012–2023.
-
-  Una conclusione è solida solo se ha lo stesso segno in A e in entrambe le versioni di B.
-
-- **Scartato:** 1990–2023, perché prima del 2001 mancano MODIS e la serie di luce armonizzata e le pressioni sarebbero in gran parte stimate.
-- **Dettagli:** docs/Nota_periodo_di_studio.pdf (v3), sezione 5.
 
 ### D3. Perimetro: USA ed Europa; il Canada è escluso (22/10/2026)
 
@@ -202,8 +164,8 @@ Scelte fatte durante l'acquisizione, la pulizia e il caricamento dei dati, ciasc
 
 ### D12. Water Quality Portal: periodo, sostanze, coordinate, unità (04/11/2026)
 
-- **Dati USGS dopo l'11/03/2024**, assenti dal servizio WQX 2.2: il buco cade fuori dal periodo 2012–2023 (D1) e dalla
-  valutazione B, quindi non serve integrarli. Resta la nota tecnica: per Oregon e Virginia le stazioni sono state
+- **Dati USGS dopo l'11/03/2024**, assenti dal servizio WQX 2.2: il buco cade fuori dal periodo 2012–2023 (D1), quindi
+  non serve integrarli. Resta la nota tecnica: per Oregon e Virginia le stazioni sono state
   richieste per identificativo, a lotti.
 - **Sostanze:** 815 nel gruppo "Organics, Pesticide", 188 abbinate all'elenco EEA. I confronti tra continenti usano le
   sostanze selezionate da M0 (`sostanze_confrontabili`), le analisi sui soli USA possono usarle tutte.
@@ -297,7 +259,7 @@ Scelte fatte durante l'acquisizione, la pulizia e il caricamento dei dati, ciasc
 - **Cosa permette:** confrontare, esagono per esagono, la luce e l'ambiente dei posti con lucciole con quelli della
   zona; dare una stima della luce anche agli esagoni con stazioni dell'acqua ma senza lucciole.
 - **Cosa non permette:** dire che in un pixel senza osservazioni le lucciole non ci sono. Un pixel di controllo
-  è "non osservato", non "senza lucciole" (stessa regola di D2).
+  è "non osservato", non "senza lucciole".
 - **Dove:** `import/24_pixel_controllo.py`; risultati in `processed/controllo/`.
 - **Aggiunte (04/11/2026, disallineamenti 4 e 5, D23):** lo script 24 non si riesegue. Gli esagoni che dovrebbero avere
   controlli e non li hanno (soli rilievi Firefly Watch, stazioni dell'acqua mancanti) li ricevono dallo script 26,
@@ -450,7 +412,7 @@ Scelte fatte durante l'acquisizione, la pulizia e il caricamento dei dati, ciasc
     tutte. La validazione controlla i campi e, con `$expr`, che i pesi di ogni stazione sommino a 1;
   - `misure_annuali`: `celle` copiato in ogni stazione-anno (extended reference), per le query per cella senza
     `$lookup`;
-  - `h3_r3` è la cella madre di risoluzione 3: permette le stesse analisi a risoluzione 3 (D2, D15) senza
+  - `h3_r3` è la cella madre di risoluzione 3: permette le stesse analisi a risoluzione 3 (D15) senza
     ricalcolare niente.
 - **Come si usa il peso:** nelle aggregazioni per cella, campioni e rilevamenti di ogni stazione si moltiplicano
   per il suo peso in quella cella prima di sommarli. La somma dei pesi di una cella (peso totale) dice quanto è

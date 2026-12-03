@@ -63,8 +63,8 @@ Scelte di modello:
 
 Uso (dalla cartella del progetto):
   python import/32_mongo_misure_annuali.py --prova          # conteggi e un documento di esempio
-  python import/32_mongo_misure_annuali.py                  # carica il 2012-2023 (valutazione A)
-  python import/32_mongo_misure_annuali.py --da 2001        # carica il 2001-2023 (valutazione B)
+  python import/32_mongo_misure_annuali.py                  # carica il 2012-2023
+  python import/32_mongo_misure_annuali.py --da 2001        # carica il 2001-2023
 """
 import argparse
 import tempfile

@@ -4,8 +4,7 @@ Progetto di Data Management Systems: presenza delle lucciole (famiglia Lampyrida
 negli **USA** e in **Europa** e relazione con inquinamento luminoso, pesticidi e uso del suolo,
 modellata con MongoDB e Neo4j.
 
-- Periodo di analisi: **2012–2023** (valutazione A, solo dati reali), con un'estensione **2001–2023**
-  (valutazione B, integrazione dichiarata). Vedi `docs/Nota_periodo_di_studio.pdf`.
+- Periodo di analisi: **2012–2023**, solo dati reali (D1).
 - Perimetro: **48 stati contigui degli USA** (più il Distretto di Columbia) ed **Europa**. Il Canada è stato
   escluso il 22/10/2026 per mancanza di dati (D3); Alaska e Hawaii il 04/11/2026 (D4).
   Vedi `docs/decisioni.md`.
@@ -54,7 +53,7 @@ Regole:
 - eccezione ai dati su GitHub: le tabelle delle stazioni delle acque (`processed/wqp/stazioni.parquet`,
   `processed/waterbase/stazioni.parquet`, pochi MB), condivise perché servono anche alla scelta delle celle e dei
   pixel di controllo (script 24).
-- i riferimenti `D1`, `D2`… nei commenti del codice rimandano alle decisioni documentate in `docs/decisioni.md`.
+- i riferimenti `D1`…`D25` nei commenti del codice rimandano alle decisioni documentate in `docs/decisioni.md`.
 
 ## Fonti acquisite
 
