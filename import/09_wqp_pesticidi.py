@@ -24,7 +24,7 @@ Scelte (da riportare nella documentazione):
     in tutti questi casi la misura e' sotto_loq, non e' rilevata, valore_ug_l e' vuoto e il limite e' in loq_ug_l;
     la colonna qualificatore conserva il codice originale;
   - copie identiche della stessa analisi (stesso campione, sostanza, frazione, esito, valore e limite): se ne
-    tiene una sola (correzione del 04/11/2026, decisione D5 in docs/decisioni_aperte.md). Le analisi diverse dello
+    tiene una sola (correzione del 04/11/2026, decisione D5 in docs/decisioni.md). Le analisi diverse dello
     stesso campione (altra frazione, repliche, altri metodi) restano: e' lo script 32 a contarle per campione;
   - righe CSV illeggibili: scartate e contate (non dovrebbero esserci).
   - correzioni del 05/11/2026:
@@ -260,7 +260,7 @@ def main():
           WHERE r.esito = 'ok'
           )
           -- copie identiche della stessa analisi (stesso campione, sostanza, frazione, esito, valore e limite):
-          -- se ne tiene una sola (decisione D5 in docs/decisioni_aperte.md)
+          -- se ne tiene una sola (decisione D5 in docs/decisioni.md)
           QUALIFY row_number() OVER (
               PARTITION BY stazione, attivita, sostanza_nome, frazione, valore_ug_l, loq_ug_l, sotto_loq, rilevato
               ORDER BY fornitore, unita_originale, tipo_valore, usgs_pcode) = 1
@@ -338,7 +338,7 @@ def sezione_chiavi(k):
             f"{100 * ms['righe_in_combinazioni_ripetute'] / ms['righe']:.1f}".replace(".", ",") + "% del "
             "totale. Possono essere analisi diverse dello stesso campione (frazione disciolta e totale, metodi diversi) o "
             "righe duplicate dalla fonte. Le copie identiche vengono rimosse da questo script; le altre restano e nel "
-            "caricamento in MongoDB (script 32) si conta per campione, non per riga (decisione D5 in `docs/decisioni_aperte.md`).", ""]
+            "caricamento in MongoDB (script 32) si conta per campione, non per riga (decisione D5 in `docs/decisioni.md`).", ""]
 
 
 def fmt(n):

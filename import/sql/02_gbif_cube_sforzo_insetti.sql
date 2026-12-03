@@ -1,6 +1,6 @@
 -- Cubo GBIF dello sforzo di osservazione: occorrenze di insetti (classe Insecta)
 -- per cella MGRS da 1 km e anno, in USA, Canada ed Europa, 1990-2025.
--- Nota (22/10/2026): il Canada e' stato poi escluso dal progetto (docs/decisioni_aperte.md, D3).
+-- Nota (22/10/2026): il Canada e' stato poi escluso dal progetto (docs/decisioni.md, D3).
 -- La query resta com'era stata inviata, per riprodurre esattamente il download;
 -- le celle canadesi vengono scartate nell'aggregazione sulle celle H3.
 -- Generato dall'interfaccia "Occurrence cube" di gbif.org (Edit as SQL).

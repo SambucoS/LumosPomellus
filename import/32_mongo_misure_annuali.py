@@ -11,19 +11,19 @@ e copia da `stazioni` i campi usati per filtrare (area, paese, categoria d'acqua
 Fonti: processed/waterbase/misure_pesticidi.parquet, processed/wqp/misure_pesticidi.parquet,
        processed/waterbase/sostanze_eea.csv
 
-Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni_aperte.md):
+Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni.md):
   - rilevata = QUANTIFICATA: valore > 0, non segnato sotto il limite e STRETTAMENTE sopra il limite del
     laboratorio, se il limite e' noto. La stessa definizione per Europa e USA. Un valore uguale al limite non e' un
     rilevamento: in Waterbase il 57% delle misure prima contate come rilevate (971.361 su 1.704.524, 2012-2023;
     870.454 italiane) aveva valore identico al limite, senza il codice "sotto il limite": erano non rilevati scritti
-    con il valore del limite (04/11/2026, decisione D6 in docs/decisioni_aperte.md). Nel WQP il caso e' raro (1,4%).
+    con il valore del limite (04/11/2026, decisione D6 in docs/decisioni.md). Nel WQP il caso e' raro (1,4%).
     Nel WQP alcune agenzie (es. il Florida) scrivono un valore anche per i campioni non rilevati (il limite
     strumentale, con il codice **U** nei commenti): con questa regola non contano piu' come rilevamenti. I campioni segnalati come presenti ma non quantificati restano nel
     campo `tracce` (solo WQP), per eventuali analisi di sensibilita';
   - USA: si conta per CAMPIONE (ActivityIdentifier), non per riga: le analisi ripetute della stessa sostanza
     sullo stesso campione (frazioni diverse, repliche, metodi) valgono un campione solo, rilevato se almeno una
     analisi ha quantificato la sostanza; la concentrazione del campione e' il massimo quantificato, altrimenti
-    meta' del limite piu' basso (04/11/2026, decisione D5 in docs/decisioni_aperte.md). In Europa ogni riga
+    meta' del limite piu' basso (04/11/2026, decisione D5 in docs/decisioni.md). In Europa ogni riga
     Waterbase e' gia' un campione distinto (identificativo EEA univoco);
   - un valore uguale a zero o negativo NON e' un rilevamento: nel WQP alcune organizzazioni (SRA, INSTOR, CEDEN)
     scrivono "non rilevato, sotto 0,01" come -0.01 (222.961 misure), e 438.064 misure sono "rilevate" con valore 0.
@@ -32,7 +32,7 @@ Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni_aperte.md)
   - un limite di quantificazione uguale a zero (o negativo) e' un limite NON DICHIARATO e si tratta come mancante:
     i Paesi Bassi lasciano il limite a 0 per i valori quantificati (31.417 delle 33.631 misure Waterbase con limite 0;
     nel WQP sono 8.087). Senza correzione loq_mediano scenderebbe a 0 e la stazione-anno risulterebbe "giudicabile"
-    rispetto alla soglia anche quando non lo e' (04/11/2026, decisione D7 in docs/decisioni_aperte.md);
+    rispetto alla soglia anche quando non lo e' (04/11/2026, decisione D7 in docs/decisioni.md);
   - media: i valori sotto il limite di quantificazione valgono LOQ/2, mai zero;
   - superamenti_mac: campioni quantificati sopra la soglia massima ammissibile (MAC-EQS);
   - supera_eqs_media: media annua sopra la soglia di media annua (AA-EQS), solo se la sostanza e' stata
@@ -46,7 +46,7 @@ Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni_aperte.md)
     molto sensibile (es. Paesi Bassi per il lindano, limite ~0,0001 ug/L) non conta come "rilevato" cio' che altrove
     non si potrebbe vedere;
   - Waterbase: si escludono le misure segnalate come anomale dall'EEA; si usano solo le misure singole
-    (le medie annuali trasmesse a parte non entrano: decisione D9 in docs/decisioni_aperte.md).
+    (le medie annuali trasmesse a parte non entrano: decisione D9 in docs/decisioni.md).
 
 Scelte di modello:
   - pattern "bucket": un documento raccoglie le sostanze di una stazione in un anno (array limitato: al massimo
@@ -58,7 +58,7 @@ Scelte di modello:
   - riepilogo (pattern "computed"): solo i conteggi usati nei filtri delle query, cioe' sostanze rilevate e
     superamenti delle soglie. Numero di sostanze e di analisi non si salvano: si ricavano dall'array con $size e
     $sum. La coerenza tra riepilogo e array e' controllata dal validatore con $expr: un inserimento o un
-    aggiornamento che li rende diversi viene rifiutato (decisione D24);
+    aggiornamento che li rende diversi viene rifiutato;
   - un valore sconosciuto non si scrive.
 
 Uso (dalla cartella del progetto):

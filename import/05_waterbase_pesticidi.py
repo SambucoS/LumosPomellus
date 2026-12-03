@@ -326,7 +326,7 @@ def sezione_chiavi(k):
             "Chiavi esterne: le misure rimandano alla stazione con (codice, schema) e alla sostanza con il codice EEA "
             "(`CAS_…`), che coincide esattamente con l'elenco delle sostanze. Le stazioni con misure in entrambi gli schemi "
             "sono la stessa stazione (stessa posizione, anni di misura che non si sovrappongono): in MongoDB diventano un "
-            "solo documento con chiave = codice (vedi `docs/diario_mongodb.md`).", ""]
+            "solo documento con chiave = codice.", ""]
 
 
 def fmt(n):

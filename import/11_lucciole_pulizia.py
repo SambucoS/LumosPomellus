@@ -6,7 +6,7 @@ Una riga per record, con le due fonti nella stessa tabella; i campi propri di Fi
 Principio: nessun record nel perimetro viene cancellato. I casi dubbi restano, con un motivo nell'elenco
 `problemi`, e si escludono nelle analisi con un filtro (come per le stazioni in MongoDB).
 
-Scelte (decisioni D13-D16 in docs/decisioni_aperte.md):
+Scelte (decisioni D13-D16 in docs/decisioni.md):
   - perimetro (D3, D4, D13):
       * USA = codice paese US, 48 stati contigui e DC (Alaska e Hawaii fuori, anche se riconosciute solo dalle coordinate);
       * Europa = continente EUROPE di GBIF, esclusi Russia, Ucraina, Bielorussia e Georgia (fuori dalla rete

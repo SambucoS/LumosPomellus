@@ -1,67 +1,6 @@
-# Decisioni aperte e scelte da motivare
+# Decisioni di preprocessing e modellazione
 
-Registro delle questioni da risolvere più avanti, con il contesto per decidere.
-Quando una decisione viene presa, si sposta nella sezione "Decise" con la motivazione.
-
-## Aperte
-
-### 5. Stime USGS per contea: quale stima e quali anni (20/10/2026)
-
-- Due stime per ogni composto, contea e anno: bassa (EPEST_LOW_KG) e alta (EPEST_HIGH_KG).
-  Circa un terzo delle righe ha la stima bassa vuota (nessun dato d'indagine per quella zona):
-  vuoto non equivale a zero.
-- Il 2019 preliminare contiene solo 69 composti (contro ~400 degli anni precedenti) e un totale
-  di 305 milioni di kg contro 492 del 2018: non è confrontabile con la serie.
-- Dal 2015 le stime escludono i semi conciati: discontinuità da dichiarare.
-- Proposta: serie principale 1992–2018 con la stima alta (sempre presente), stima bassa come
-  verifica; 2019 escluso dalle serie o limitato ai 69 composti presenti in tutti gli anni;
-  integrare le stime definitive 2018–2022 se pubblicate (previste per dicembre 2026).
-
-### 11. Aggregazioni con DuckDB o con MongoDB (04/11/2026; da chiedere alla docente)
-
-- **Dubbio:** gli script di pulizia (05, 09, 11) e il caricamento delle misure annuali (32) usano DuckDB, cioè SQL,
-  per lavorare sui file grezzi. Il corso riguarda i database non relazionali: si può contestare soprattutto lo
-  script 32, che costruisce il pattern _bucket_ fuori da MongoDB e lo carica già pronto.
-- **Argomenti per la scelta attuale:** DuckDB è uno strumento di preparazione dei dati (file piatti da decine di GB),
-  non il database del progetto; modello, validazione, indici e tutte le query di analisi sono in MongoDB (e poi in
-  Neo4j). La query del cubo GBIF è il linguaggio richiesto dal servizio di download, non una nostra scelta.
-- **Alternativa proposta:** un esperimento nella fase F6. Caricare le misure singole di un anno in una collezione
-  `misure`, costruire `misure_annuali` di quell'anno con l'aggregation pipeline (`$group`, poi `$merge`) e
-  confrontare risultato e tempi con DuckDB. La scelta diventa una conclusione motivata con i numeri.
-- **Da fare:** chiedere alla docente (settimana dell'11/11/2026) se l'uso di DuckDB nella preparazione è accettabile
-  e se vuole l'esperimento; in ogni caso dichiarare nella relazione quali strumenti preparano i dati e quali sono i
-  database del progetto.
-
-### 12. Specie diurne e notturne (04/11/2026)
-
-- **Problema:** non tutte le lucciole usano la luce. Tra le specie più osservate negli USA ci sono _Lucidota atra_ e
-  _Photinus corruscus_ (3.618 e 4.655 eventi nel 2012–2023), adulti diurni che comunicano con i feromoni. Per loro
-  l'ipotesi "la luce artificiale disturba la comunicazione" non vale allo stesso modo.
-- **Proposta:** una classificazione delle specie (notturna luminosa, diurna, non nota) da fonti bibliografiche, usata
-  per stimare l'effetto della luce anche sulle sole specie notturne. In Europa il problema è minore: prevale
-  _Lampyris noctiluca_, notturna (femmine luminose).
-- **Da decidere:** fonte della classificazione e trattamento dei record non identificati a specie.
-
-### 14. Esagoni raggiunti solo dai corpi idrici (12/11/2026; dopo D25)
-
-- **Problema:** D25 dà celle anche alle stazioni senza coordinate, tramite il loro corpo idrico, e le collezioni
-  `stazioni` e `misure_annuali` le contengono (campo `celle`). Ma l'elenco degli esagoni di D24, i pixel di controllo
-  (script 26) e il campo `nel_perimetro` dei controlli (script 34, `celle_valide_stazioni`) usano ancora solo le
-  stazioni **con posizione**.
-- **Numeri (parquet dello script 14):** i corpi idrici raggiungono 6.185 esagoni; 4.577 hanno già i pixel di
-  controllo (esagoni con lucciole o con stazioni con posizione), quindi lì le acque per cella usano già anche le
-  stazioni senza coordinate. **1.594 esagoni** sono raggiunti solo dai corpi idrici e non hanno controlli: in tutto
-  pesano come circa 925 stazioni. Non hanno lucciole, altrimenti avrebbero già i controlli.
-- **Opzioni:**
-  - lasciarli fuori dall'elenco degli esagoni: le loro acque restano nel database, ma senza luce e suolo;
-  - includerli: gli script 26 e 34 prendono gli esagoni con stazioni da `celle.h3` invece che dalla posizione
-    (poche righe); lo script 26 prepara circa 31.900 pixel di controllo; Gioia li misura (script 20 e 22, solo
-    2012, 2017, 2023) e riesegue lo script 25; entrambi rieseguono lo script 34.
-- **Da decidere:** insieme all'elenco definitivo degli esagoni della collezione `celle` (D24), quando ci saranno i
-  confini e gli esagoni con solo sforzo sugli insetti (M2 = 0). Fino ad allora: elenco degli esagoni dalle sole
-  posizioni, acque per cella anche dai corpi idrici.
-
-Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è mai stata usata; la 9 è D17; la 10 è D5; la 13 è D22.
+Scelte fatte durante l'acquisizione, la pulizia e il caricamento dei dati, ciascuna con il problema che risolve e il motivo. I riferimenti `D1`, `D2`… nei commenti del codice e nella relazione rimandano a questo documento.
 
 ## Decise
 
@@ -123,9 +62,8 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   Tenerlo avrebbe reso il "Nord America" un insieme disomogeneo.
 
 - **Cosa resta:**
-  - **Dati e script del Canada:** spostati in `archivio/canada/`, non cancellati: la provenienza resta documentata.
-    I problemi rilevati (siti con posizione protetta da riquadri di 5×5 km, dati provvisori, valori "T",
-    codifiche diverse tra i file) sono in `archivio/canada/LEGGIMI.md`.
+  - **Dati e script del Canada:** non fanno parte della consegna. I problemi rilevati erano: siti con posizione
+    protetta da riquadri di 5×5 km, dati provvisori, valori "T", codifiche diverse tra i file.
   - **Download GBIF:** sia quello delle lucciole sia il cubo dello sforzo includono il Canada (richieste già fatte,
     da non modificare per la riproducibilità). Il Canada viene scartato nella pulizia e nell'aggregazione sulle celle.
 - **Effetti:**
@@ -148,7 +86,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 
 ### D5. Water Quality Portal: copie identiche rimosse, frequenze contate per campione (04/11/2026)
 
-- **Problema (era la questione aperta 10):** il portale non dà un identificativo al singolo risultato. La chiave
+- **Problema:** il portale non dà un identificativo al singolo risultato. La chiave
   naturale (campione `ActivityIdentifier`, sostanza) si ripete in 259.894 casi, per 840.883 righe (4,3%), quasi
   tutte STORET. Composizione dei casi:
   - 41.052 con frazioni diverse (disciolta, totale…);
@@ -221,12 +159,10 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   dai laboratori più che dalle acque.
 - **Esito (04/11/2026):** solidi i fiumi più contaminati negli USA (insetticidi, erbicidi, metaboliti) e i neonicotinoidi
   molto più frequenti negli USA in ogni categoria; deboli le falde più contaminate in Europa (differenze di millesimi);
-  non solidi i laghi europei più contaminati (era la sensibilità dei laboratori olandesi). Dettagli in
-  `docs/diario_mongodb.md`.
-- **Dove:** `import/32_mongo_misure_annuali.py` (campi `n_sc`, `rilevate_sc`, collezione `soglie_comuni`) e
-  `queries/04_confronti_acque.mongodb.js` (M7b).
+  non solidi i laghi europei più contaminati (era la sensibilità dei laboratori olandesi).
+- **Dove:** `import/32_mongo_misure_annuali.py` (campi `n_sc`, `rilevate_sc`, collezione `soglie_comuni`).
 
-### D9. Misure usate e indicatori dei pesticidi misurati (04/11/2026; erano le questioni aperte 3 e 4)
+### D9. Misure usate e indicatori dei pesticidi misurati (04/11/2026)
 
 - **Misure singole e medie annuali (Waterbase):** 393.521 combinazioni stazione–sostanza–anno sono in entrambe le
   tabelle, quasi tutte prima del 2013. Come nella metodologia EEA, si usano solo le misure singole; le medie annuali
@@ -240,7 +176,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   limiti dei laboratori; i confronti si fanno con frequenze e quote, mai con conteggi assoluti, perché il numero di
   stazioni cambia molto da un anno all'altro.
 
-### D10. Categorie d'acqua nei confronti (04/11/2026; erano la questione 2 e parte della 7)
+### D10. Categorie d'acqua nei confronti (04/11/2026)
 
 - **Nei confronti** (M7–M9) e nell'aggregazione per cella entrano solo **fiumi (RW), laghi (LW) e falde (GW)**.
 - **Restano nel database ma fuori dai confronti:**
@@ -250,7 +186,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
     corrispondente in Waterbase.
 - La scelta si cambia con un filtro su `categoria_acqua`, senza ricaricare.
 
-### D11. Stazioni Waterbase senza coordinate (04/11/2026; era la questione aperta 1)
+### D11. Stazioni Waterbase senza coordinate (04/11/2026)
 
 - **Dimensione (2012–2023):** 7,3 milioni di misure su 28,7 (25,4%), da 5.226 stazioni; quasi tutte riservate.
   Slovacchia 98,5% delle sue misure, Belgio 40,4%, Francia 32,5%, Italia 11,0%. Soprattutto falde: il 63,5% delle
@@ -264,7 +200,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   dell'EEA e il peso di una misura distribuita su più celle. Per le falde i corpi idrici sotterranei sono poligoni,
   quindi l'estensione recupererebbe proprio la parte più colpita.
 
-### D12. Water Quality Portal: periodo, sostanze, coordinate, unità (04/11/2026; erano le questioni 6 e 7)
+### D12. Water Quality Portal: periodo, sostanze, coordinate, unità (04/11/2026)
 
 - **Dati USGS dopo l'11/03/2024**, assenti dal servizio WQX 2.2: il buco cade fuori dal periodo 2012–2023 (D1) e dalla
   valutazione B, quindi non serve integrarli. Resta la nota tecnica: per Oregon e Virginia le stazioni sono state
@@ -275,7 +211,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Coordinate con datum sconosciuto** (circa 8.500 stazioni): errore tipico di decine di metri, trascurabile per celle
   di circa 250 km²; si dichiara.
 - **Unità di massa** ("ug", "ng"): le misure non hanno né valore né rilevamento, quindi non pesano su nessun indicatore.
-- **Codifiche di "non rilevato":** risolte (pulizia 09 e D6, dettagli in `docs/diario_mongodb.md`).
+- **Codifiche di "non rilevato":** risolte (pulizia 09 e D6).
 
 ### D13. "Europa" = continente GBIF, senza Russia, Ucraina, Bielorussia e Georgia; il Regno Unito resta (04/11/2026)
 
@@ -342,7 +278,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   da pandas come cella vuota. Ora conta come risposta: i rilievi 2018–2023 senza lucciole passano da 1.011 a 3.068.
 - **Dove:** `import/11_lucciole_pulizia.py`, report in `processed/lucciole/report_pulizia.md`.
 
-### D17. Luce e suolo: due livelli, pixel con osservazioni e pixel di controllo (04/11/2026; era la questione aperta 9)
+### D17. Luce e suolo: due livelli, pixel con osservazioni e pixel di controllo (04/11/2026)
 
 - **Problema:** gli script 20–22 misurano luce e suolo solo nei pixel (circa 500 m) dove è stata vista una lucciola.
   Senza un termine di confronto non si può dire se le lucciole stiano in posti più bui della zona.
@@ -393,7 +329,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   La chiave del pixel (`cella_id`) si calcola con la stessa formula negli script 20, 21 e 24 (verificata su 205.000
   punti, compresi quelli sui bordi), quindi le misure già fatte restano collegate. Il file prodotto ha le stesse
   colonne di prima più `n_osservazioni`, `n_eventi` (senza doppioni, D14), `primo_anno`, `ultimo_anno`.
-  I rilievi Firefly Watch per ora non entrano (da decidere).
+  I rilievi Firefly Watch sono stati aggiunti in seguito (D23).
 
 ### D19. Anni misurati per luce e suolo (04/11/2026)
 
@@ -429,7 +365,7 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
   - nessun pixel viene cancellato: nel database restano tutti, con un campo che indica se entrano nei confronti.
 - **Da dichiarare:** con questa regola i pixel di controllo usati sono circa il 93,5% di quelli estratti.
 
-### D22. Affidabilità della luce Black Marble (04/11/2026; era la questione aperta 13)
+### D22. Affidabilità della luce Black Marble (04/11/2026)
 
 - **Qualità:** pixel con osservazioni 97,9% qualità 0, pixel di controllo 99,0%. I valori di qualità 1 e 2 restano nel
   database (`qualita_luce`), ma nei confronti principali si usano solo quelli di qualità 0.
@@ -465,28 +401,21 @@ Le questioni 1, 2, 3, 4, 6 e 7 sono diventate le decisioni D9–D12; la 8 non è
 - **Da dichiarare:** Firefly Watch è solo USA, quindi i confronti presenza/assenza valgono solo per gli USA; i siti
   sono scelti dai volontari (spesso giardini), non a caso.
 
-### D24. Celle H3: prime scelte (04/11/2026)
+### D24. Celle H3: codice comune, nessuna collezione di esagoni (04/11/2026; rivista il 03/12/2026)
 
-- **Esagoni (per ora):** i 27.679 esagoni H3 di risoluzione 5 con lucciole (osservazioni GBIF o rilievi Firefly
-  Watch, 13.337) o con stazioni dell'acqua nel perimetro (21.684); circa 7.340 hanno entrambe. Gli esagoni con
-  solo sforzo sugli insetti (circa 71.000 in tutto, Canada e paesi fuori dal perimetro compresi) si aggiungono
-  quando avremo i confini: servono per i casi con M2 = 0.
-- **Forma:** un documento per esagono con un elemento per anno 2012–2023 (bucket, come `misure_annuali`).
-- **Acque:** due livelli, entrambi nel documento: le stazioni dell'esagono e quelle dell'anello dei 6 esagoni vicini
-  (circa 1.770 km²). Le stazioni sono rade: nell'esagono sono più locali, nell'anello coprono più esagoni con lucciole.
-- **Luce e suolo dell'esagono:** dai 20 pixel di controllo (D17), quindi la luce solo nel 2012, 2017 e 2023 (D19).
-  I pixel con osservazioni (12 anni) restano a livello di pixel, per i confronti con lucciole e senza.
-- **Come si costruiscono:** da decidere dopo la risposta della professoressa (questione 11): aggregazioni di MongoDB
-  (`$group`, `$lookup`, `$merge`) sulle collezioni, oppure DuckDB. Per tenere aperta la prima strada, tutte le
-  collezioni hanno lo stesso codice dell'esagono:
-  - `cella_h3` (risoluzione 5) e `cella_h3_r3` (risoluzione 3, valutazione B) in `osservazioni` (script 33;
-    `cella_h3` solo con incertezza fino a 10 km, D15) e in `stazioni` (script 31);
+- **Decisione:** la griglia H3 di risoluzione 5 è la chiave comune di tutte le collezioni, ma non diventa una
+  collezione: non esiste un documento per esagono. Le informazioni su un esagono (lucciole, luce e suolo, pesticidi,
+  turismo) si ricavano al momento della lettura, filtrando ogni collezione per il codice della cella.
+- **Motivo:** una collezione di esagoni duplicherebbe dati già presenti nelle altre collezioni e andrebbe ricalcolata
+  a ogni aggiornamento; il filtro per codice su un campo indicizzato è un'uguaglianza, senza confronti geometrici.
+- **Dove sta il codice della cella:**
+  - `cella_h3` (risoluzione 5) e `cella_h3_r3` (risoluzione 3) in `osservazioni` (script 33; `cella_h3` solo con
+    incertezza fino a 10 km, D15);
   - `cella_h3` in `pixel` (script 34);
-  - nuova collezione `sforzo_insetti` (script 36): un documento per esagono, `_id` = codice dell'esagono, anni con
-    osservazioni di insetti e quadrati da 1 km; 70.969 esagoni, 120.835.734 osservazioni.
-- **Perimetro geografico:** i siti di Census (stati e contee USA) e GISCO (paesi e regioni NUTS 2) non sono
-  raggiungibili dalla rete del progetto (errore 403, 04/11). Da decidere: scaricarli a mano dal browser in
-  `raw/confini/` (con manifest), oppure usare pacchetti npm (`us-atlas`, `world-atlas`), che però non hanno le NUTS 2.
+  - array `celle` con pesi in `stazioni` e, copiato, in `misure_annuali` (script 31 e 32, D25), e in
+    `zone_turistiche` e `regioni_turismo` (script 35);
+  - `_id` di `sforzo_insetti`: un documento per esagono con lo sforzo di osservazione sugli insetti (script 36).
+- **Luce e suolo dell'esagono:** dai 20 pixel di controllo (D17), quindi la luce solo nel 2012, 2017 e 2023 (D19).
 
 ### D25. Celle delle stazioni: dalla posizione o dal corpo idrico (12/11/2026; estensione di D11)
 

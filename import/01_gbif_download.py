@@ -127,7 +127,7 @@ def build_manifest(meta, zip_path, requested_by):
         "dimensione_byte": Path(zip_path).stat().st_size,
         "sha256": sha256(zip_path),
         "link_originale": meta.get("downloadLink"),
-        "perimetro_applicato_dopo": None if sql else "USA ed Europa (Canada escluso, docs/decisioni_aperte.md D3): filtro applicato in fase di pulizia, non nel download",
+        "perimetro_applicato_dopo": None if sql else "USA ed Europa (Canada escluso, docs/decisioni.md D3): filtro applicato in fase di pulizia, non nel download",
         "richiesta_da": requested_by,
     }
 

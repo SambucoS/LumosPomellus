@@ -20,13 +20,6 @@ processed/**
 processed_prova/
 
 # --- Fonti archiviate (es. Canada): stesse regole --------------------
-archivio/**/raw/**
-!archivio/**/raw/**/
-!archivio/**/raw/**/manifest.json
-archivio/**/processed/**
-!archivio/**/processed/**/
-!archivio/**/processed/**/sostanze_*.csv
-!archivio/**/processed/**/report_pulizia.*
 
 # --- Cartelle predefinite degli script 20-22 se lanciati altrove ------
 h5/
@@ -47,7 +40,6 @@ output/
 *.parziale
 
 # --- Output e file personali ------------------------------------------
-notebooks/output/
 .ipynb_checkpoints/
 _da_eliminare/
 .vscode/
