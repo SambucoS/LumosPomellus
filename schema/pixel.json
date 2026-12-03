@@ -26,7 +26,7 @@
             "osservazione",
             "controllo"
           ],
-          "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni o stazioni dell'acqua, come termine di confronto; i controlli in acqua, senza uso del suolo o fuori perimetro non sono caricati"
+          "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch; controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni o stazioni dell'acqua, come termine di confronto; i controlli in acqua, senza uso del suolo o fuori perimetro non sono caricati"
         },
         "area": {
           "enum": [

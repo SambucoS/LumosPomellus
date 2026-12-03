@@ -3,7 +3,7 @@ Carica in MongoDB la collezione `pixel` (database `lucciole`): luce notturna e a
 (circa 500 m), sia quelli con osservazioni di lucciole sia i pixel di controllo (decisioni D17-D21).
 
 Un documento per pixel, con le misure annuali incorporate (al massimo 12 anni, 2012-2023):
-  - tipo "osservazione": i pixel con almeno un'osservazione GBIF buona o un rilievo Firefly Watch (script 21, D18, D23);
+  - tipo "osservazione": i pixel con almeno un'osservazione GBIF buona o un rilievo Firefly Watch (script 21);
   - tipo "controllo": 20 pixel a caso per esagono H3 (processed/controllo/celle_controllo.csv, script 24).
 
 Fonti: le tabelle Parquet di processed/luce_suolo/ (script 25), cioe' i risultati degli script 20-24 gia' filtrati
@@ -14,7 +14,7 @@ Richiede in MongoDB la collezione `stazioni` (script 31), per sapere quali esago
 
 Regole:
   - anni 2012-2023 (D1): le righe di altri anni nei file non entrano;
-  - pixel con osservazioni: solo quelli della lista del perimetro (D18); gli altri pixel misurati dallo script 20
+  - pixel con osservazioni: solo quelli della lista del perimetro; gli altri pixel misurati dallo script 20
     (fuori perimetro o con coordinate incerte) restano nei file ma non entrano nel database;
   - pixel di controllo: si caricano solo quelli utili ai confronti (D21). Restano fuori, solo nei Parquet, quelli:
       * il cui esagono non contiene piu' pixel con osservazioni o stazioni dell'acqua nel perimetro (D13, D17);
@@ -32,8 +32,8 @@ Scelte di modello:
   - riferimento alla cella H3 con `cella_h3` (risoluzione 5), lo stesso codice che collega stazioni e osservazioni;
   - posizione GeoJSON del centro del pixel, con indice 2dsphere;
   - `lucciole`, solo nei pixel con osservazioni: quante volte sono state viste lucciole nel pixel, cioe'
-    osservazioni GBIF (doppioni compresi, come per M2 in D14) piu' rilievi Firefly Watch con lucciole.
-    > 0 presenti; 0 = solo rilievi senza lucciole, assenze vere (D23); campo assente = controllo, non osservato.
+    osservazioni GBIF (doppioni compresi) piu' rilievi Firefly Watch con lucciole.
+    > 0 presenti; 0 = solo rilievi senza lucciole, assenze vere; campo assente = controllo, non osservato.
     Gli altri conteggi (eventi senza doppioni, rilievi totali) restano nei Parquet e nella collezione `osservazioni`;
   - uso del suolo: solo gli 8 gruppi, calcolati dalle 11 classi WorldCover (che restano nei Parquet);
     prati e arbusti separati, perche' per le lucciole sono habitat diversi;
@@ -104,7 +104,7 @@ SCHEMA = {
                     "description": "Codice del pixel in Black Marble: tessera (hXXvYY), riga e colonna del pixel "
                                    "nella tessera"},
             "tipo": {"enum": ["osservazione", "controllo"],
-                     "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch (D18, D23); "
+                     "description": "osservazione: pixel con osservazioni GBIF o rilievi Firefly Watch; "
                                     "controllo: pixel scelto a caso nel suo esagono H3, che contiene osservazioni "
                                     "o stazioni dell'acqua, come termine di confronto; i controlli in acqua, "
                                     "senza uso del suolo o fuori perimetro non sono caricati"},
@@ -229,7 +229,7 @@ def documento(cella_id, info, mis, cop):
         "posizione": {"type": "Point", "coordinates": [lon, lat]},
         "motivo": info.get("motivo"),
     }
-    if info["tipo"] == "osservazione":                  # quante volte viste; 0 = assenza vera (D23)
+    if info["tipo"] == "osservazione":                  # quante volte viste; 0 = assenza vera 
         doc["lucciole"] = (intero_positivo(info.get("n_osservazioni")) or 0) \
                           + (intero_positivo(info.get("n_rilievi_lucciole")) or 0)
     if cella_id in mis.index:
@@ -280,7 +280,7 @@ def main():
 
     # --- 2. pixel di controllo (script 24) e perimetro degli esagoni (D17) --------------------------------
     ctrl = con.execute(f"select * from {pq('celle_controllo')}").df()
-    doppi = ctrl.cella_id.isin(set(oss.cella_id))              # controlli che ora contengono osservazioni (D23)
+    doppi = ctrl.cella_id.isin(set(oss.cella_id))              # controlli che ora contengono osservazioni 
     if doppi.any():
         print(f"Pixel di controllo che ora hanno osservazioni: {int(doppi.sum()):,} (caricati solo come osservazioni)")
         ctrl = ctrl[~doppi].copy()
