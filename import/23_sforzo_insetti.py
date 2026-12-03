@@ -10,12 +10,12 @@ Fonte: occurrence cube GBIF 0036968-260928105237408 (servizio SQL), gia' in raw/
 
 Passi:
   1. estrae il CSV dallo ZIP in raw/gbif/estratti/ (copia identica, salta se gia' estratto);
-  2. tiene gli anni richiesti (default 2012-2023, decisione D1) e scarta le righe in cui anche
+  2. tiene gli anni richiesti (default 2012-2023) e scarta le righe in cui anche
      l'incertezza MINIMA supera la soglia (default 10.000 m: la stessa soglia delle lucciole nelle celle H3 di
-     risoluzione 5, decisione D15; numeratore e denominatore di M2 seguono cosi' la stessa regola);
+     risoluzione 5; numeratore e denominatore seguono cosi' la stessa regola);
   3. calcola il centro di ogni quadrato MGRS e la cella H3 che lo contiene;
   4. somma le osservazioni per cella H3 e anno.
-Il perimetro (USA 48 stati + Europa, decisioni D3-D4) NON e' applicato qui: lo si applica unendo
+Il perimetro (USA 48 stati + Europa) NON e' applicato qui: lo si applica unendo
 questa tabella con l'elenco delle celle del perimetro.
 
 Output: processed/sforzo/sforzo_insetti_h3.parquet (h3, anno, osservazioni_insetti, quadrati_1km)

@@ -67,7 +67,7 @@
         },
         "celle": {
           "bsonType": "array",
-          "description": "Copiato dalla stazione: esagoni H3 con peso (D25); la forma e' controllata in stazioni"
+          "description": "Copiato dalla stazione: esagoni H3 con peso; la forma e' controllata in stazioni"
         },
         "riepilogo": {
           "bsonType": "object",
@@ -137,7 +137,7 @@
                   "long"
                 ],
                 "minimum": 0,
-                "description": "Campioni con valore sopra il limite di quantificazione (D6)"
+                "description": "Campioni con valore sopra il limite di quantificazione"
               },
               "freq": {
                 "bsonType": "double",
@@ -158,7 +158,7 @@
               "loq_mediano_ug_l": {
                 "bsonType": "double",
                 "minimum": 0,
-                "description": "Limite di quantificazione mediano dei laboratori (limiti <= 0 = non dichiarati, D7)"
+                "description": "Limite di quantificazione mediano dei laboratori (limiti <= 0 = non dichiarati)"
               },
               "superamenti_mac": {
                 "bsonType": [
@@ -186,7 +186,7 @@
                   "long"
                 ],
                 "minimum": 1,
-                "description": "Campioni confrontabili alla soglia comune Europa-USA (D8)"
+                "description": "Campioni confrontabili alla soglia comune Europa-USA"
               },
               "rilevate_sc": {
                 "bsonType": [
@@ -194,7 +194,7 @@
                   "long"
                 ],
                 "minimum": 0,
-                "description": "Campioni quantificati sopra la soglia comune (D8)"
+                "description": "Campioni quantificati sopra la soglia comune"
               }
             }
           },

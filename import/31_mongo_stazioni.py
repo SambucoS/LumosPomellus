@@ -18,7 +18,7 @@ Scelte di modello:
     in `schemi_codice`, cosi' la serie storica della stazione resta intera;
   - posizione in formato GeoJSON (Point, [lon, lat]) con indice 2dsphere; assente se la stazione
     non ha coordinate pubbliche o ha coordinate impossibili (0,0 o fuori dagli USA);
-  - celle per l'analisi (D25): `celle` = elenco di celle H3 (ris. 5 e 3, gli stessi codici di `osservazioni`
+  - celle per l'analisi: `celle` = elenco di celle H3 (ris. 5 e 3, gli stessi codici di `osservazioni`
     e `pixel`) con peso e origine, letto da processed/acque/celle_stazioni.parquet (script 14).
     Stazioni con coordinate: la cella del punto, peso 1; senza coordinate: le celle del loro corpo idrico.
     `celle_esito` dice per ogni stazione se ha celle o perche' no.
@@ -59,7 +59,7 @@ SCHEMA = {
             "fonte": {"enum": ["Waterbase", "WQP"],
                       "description": "Banca dati di provenienza: Waterbase (EEA) o Water Quality Portal (USA); "
                                      "dice quali campi propri aspettarsi nel documento"},
-            "area": {"enum": ["Europa", "USA"], "description": "Area di studio (D3, D4, D13)"},
+            "area": {"enum": ["Europa", "USA"], "description": "Area di studio"},
             "paese": {"bsonType": "string", "minLength": 2, "maxLength": 2,
                       "description": "Paese della stazione, codice a due lettere (Grecia EL, come in Waterbase)"},
             "codice": {"bsonType": "string", "description": "Codice della stazione nella fonte originale"},
@@ -68,11 +68,11 @@ SCHEMA = {
                               "description": "Solo Waterbase: schemi in cui compare il codice della stazione"},
             "categoria_acqua": {"enum": CATEGORIE,
                                 "description": "Tipo di acqua: RW fiumi, LW laghi, GW falde, TW transizione, CW costiere, "
-                                               "TeW territoriali, WE zone umide (D10)"},
+                                               "TeW territoriali, WE zone umide"},
             "posizione": {
                 "bsonType": "object",
                 "description": "Punto in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84; "
-                               "assente se le coordinate sono riservate o non valide (D11)",
+                               "assente se le coordinate sono riservate o non valide",
                 "required": ["type", "coordinates"],
                 "properties": {
                     "type": {"enum": ["Point"], "description": "Tipo di geometria GeoJSON: sempre Point"},
@@ -93,7 +93,7 @@ SCHEMA = {
                 "bsonType": "object",
                 "description": "Solo Waterbase: corpo idrico della Direttiva Quadro Acque in cui sta la stazione",
                 "properties": {
-                    "codice": {"bsonType": "string", "description": "Codice del corpo idrico (lo stesso dei confini EEA WISE, D25)"},
+                    "codice": {"bsonType": "string", "description": "Codice del corpo idrico (lo stesso dei confini EEA WISE)"},
                     "nome": {"bsonType": "string", "description": "Nome del corpo idrico"},
                     "tipo": {"bsonType": "string", "description": "Tipo: fiume, lago, falda, acque di transizione o costiere"},
                     "distretto": {"bsonType": "string", "description": "Distretto idrografico (bacino di gestione)"},
@@ -113,7 +113,7 @@ SCHEMA = {
             "celle": {
                 "bsonType": "array", "minItems": 1,
                 "description": "Esagoni H3 per l'analisi, con il loro peso: dal punto (peso 1) o, per le stazioni senza "
-                               "coordinate, dal corpo idrico (D25). Assente se la stazione non e' usabile per cella",
+                               "coordinate, dal corpo idrico. Assente se la stazione non e' usabile per cella",
                 "items": {
                     "bsonType": "object", "required": ["h3", "h3_r3", "peso", "origine"],
                     "properties": {
@@ -130,10 +130,10 @@ SCHEMA = {
             },
             "celle_esito": {"enum": ["posizione", "corpo_idrico", "troppo_esteso", "non_trovato",
                                      "senza_corpo_idrico", "non_valutata"],
-                            "description": "Perche' la stazione ha o non ha celle (D25): troppo_esteso = corpo idrico "
+                            "description": "Perche' la stazione ha o non ha celle: troppo_esteso = corpo idrico "
                                            "oltre 49 celle; non_valutata = fuori perimetro"},
             "nel_perimetro": {"bsonType": "bool",
-                              "description": "Vero se la stazione e' nell'area di studio (48 stati USA contigui, Europa di D13)"},
+                              "description": "Vero se la stazione e' nell'area di studio (48 stati USA contigui, Europa)"},
             "riservata": {"bsonType": "bool", "description": "Vero se il paese non pubblica le coordinate"},
             "problemi": {"bsonType": "array", "items": {"bsonType": "string"},
                          "description": "Anomalie trovate nella pulizia (senza_coordinate, datum_sconosciuto, alaska, ...)"},
@@ -150,7 +150,7 @@ SCHEMA = {
             },
         },
     },
-    "$expr": {"$or": [{"$eq": [{"$type": "$celle"}, "missing"]},               # i pesi sommano a 1 (D25)
+    "$expr": {"$or": [{"$eq": [{"$type": "$celle"}, "missing"]},               # i pesi sommano a 1
                       {"$lt": [{"$abs": {"$subtract": [{"$sum": "$celle.peso"}, 1]}}, 0.001]}]},
 }
 
@@ -283,7 +283,7 @@ def main():
     print("  problemi:", dict(Counter(x for d in documenti for x in d.get("problemi", []))))
     celle_f = PROC / "acque" / "celle_stazioni.parquet"
     esiti_f = PROC / "acque" / "celle_stazioni_esiti.parquet"
-    if celle_f.exists() and esiti_f.exists():            # celle per l'analisi dallo script 14 (D25)
+    if celle_f.exists() and esiti_f.exists():            # celle per l'analisi dallo script 14
         import pandas as pd
         celle = pd.read_parquet(celle_f)
         esiti = pd.read_parquet(esiti_f).set_index("stazione_id")["esito"].to_dict()
@@ -295,7 +295,7 @@ def main():
                 d["celle"] = per_staz[d["_id"]]
             d["celle_esito"] = esiti.get(d["_id"], "non_valutata")
         
-        print("  celle (D25):", dict(Counter(d["celle_esito"] for d in documenti)))
+        print("  celle:", dict(Counter(d["celle_esito"] for d in documenti)))
         print("  esagoni H3 (ris. 5) con stazioni nel perimetro:",
         len({c["h3"] for d in documenti if d["nel_perimetro"] for c in d.get("celle", [])}))
     else:

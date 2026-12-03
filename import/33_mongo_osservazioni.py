@@ -13,20 +13,20 @@ Scelte di modello:
     La validazione controlla i campi comuni e la forma dei due sotto-documenti (documenti eterogenei);
   - _id leggibile: "GBIF:<gbifID>", "FFW1:<sito>:<data>:<n>", "FFW2:<observationID>";
   - posizione GeoJSON (Point, [lon, lat]) con indice 2dsphere; assente se le coordinate mancano;
-  - celle H3 (D24): `cella_h3` di risoluzione 5 solo con incertezza fino a 10 km (D15), `cella_h3_r3` di risoluzione 3
+  - celle H3: `cella_h3` di risoluzione 5 solo con incertezza fino a 10 km, `cella_h3_r3` di risoluzione 3
     per ogni record con posizione. MongoDB non calcola H3: il codice scritto qui permette di costruire le celle
     con $group e $lookup dentro il database, come per `stazioni` e `pixel`;
   - data come tipo `date` solo se nota al giorno; anno e mese restano anche quando il giorno manca;
   - `uso` riassume le regole di conteggio, per non ripeterle in ogni query:
-      * risoluzione_5: entra nelle celle H3 di risoluzione 5 (incertezza fino a 10 km, D15);
-      * evento: conta come un evento di osservazione (rappresentante del suo gruppo di doppioni, D14);
-      * m2: conta nella quota di lucciole sugli insetti, con gli stessi filtri del cubo dello sforzo (D14) e
-        incertezza fino a 10 km, la stessa soglia dello script 23 (D15);
+      * risoluzione_5: entra nelle celle H3 di risoluzione 5 (incertezza fino a 10 km);
+      * evento: conta come un evento di osservazione (rappresentante del suo gruppo di doppioni);
+      * m2: conta nella quota di lucciole sugli insetti, con gli stessi filtri del cubo dello sforzo e
+        incertezza fino a 10 km, la stessa soglia dello script 23;
   - doppioni: `doppione` = {gruppo, rappresentante} solo per i record che fanno parte di un gruppo;
   - un valore sconosciuto non si scrive (niente null); `problemi` solo se ce ne sono;
   - nessun record nel perimetro viene scartato: i casi dubbi si escludono nelle query con `problemi` e `uso`.
     I record fuori perimetro (Alaska, Hawaii, Russia, Ucraina, Bielorussia, Georgia, Canada per Firefly Watch)
-    restano con nel_perimetro: false, come nelle stazioni (D4).
+    restano con nel_perimetro: false, come nelle stazioni.
 
 Uso (dalla cartella del progetto):
   python import/33_mongo_osservazioni.py --prova    # conteggi, verifica dello schema e due esempi, senza database
@@ -68,8 +68,8 @@ SCHEMA = {
             "fonte": {"enum": ["GBIF", "Firefly Watch"],
                       "description": "Banca dati di provenienza; dice quale sotto-documento c'e' (gbif o rilievo)"},
             "tipo": {"enum": ["presenza", "rilievo"],
-                     "description": "presenza: lucciola vista (GBIF); rilievo: serata di osservazione con o senza lucciole (D16)"},
-            "area": {"enum": ["Europa", "USA"], "description": "Area di studio (D3, D4, D13)"},
+                     "description": "presenza: lucciola vista (GBIF); rilievo: serata di osservazione con o senza lucciole"},
+            "area": {"enum": ["Europa", "USA"], "description": "Area di studio"},
             "paese": {"bsonType": "string", "minLength": 2, "maxLength": 2,
                       "description": "Paese, codice ISO a due lettere (Grecia GR, Regno Unito GB, come in GBIF)"},
             "stato": {"bsonType": "string", "description": "Stato USA o regione europea, come indicato dalla fonte"},
@@ -78,7 +78,7 @@ SCHEMA = {
                                       "gadm": {"bsonType": "string", "description": "Codice GADM dell'unita' amministrativa"}}},
             "posizione": PUNTO,
             "cella_h3": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$",
-                         "description": "Esagono H3 di risoluzione 5 (circa 250 km2); solo con incertezza fino a 10 km (D15)"},
+                         "description": "Esagono H3 di risoluzione 5 (circa 250 km2); solo con incertezza fino a 10 km"},
             "cella_h3_r3": {"bsonType": "string", "pattern": "^83[0-9a-f]{13}$",
                             "description": "Esagono H3 di risoluzione 3 (circa 12.000 km2), per ogni record con posizione"},
             "pixel": {"bsonType": "string",
@@ -98,17 +98,17 @@ SCHEMA = {
                 "required": ["risoluzione_5", "evento", "m2"],
                 "properties": {
                     "risoluzione_5": {"bsonType": "bool",
-                                      "description": "Entra nelle celle di risoluzione 5 (incertezza fino a 10 km, D15)"},
+                                      "description": "Entra nelle celle di risoluzione 5 (incertezza fino a 10 km)"},
                     "evento": {"bsonType": "bool",
-                               "description": "Conta come evento: non e' un doppione, o ne e' il rappresentante (D14)"},
+                               "description": "Conta come evento: non e' un doppione, o ne e' il rappresentante"},
                     "m2": {"bsonType": "bool",
-                           "description": "Conta per la quota di lucciole sugli insetti (stessi filtri del cubo, D14, D15)"},
+                           "description": "Conta per la quota di lucciole sugli insetti (stessi filtri del cubo)"},
                 },
             },
             "coordinate_generalizzate": {"bsonType": "bool",
                                          "description": "Vero se la posizione e' stata spostata o arrotondata dall'editore"},
             "doppione": {"bsonType": "object",
-                         "description": "Solo se il record ha doppioni (stesso taxon, giorno e luogo, D14)",
+                         "description": "Solo se il record ha doppioni (stesso taxon, giorno e luogo)",
                          "required": ["gruppo", "rappresentante"],
                          "properties": {"gruppo": {"bsonType": "string", "pattern": "^GBIF:",
                                                    "description": "Codice del gruppo di doppioni"},
@@ -212,7 +212,7 @@ def documento(r):
         "uso": {
             "risoluzione_5": bool(r["nel_perimetro"] and lat is not None and not valore(r["incertezza_alta"])),
             "evento": bool(r["rappresentante"]),
-            "m2": bool(r["conta_come_cubo"]) and not valore(r["incertezza_alta"]),   # stessa soglia del cubo (D15)
+            "m2": bool(r["conta_come_cubo"]) and not valore(r["incertezza_alta"]),   # stessa soglia del cubo
         },
         "coordinate_generalizzate": True if valore(r["coordinate_generalizzate"]) else None,
         "doppione": ({"gruppo": r["gruppo_doppione"], "rappresentante": bool(r["rappresentante"])}

@@ -1,6 +1,6 @@
 """
-Carica in MongoDB la collezione `sforzo_insetti` (database `lucciole`): il denominatore di M2 (D14, D15, D24).
-
+Carica in MongoDB la collezione `sforzo_insetti` (database `lucciole`): quanti insetti sono stati osservati in ogni 
+cella H3 e anno (sforzo di osservazione), come dato di supporto per interpretare la presenza delle lucciole.
 Un documento per esagono H3 di risoluzione 5 con osservazioni di insetti nel 2012-2023 (cubo GBIF, script 23: classe
 Insecta, quadrati MGRS da 1 km con incertezza minima fino a 10 km, assegnati all'esagono che contiene il centro).
 
@@ -12,7 +12,7 @@ Scelte di modello:
   - anni incorporati come array (bucket, al massimo 12 elementi): {anno, osservazioni, quadrati_1km};
   - totale del periodo calcolato una volta (pattern "computed");
   - nessun perimetro: il cubo copre anche Canada e paesi europei fuori dal perimetro e non dice il paese. Il filtro
-    si fa costruendo le celle (per ora: esagoni con lucciole o stazioni, D24); con i confini si aggiungera' qui
+    si fa costruendo le celle (per ora: esagoni con lucciole o stazioni); con i confini si aggiungera' qui
     un campo `nel_perimetro`.
 
 Uso (dalla cartella del progetto):
@@ -38,7 +38,7 @@ FILE = ROOT / "processed" / "sforzo" / "sforzo_insetti_h3.parquet"
 SCHEMA = {
     "$jsonSchema": {
         "bsonType": "object",
-        "title": "Sforzo di osservazione sugli insetti per esagono H3 (denominatore di M2, cubo GBIF)",
+        "title": "Sforzo di osservazione sugli insetti per esagono H3 (cubo GBIF)",
         "required": ["_id", "cella_h3_r3", "anni", "totale"],
         "properties": {
             "_id": {"bsonType": "string", "pattern": "^85[0-9a-f]{13}$",
@@ -54,7 +54,7 @@ SCHEMA = {
                     "properties": {
                         "anno": {"bsonType": "int", "minimum": 2012, "maximum": 2023, "description": "Anno"},
                         "osservazioni": {"bsonType": ["int", "long"], "minimum": 1,
-                                         "description": "Osservazioni di insetti (classe Insecta) con incertezza fino a 10 km (D15)"},
+                                         "description": "Osservazioni di insetti (classe Insecta) con incertezza fino a 10 km"},
                         "quadrati_1km": {"bsonType": "int", "minimum": 1,
                                          "description": "Quadrati MGRS da 1 km con osservazioni: dice quanto e' diffuso lo sforzo"},
                     },

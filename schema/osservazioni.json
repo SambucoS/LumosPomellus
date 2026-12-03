@@ -33,14 +33,14 @@
             "presenza",
             "rilievo"
           ],
-          "description": "presenza: lucciola vista (GBIF); rilievo: serata di osservazione con o senza lucciole (D16)"
+          "description": "presenza: lucciola vista (GBIF); rilievo: serata di osservazione con o senza lucciole"
         },
         "area": {
           "enum": [
             "Europa",
             "USA"
           ],
-          "description": "Area di studio (D3, D4, D13)"
+          "description": "Area di studio"
         },
         "paese": {
           "bsonType": "string",
@@ -94,7 +94,7 @@
         "cella_h3": {
           "bsonType": "string",
           "pattern": "^85[0-9a-f]{13}$",
-          "description": "Esagono H3 di risoluzione 5 (circa 250 km2); solo con incertezza fino a 10 km (D15)"
+          "description": "Esagono H3 di risoluzione 5 (circa 250 km2); solo con incertezza fino a 10 km"
         },
         "cella_h3_r3": {
           "bsonType": "string",
@@ -145,15 +145,15 @@
           "properties": {
             "risoluzione_5": {
               "bsonType": "bool",
-              "description": "Entra nelle celle di risoluzione 5 (incertezza fino a 10 km, D15)"
+              "description": "Entra nelle celle di risoluzione 5 (incertezza fino a 10 km)"
             },
             "evento": {
               "bsonType": "bool",
-              "description": "Conta come evento: non e' un doppione, o ne e' il rappresentante (D14)"
+              "description": "Conta come evento: non e' un doppione, o ne e' il rappresentante"
             },
             "m2": {
               "bsonType": "bool",
-              "description": "Conta per la quota di lucciole sugli insetti (stessi filtri del cubo, D14, D15)"
+              "description": "Conta per la quota di lucciole sugli insetti (stessi filtri del cubo)"
             }
           }
         },
@@ -163,7 +163,7 @@
         },
         "doppione": {
           "bsonType": "object",
-          "description": "Solo se il record ha doppioni (stesso taxon, giorno e luogo, D14)",
+          "description": "Solo se il record ha doppioni (stesso taxon, giorno e luogo)",
           "required": [
             "gruppo",
             "rappresentante"

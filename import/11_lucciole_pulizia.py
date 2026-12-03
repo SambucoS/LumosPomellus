@@ -21,7 +21,7 @@ Scelte (decisioni D13-D16 in docs/decisioni_aperte.md):
   - doppioni (D14): stesso taxon (specie, o taxon se la specie manca), stesso giorno, stesso punto arrotondato a
     0,01 gradi (circa 1 km). Solo date note al giorno: un intervallo ("giugno 2003") non forma gruppi. Nessuna riga e' tolta: ogni gruppo ha un identificativo (gruppo_doppione) e un
     rappresentante (la posizione piu' precisa). Presenza e numero di eventi si contano sui rappresentanti;
-  - conteggio per la quota di lucciole sugli insetti (M2): conta_come_cubo = la riga passa gli stessi filtri del
+  - conteggio per la quota di lucciole sugli insetti: conta_come_cubo = la riga passa gli stessi filtri del
     cubo dello sforzo (import/sql/02_gbif_cube_sforzo_insetti.sql), che conta le occorrenze senza togliere i
     doppioni, e con incertezza fino a 10 km (incertezza_alta = falso; lo script 23 tiene i quadrati del cubo con
     incertezza minima fino a 10 km, D15). Numeratore e denominatore si contano cosi' nello stesso modo;

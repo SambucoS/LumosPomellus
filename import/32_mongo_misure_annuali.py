@@ -11,7 +11,7 @@ e copia da `stazioni` i campi usati per filtrare (area, paese, categoria d'acqua
 Fonti: processed/waterbase/misure_pesticidi.parquet, processed/wqp/misure_pesticidi.parquet,
        processed/waterbase/sostanze_eea.csv
 
-Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni_aperte.md, D9):
+Regole di calcolo (le stesse dell'indicatore EEA, vedi docs/decisioni_aperte.md):
   - rilevata = QUANTIFICATA: valore > 0, non segnato sotto il limite e STRETTAMENTE sopra il limite del
     laboratorio, se il limite e' noto. La stessa definizione per Europa e USA. Un valore uguale al limite non e' un
     rilevamento: in Waterbase il 57% delle misure prima contate come rilevate (971.361 su 1.704.524, 2012-2023;
@@ -52,7 +52,7 @@ Scelte di modello:
   - pattern "bucket": un documento raccoglie le sostanze di una stazione in un anno (array limitato: al massimo
     ~360 elementi), invece di un documento per misura;
   - riferimenti: stazione_id -> stazioni._id, sostanze[].id -> sostanze._id (codice EEA, se la sostanza e' nell'elenco);
-  - "extended reference": area, paese, categoria_acqua, nel_perimetro, posizione e celle (D25) copiati dalla
+  - "extended reference": area, paese, categoria_acqua, nel_perimetro, posizione e celle copiati dalla
     stazione, per filtrare e aggregare per cella senza $lookup. `celle` c'e' solo per le stazioni usabili per cella;
     la sua forma (pesi che sommano a 1) e' controllata dalla validazione della collezione `stazioni`;
   - riepilogo (pattern "computed"): solo i conteggi usati nei filtri delle query, cioe' sostanze rilevate e
@@ -91,14 +91,14 @@ SCHEMA_SOSTANZA = {
         "nome": {"bsonType": "string", "description": "Nome della sostanza (copiato da sostanze)"},
         "n": {"bsonType": ["int", "long"], "minimum": 1, "description": "Numero di campioni analizzati"},
         "rilevate": {"bsonType": ["int", "long"], "minimum": 0,
-                     "description": "Campioni con valore sopra il limite di quantificazione (D6)"},
+                     "description": "Campioni con valore sopra il limite di quantificazione"},
         "freq": {"bsonType": "double", "minimum": 0, "maximum": 1,
                  "description": "Frequenza di rilevamento: rilevate / n"},
         "media_ug_l": {"bsonType": "double", "minimum": 0,
                        "description": "Concentrazione media in microgrammi per litro; sotto il limite vale meta' del limite"},
         "max_ug_l": {"bsonType": "double", "minimum": 0, "description": "Concentrazione massima misurata, microgrammi per litro"},
         "loq_mediano_ug_l": {"bsonType": "double", "minimum": 0,
-                             "description": "Limite di quantificazione mediano dei laboratori (limiti <= 0 = non dichiarati, D7)"},
+                             "description": "Limite di quantificazione mediano dei laboratori (limiti <= 0 = non dichiarati)"},
         "superamenti_mac": {"bsonType": ["int", "long"], "minimum": 0,
                             "description": "Campioni sopra la soglia massima ammissibile (MAC-EQS)"},
         "tracce": {"bsonType": ["int", "long"], "minimum": 1,
@@ -106,12 +106,12 @@ SCHEMA_SOSTANZA = {
         "supera_eqs_media": {"bsonType": "bool",
                              "description": "Vero se la media dell'anno supera la soglia di media annua (AA-EQS)"},
         "n_sc": {"bsonType": ["int", "long"], "minimum": 1,
-                 "description": "Campioni confrontabili alla soglia comune Europa-USA (D8)"},
+                 "description": "Campioni confrontabili alla soglia comune Europa-USA"},
         "rilevate_sc": {"bsonType": ["int", "long"], "minimum": 0,
-                        "description": "Campioni quantificati sopra la soglia comune (D8)"},
+                        "description": "Campioni quantificati sopra la soglia comune"},
     },
 }
-# Coerenza del riepilogo (D24): ogni conteggio deve essere uguale a quello ricalcolato dall'array `sostanze`.
+# Coerenza del riepilogo: ogni conteggio deve essere uguale a quello ricalcolato dall'array `sostanze`.
 # $jsonSchema controlla la forma dei campi, non i rapporti tra loro: per questo serve $expr.
 COERENZA_RIEPILOGO = {"$and": [
     {"$eq": ["$riepilogo.n_rilevate",
@@ -140,7 +140,7 @@ SCHEMA = {
             "posizione": {"bsonType": "object",
                           "description": "Copiato dalla stazione: punto GeoJSON, per le ricerche geografiche senza $lookup"},
             "celle": {"bsonType": "array",
-                      "description": "Copiato dalla stazione: esagoni H3 con peso (D25); la forma e' controllata in stazioni"},
+                      "description": "Copiato dalla stazione: esagoni H3 con peso; la forma e' controllata in stazioni"},
             "riepilogo": {
                 "bsonType": "object",
                 "description": "Conteggi dell'anno ricavati dall'array sostanze (pattern computed); la coerenza e' "
@@ -276,7 +276,7 @@ def sostanza(r):
         d["superamenti_mac"] = int(r["superamenti_mac"])
     if r["aa_eqs"] is not None and d["rilevate"] > 0 and r["media"] is not None:
         d["supera_eqs_media"] = bool(r["media"] > r["aa_eqs"])
-    if r["n_sc"]:                              # solo sostanze con soglia comune e campioni confrontabili (D8)
+    if r["n_sc"]:                              # solo sostanze con soglia comune e campioni confrontabili
         d["n_sc"], d["rilevate_sc"] = int(r["n_sc"]), int(r["rilevate_sc"])
     return d
 
@@ -311,7 +311,7 @@ def main():
     if not stazioni:
         raise SystemExit("La collezione `stazioni` e' vuota: eseguire prima import/31_mongo_stazioni.py")
     if not any("celle" in s for s in stazioni.values()):
-        print("  ATTENZIONE: nessuna stazione ha il campo `celle` (D25): eseguire lo script 31 con "
+        print("  ATTENZIONE: nessuna stazione ha il campo `celle`: eseguire lo script 31 con "
               "processed/acque/celle_stazioni.parquet presente")
 
     print(f"Calcolo le misure annuali {a.da}-{a.a} con DuckDB, un anno alla volta (qualche minuto)...")
@@ -322,7 +322,7 @@ def main():
     # non nella cartella del progetto
     con.execute(f"SET temp_directory = '{(Path(tempfile.gettempdir()) / 'lucciole_duckdb').as_posix()}'")
     soglie = prepara_soglie(con, a.da, a.a)
-    print(f"  soglia comune di rilevamento (D8): {len(soglie)} sostanze misurate in entrambe le aree")
+    print(f"  soglia comune di rilevamento: {len(soglie)} sostanze misurate in entrambe le aree")
     if not a.prova:
         db.drop_collection(COLLEZIONE)
         db.create_collection(COLLEZIONE, validator=SCHEMA, validationLevel="strict", validationAction="error")
@@ -383,7 +383,7 @@ def main():
     c = db[COLLEZIONE]
     c.create_index([("stazione_id", ASCENDING), ("anno", ASCENDING)], unique=True)
     c.create_index([("sostanze.id", ASCENDING), ("anno", ASCENDING)])     # multikey: cerca una sostanza
-    c.create_index([("celle.h3", ASCENDING), ("anno", ASCENDING)])        # multikey: aggregazioni per cella (D25)
+    c.create_index([("celle.h3", ASCENDING), ("anno", ASCENDING)])        # multikey: aggregazioni per cella
     con_celle = c.count_documents({"celle": {"$exists": True}})
     print(f"Caricati {c.count_documents({}):,} documenti in {DATABASE}.{COLLEZIONE} ({time.time() - t0:.0f} s); "
           f"con celle: {con_celle:,}")

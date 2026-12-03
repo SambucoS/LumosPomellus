@@ -154,7 +154,7 @@
           "bsonType": "array",
           "minItems": 1,
           "maxItems": 12,
-          "description": "Misure annuali (2012-2023): luce (nei controlli solo 2012, 2017 e 2023, D19) e perdita di alberi in tutti gli anni",
+          "description": "Misure annuali (2012-2023): luce (nei controlli solo 2012, 2017 e 2023) e perdita di alberi in tutti gli anni",
           "items": {
             "bsonType": "object",
             "required": [
@@ -175,12 +175,12 @@
                 "bsonType": "int",
                 "minimum": 0,
                 "maximum": 2,
-                "description": "Qualita' della luce: 0 buona, 1 piu' bassa, 2 scarsa (nei confronti solo 0, D22)"
+                "description": "Qualita' della luce: 0 buona, 1 piu' bassa, 2 scarsa (nei confronti solo 0)"
               },
               "passaggi": {
                 "bsonType": "int",
                 "minimum": 0,
-                "description": "Notti senza nuvole usate per la media dell'anno (nei confronti almeno 10, D22)"
+                "description": "Notti senza nuvole usate per la media dell'anno (nei confronti almeno 10)"
               },
               "perdita_pct": {
                 "bsonType": "double",

@@ -6,7 +6,7 @@
   "validator": {
     "$jsonSchema": {
       "bsonType": "object",
-      "title": "Sforzo di osservazione sugli insetti per esagono H3 (denominatore di M2, cubo GBIF)",
+      "title": "Sforzo di osservazione sugli insetti per esagono H3 (cubo GBIF)",
       "required": [
         "_id",
         "cella_h3_r3",
@@ -49,7 +49,7 @@
                   "long"
                 ],
                 "minimum": 1,
-                "description": "Osservazioni di insetti (classe Insecta) con incertezza fino a 10 km (D15)"
+                "description": "Osservazioni di insetti (classe Insecta) con incertezza fino a 10 km"
               },
               "quadrati_1km": {
                 "bsonType": "int",

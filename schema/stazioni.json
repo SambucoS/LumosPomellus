@@ -35,7 +35,7 @@
             "Europa",
             "USA"
           ],
-          "description": "Area di studio (D3, D4, D13)"
+          "description": "Area di studio"
         },
         "paese": {
           "bsonType": "string",
@@ -72,11 +72,11 @@
             "WE",
             "altro"
           ],
-          "description": "Tipo di acqua: RW fiumi, LW laghi, GW falde, TW transizione, CW costiere, TeW territoriali, WE zone umide (D10)"
+          "description": "Tipo di acqua: RW fiumi, LW laghi, GW falde, TW transizione, CW costiere, TeW territoriali, WE zone umide"
         },
         "posizione": {
           "bsonType": "object",
-          "description": "Punto in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84; assente se le coordinate sono riservate o non valide (D11)",
+          "description": "Punto in GeoJSON: coordinates = [longitudine, latitudine], gradi WGS84; assente se le coordinate sono riservate o non valide",
           "required": [
             "type",
             "coordinates"
@@ -120,7 +120,7 @@
           "properties": {
             "codice": {
               "bsonType": "string",
-              "description": "Codice del corpo idrico (lo stesso dei confini EEA WISE, D25)"
+              "description": "Codice del corpo idrico (lo stesso dei confini EEA WISE)"
             },
             "nome": {
               "bsonType": "string",
@@ -165,7 +165,7 @@
         "celle": {
           "bsonType": "array",
           "minItems": 1,
-          "description": "Esagoni H3 per l'analisi, con il loro peso: dal punto (peso 1) o, per le stazioni senza coordinate, dal corpo idrico (D25). Assente se la stazione non e' usabile per cella",
+          "description": "Esagoni H3 per l'analisi, con il loro peso: dal punto (peso 1) o, per le stazioni senza coordinate, dal corpo idrico. Assente se la stazione non e' usabile per cella",
           "items": {
             "bsonType": "object",
             "required": [
@@ -211,11 +211,11 @@
             "senza_corpo_idrico",
             "non_valutata"
           ],
-          "description": "Perche' la stazione ha o non ha celle (D25): troppo_esteso = corpo idrico oltre 49 celle; non_valutata = fuori perimetro"
+          "description": "Perche' la stazione ha o non ha celle: troppo_esteso = corpo idrico oltre 49 celle; non_valutata = fuori perimetro"
         },
         "nel_perimetro": {
           "bsonType": "bool",
-          "description": "Vero se la stazione e' nell'area di studio (48 stati USA contigui, Europa di D13)"
+          "description": "Vero se la stazione e' nell'area di studio (48 stati USA contigui, Europa)"
         },
         "riservata": {
           "bsonType": "bool",

@@ -13,16 +13,16 @@ I pixel con osservazioni e i collegamenti osservazione -> pixel vengono dalla pu
 Richiede in MongoDB la collezione `stazioni` (script 31), per sapere quali esagoni hanno stazioni nel perimetro.
 
 Regole:
-  - anni 2012-2023 (D1): le righe di altri anni nei file non entrano;
+  - anni 2012-2023: le righe di altri anni nei file non entrano;
   - pixel con osservazioni: solo quelli della lista del perimetro; gli altri pixel misurati dallo script 20
     (fuori perimetro o con coordinate incerte) restano nei file ma non entrano nel database;
-  - pixel di controllo: si caricano solo quelli utili ai confronti (D21). Restano fuori, solo nei Parquet, quelli:
-      * il cui esagono non contiene piu' pixel con osservazioni o stazioni dell'acqua nel perimetro (D13, D17);
+  - pixel di controllo: si caricano solo quelli utili ai confronti. Restano fuori, solo nei Parquet, quelli:
+      * il cui esagono non contiene piu' pixel con osservazioni o stazioni dell'acqua nel perimetro;
       * con piu' del 50% d'acqua (luce quasi nulla, nessun habitat: farebbero sembrare la zona piu' buia);
       * senza dato di uso del suolo (non si puo' sapere se sono in acqua).
     I pixel con osservazioni si caricano sempre, anche in acqua: l'osservazione e' un dato vero. Quindi nella
     collezione ogni documento e' nel perimetro e utilizzabile: non servono campi di perimetro o di esclusione;
-  - la qualita' della luce si conserva per ogni anno, non filtra nulla (i filtri si fanno nelle query, D22);
+  - la qualita' della luce si conserva per ogni anno, non filtra nulla (i filtri si fanno nelle query);
   - chioma nel 2000 sul pixel e non sulle misure annuali: non cambia negli anni;
   - un valore sconosciuto non si scrive (come negli script 30-33).
 
@@ -135,7 +135,7 @@ SCHEMA = {
             },
             "anni": {
                 "bsonType": "array", "minItems": 1, "maxItems": 12,
-                "description": "Misure annuali (2012-2023): luce (nei controlli solo 2012, 2017 e 2023, D19) e "
+                "description": "Misure annuali (2012-2023): luce (nei controlli solo 2012, 2017 e 2023) e "
                                "perdita di alberi in tutti gli anni",
                 "items": {
                     "bsonType": "object",
@@ -147,10 +147,10 @@ SCHEMA = {
                                                           "(Black Marble VNP46A4, senza neve, vicino al nadir)"},
                         "qualita_luce": {"bsonType": "int", "minimum": 0, "maximum": 2,
                                          "description": "Qualita' della luce: 0 buona, 1 piu' bassa, 2 scarsa "
-                                                        "(nei confronti solo 0, D22)"},
+                                                        "(nei confronti solo 0)"},
                         "passaggi": {"bsonType": "int", "minimum": 0,
                                      "description": "Notti senza nuvole usate per la media dell'anno "
-                                                    "(nei confronti almeno 10, D22)"},
+                                                    "(nei confronti almeno 10)"},
                         "perdita_pct": percentuale("Quota del pixel in cui gli alberi presenti nel 2000 sono "
                                                    "stati persi in quell'anno"),
                         "perdita_cumulata_pct": percentuale("Perdita di alberi dal 2001 fino a quell'anno, "
@@ -247,7 +247,7 @@ def documento(cella_id, info, mis, cop):
                             "gruppi": {g: float(round(sum(num(c[f"pct_{k}"]) or 0.0 for k in classi), 2))
                                        for g, classi in GRUPPI.items()}}
     esclusione = None
-    if info["tipo"] == "controllo":                     # i controlli problematici non si caricano (D21)
+    if info["tipo"] == "controllo":                     # i controlli problematici non si caricano
         if not info["nel_perimetro"]:
             esclusione = "esagono fuori perimetro"
         elif "copertura" not in doc:
@@ -278,7 +278,7 @@ def main():
         oss["n_osservazioni"] = oss.cella_id.map(legami.groupby("cella_id").size()).fillna(0).astype(int)
     print(f"Pixel con osservazioni nel perimetro: {len(oss):,} ({len(legami):,} osservazioni e rilievi collegati)")
 
-    # --- 2. pixel di controllo (script 24) e perimetro degli esagoni (D17) --------------------------------
+    # --- 2. pixel di controllo (script 24) e perimetro degli esagoni --------------------------------
     ctrl = con.execute(f"select * from {pq('celle_controllo')}").df()
     doppi = ctrl.cella_id.isin(set(oss.cella_id))              # controlli che ora contengono osservazioni 
     if doppi.any():

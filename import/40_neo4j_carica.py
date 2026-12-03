@@ -254,7 +254,7 @@ def carica_misure(db, s):
     SET rel += so.props
     """
     n = 0
-    for blocco in a_blocchi(db.misure_annuali.find(), 2000):
+    for blocco in a_blocchi(db.misure_annuali.find(), 200):
         righe = []
         for d in blocco:
             sostanze = []
