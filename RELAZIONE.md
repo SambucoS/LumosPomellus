@@ -219,7 +219,7 @@ Relazione 5: osservazioni, pixel, stazioni, zone e regioni ↔ cella H3
 
 **Operazioni che motivano la scelta:** OP1, OP4, OP7.
 
-**Rischio al crescere dei dati:** array fissi, perché la griglia non cambia (per le stazioni al massimo 49 celle, D25). Togliere una cella a una stazione (OP7) obbliga a rinormalizzare i pesi e a riallineare la copia delle celle nelle misure annuali.
+**Rischio al crescere dei dati:** array fissi, perché la griglia non cambia (per le stazioni al massimo 49 celle). Togliere una cella a una stazione (OP7) obbliga a rinormalizzare i pesi e a riallineare la copia delle celle nelle misure annuali.
 
 Esempio (la stessa cella vista dalle diverse collezioni; documenti completi nelle relazioni 1, 3 e 4):
 
@@ -394,7 +394,7 @@ L'ordine influisce? Dentro ogni `$lookup` sì: il filtro per cella (sul campo in
 | Stage                         | Ruolo (1 riga)                                                                                             |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `$match`                      | pixel della cella e dei suoi 6 vicini (`$in`)                                                              |
-| `$set`                        | estrae dalla serie annuale l'anno richiesto (2012, 2017 o 2023: gli anni con la luce dei controlli, D19)   |
+| `$set`                        | estrae dalla serie annuale l'anno richiesto (2012, 2017 o 2023: gli anni con la luce dei controlli)        |
 | `$group`                      | per cella e presenza di lucciole: pixel, luce, perdita di alberi, bosco medi                               |
 | `$lookup` (`zone_turistiche`) | visite delle zone NPS (USA) che coprono la cella, ripartite con il peso                                    |
 | `$lookup` (`regioni_turismo`) | notti delle regioni NUTS 2 (Europa) che coprono la cella, ripartite con il peso                            |
