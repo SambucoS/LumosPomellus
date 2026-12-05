@@ -3,9 +3,19 @@
 Uso (con MongoDB acceso):
   python sample/genera_campione.py
 
-Scrive sample/<collezione>.json (JSON esteso di MongoDB, leggibile con mongoimport).
+Scrive sample/<collezione>.json (JSON esteso di MongoDB, leggibile con bson.json_util).
 Le collezioni con meno di 1000 documenti vengono esportate per intero.
 Il campione e' casuale: a ogni esecuzione i documenti cambiano.
+
+Il campione e' coerente tra le collezioni. Estraendole ognuna per conto suo, quasi nessun
+documento si collegherebbe a un altro (su centinaia di migliaia di pixel, i 1000 estratti
+non contengono i pixel delle 1000 osservazioni estratte) e le operazioni di crud/ non
+avrebbero dati su cui lavorare. Quindi:
+  - osservazioni: 1000 a caso; poi i pixel a cui puntano (campo `pixel`), completati con
+    pixel a caso fino a 1000;
+  - misure_annuali: 1000 a caso; poi le stazioni a cui appartengono (campo `stazione_id`),
+    completate con stazioni a caso fino a 1000;
+  - le altre collezioni: 1000 a caso (le piu' piccole per intero).
 """
 from pathlib import Path
 
@@ -17,17 +27,60 @@ MONGO_DB = "lucciole"
 N = 1000
 CARTELLA = Path(__file__).resolve().parent
 
-NOMI = ["sostanze", "stazioni", "misure_annuali", "osservazioni", "pixel",
-        "zone_turistiche", "regioni_turismo", "sforzo_insetti", "soglie_comuni"]
+# collezione figlia: (campo che punta al genitore, collezione genitore)
+COLLEGAMENTI = {
+    "osservazioni": ("pixel", "pixel"),
+    "misure_annuali": ("stazione_id", "stazioni"),
+}
+
+
+def a_caso(collezione, n, escludi=()):
+    """n documenti a caso, senza quelli con _id in `escludi`."""
+    pipeline = []
+    if escludi:
+        pipeline.append({"$match": {"_id": {"$nin": list(escludi)}}})
+    pipeline.append({"$sample": {"size": n}})
+    return list(collezione.aggregate(pipeline, allowDiskUse=True))
+
+
+def estrai(db, n=N):
+    """Restituisce {collezione: documenti} con i collegamenti figlio -> genitore rispettati."""
+    # solo collezioni vere: niente viste (create a mano per prova) e niente system.*
+    nomi = sorted(i["name"] for i in db.list_collections()
+                  if i.get("type", "collection") == "collection" and not i["name"].startswith("system."))
+    campioni = {}
+
+    for figlio, (campo, genitore) in COLLEGAMENTI.items():
+        if figlio not in nomi or genitore not in nomi:
+            continue
+        documenti = a_caso(db[figlio], n)
+        campioni[figlio] = documenti
+        richiesti = {d[campo] for d in documenti if d.get(campo) is not None}
+        genitori = list(db[genitore].find({"_id": {"$in": list(richiesti)}}))
+        mancano = n - len(genitori)
+        if mancano > 0:
+            genitori += a_caso(db[genitore], mancano, escludi=[g["_id"] for g in genitori])
+        campioni[genitore] = genitori
+
+    for nome in nomi:
+        if nome not in campioni:
+            campioni[nome] = a_caso(db[nome], n)
+    return campioni
 
 
 def main():
     db = MongoClient(MONGO_URI)[MONGO_DB]
-    for nome in NOMI:
-        docs = list(db[nome].aggregate([{"$sample": {"size": N}}], allowDiskUse=True))
+    for nome, documenti in sorted(estrai(db).items()):
         (CARTELLA / f"{nome}.json").write_text(
-            json_util.dumps(docs, indent=1, ensure_ascii=False), encoding="utf-8")
-        print(f"{nome}: {len(docs)} documenti")
+            json_util.dumps(documenti, indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"{nome}: {len(documenti)} documenti")
+
+    # verifica dei collegamenti nel campione appena scritto
+    for figlio, (campo, genitore) in COLLEGAMENTI.items():
+        ids = {d["_id"] for d in json_util.loads((CARTELLA / f"{genitore}.json").read_text(encoding="utf-8"))}
+        figli = json_util.loads((CARTELLA / f"{figlio}.json").read_text(encoding="utf-8"))
+        collegati = sum(1 for d in figli if d.get(campo) in ids)
+        print(f"collegamenti {figlio}.{campo} -> {genitore}: {collegati} su {len(figli)}")
 
 
 if __name__ == "__main__":

@@ -8,10 +8,12 @@
 // Qui `celle` e `peso` sono i valori gia' calcolati da quello script. In un'applicazione con
 // interfaccia sarebbe il backend a lanciarlo prima dell'inserimento.
 //
-// Uso:  mongosh --file crud/C3_nuova_stazione.js
+// Uso:  mongosh "mongodb://localhost:27017/lucciole_sample" --file crud/C3_nuova_stazione.js
+//       (sul database completo: .../lucciole)
 //
 
-const lucciole = db.getSiblingDB("lucciole");
+// Database di lavoro: quello indicato nella connessione (vedi "Uso"); se non è indicato, `lucciole`.
+const lucciole = db.getName() === "test" ? db.getSiblingDB("lucciole") : db;
 const ID = "WB:IT03PO1080310U0001";
 
 // Se la stazione è già presente (nel database completo c'è, nel sample potrebbe non esserci)

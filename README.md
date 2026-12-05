@@ -125,6 +125,9 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
 13. Indici: `mongosh --file indexes/crea_indici.js`; i piani di esecuzione prima e dopo ogni indice sono in `explain/`.
 14. Operazioni: scritture in `crud/`, letture e aggregazioni in `queries/` (da eseguire con `mongosh --file`).
 15. Campione per la consegna (1000 documenti per collezione): `python sample/genera_campione.py`.
+    Per caricarlo in MongoDB con i validatori di `schema/` (database `lucciole_sample`):
+    `python sample/carica_sample.py`; su un computer senza il database completo, nel database
+    che gli script di `crud/` si aspettano: `python sample/carica_sample.py --db lucciole`.
 16. Neo4j (facoltativo, istanza locale su `neo4j://127.0.0.1:7687`): `export NEO4J_PASSWORD='…'` e
     `python import/40_neo4j_carica.py` (con `--prova 1000` per un controllo rapido); crea nodi `Cella`
     collegati dalle relazioni `VICINA`.
