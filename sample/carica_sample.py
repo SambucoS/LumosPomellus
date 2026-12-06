@@ -5,7 +5,8 @@ Uso (con MongoDB acceso, dalla cartella del repository):
   python sample/carica_sample.py --db lucciole    # carica nel database che gli script crud/ si aspettano
 
 Per ogni collezione di sample/: la ricrea da zero, applica il validatore di
-schema/<collezione>.json (se esiste) e inserisce i documenti.
+schema/<collezione>.json (se esiste), inserisce i documenti e ricrea gli indici elencati in
+sample/indici.json (gli stessi del database completo, scritti da genera_campione.py).
 Si puo' rilanciare: ogni volta riparte da zero.
 
 Per sicurezza rifiuta di toccare una collezione con piu' di 2000 documenti:
@@ -48,13 +49,34 @@ def leggi_validatore(nome):
     return contenuto
 
 
+def crea_indici(db, collezioni):
+    """Ricrea gli indici di sample/indici.json sulle collezioni appena caricate."""
+    percorso = CAMPIONE / "indici.json"
+    if not percorso.exists():
+        print("Nessun sample/indici.json: indici non creati (rilancia sample/genera_campione.py).")
+        return
+    indici = json_util.loads(percorso.read_text(encoding="utf-8"))
+    for nome, lista in indici.items():
+        if nome not in collezioni:
+            continue
+        for ix in lista:
+            chiave = [(campo, verso) for campo, verso in ix["key"]]
+            try:
+                db[nome].create_index(chiave, name=ix["name"], **ix.get("options", {}))
+                print(f"  indice {nome}.{ix['name']}")
+            except Exception as e:  # per esempio un indice unico violato dal campione
+                print(f"  indice {nome}.{ix['name']} NON creato: {e}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--db", default="lucciole_sample", help="database di destinazione")
     parser.add_argument("--uri", default="mongodb://localhost:27017", help="connessione a MongoDB")
     args = parser.parse_args()
 
-    file_json = sorted(f for f in CAMPIONE.glob("*.json") if not f.stem.startswith("system."))
+    # indici.json non e' una collezione: contiene gli indici, che si ricreano dopo il caricamento
+    file_json = sorted(f for f in CAMPIONE.glob("*.json")
+                       if not f.stem.startswith("system.") and f.stem != "indici")
     if not file_json:
         sys.exit("Nessun file in sample/: lancia prima sample/genera_campione.py")
 
@@ -89,6 +111,8 @@ def main():
 
         note = "con validatore" if validatore else "senza validatore"
         print(f"{nome}: {db[nome].count_documents({})} documenti ({note})")
+
+    crea_indici(db, [f.stem for f in file_json])
 
     print(f"\nCaricato in `{args.db}`.")
     if rifiutati:

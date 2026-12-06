@@ -1,0 +1,112 @@
+{
+ "misure_annuali": [
+  {
+   "key": [
+    [
+     "stazione_id",
+     1
+    ],
+    [
+     "anno",
+     1
+    ]
+   ],
+   "name": "stazione_id_1_anno_1",
+   "options": {
+    "unique": true
+   }
+  },
+  {
+   "key": [
+    [
+     "sostanze.id",
+     1
+    ],
+    [
+     "anno",
+     1
+    ]
+   ],
+   "name": "sostanze.id_1_anno_1",
+   "options": {}
+  },
+  {
+   "key": [
+    [
+     "celle.h3",
+     1
+    ],
+    [
+     "anno",
+     1
+    ]
+   ],
+   "name": "celle.h3_1_anno_1",
+   "options": {}
+  }
+ ],
+ "osservazioni": [
+  {
+   "key": [
+    [
+     "posizione",
+     "2dsphere"
+    ]
+   ],
+   "name": "posizione_2dsphere",
+   "options": {}
+  },
+  {
+   "key": [
+    [
+     "cella_h3",
+     1
+    ],
+    [
+     "anno",
+     1
+    ]
+   ],
+   "name": "cella_h3_1_anno_1",
+   "options": {
+    "sparse": true
+   }
+  }
+ ],
+ "pixel": [
+  {
+   "key": [
+    [
+     "cella_h3",
+     1
+    ]
+   ],
+   "name": "cella_h3_1",
+   "options": {}
+  }
+ ],
+ "regioni_turismo": [
+  {
+   "key": [
+    [
+     "celle.h3",
+     1
+    ]
+   ],
+   "name": "celle.h3_1",
+   "options": {}
+  }
+ ],
+ "zone_turistiche": [
+  {
+   "key": [
+    [
+     "celle.h3",
+     1
+    ]
+   ],
+   "name": "celle.h3_1",
+   "options": {}
+  }
+ ]
+}

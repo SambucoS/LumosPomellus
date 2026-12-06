@@ -3,91 +3,180 @@
   "queryPlanner": {
     "namespace": "lucciole.osservazioni",
     "parsedQuery": {
-      "posizione": {
-        "$geoWithin": {
-          "$centerSphere": [
-            [
-              -87.18,
-              41.5715
-            ],
-            0.0039194
-          ]
+      "$and": [
+        {
+          "presente": {
+            "$eq": true
+          }
+        },
+        {
+          "posizione": {
+            "$geoWithin": {
+              "$centerSphere": [
+                [
+                  -87.18,
+                  41.5715
+                ],
+                0.003919662595443784
+              ]
+            }
+          }
         }
-      }
+      ]
     },
     "indexFilterSet": false,
-    "queryHash": "30D12EB6",
-    "planCacheShapeHash": "30D12EB6",
-    "planCacheKey": "B74F6C90",
-    "optimizationTimeMillis": 4,
-    "optimizationTimeMicros": 4041,
+    "queryHash": "6D3D280C",
+    "planCacheShapeHash": "6D3D280C",
+    "planCacheKey": "625193CA",
+    "optimizationTimeMillis": 0,
+    "optimizationTimeMicros": 167,
     "maxIndexedOrSolutionsReached": false,
     "maxIndexedAndSolutionsReached": false,
     "maxScansToExplodeReached": false,
     "prunedSimilarIndexes": false,
     "winningPlan": {
       "isCached": false,
-      "stage": "COLLSCAN",
-      "filter": {
-        "posizione": {
-          "$geoWithin": {
-            "$centerSphere": [
-              [
-                -87.18,
-                41.5715
-              ],
-              0.0039194
-            ]
-          }
-        }
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "gbif.specie": 1,
+        "data": 1,
+        "posizione.coordinates": 1
       },
-      "nss": "lucciole.osservazioni",
-      "direction": "forward"
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "data": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 20,
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "presente": {
+                  "$eq": true
+                }
+              },
+              {
+                "posizione": {
+                  "$geoWithin": {
+                    "$centerSphere": [
+                      [
+                        -87.18,
+                        41.5715
+                      ],
+                      0.003919662595443784
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "nss": "lucciole.osservazioni",
+          "direction": "forward"
+        }
+      }
     },
     "rejectedPlans": []
   },
   "executionStats": {
     "executionSuccess": true,
-    "nReturned": 174,
-    "executionTimeMillis": 369,
-    "executionTimeMicros": 369392,
+    "nReturned": 20,
+    "executionTimeMillis": 255,
+    "executionTimeMicros": 255492,
     "totalKeysExamined": 0,
     "totalDocsExamined": 193610,
     "executionStages": {
       "isCached": false,
-      "stage": "COLLSCAN",
-      "filter": {
-        "posizione": {
-          "$geoWithin": {
-            "$centerSphere": [
-              [
-                -87.18,
-                41.5715
-              ],
-              0.0039194
-            ]
-          }
-        }
-      },
-      "nReturned": 174,
-      "executionTimeMillisEstimate": 350,
-      "works": 193611,
-      "advanced": 174,
-      "needTime": 193436,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 20,
+      "executionTimeMillisEstimate": 224,
+      "works": 193632,
+      "advanced": 20,
+      "needTime": 193611,
       "needYield": 0,
-      "saveState": 22,
-      "restoreState": 22,
+      "saveState": 14,
+      "restoreState": 14,
       "isEOF": 1,
-      "nss": "lucciole.osservazioni",
-      "direction": "forward",
-      "docsExamined": 193610,
-      "seeks": 0
+      "transformBy": {
+        "gbif.specie": 1,
+        "data": 1,
+        "posizione.coordinates": 1
+      },
+      "peakTrackedMemBytes": 0,
+      "inputStage": {
+        "stage": "SORT",
+        "nReturned": 20,
+        "executionTimeMillisEstimate": 205,
+        "works": 193632,
+        "advanced": 20,
+        "needTime": 193611,
+        "needYield": 0,
+        "saveState": 14,
+        "restoreState": 14,
+        "isEOF": 1,
+        "sortPattern": {
+          "data": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 20,
+        "type": "simple",
+        "totalDataSizeSorted": 17689,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledRecords": 0,
+        "spilledBytes": 0,
+        "spilledDataStorageSize": 0,
+        "peakTrackedMemBytes": 17767,
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "presente": {
+                  "$eq": true
+                }
+              },
+              {
+                "posizione": {
+                  "$geoWithin": {
+                    "$centerSphere": [
+                      [
+                        -87.18,
+                        41.5715
+                      ],
+                      0.003919662595443784
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "nReturned": 170,
+          "executionTimeMillisEstimate": 205,
+          "works": 193611,
+          "advanced": 170,
+          "needTime": 193440,
+          "needYield": 0,
+          "saveState": 14,
+          "restoreState": 14,
+          "isEOF": 1,
+          "nss": "lucciole.osservazioni",
+          "direction": "forward",
+          "docsExamined": 193610,
+          "seeks": 0
+        }
+      }
     }
   },
-  "queryShapeHash": "EA0DAA6C1FD7DFBC2D8A772DF2C7B254DD24BEFCF0538196AEB7F528F3071242",
+  "queryShapeHash": "47DDEB1EAE8796E90D88CA57E5E089E37F0908E462CE97F48B0E953CBCF7D510",
+  "peakTrackedMemBytes": 17767,
   "command": {
     "find": "osservazioni",
     "filter": {
+      "presente": true,
       "posizione": {
         "$geoWithin": {
           "$centerSphere": [
@@ -95,10 +184,22 @@
               -87.18,
               41.5715
             ],
-            0.0039194
+            0.003919662595443784
           ]
         }
       }
+    },
+    "projection": {
+      "gbif.specie": 1,
+      "data": 1,
+      "posizione.coordinates": 1
+    },
+    "sort": {
+      "data": -1
+    },
+    "limit": 20,
+    "hint": {
+      "$natural": 1
     },
     "$db": "lucciole"
   },

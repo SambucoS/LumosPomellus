@@ -3,7 +3,9 @@
 Uso (con MongoDB acceso):
   python sample/genera_campione.py
 
-Scrive sample/<collezione>.json (JSON esteso di MongoDB, leggibile con bson.json_util).
+Scrive sample/<collezione>.json (JSON esteso di MongoDB, leggibile con bson.json_util) e
+sample/indici.json: gli indici (oltre a _id) delle stesse collezioni nel database completo,
+che sample/carica_sample.py ricrea sul campione.
 Le collezioni con meno di 1000 documenti vengono esportate per intero.
 Il campione e' casuale: a ogni esecuzione i documenti cambiano.
 
@@ -68,12 +70,40 @@ def estrai(db, n=N):
     return campioni
 
 
+# opzioni di un indice che si ricreano nel campione (le altre, come la versione, le sceglie MongoDB)
+OPZIONI_INDICE = ("unique", "sparse", "partialFilterExpression", "expireAfterSeconds", "collation")
+
+
+def leggi_indici(db, nomi):
+    """{collezione: [{key, name, options}]}: gli indici del database, tranne _id."""
+    risultato = {}
+    for nome in nomi:
+        lista = []
+        for ix in db[nome].list_indexes():
+            if ix["name"] == "_id_":
+                continue
+            lista.append({
+                "key": [[campo, verso] for campo, verso in ix["key"].items()],  # l'ordine dei campi conta
+                "name": ix["name"],
+                "options": {o: ix[o] for o in OPZIONI_INDICE if o in ix},
+            })
+        if lista:
+            risultato[nome] = lista
+    return risultato
+
+
 def main():
     db = MongoClient(MONGO_URI)[MONGO_DB]
-    for nome, documenti in sorted(estrai(db).items()):
+    campioni = estrai(db)
+    for nome, documenti in sorted(campioni.items()):
         (CARTELLA / f"{nome}.json").write_text(
             json_util.dumps(documenti, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"{nome}: {len(documenti)} documenti")
+
+    indici = leggi_indici(db, sorted(campioni))
+    (CARTELLA / "indici.json").write_text(
+        json_util.dumps(indici, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"indici.json: {sum(len(v) for v in indici.values())} indici in {len(indici)} collezioni")
 
     # verifica dei collegamenti nel campione appena scritto
     for figlio, (campo, genitore) in COLLEGAMENTI.items():
