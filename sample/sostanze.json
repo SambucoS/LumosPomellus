@@ -1,92 +1,60 @@
 [
  {
-  "_id": "CAS_86-50-0",
-  "nome": "Azinphos-methyl",
-  "usi": [
-   "Insecticide",
-   "Acaricide",
-   "Molluscicide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "86-50-0",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2007-01-01T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.001,
-   "massima_ug_l": 0.0028
-  },
-  "nomi_usa": [
-   "Azinphos-methyl"
-  ]
- },
- {
-  "_id": "CAS_3984-14-3",
-  "nome": "N,N-dimethylsulfamide",
+  "_id": "CAS_1646-87-3",
+  "nome": "Aldicarb sulfoxide",
   "usi": [
    "Metabolite"
   ],
   "classe": "metabolita",
   "insetticida": false,
-  "cas": "3984-14-3"
+  "cas": "1646-87-3",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Aldicarb sulfoxide"
+  ]
  },
  {
-  "_id": "CAS_139-40-2",
-  "nome": "Propazine",
+  "_id": "CAS_139968-49-3",
+  "nome": "Metaflumizone",
   "usi": [
-   "Herbicide"
+   "Insecticide",
+   "Veterinary substance"
   ],
-  "classe": "erbicida",
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "139968-49-3",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2024-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.065
+  }
+ },
+ {
+  "_id": "CAS_112281-77-3",
+  "nome": "Tetraconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
   "insetticida": false,
-  "cas": "139-40-2",
+  "cas": "112281-77-3",
   "ue": {
-   "approvata": false
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-03-31T00:00:00Z"
+   }
   },
   "eqs": {
-   "media_annua_ug_l": 0.25
+   "media_annua_ug_l": 1.9
   },
   "nomi_usa": [
-   "Propazine"
-  ]
- },
- {
-  "_id": "CAS_106-46-7",
-  "nome": "1,4-dichlorobenzene",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "106-46-7",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.5,
-   "massima_ug_l": 70.0
-  },
-  "nomi_usa": [
-   "p-Dichlorobenzene"
-  ]
- },
- {
-  "_id": "CAS_786-19-6",
-  "nome": "Carbophenothion",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "786-19-6",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Carbophenothion"
+   "Tetraconazole"
   ]
  },
  {
@@ -109,69 +77,77 @@
   ]
  },
  {
-  "_id": "CAS_38260-54-7",
-  "nome": "Phosphorothioic acid",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "38260-54-7",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.004
-  }
- },
- {
-  "_id": "CAS_74-83-9",
-  "nome": "Bromomethane",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "74-83-9",
-  "nomi_usa": [
-   "Methyl bromide"
-  ]
- },
- {
-  "_id": "CAS_137-30-4",
-  "nome": "Ziram",
+  "_id": "CAS_126833-17-8",
+  "nome": "Fenhexamid",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "137-30-4",
+  "cas": "126833-17-8",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2027-01-31T00:00:00Z"
+    "$date": "2030-12-31T00:00:00Z"
    }
   },
   "nomi_usa": [
-   "Ziram"
+   "Fenhexamid"
   ]
  },
  {
-  "_id": "CAS_96525-23-4",
-  "nome": "Flurtamone",
+  "_id": "CAS_53112-28-0",
+  "nome": "Pyrimethanil",
   "usi": [
-   "Herbicide"
+   "Fungicide"
   ],
-  "classe": "erbicida",
+  "classe": "fungicida",
   "insetticida": false,
-  "cas": "96525-23-4",
+  "cas": "53112-28-0",
   "ue": {
-   "approvata": false
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-03-15T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Pyrimethanil"
+  ]
+ },
+ {
+  "_id": "CAS_36734-19-7",
+  "nome": "Iprodione",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "36734-19-7",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2017-10-31T00:00:00Z"
+   }
   },
   "eqs": {
-   "media_annua_ug_l": 0.2,
-   "massima_ug_l": 1.0
-  }
+   "media_annua_ug_l": 0.35
+  },
+  "nomi_usa": [
+   "Iprodione"
+  ]
+ },
+ {
+  "_id": "CAS_72-54-8",
+  "nome": "p,p'-DDD",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "72-54-8",
+  "nomi_usa": [
+   "p,p'-DDD"
+  ]
  },
  {
   "_id": "CAS_94125-34-5",
@@ -193,245 +169,27 @@
   ]
  },
  {
-  "_id": "CAS_2163-68-0",
-  "nome": "Hydroxyatrazine",
+  "_id": "CAS_1007-28-9",
+  "nome": "Desisopropylatrazine",
   "usi": [
    "Metabolite"
   ],
   "classe": "metabolita",
   "insetticida": false,
-  "cas": "2163-68-0"
+  "cas": "1007-28-9",
+  "nomi_usa": [
+   "Desisopropyl atrazine"
+  ]
  },
  {
-  "_id": "CAS_15972-60-8",
-  "nome": "Alachlor",
+  "_id": "CAS_120-36-5",
+  "nome": "Dichlorprop (2,4-DP)",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "15972-60-8",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2007-06-18T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.3,
-   "massima_ug_l": 0.7
-  },
-  "nomi_usa": [
-   "Alachlor"
-  ]
- },
- {
-  "_id": "CAS_10265-92-6",
-  "nome": "Methamidophos",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "10265-92-6",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2008-06-30T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1
-  },
-  "nomi_usa": [
-   "Methamidophos"
-  ]
- },
- {
-  "_id": "CAS_2212-67-1",
-  "nome": "Molinate",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "2212-67-1",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2014-07-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Molinate"
-  ]
- },
- {
-  "_id": "CAS_72-43-5",
-  "nome": "Methoxychlor",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "72-43-5",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.005
-  },
-  "nomi_usa": [
-   "Methoxychlor"
-  ]
- },
- {
-  "_id": "CAS_131983-72-7",
-  "nome": "Triticonazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "131983-72-7",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-01-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.0
-  },
-  "nomi_usa": [
-   "Triticonazole"
-  ]
- },
- {
-  "_id": "CAS_88671-89-0",
-  "nome": "Myclobutanil",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "88671-89-0",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2021-05-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Myclobutanil"
-  ]
- },
- {
-  "_id": "CAS_120116-88-3",
-  "nome": "Cyazofamid",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "120116-88-3",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2036-07-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.13
-  },
-  "nomi_usa": [
-   "Cyazofamid"
-  ]
- },
- {
-  "_id": "CAS_1610-18-0",
-  "nome": "Prometon",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1610-18-0",
-  "eqs": {
-   "media_annua_ug_l": 1.0
-  },
-  "nomi_usa": [
-   "Prometon"
-  ]
- },
- {
-  "_id": "CAS_1982-47-4",
-  "nome": "Chloroxuron",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1982-47-4",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Chloroxuron"
-  ]
- },
- {
-  "_id": "CAS_124495-18-7",
-  "nome": "Quinoxyfen",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "124495-18-7",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2018-12-27T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.15,
-   "massima_ug_l": 2.7
-  },
-  "nomi_usa": [
-   "Quinoxyfen"
-  ]
- },
- {
-  "_id": "CAS_52-68-6",
-  "nome": "Trichlorfon",
-  "usi": [
-   "Insecticide",
-   "Veterinary substance"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "52-68-6",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.001
-  },
-  "nomi_usa": [
-   "Trichlorfon"
-  ]
- },
- {
-  "_id": "CAS_1113-02-6",
-  "nome": "Omethoate",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "1113-02-6",
+  "cas": "120-36-5",
   "ue": {
    "approvata": false,
    "fino_a": {
@@ -439,16 +197,231 @@
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.0008,
-   "massima_ug_l": 0.22
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 200.0
+  }
+ },
+ {
+  "_id": "CAS_40487-42-1",
+  "nome": "Pendimethalin",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "40487-42-1",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-01-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.02,
+   "massima_ug_l": 0.3
   },
   "nomi_usa": [
-   "Omethoate"
+   "Pendimethalin"
   ]
  },
  {
-  "_id": "EEA_32-02-0",
-  "nome": "Total cyclodiene pesticides (aldrin + dieldrin + endrin + isodrin)",
+  "_id": "CAS_13457-18-6",
+  "nome": "Pyrazophos",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "13457-18-6",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_118-74-1",
+  "nome": "Hexachlorobenzene",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "118-74-1",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2004-04-29T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.01,
+   "massima_ug_l": 0.05
+  },
+  "nomi_usa": [
+   "Hexachlorobenzene"
+  ]
+ },
+ {
+  "_id": "CAS_53-19-0",
+  "nome": "o,p'-DDD",
+  "usi": [
+   "Insecticide",
+   "Metabolite"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "53-19-0",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 6.25
+  },
+  "nomi_usa": [
+   "o,p'-DDD"
+  ]
+ },
+ {
+  "_id": "CAS_50471-44-8",
+  "nome": "Vinclozolin",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "50471-44-8",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Vinclozolin"
+  ]
+ },
+ {
+  "_id": "CAS_14816-18-3",
+  "nome": "Phoxim",
+  "usi": [
+   "Insecticide",
+   "Veterinary substance"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "14816-18-3",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.008
+  }
+ },
+ {
+  "_id": "CAS_108-60-1",
+  "nome": "Bis(2-chloro-1-methylethyl) ether",
+  "usi": [
+   "Nematicide",
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "108-60-1",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 10.0
+  }
+ },
+ {
+  "_id": "CAS_57837-19-1",
+  "nome": "Metalaxyl",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "57837-19-1",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-09-30T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Metalaxyl"
+  ]
+ },
+ {
+  "_id": "CAS_2540-82-1",
+  "nome": "Formothion",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "2540-82-1",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_1418095-02-9",
+  "nome": "Chlorothalonil ESA (VIS-01)",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "1418095-02-9"
+ },
+ {
+  "_id": "CAS_30560-19-1",
+  "nome": "Acephate",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "30560-19-1",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Acephate"
+  ]
+ },
+ {
+  "_id": "CAS_52-51-7",
+  "nome": "Bronopol",
+  "usi": [
+   "Bactericide",
+   "Fungicide",
+   "Veterinary substance"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "52-51-7",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.3
+  }
+ },
+ {
+  "_id": "CAS_8001-35-2",
+  "nome": "Toxaphene",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "8001-35-2",
+  "nomi_usa": [
+   "Toxaphene"
+  ]
+ },
+ {
+  "_id": "EEA_32-03-1",
+  "nome": "Total DDT (DDT, p,p' + DDT, o,p' + DDE, p,p' + DDD, p,p')",
   "usi": [
    "Insecticide"
   ],
@@ -458,29 +431,373 @@
    "approvata": false
   },
   "eqs": {
-   "media_annua_ug_l": 0.01
+   "media_annua_ug_l": 0.025
   }
  },
  {
-  "_id": "CAS_7786-34-7",
-  "nome": "Mevinphos",
+  "_id": "CAS_148-79-8",
+  "nome": "Thiabendazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "148-79-8",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2032-03-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.2
+  },
+  "nomi_usa": [
+   "Thiabendazole"
+  ]
+ },
+ {
+  "_id": "CAS_80844-07-1",
+  "nome": "Etofenprox",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "80844-07-1",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-03-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Etofenprox"
+  ]
+ },
+ {
+  "_id": "CAS_74-83-9",
+  "nome": "Bromomethane",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "74-83-9",
+  "nomi_usa": [
+   "Methyl bromide"
+  ]
+ },
+ {
+  "_id": "CAS_126-75-0",
+  "nome": "Demeton-S",
   "usi": [
    "Insecticide",
    "Acaricide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "7786-34-7",
+  "cas": "126-75-0",
   "ue": {
    "approvata": false
   },
   "eqs": {
-   "media_annua_ug_l": 1.7e-05,
-   "massima_ug_l": 0.0017
+   "media_annua_ug_l": 0.1
   },
   "nomi_usa": [
-   "Mevinphos"
+   "Demeton-S"
   ]
+ },
+ {
+  "_id": "CAS_1918-13-4",
+  "nome": "Chlorthiamid",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1918-13-4",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_133855-98-8",
+  "nome": "Epoxiconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "133855-98-8",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2020-04-30T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.18,
+   "massima_ug_l": 0.24
+  }
+ },
+ {
+  "_id": "CAS_87-86-5",
+  "nome": "Pentachlorophenol",
+  "usi": [
+   "Insecticide",
+   "Herbicide",
+   "Fungicide",
+   "Molluscicide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "87-86-5",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.4,
+   "massima_ug_l": 1.0
+  },
+  "nomi_usa": [
+   "Pentachlorophenol"
+  ]
+ },
+ {
+  "_id": "CAS_34256-82-1",
+  "nome": "Acetochlor",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "34256-82-1",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.4
+  },
+  "nomi_usa": [
+   "Acetochlor"
+  ]
+ },
+ {
+  "_id": "CAS_555-37-3",
+  "nome": "Neburon",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "555-37-3",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Neburon"
+  ]
+ },
+ {
+  "_id": "CAS_43121-43-3",
+  "nome": "Triadimefon",
+  "usi": [
+   "Fungicide",
+   "Metabolite"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "43121-43-3",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Triadimefon"
+  ]
+ },
+ {
+  "_id": "CAS_23950-58-5",
+  "nome": "Propyzamide",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "23950-58-5",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-06-30T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_2385-85-5",
+  "nome": "Mirex",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "2385-85-5",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Mirex"
+  ]
+ },
+ {
+  "_id": "CAS_32809-16-8",
+  "nome": "Procymidone",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "32809-16-8",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2008-06-30T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_33693-04-8",
+  "nome": "Terbumeton",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "33693-04-8",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_25154-52-3",
+  "nome": "Nonylphenol",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "25154-52-3",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.3,
+   "massima_ug_l": 2.0
+  }
+ },
+ {
+  "_id": "CAS_125116-23-6",
+  "nome": "Metconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "125116-23-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2031-08-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.029
+  },
+  "nomi_usa": [
+   "Metconazole"
+  ]
+ },
+ {
+  "_id": "CAS_69327-76-0",
+  "nome": "Buprofezin",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "69327-76-0",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-12-15T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_82097-50-5",
+  "nome": "Triasulfuron",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "82097-50-5",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2015-12-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Triasulfuron"
+  ]
+ },
+ {
+  "_id": "CAS_13071-79-9",
+  "nome": "Terbufos",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "13071-79-9",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Terbufos"
+  ]
+ },
+ {
+  "_id": "CAS_57-74-9",
+  "nome": "Chlordane",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "57-74-9",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2004-04-29T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.002
+  },
+  "nomi_usa": [
+   "Chlordane"
+  ]
+ },
+ {
+  "_id": "CAS_3766-60-7",
+  "nome": "Buturon",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "3766-60-7"
  },
  {
   "_id": "CAS_950-37-8",
@@ -499,25 +816,171 @@
   ]
  },
  {
-  "_id": "CAS_35554-44-0",
-  "nome": "Imazalil",
+  "_id": "CAS_101-21-3",
+  "nome": "Chlorpropham",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "101-21-3",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2019-07-08T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.8,
+   "massima_ug_l": 4.3
+  },
+  "nomi_usa": [
+   "Chlorpropham"
+  ]
+ },
+ {
+  "_id": "CAS_85509-19-9",
+  "nome": "Flusilazole",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "35554-44-0",
+  "cas": "85509-19-9",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Flusilazole"
+  ]
+ },
+ {
+  "_id": "CAS_141776-32-1",
+  "nome": "Sulfosulfuron",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "141776-32-1",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2027-05-31T00:00:00Z"
+    "$date": "2030-12-31T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.8
+   "media_annua_ug_l": 0.05
   },
   "nomi_usa": [
-   "Imazalil"
+   "Sulfosulfuron"
+  ]
+ },
+ {
+  "_id": "CAS_67747-09-5",
+  "nome": "Prochloraz",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "67747-09-5",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2021-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.161
+  }
+ },
+ {
+  "_id": "CAS_1668-54-8",
+  "nome": "2-methyl-4-amino-6-methoxy-s-triazine",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "1668-54-8"
+ },
+ {
+  "_id": "CAS_51218-45-2",
+  "nome": "Metolachlor",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "51218-45-2",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2003-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.07,
+   "massima_ug_l": 0.3
+  },
+  "nomi_usa": [
+   "Metolachlor"
+  ]
+ },
+ {
+  "_id": "CAS_122-88-3",
+  "nome": "4-chlorophenoxyacetic acid (CPA 4)",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "122-88-3",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_2310-17-0",
+  "nome": "Phosalone",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "2310-17-0",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1
+  },
+  "nomi_usa": [
+   "Phosalone"
+  ]
+ },
+ {
+  "_id": "CAS_160430-64-8",
+  "nome": "Acetamiprid",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "160430-64-8",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2033-02-28T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0074,
+   "massima_ug_l": 0.16
+  },
+  "nomi_usa": [
+   "Acetamiprid"
   ]
  },
  {
@@ -544,71 +1007,147 @@
   ]
  },
  {
-  "_id": "CAS_6108-10-7",
-  "nome": "Epsilon-HCH",
+  "_id": "CAS_29973-13-5",
+  "nome": "Ethiofencarb",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "29973-13-5",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_2212-67-1",
+  "nome": "Molinate",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "2212-67-1",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2014-07-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Molinate"
+  ]
+ },
+ {
+  "_id": "CAS_29232-93-7",
+  "nome": "Pirimiphos-methyl",
+  "usi": [
+   "Insecticide",
+   "Acaricide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "29232-93-7",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-06-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0005,
+   "massima_ug_l": 0.0016
+  }
+ },
+ {
+  "_id": "CAS_76674-21-0",
+  "nome": "Flutriafol",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "76674-21-0",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 31.0,
+   "massima_ug_l": 31.0
+  },
+  "nomi_usa": [
+   "Flutriafol"
+  ]
+ },
+ {
+  "_id": "CAS_2599-11-3",
+  "nome": "Hydroxysimazine",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "2599-11-3",
+  "nomi_usa": [
+   "Hydroxysimazine"
+  ]
+ },
+ {
+  "_id": "CAS_41394-05-2",
+  "nome": "Metamitron",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "41394-05-2",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-11-30T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 32.0
+  }
+ },
+ {
+  "_id": "CAS_133-06-2",
+  "nome": "Captan",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "133-06-2",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2039-10-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.34,
+   "massima_ug_l": 0.34
+  },
+  "nomi_usa": [
+   "Captan"
+  ]
+ },
+ {
+  "_id": "CAS_66215-27-8",
+  "nome": "Cyromazine",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "6108-10-7",
-  "eqs": {
-   "media_annua_ug_l": 0.02,
-   "massima_ug_l": 0.02
-  }
- },
- {
-  "_id": "CAS_16484-77-8",
-  "nome": "Mecoprop-P (MCPP-P)",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "16484-77-8",
+  "cas": "66215-27-8",
   "ue": {
-   "approvata": true,
+   "approvata": false,
    "fino_a": {
-    "$date": "2025-05-15T00:00:00Z"
+    "$date": "2019-12-31T00:00:00Z"
    }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 16.0
-  }
- },
- {
-  "_id": "CAS_16672-87-0",
-  "nome": "2-chloroethylphosphonic acid",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "16672-87-0",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2039-01-31T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_52-51-7",
-  "nome": "Bronopol",
-  "usi": [
-   "Bactericide",
-   "Fungicide",
-   "Veterinary substance"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "52-51-7",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.3
   }
  },
  {
@@ -626,231 +1165,6 @@
   "nomi_usa": [
    "Fenbuconazole"
   ]
- },
- {
-  "_id": "CAS_16752-77-5",
-  "nome": "Methomyl",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "16752-77-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2019-08-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Methomyl"
-  ]
- },
- {
-  "_id": "CAS_50471-44-8",
-  "nome": "Vinclozolin",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "50471-44-8",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Vinclozolin"
-  ]
- },
- {
-  "_id": "CAS_17040-19-6",
-  "nome": "Demeton-S-methylsulfon",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "17040-19-6",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1
-  }
- },
- {
-  "_id": "CAS_319-85-7",
-  "nome": "Beta-HCH",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "319-85-7",
-  "eqs": {
-   "media_annua_ug_l": 0.02,
-   "massima_ug_l": 0.04
-  },
-  "nomi_usa": [
-   ".beta.-Hexachlorocyclohexane"
-  ]
- },
- {
-  "_id": "CAS_298-00-0",
-  "nome": "Parathion-methyl",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "298-00-0",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2005-03-10T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.005
-  }
- },
- {
-  "_id": "CAS_1418095-02-9",
-  "nome": "Chlorothalonil ESA (VIS-01)",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "1418095-02-9"
- },
- {
-  "_id": "CAS_6190-65-4",
-  "nome": "Desethylatrazine",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "6190-65-4",
-  "eqs": {
-   "media_annua_ug_l": 0.2
-  },
-  "nomi_usa": [
-   "2-Chloro-4-isopropylamino-6-amino-s-triazine"
-  ]
- },
- {
-  "_id": "CAS_13457-18-6",
-  "nome": "Pyrazophos",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "13457-18-6",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_126-75-0",
-  "nome": "Demeton-S",
-  "usi": [
-   "Insecticide",
-   "Acaricide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "126-75-0",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1
-  },
-  "nomi_usa": [
-   "Demeton-S"
-  ]
- },
- {
-  "_id": "CAS_9016-45-9",
-  "nome": "Nonylphenol ethoxylate",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "9016-45-9",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_66753-07-9",
-  "nome": "Hydroxyterbuthylazine",
-  "usi": [
-   "Herbicide",
-   "Metabolite"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "66753-07-9"
- },
- {
-  "_id": "CAS_32809-16-8",
-  "nome": "Procymidone",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "32809-16-8",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2008-06-30T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_60207-90-1",
-  "nome": "Propiconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "60207-90-1",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2018-12-19T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.0
-  },
-  "nomi_usa": [
-   "Propiconazole"
-  ]
- },
- {
-  "_id": "CAS_95-50-1",
-  "nome": "1,2-dichlorobenzene",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "95-50-1",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.5,
-   "massima_ug_l": 63.0
-  }
  },
  {
   "_id": "CAS_58-89-9",
@@ -877,194 +1191,290 @@
   ]
  },
  {
-  "_id": "CAS_1646-88-4",
-  "nome": "Aldoxycarb",
+  "_id": "CAS_94-75-7",
+  "nome": "2,4-dichlorophenoxyacetic acid, 2-4 D",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "94-75-7",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2030-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 1.0
+  },
+  "nomi_usa": [
+   "2,4-D"
+  ]
+ },
+ {
+  "_id": "CAS_70630-17-0",
+  "nome": "Metalaxyl-M",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "70630-17-0",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2035-05-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Metalaxyl-M"
+  ]
+ },
+ {
+  "_id": "CAS_76-03-9",
+  "nome": "Trichloroacetic acid",
   "usi": [
    "Metabolite"
   ],
   "classe": "metabolita",
   "insetticida": false,
-  "cas": "1646-88-4"
+  "cas": "76-03-9",
+  "nomi_usa": [
+   "Trichloroacetic acid"
+  ]
  },
  {
-  "_id": "CAS_40487-42-1",
-  "nome": "Pendimethalin",
+  "_id": "CAS_18691-97-9",
+  "nome": "Methabenzthiazuron",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "40487-42-1",
+  "cas": "18691-97-9",
   "ue": {
-   "approvata": true,
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.8
+  }
+ },
+ {
+  "_id": "CAS_1912-24-9",
+  "nome": "Atrazine",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1912-24-9",
+  "ue": {
+   "approvata": false,
    "fino_a": {
-    "$date": "2027-01-15T00:00:00Z"
+    "$date": "2007-12-31T00:00:00Z"
    }
   },
+  "eqs": {
+   "media_annua_ug_l": 0.6,
+   "massima_ug_l": 2.0
+  },
+  "nomi_usa": [
+   "Atrazine"
+  ]
+ },
+ {
+  "_id": "CAS_6108-10-7",
+  "nome": "Epsilon-HCH",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "6108-10-7",
   "eqs": {
    "media_annua_ug_l": 0.02,
-   "massima_ug_l": 0.3
-  },
-  "nomi_usa": [
-   "Pendimethalin"
-  ]
- },
- {
-  "_id": "CAS_143390-89-0",
-  "nome": "Kresoxim-methyl",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "143390-89-0",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-05-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Kresoxim-methyl"
-  ]
- },
- {
-  "_id": "CAS_66215-27-8",
-  "nome": "Cyromazine",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "66215-27-8",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2019-12-31T00:00:00Z"
-   }
+   "massima_ug_l": 0.02
   }
  },
  {
-  "_id": "CAS_70124-77-5",
-  "nome": "Flucythrinate",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "70124-77-5",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Flucythrinate"
-  ]
- },
- {
-  "_id": "CAS_69327-76-0",
-  "nome": "Buprofezin",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "69327-76-0",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2025-12-15T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_110488-70-5",
-  "nome": "Dimethomorph",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "110488-70-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2025-02-15T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Dimethomorph"
-  ]
- },
- {
-  "_id": "CAS_67747-09-5",
-  "nome": "Prochloraz",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "67747-09-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2021-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.161
-  }
- },
- {
-  "_id": "CAS_111-44-4",
-  "nome": "Bis(2-chloroethyl)ether",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "111-44-4",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Bis(2-chloroethyl) ether"
-  ]
- },
- {
-  "_id": "CAS_1702-17-6",
-  "nome": "Clopyralid",
+  "_id": "CAS_182636-13-1",
+  "nome": "Imazamox",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "1702-17-6",
+  "cas": "182636-13-1",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2036-09-30T00:00:00Z"
+    "$date": "2027-06-30T00:00:00Z"
    }
   },
-  "eqs": {
-   "media_annua_ug_l": 70.0,
-   "massima_ug_l": 300.0
-  },
   "nomi_usa": [
-   "Clopyralid"
+   "Imazamox"
   ]
  },
  {
-  "_id": "CAS_23505-41-1",
-  "nome": "Pirimiphos-ethyl",
+  "_id": "CAS_39765-80-5",
+  "nome": "trans-Nonachlor",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "23505-41-1",
+  "cas": "39765-80-5",
+  "nomi_usa": [
+   "trans-Nonachlor"
+  ]
+ },
+ {
+  "_id": "CAS_919-86-8",
+  "nome": "Demeton-S-methyl",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "919-86-8",
   "ue": {
    "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.05
   }
+ },
+ {
+  "_id": "CAS_66753-07-9",
+  "nome": "Hydroxyterbuthylazine",
+  "usi": [
+   "Herbicide",
+   "Metabolite"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "66753-07-9"
+ },
+ {
+  "_id": "CAS_122-34-9",
+  "nome": "Simazine",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "122-34-9",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2005-09-10T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.0,
+   "massima_ug_l": 4.0
+  },
+  "nomi_usa": [
+   "Simazine"
+  ]
+ },
+ {
+  "_id": "CAS_13684-56-5",
+  "nome": "Desmedipham",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "13684-56-5",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2019-07-01T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.0,
+   "massima_ug_l": 15.0
+  },
+  "nomi_usa": [
+   "Desmedipham"
+  ]
+ },
+ {
+  "_id": "CAS_55179-31-2",
+  "nome": "Bitertanol",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "55179-31-2",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2013-08-29T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_19666-30-9",
+  "nome": "Oxadiazon",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "19666-30-9",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2018-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.088
+  },
+  "nomi_usa": [
+   "Oxadiazon"
+  ]
+ },
+ {
+  "_id": "CAS_134098-61-6",
+  "nome": "Fenpyroximate",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "134098-61-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-06-15T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Fenpyroximate"
+  ]
+ },
+ {
+  "_id": "CAS_22781-23-3",
+  "nome": "Bendiocarb",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "22781-23-3",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Bendiocarb"
+  ]
  },
  {
   "_id": "CAS_5915-41-3",
@@ -1090,181 +1500,36 @@
   ]
  },
  {
-  "_id": "CAS_2303-17-5",
-  "nome": "Tri-allate",
+  "_id": "CAS_1689-83-4",
+  "nome": "Ioxynil",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "2303-17-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-03-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.67
-  },
-  "nomi_usa": [
-   "Triallate"
-  ]
- },
- {
-  "_id": "CAS_30125-63-4",
-  "nome": "Desethylterbuthylazine",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "30125-63-4",
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 0.1
-  }
- },
- {
-  "_id": "CAS_87820-88-0",
-  "nome": "Tralkoxydim",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "87820-88-0",
+  "cas": "1689-83-4",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2019-04-30T00:00:00Z"
+    "$date": "2015-02-28T00:00:00Z"
    }
   },
   "nomi_usa": [
-   "Tralkoxydim"
+   "Ioxynil"
   ]
  },
  {
-  "_id": "CAS_95-16-9",
-  "nome": "Benzosulfonazole",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "95-16-9",
-  "eqs": {
-   "media_annua_ug_l": 2.0
-  }
- },
- {
-  "_id": "CAS_18691-97-9",
-  "nome": "Methabenzthiazuron",
+  "_id": "CAS_1014-69-3",
+  "nome": "Desmetryn",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "18691-97-9",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.8
-  }
- },
- {
-  "_id": "CAS_7287-19-6",
-  "nome": "Prometryn",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "7287-19-6",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2003-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.2
-  },
-  "nomi_usa": [
-   "Prometryn"
-  ]
- },
- {
-  "_id": "CAS_348635-87-0",
-  "nome": "Amisulbrom",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "348635-87-0",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-09-15T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_82097-50-5",
-  "nome": "Triasulfuron",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "82097-50-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2015-12-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Triasulfuron"
-  ]
- },
- {
-  "_id": "CAS_18181-80-1",
-  "nome": "Bromopropylate",
-  "usi": [
-   "Acaricide"
-  ],
-  "classe": "acaricida",
-  "insetticida": false,
-  "cas": "18181-80-1",
+  "cas": "1014-69-3",
   "ue": {
    "approvata": false
   }
- },
- {
-  "_id": "CAS_153719-23-4",
-  "nome": "Thiamethoxam",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "153719-23-4",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2019-04-30T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0083,
-   "massima_ug_l": 1.4
-  },
-  "nomi_usa": [
-   "Thiamethoxam"
-  ]
  },
  {
   "_id": "CAS_16655-82-6",
@@ -1277,797 +1542,6 @@
   "cas": "16655-82-6",
   "nomi_usa": [
    "3-Hydroxycarbofuran"
-  ]
- },
- {
-  "_id": "CAS_50563-36-5",
-  "nome": "Dimethachlor",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "50563-36-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-10-15T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.09
-  },
-  "nomi_usa": [
-   "Dimethachlor"
-  ]
- },
- {
-  "_id": "CAS_1007-28-9",
-  "nome": "Desisopropylatrazine",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "1007-28-9",
-  "nomi_usa": [
-   "Desisopropyl atrazine"
-  ]
- },
- {
-  "_id": "CAS_789-02-6",
-  "nome": "DDT, o,p'",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "789-02-6",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2004-04-29T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_94361-06-5",
-  "nome": "Cyproconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "94361-06-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2021-05-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Cyproconazole"
-  ]
- },
- {
-  "_id": "CAS_24017-47-8",
-  "nome": "Triazophos",
-  "usi": [
-   "Insecticide",
-   "Acaricide",
-   "Nematicide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "24017-47-8",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0001,
-   "massima_ug_l": 0.002
-  }
- },
- {
-  "_id": "CAS_137641-05-5",
-  "nome": "Picolinafen",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "137641-05-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2031-06-30T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.007
-  }
- },
- {
-  "_id": "CAS_1024-57-3",
-  "nome": "Heptachlor epoxide",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "1024-57-3",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2004-04-29T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Heptachlor epoxide"
-  ]
- },
- {
-  "_id": "CAS_134098-61-6",
-  "nome": "Fenpyroximate",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "134098-61-6",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-06-15T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Fenpyroximate"
-  ]
- },
- {
-  "_id": "CAS_1582-09-8",
-  "nome": "Trifluralin",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1582-09-8",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2010-06-25T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.03
-  },
-  "nomi_usa": [
-   "Trifluralin"
-  ]
- },
- {
-  "_id": "CAS_93-72-1",
-  "nome": "Fenoprop",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "93-72-1",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_5598-13-0",
-  "nome": "Chlorpyrifos-methyl",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "5598-13-0",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2020-01-16T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.03
-  },
-  "nomi_usa": [
-   "Chlorpyrifos-methyl"
-  ]
- },
- {
-  "_id": "CAS_149961-52-4",
-  "nome": "Dimoxystrobin",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "149961-52-4",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2023-07-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.032
-  }
- },
- {
-  "_id": "CAS_31218-83-4",
-  "nome": "Propetamphos",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "31218-83-4",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Propetamphos"
-  ]
- },
- {
-  "_id": "CAS_138261-41-3",
-  "nome": "Imidacloprid",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "138261-41-3",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2020-12-01T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0083,
-   "massima_ug_l": 0.1
-  },
-  "nomi_usa": [
-   "Imidacloprid"
-  ]
- },
- {
-  "_id": "CAS_41394-05-2",
-  "nome": "Metamitron",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "41394-05-2",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-11-30T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 32.0
-  }
- },
- {
-  "_id": "CAS_886-50-0",
-  "nome": "Terbutryn",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "886-50-0",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2002-11-20T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.065,
-   "massima_ug_l": 0.34
-  },
-  "nomi_usa": [
-   "Terbutryn"
-  ]
- },
- {
-  "_id": "CAS_1918-13-4",
-  "nome": "Chlorthiamid",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1918-13-4",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_52645-53-1",
-  "nome": "Permethrin-cis+trans",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "52645-53-1",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.001,
-   "massima_ug_l": 0.01
-  }
- },
- {
-  "_id": "CAS_28249-77-6",
-  "nome": "Thiobencarb",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "28249-77-6",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Thiobencarb"
-  ]
- },
- {
-  "_id": "CAS_23947-60-6",
-  "nome": "Ethirimol",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "23947-60-6",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_137-26-8",
-  "nome": "Thiram",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "137-26-8",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2018-10-30T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_72178-02-0",
-  "nome": "Fomesafen",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "72178-02-0",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Fomesafen"
-  ]
- },
- {
-  "_id": "CAS_1698-60-8",
-  "nome": "Chloridazon",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1698-60-8",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2018-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 20.0
-  }
- },
- {
-  "_id": "CAS_120-36-5",
-  "nome": "Dichlorprop (2,4-DP)",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "120-36-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2003-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 200.0
-  }
- },
- {
-  "_id": "CAS_94-82-6",
-  "nome": "2,4-DB",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "94-82-6",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2032-10-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "2,4-DB"
-  ]
- },
- {
-  "_id": "CAS_114-26-1",
-  "nome": "Propoxur",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "114-26-1",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.01
-  },
-  "nomi_usa": [
-   "Propoxur"
-  ]
- },
- {
-  "_id": "CAS_94-81-5",
-  "nome": "MCPB",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "94-81-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-08-15T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1
-  },
-  "nomi_usa": [
-   "MCPB"
-  ]
- },
- {
-  "_id": "CAS_34256-82-1",
-  "nome": "Acetochlor",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "34256-82-1",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.4
-  },
-  "nomi_usa": [
-   "Acetochlor"
-  ]
- },
- {
-  "_id": "CAS_1689-99-2",
-  "nome": "Bromoxynil octanoate",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1689-99-2"
- },
- {
-  "_id": "CAS_1918-00-9",
-  "nome": "Dicamba",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1918-00-9",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-03-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Dicamba"
-  ]
- },
- {
-  "_id": "CAS_55512-33-9",
-  "nome": "Pyridate",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "55512-33-9",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2030-12-31T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_1912-26-1",
-  "nome": "Trietazine",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1912-26-1",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_999-81-5",
-  "nome": "Chlormequat chloride",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "999-81-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-02-28T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_95617-09-7",
-  "nome": "Fenoxaprop",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "95617-09-7",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_21725-46-2",
-  "nome": "Cyanazine",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "21725-46-2",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Cyanazine"
-  ]
- },
- {
-  "_id": "CAS_333-41-5",
-  "nome": "Diazinon",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "333-41-5",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.01,
-   "massima_ug_l": 0.02
-  },
-  "nomi_usa": [
-   "Diazinon"
-  ]
- },
- {
-  "_id": "CAS_88-85-7",
-  "nome": "Dinoseb",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "88-85-7",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Dinoseb"
-  ]
- },
- {
-  "_id": "CAS_64902-72-3",
-  "nome": "Chlorsulfuron",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "64902-72-3",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2019-12-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Chlorsulfuron"
-  ]
- },
- {
-  "_id": "CAS_1563-66-2",
-  "nome": "Carbofuran",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "1563-66-2",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Carbofuran"
-  ]
- },
- {
-  "_id": "CAS_94-75-7",
-  "nome": "2,4-dichlorophenoxyacetic acid, 2-4 D",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "94-75-7",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2030-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 1.0
-  },
-  "nomi_usa": [
-   "2,4-D"
-  ]
- },
- {
-  "_id": "CAS_83055-99-6",
-  "nome": "Bensulfuron-methyl",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "83055-99-6",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-08-15T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Bensulfuron-methyl"
-  ]
- },
- {
-  "_id": "CAS_74070-46-5",
-  "nome": "Aclonifen",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "74070-46-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-10-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.12,
-   "massima_ug_l": 0.12
-  }
- },
- {
-  "_id": "CAS_25057-89-0",
-  "nome": "Bentazone",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "25057-89-0",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-10-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 45.0
-  }
- },
- {
-  "_id": "CAS_115-32-2",
-  "nome": "Dicofol",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "115-32-2",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2010-03-30T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0013
-  },
-  "nomi_usa": [
-   "Dicofol"
   ]
  },
  {
@@ -2091,148 +1565,141 @@
   ]
  },
  {
-  "_id": "CAS_1836-75-5",
-  "nome": "Nitrophen",
+  "_id": "CAS_121776-33-8",
+  "nome": "Furilazole",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "1836-75-5"
+  "cas": "121776-33-8"
  },
  {
-  "_id": "CAS_80844-07-1",
-  "nome": "Etofenprox",
+  "_id": "CAS_52645-53-1",
+  "nome": "Permethrin-cis+trans",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "80844-07-1",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-03-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Etofenprox"
-  ]
- },
- {
-  "_id": "CAS_470-90-6",
-  "nome": "Chlorfenvinphos",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "470-90-6",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2003-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 0.3
-  },
-  "nomi_usa": [
-   "Chlorfenvinphos"
-  ]
- },
- {
-  "_id": "CAS_74-90-8",
-  "nome": "Hydrogen cyanide",
-  "usi": [
-   "Biocide",
-   "insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": false,
-  "cas": "74-90-8",
+  "cas": "52645-53-1",
   "ue": {
    "approvata": false
   },
   "eqs": {
-   "media_annua_ug_l": 1.0
+   "media_annua_ug_l": 0.001,
+   "massima_ug_l": 0.01
   }
  },
  {
-  "_id": "CAS_330-54-1",
-  "nome": "Diuron",
+  "_id": "CAS_1417782-03-6",
+  "nome": "Mefentrifluconazole",
   "usi": [
-   "Herbicide"
+   "Fungicide"
   ],
-  "classe": "erbicida",
+  "classe": "fungicida",
   "insetticida": false,
-  "cas": "330-54-1",
+  "cas": "1417782-03-6",
   "ue": {
-   "approvata": false,
+   "approvata": true,
    "fino_a": {
-    "$date": "2020-09-30T00:00:00Z"
+    "$date": "2029-03-20T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.2,
-   "massima_ug_l": 1.8
+   "media_annua_ug_l": 1.6
   },
   "nomi_usa": [
-   "Diuron"
+   "Mefentrifluconazole"
   ]
  },
  {
-  "_id": "CAS_2008-58-4",
-  "nome": "2,6-dichlorobenzamide",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "2008-58-4",
-  "eqs": {
-   "media_annua_ug_l": 78.0,
-   "massima_ug_l": 780.0
-  },
-  "nomi_usa": [
-   "2,6-Dichlorobenzamide"
-  ]
- },
- {
-  "_id": "CAS_39765-80-5",
-  "nome": "trans-Nonachlor",
+  "_id": "CAS_112410-23-8",
+  "nome": "Tebufenozide",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "39765-80-5",
+  "cas": "112410-23-8",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-01-31T00:00:00Z"
+   }
+  },
   "nomi_usa": [
-   "trans-Nonachlor"
+   "Tebufenozide"
   ]
  },
  {
-  "_id": "CAS_1071-83-6",
-  "nome": "Glyphosate",
+  "_id": "CAS_72-55-9",
+  "nome": "p,p'-DDE",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "72-55-9",
+  "nomi_usa": [
+   "p,p'-DDE"
+  ]
+ },
+ {
+  "_id": "CAS_139-40-2",
+  "nome": "Propazine",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "1071-83-6",
+  "cas": "139-40-2",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.25
+  },
+  "nomi_usa": [
+   "Propazine"
+  ]
+ },
+ {
+  "_id": "CAS_70124-77-5",
+  "nome": "Flucythrinate",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "70124-77-5",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Flucythrinate"
+  ]
+ },
+ {
+  "_id": "CAS_120116-88-3",
+  "nome": "Cyazofamid",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "120116-88-3",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2033-12-15T00:00:00Z"
+    "$date": "2036-07-31T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 15.0,
-   "massima_ug_l": 197.0
+   "media_annua_ug_l": 0.13
   },
   "nomi_usa": [
-   "Glyphosate"
+   "Cyazofamid"
   ]
  },
  {
@@ -2259,354 +1726,49 @@
   ]
  },
  {
-  "_id": "CAS_111988-49-9",
-  "nome": "Thiacloprid",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "111988-49-9",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2020-02-03T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0083,
-   "massima_ug_l": 0.01
-  },
-  "nomi_usa": [
-   "Thiacloprid"
-  ]
- },
- {
-  "_id": "CAS_33693-04-8",
-  "nome": "Terbumeton",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "33693-04-8",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_122-14-5",
-  "nome": "Fenitrothion",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "122-14-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2008-11-25T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0009,
-   "massima_ug_l": 0.002
-  },
-  "nomi_usa": [
-   "Fenitrothion"
-  ]
- },
- {
-  "_id": "CAS_126833-17-8",
-  "nome": "Fenhexamid",
+  "_id": "CAS_121552-61-2",
+  "nome": "Cyprodinil",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "126833-17-8",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2030-12-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Fenhexamid"
-  ]
- },
- {
-  "_id": "EEA_33-50-1",
-  "nome": "Heptachlor and heptachlor epoxide",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 2e-07,
-   "massima_ug_l": 0.0003
-  }
- },
- {
-  "_id": "CAS_563-12-2",
-  "nome": "Ethion",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "563-12-2",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Ethion"
-  ]
- },
- {
-  "_id": "CAS_50-29-3",
-  "nome": "DDT, p,p'",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "50-29-3",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2004-04-29T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.01
-  }
- },
- {
-  "_id": "CAS_3337-71-1",
-  "nome": "Asulam",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "3337-71-1",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Asulam"
-  ]
- },
- {
-  "_id": "CAS_56-72-4",
-  "nome": "Coumaphos",
-  "usi": [
-   "Insecticide",
-   "Biocide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "56-72-4",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.001,
-   "massima_ug_l": 0.01
-  },
-  "nomi_usa": [
-   "Coumaphos"
-  ]
- },
- {
-  "_id": "CAS_1861-40-1",
-  "nome": "Benfluralin",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1861-40-1",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2023-02-12T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Benfluralin"
-  ]
- },
- {
-  "_id": "CAS_53112-28-0",
-  "nome": "Pyrimethanil",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "53112-28-0",
+  "cas": "121552-61-2",
   "ue": {
    "approvata": true,
    "fino_a": {
     "$date": "2025-03-15T00:00:00Z"
    }
   },
-  "nomi_usa": [
-   "Pyrimethanil"
-  ]
- },
- {
-  "_id": "CAS_70630-17-0",
-  "nome": "Metalaxyl-M",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "70630-17-0",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2035-05-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Metalaxyl-M"
-  ]
- },
- {
-  "_id": "CAS_121-75-5",
-  "nome": "Malathion",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "121-75-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-07-31T00:00:00Z"
-   }
-  },
   "eqs": {
-   "media_annua_ug_l": 0.0008,
-   "massima_ug_l": 0.003
+   "media_annua_ug_l": 0.026,
+   "massima_ug_l": 3.3
   },
   "nomi_usa": [
-   "Malathion"
+   "Cyprodinil"
   ]
  },
  {
-  "_id": "CAS_93-76-5",
-  "nome": "2,4,5-T",
+  "_id": "CAS_21087-64-9",
+  "nome": "Metribuzin",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "93-76-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2003-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 20.0
-  },
-  "nomi_usa": [
-   "2,4,5-T"
-  ]
- },
- {
-  "_id": "CAS_30560-19-1",
-  "nome": "Acephate",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "30560-19-1",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Acephate"
-  ]
- },
- {
-  "_id": "CAS_57646-30-7",
-  "nome": "Furalaxyl",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "57646-30-7",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_28159-98-0",
-  "nome": "Cybutryne",
-  "usi": [
-   "Algistat",
-   "Herbicide",
-   "Biocide",
-   "Antifoulant"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "28159-98-0",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0025,
-   "massima_ug_l": 0.016
-  }
- },
- {
-  "_id": "CAS_121776-33-8",
-  "nome": "Furilazole",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "121776-33-8"
- },
- {
-  "_id": "CAS_94-74-6",
-  "nome": "MCPA",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "94-74-6",
+  "cas": "21087-64-9",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2026-08-15T00:00:00Z"
+    "$date": "2025-05-24T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.01,
-   "massima_ug_l": 1.5
+   "media_annua_ug_l": 0.058,
+   "massima_ug_l": 0.87
   },
   "nomi_usa": [
-   "MCPA"
+   "Metribuzin"
   ]
  },
  {
@@ -2626,98 +1788,225 @@
   ]
  },
  {
-  "_id": "CAS_72-54-8",
-  "nome": "p,p'-DDD",
+  "_id": "CAS_94-81-5",
+  "nome": "MCPB",
   "usi": [
-   "Insecticide"
+   "Herbicide"
   ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "72-54-8",
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "94-81-5",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-08-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1
+  },
   "nomi_usa": [
-   "p,p'-DDD"
+   "MCPB"
   ]
  },
  {
-  "_id": "CAS_131860-33-8",
-  "nome": "Azoxystrobin",
+  "_id": "CAS_131983-72-7",
+  "nome": "Triticonazole",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "131860-33-8",
+  "cas": "131983-72-7",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2027-05-31T00:00:00Z"
+    "$date": "2027-01-31T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.2,
-   "massima_ug_l": 0.55
+   "media_annua_ug_l": 1.0
   },
   "nomi_usa": [
-   "Azoxystrobin"
+   "Triticonazole"
   ]
  },
  {
-  "_id": "CAS_43121-43-3",
-  "nome": "Triadimefon",
+  "_id": "CAS_7085-19-0",
+  "nome": "Mecoprop",
   "usi": [
-   "Fungicide",
-   "Metabolite"
+   "Herbicide"
   ],
-  "classe": "fungicida",
+  "classe": "erbicida",
   "insetticida": false,
-  "cas": "43121-43-3",
+  "cas": "7085-19-0",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2017-01-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 40.0
+  },
+  "nomi_usa": [
+   "Mecoprop"
+  ]
+ },
+ {
+  "_id": "CAS_21725-46-2",
+  "nome": "Cyanazine",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "21725-46-2",
   "ue": {
    "approvata": false
   },
   "nomi_usa": [
-   "Triadimefon"
+   "Cyanazine"
   ]
  },
  {
-  "_id": "CAS_298-03-3",
-  "nome": "Demeton-O",
+  "_id": "CAS_111991-09-4",
+  "nome": "Nicosulfuron",
   "usi": [
-   "Insecticide"
+   "Herbicide"
   ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "298-03-3",
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "111991-09-4",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-03-31T00:00:00Z"
+   }
+  },
   "eqs": {
-   "media_annua_ug_l": 0.1
+   "media_annua_ug_l": 0.0087,
+   "massima_ug_l": 0.23
   },
   "nomi_usa": [
-   "Demeton-O"
+   "Nicosulfuron"
   ]
  },
  {
-  "_id": "CAS_380412-59-9",
-  "nome": "Dimethenamid OA",
+  "_id": "CAS_1897-45-6",
+  "nome": "Chlorothalonil",
   "usi": [
-   "Metabolite"
+   "Fungicide"
   ],
-  "classe": "metabolita",
+  "classe": "fungicida",
   "insetticida": false,
-  "cas": "380412-59-9",
+  "cas": "1897-45-6",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2019-05-20T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.035,
+   "massima_ug_l": 1.2
+  },
   "nomi_usa": [
-   "Dimethenamid OA"
+   "Chlorothalonil"
   ]
  },
  {
-  "_id": "CAS_465-73-6",
-  "nome": "Isodrin",
+  "_id": "EEA_33-50-1",
+  "nome": "Heptachlor and heptachlor epoxide",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "465-73-6",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 2e-07,
+   "massima_ug_l": 0.0003
+  }
+ },
+ {
+  "_id": "CAS_1071-83-6",
+  "nome": "Glyphosate",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1071-83-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2033-12-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 15.0,
+   "massima_ug_l": 197.0
+  },
   "nomi_usa": [
-   "Isodrin"
+   "Glyphosate"
+  ]
+ },
+ {
+  "_id": "CAS_178928-70-6",
+  "nome": "Prothioconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "178928-70-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-08-15T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Prothioconazole"
+  ]
+ },
+ {
+  "_id": "CAS_38260-54-7",
+  "nome": "Phosphorothioic acid",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "38260-54-7",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.004
+  }
+ },
+ {
+  "_id": "CAS_83055-99-6",
+  "nome": "Bensulfuron-methyl",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "83055-99-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-08-15T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Bensulfuron-methyl"
   ]
  },
  {
@@ -2742,27 +2031,237 @@
   ]
  },
  {
-  "_id": "CAS_2032-65-7",
-  "nome": "Methiocarb",
+  "_id": "CAS_1836-75-5",
+  "nome": "Nitrophen",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1836-75-5"
+ },
+ {
+  "_id": "CAS_31218-83-4",
+  "nome": "Propetamphos",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "2032-65-7",
+  "cas": "31218-83-4",
   "ue": {
-   "approvata": false,
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Propetamphos"
+  ]
+ },
+ {
+  "_id": "CAS_106-46-7",
+  "nome": "1,4-dichlorobenzene",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "106-46-7",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.5,
+   "massima_ug_l": 70.0
+  },
+  "nomi_usa": [
+   "p-Dichlorobenzene"
+  ]
+ },
+ {
+  "_id": "CAS_23505-41-1",
+  "nome": "Pirimiphos-ethyl",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "23505-41-1",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_23103-98-2",
+  "nome": "Pirimicarb",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "23103-98-2",
+  "ue": {
+   "approvata": true,
    "fino_a": {
-    "$date": "2019-10-03T00:00:00Z"
+    "$date": "2026-10-31T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.002,
-   "massima_ug_l": 0.77
+   "media_annua_ug_l": 0.09,
+   "massima_ug_l": 1.8
+  }
+ },
+ {
+  "_id": "CAS_789-02-6",
+  "nome": "DDT, o,p'",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "789-02-6",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2004-04-29T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_298-00-0",
+  "nome": "Parathion-methyl",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "298-00-0",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2005-03-10T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.005
+  }
+ },
+ {
+  "_id": "CAS_26259-45-0",
+  "nome": "Secbumeton",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "26259-45-0",
+  "ue": {
+   "approvata": false
   },
   "nomi_usa": [
-   "Methiocarb"
+   "Secbumeton"
   ]
+ },
+ {
+  "_id": "CAS_1982-47-4",
+  "nome": "Chloroxuron",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1982-47-4",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Chloroxuron"
+  ]
+ },
+ {
+  "_id": "CAS_79241-46-6",
+  "nome": "Fluazifop-P-butyl",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "79241-46-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-05-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Fluazifop-P-butyl"
+  ]
+ },
+ {
+  "_id": "CAS_907204-31-3",
+  "nome": "Fluxapyroxad",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "907204-31-3",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-05-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Fluxapyroxad"
+  ]
+ },
+ {
+  "_id": "CAS_72459-58-6",
+  "nome": "Triazoxide",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "72459-58-6",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_122-39-4",
+  "nome": "Diphenylamine",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "122-39-4",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.6,
+   "massima_ug_l": 31.0
+  },
+  "nomi_usa": [
+   "Diphenylamine"
+  ]
+ },
+ {
+  "_id": "CAS_136426-54-5",
+  "nome": "Fluquinconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "136426-54-5",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2021-12-31T00:00:00Z"
+   }
+  }
  },
  {
   "_id": "CAS_15165-67-0",
@@ -2804,97 +2303,20 @@
   ]
  },
  {
-  "_id": "CAS_2540-82-1",
-  "nome": "Formothion",
+  "_id": "CAS_1066-51-9",
+  "nome": "Aminomethylphosphonic acid (AMPA)",
   "usi": [
-   "Insecticide"
+   "Metabolite"
   ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "2540-82-1",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_42576-02-3",
-  "nome": "Bifenox",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
+  "classe": "metabolita",
   "insetticida": false,
-  "cas": "42576-02-3",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-03-31T00:00:00Z"
-   }
-  },
+  "cas": "1066-51-9",
   "eqs": {
-   "media_annua_ug_l": 0.012,
-   "massima_ug_l": 0.04
-  }
- },
- {
-  "_id": "CAS_141776-32-1",
-  "nome": "Sulfosulfuron",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "141776-32-1",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2030-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.05
+   "media_annua_ug_l": 250.0
   },
   "nomi_usa": [
-   "Sulfosulfuron"
+   "Aminomethylphosphonic acid"
   ]
- },
- {
-  "_id": "CAS_119446-68-3",
-  "nome": "Difenoconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "119446-68-3",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-03-15T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.36
-  },
-  "nomi_usa": [
-   "Difenoconazole"
-  ]
- },
- {
-  "_id": "CAS_120928-09-8",
-  "nome": "Fenazaquin",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "120928-09-8",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-08-31T00:00:00Z"
-   }
-  }
  },
  {
   "_id": "CAS_834-12-8",
@@ -2919,72 +2341,163 @@
   ]
  },
  {
-  "_id": "CAS_143-50-0",
-  "nome": "Chlordecone (Kepone)",
+  "_id": "CAS_33213-65-9",
+  "nome": "Beta-Endosulfan",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "143-50-0",
+  "cas": "33213-65-9",
+  "nomi_usa": [
+   ".beta.-Endosulfan"
+  ]
+ },
+ {
+  "_id": "CAS_52-68-6",
+  "nome": "Trichlorfon",
+  "usi": [
+   "Insecticide",
+   "Veterinary substance"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "52-68-6",
   "ue": {
    "approvata": false
   },
   "eqs": {
-   "media_annua_ug_l": 5e-06
+   "media_annua_ug_l": 0.001
+  },
+  "nomi_usa": [
+   "Trichlorfon"
+  ]
+ },
+ {
+  "_id": "CAS_56-72-4",
+  "nome": "Coumaphos",
+  "usi": [
+   "Insecticide",
+   "Biocide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "56-72-4",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.001,
+   "massima_ug_l": 0.01
+  },
+  "nomi_usa": [
+   "Coumaphos"
+  ]
+ },
+ {
+  "_id": "CAS_16118-49-3",
+  "nome": "Carbetamide",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "16118-49-3",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2021-05-31T00:00:00Z"
+   }
   }
  },
  {
-  "_id": "CAS_75-99-0",
-  "nome": "Dalapon",
+  "_id": "CAS_1582-09-8",
+  "nome": "Trifluralin",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "75-99-0",
+  "cas": "1582-09-8",
   "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Dalapon"
-  ]
- },
- {
-  "_id": "CAS_314-40-9",
-  "nome": "Bromacil",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "314-40-9",
-  "ue": {
-   "approvata": false
+   "approvata": false,
+   "fino_a": {
+    "$date": "2010-06-25T00:00:00Z"
+   }
   },
   "eqs": {
-   "media_annua_ug_l": 0.6
+   "media_annua_ug_l": 0.03
   },
   "nomi_usa": [
-   "Bromacil"
+   "Trifluralin"
   ]
  },
  {
-  "_id": "CAS_319-84-6",
-  "nome": "Alpha-HCH",
+  "_id": "CAS_288-88-0",
+  "nome": "1H-1,2,4-triazole",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "288-88-0",
+  "nomi_usa": [
+   "1H-1,2,4-Triazole"
+  ]
+ },
+ {
+  "_id": "CAS_95-50-1",
+  "nome": "1,2-dichlorobenzene",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "319-84-6",
+  "cas": "95-50-1",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.5,
+   "massima_ug_l": 63.0
+  }
+ },
+ {
+  "_id": "CAS_2032-65-7",
+  "nome": "Methiocarb",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "2032-65-7",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2019-10-03T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.002,
+   "massima_ug_l": 0.77
+  },
+  "nomi_usa": [
+   "Methiocarb"
+  ]
+ },
+ {
+  "_id": "CAS_319-86-8",
+  "nome": "Delta-HCH",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "319-86-8",
   "eqs": {
    "media_annua_ug_l": 0.02,
    "massima_ug_l": 0.04
-  },
-  "nomi_usa": [
-   ".alpha.-Hexachlorocyclohexane"
-  ]
+  }
  },
  {
   "_id": "CAS_100646-51-3",
@@ -3003,19 +2516,355 @@
   }
  },
  {
-  "_id": "CAS_161326-34-7",
-  "nome": "Fenamidone",
+  "_id": "CAS_348635-87-0",
+  "nome": "Amisulbrom",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "161326-34-7",
+  "cas": "348635-87-0",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-09-15T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_131860-33-8",
+  "nome": "Azoxystrobin",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "131860-33-8",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-05-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.2,
+   "massima_ug_l": 0.55
+  },
+  "nomi_usa": [
+   "Azoxystrobin"
+  ]
+ },
+ {
+  "_id": "CAS_114-26-1",
+  "nome": "Propoxur",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "114-26-1",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.01
+  },
+  "nomi_usa": [
+   "Propoxur"
+  ]
+ },
+ {
+  "_id": "CAS_319-85-7",
+  "nome": "Beta-HCH",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "319-85-7",
+  "eqs": {
+   "media_annua_ug_l": 0.02,
+   "massima_ug_l": 0.04
+  },
+  "nomi_usa": [
+   ".beta.-Hexachlorocyclohexane"
+  ]
+ },
+ {
+  "_id": "CAS_1861-40-1",
+  "nome": "Benfluralin",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1861-40-1",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2023-02-12T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Benfluralin"
+  ]
+ },
+ {
+  "_id": "CAS_1746-81-2",
+  "nome": "Monolinuron",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1746-81-2",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 0.15
+  }
+ },
+ {
+  "_id": "CAS_786-19-6",
+  "nome": "Carbophenothion",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "786-19-6",
   "ue": {
    "approvata": false
   },
   "nomi_usa": [
-   "Fenamidone"
+   "Carbophenothion"
+  ]
+ },
+ {
+  "_id": "CAS_8065-48-3",
+  "nome": "Demeton-O and Demeton-S (mixture)",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "8065-48-3",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.05
+  }
+ },
+ {
+  "_id": "CAS_7287-19-6",
+  "nome": "Prometryn",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "7287-19-6",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2003-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.2
+  },
+  "nomi_usa": [
+   "Prometryn"
+  ]
+ },
+ {
+  "_id": "CAS_57646-30-7",
+  "nome": "Furalaxyl",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "57646-30-7",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_119446-68-3",
+  "nome": "Difenoconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "119446-68-3",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-03-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.36
+  },
+  "nomi_usa": [
+   "Difenoconazole"
+  ]
+ },
+ {
+  "_id": "CAS_52918-63-5",
+  "nome": "Deltamethrin",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "52918-63-5",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-08-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 3.1e-06,
+   "massima_ug_l": 0.00031
+  },
+  "nomi_usa": [
+   "Deltamethrin"
+  ]
+ },
+ {
+  "_id": "CAS_74223-64-6",
+  "nome": "Metsulfuronmethyl",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "74223-64-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-08-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.01,
+   "massima_ug_l": 0.03
+  },
+  "nomi_usa": [
+   "Metsulfuron-methyl"
+  ]
+ },
+ {
+  "_id": "CAS_542-75-6",
+  "nome": "1,3-dichloropropene",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "542-75-6",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 2.0,
+   "massima_ug_l": 2.0
+  },
+  "nomi_usa": [
+   "1,3-Dichloropropene"
+  ]
+ },
+ {
+  "_id": "CAS_96525-23-4",
+  "nome": "Flurtamone",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "96525-23-4",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.2,
+   "massima_ug_l": 1.0
+  }
+ },
+ {
+  "_id": "CAS_26225-79-6",
+  "nome": "Ethofumesate",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "26225-79-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2031-10-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 6.4,
+   "massima_ug_l": 50.0
+  },
+  "nomi_usa": [
+   "Ethofumesate"
+  ]
+ },
+ {
+  "_id": "CAS_111988-49-9",
+  "nome": "Thiacloprid",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "111988-49-9",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2020-02-03T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0083,
+   "massima_ug_l": 0.01
+  },
+  "nomi_usa": [
+   "Thiacloprid"
+  ]
+ },
+ {
+  "_id": "CAS_2921-88-2",
+  "nome": "Chlorpyrifos",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "2921-88-2",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2020-01-16T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.03,
+   "massima_ug_l": 0.1
+  },
+  "nomi_usa": [
+   "Chlorpyrifos"
   ]
  },
  {
@@ -3042,6 +2891,679 @@
   ]
  },
  {
+  "_id": "CAS_55512-33-9",
+  "nome": "Pyridate",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "55512-33-9",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2030-12-31T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_153719-23-4",
+  "nome": "Thiamethoxam",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "153719-23-4",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2019-04-30T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0083,
+   "massima_ug_l": 1.4
+  },
+  "nomi_usa": [
+   "Thiamethoxam"
+  ]
+ },
+ {
+  "_id": "CAS_94-82-6",
+  "nome": "2,4-DB",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "94-82-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2032-10-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "2,4-DB"
+  ]
+ },
+ {
+  "_id": "CAS_106-93-4",
+  "nome": "1,2-dibromoethane",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "106-93-4",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.002,
+   "massima_ug_l": 0.02
+  },
+  "nomi_usa": [
+   "Ethylene dibromide"
+  ]
+ },
+ {
+  "_id": "CAS_18181-80-1",
+  "nome": "Bromopropylate",
+  "usi": [
+   "Acaricide"
+  ],
+  "classe": "acaricida",
+  "insetticida": false,
+  "cas": "18181-80-1",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_15545-48-9",
+  "nome": "Chlortoluron",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "15545-48-9",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-08-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.04,
+   "massima_ug_l": 0.23
+  }
+ },
+ {
+  "_id": "CAS_1702-17-6",
+  "nome": "Clopyralid",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1702-17-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2036-09-30T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 70.0,
+   "massima_ug_l": 300.0
+  },
+  "nomi_usa": [
+   "Clopyralid"
+  ]
+ },
+ {
+  "_id": "CAS_94-74-6",
+  "nome": "MCPA",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "94-74-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-08-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.01,
+   "massima_ug_l": 1.5
+  },
+  "nomi_usa": [
+   "MCPA"
+  ]
+ },
+ {
+  "_id": "CAS_470-90-6",
+  "nome": "Chlorfenvinphos",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "470-90-6",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2003-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 0.3
+  },
+  "nomi_usa": [
+   "Chlorfenvinphos"
+  ]
+ },
+ {
+  "_id": "CAS_24017-47-8",
+  "nome": "Triazophos",
+  "usi": [
+   "Insecticide",
+   "Acaricide",
+   "Nematicide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "24017-47-8",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0001,
+   "massima_ug_l": 0.002
+  }
+ },
+ {
+  "_id": "CAS_72-43-5",
+  "nome": "Methoxychlor",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "72-43-5",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.005
+  },
+  "nomi_usa": [
+   "Methoxychlor"
+  ]
+ },
+ {
+  "_id": "CAS_139528-85-1",
+  "nome": "Metosulam",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "139528-85-1",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2021-04-30T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_76-44-8",
+  "nome": "Heptachlor",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "76-44-8",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2004-04-29T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Heptachlor"
+  ]
+ },
+ {
+  "_id": "CAS_67129-08-2",
+  "nome": "Metazachlor",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "67129-08-2",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-10-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.008,
+   "massima_ug_l": 0.048
+  }
+ },
+ {
+  "_id": "CAS_1563-66-2",
+  "nome": "Carbofuran",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "1563-66-2",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Carbofuran"
+  ]
+ },
+ {
+  "_id": "CAS_50-31-7",
+  "nome": "2,3,6-trichlorobenzoic acid",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "50-31-7",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "EEA_32-02-0",
+  "nome": "Total cyclodiene pesticides (aldrin + dieldrin + endrin + isodrin)",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.01
+  }
+ },
+ {
+  "_id": "CAS_3424-82-6",
+  "nome": "o,p'-DDE",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "3424-82-6",
+  "nomi_usa": [
+   "o,p'-DDE"
+  ]
+ },
+ {
+  "_id": "CAS_185119-76-0",
+  "nome": "Iodosulfuron-methyl",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "185119-76-0"
+ },
+ {
+  "_id": "CAS_563-12-2",
+  "nome": "Ethion",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "563-12-2",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Ethion"
+  ]
+ },
+ {
+  "_id": "CAS_133-07-3",
+  "nome": "Folpet",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "133-07-3",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2039-10-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Folpet"
+  ]
+ },
+ {
+  "_id": "CAS_1689-84-5",
+  "nome": "Bromoxynil",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1689-84-5",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.5
+  },
+  "nomi_usa": [
+   "Bromoxynil"
+  ]
+ },
+ {
+  "_id": "CAS_86-50-0",
+  "nome": "Azinphos-methyl",
+  "usi": [
+   "Insecticide",
+   "Acaricide",
+   "Molluscicide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "86-50-0",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2007-01-01T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.001,
+   "massima_ug_l": 0.0028
+  },
+  "nomi_usa": [
+   "Azinphos-methyl"
+  ]
+ },
+ {
+  "_id": "CAS_3984-14-3",
+  "nome": "N,N-dimethylsulfamide",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "3984-14-3"
+ },
+ {
+  "_id": "CAS_93-76-5",
+  "nome": "2,4,5-T",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "93-76-5",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2003-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 20.0
+  },
+  "nomi_usa": [
+   "2,4,5-T"
+  ]
+ },
+ {
+  "_id": "CAS_1689-99-2",
+  "nome": "Bromoxynil octanoate",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1689-99-2"
+ },
+ {
+  "_id": "CAS_2303-17-5",
+  "nome": "Tri-allate",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "2303-17-5",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-03-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.67
+  },
+  "nomi_usa": [
+   "Triallate"
+  ]
+ },
+ {
+  "_id": "CAS_1698-60-8",
+  "nome": "Chloridazon",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1698-60-8",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2018-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 20.0
+  }
+ },
+ {
+  "_id": "CAS_30125-63-4",
+  "nome": "Desethylterbuthylazine",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "30125-63-4",
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 0.1
+  }
+ },
+ {
+  "_id": "CAS_149961-52-4",
+  "nome": "Dimoxystrobin",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "149961-52-4",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2023-07-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.032
+  }
+ },
+ {
+  "_id": "CAS_2008-58-4",
+  "nome": "2,6-dichlorobenzamide",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "2008-58-4",
+  "eqs": {
+   "media_annua_ug_l": 78.0,
+   "massima_ug_l": 780.0
+  },
+  "nomi_usa": [
+   "2,6-Dichlorobenzamide"
+  ]
+ },
+ {
+  "_id": "CAS_13356-08-6",
+  "nome": "Fenbutatin oxide",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "13356-08-6",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2014-06-02T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Fenbutatin-oxide"
+  ]
+ },
+ {
+  "_id": "CAS_66246-88-6",
+  "nome": "Penconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "66246-88-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-10-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.7
+  }
+ },
+ {
+  "_id": "CAS_18181-70-9",
+  "nome": "Iodofenphos",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "18181-70-9",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_16484-77-8",
+  "nome": "Mecoprop-P (MCPP-P)",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "16484-77-8",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-05-15T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 16.0
+  }
+ },
+ {
+  "_id": "CAS_116255-48-2",
+  "nome": "Bromuconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "116255-48-2",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-04-30T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.015
+  }
+ },
+ {
+  "_id": "CAS_36756-79-3",
+  "nome": "Tiocarbazil",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "36756-79-3",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_298-03-3",
+  "nome": "Demeton-O",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "298-03-3",
+  "eqs": {
+   "media_annua_ug_l": 0.1
+  },
+  "nomi_usa": [
+   "Demeton-O"
+  ]
+ },
+ {
   "_id": "CAS_83164-33-4",
   "nome": "Diflufenican",
   "usi": [
@@ -3061,39 +3583,552 @@
   }
  },
  {
-  "_id": "CAS_634-66-2",
-  "nome": "1,2,3,4-tetrachlorophene",
+  "_id": "CAS_25057-89-0",
+  "nome": "Bentazone",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "25057-89-0",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-10-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 45.0
+  }
+ },
+ {
+  "_id": "CAS_1024-57-3",
+  "nome": "Heptachlor epoxide",
   "usi": [
    "Metabolite"
   ],
   "classe": "metabolita",
   "insetticida": false,
-  "cas": "634-66-2",
+  "cas": "1024-57-3",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2004-04-29T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Heptachlor epoxide"
+  ]
+ },
+ {
+  "_id": "CAS_143-50-0",
+  "nome": "Chlordecone (Kepone)",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "143-50-0",
+  "ue": {
+   "approvata": false
+  },
   "eqs": {
-   "media_annua_ug_l": 0.32
+   "media_annua_ug_l": 5e-06
   }
  },
  {
-  "_id": "CAS_131807-57-3",
-  "nome": "Famoxadone",
+  "_id": "CAS_72-20-8",
+  "nome": "Endrin",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "72-20-8",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2004-04-29T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Endrin"
+  ]
+ },
+ {
+  "_id": "CAS_210880-92-5",
+  "nome": "Clothianidin",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "210880-92-5",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2019-01-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0083
+  },
+  "nomi_usa": [
+   "Clothianidin"
+  ]
+ },
+ {
+  "_id": "CAS_50-29-3",
+  "nome": "DDT, p,p'",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "50-29-3",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2004-04-29T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.01
+  }
+ },
+ {
+  "_id": "CAS_886-50-0",
+  "nome": "Terbutryn",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "886-50-0",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2002-11-20T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.065,
+   "massima_ug_l": 0.34
+  },
+  "nomi_usa": [
+   "Terbutryn"
+  ]
+ },
+ {
+  "_id": "CAS_9016-45-9",
+  "nome": "Nonylphenol ethoxylate",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "131807-57-3",
+  "cas": "9016-45-9",
   "ue": {
-   "approvata": false,
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_93-72-1",
+  "nome": "Fenoprop",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "93-72-1",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_23947-60-6",
+  "nome": "Ethirimol",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "23947-60-6",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_2642-71-9",
+  "nome": "Azinphos-ethyl",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "2642-71-9",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.00011,
+   "massima_ug_l": 0.0011
+  },
+  "nomi_usa": [
+   "Azinphos-ethyl"
+  ]
+ },
+ {
+  "_id": "CAS_82-68-8",
+  "nome": "Quintozene",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "82-68-8",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.4
+  }
+ },
+ {
+  "_id": "CAS_137-30-4",
+  "nome": "Ziram",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "137-30-4",
+  "ue": {
+   "approvata": true,
    "fino_a": {
-    "$date": "2021-09-09T00:00:00Z"
+    "$date": "2027-01-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Ziram"
+  ]
+ },
+ {
+  "_id": "CAS_121-75-5",
+  "nome": "Malathion",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "121-75-5",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-07-31T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.0085
+   "media_annua_ug_l": 0.0008,
+   "massima_ug_l": 0.003
   },
   "nomi_usa": [
-   "Famoxadone"
+   "Malathion"
   ]
+ },
+ {
+  "_id": "CAS_141112-29-0",
+  "nome": "Isoxaflutole",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "141112-29-0",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2034-07-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Isoxaflutole"
+  ]
+ },
+ {
+  "_id": "CAS_380412-59-9",
+  "nome": "Dimethenamid OA",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "380412-59-9",
+  "nomi_usa": [
+   "Dimethenamid OA"
+  ]
+ },
+ {
+  "_id": "CAS_115-32-2",
+  "nome": "Dicofol",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "115-32-2",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2010-03-30T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0013
+  },
+  "nomi_usa": [
+   "Dicofol"
+  ]
+ },
+ {
+  "_id": "CAS_7786-34-7",
+  "nome": "Mevinphos",
+  "usi": [
+   "Insecticide",
+   "Acaricide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "7786-34-7",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.7e-05,
+   "massima_ug_l": 0.0017
+  },
+  "nomi_usa": [
+   "Mevinphos"
+  ]
+ },
+ {
+  "_id": "CAS_6190-65-4",
+  "nome": "Desethylatrazine",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "6190-65-4",
+  "eqs": {
+   "media_annua_ug_l": 0.2
+  },
+  "nomi_usa": [
+   "2-Chloro-4-isopropylamino-6-amino-s-triazine"
+  ]
+ },
+ {
+  "_id": "CAS_2163-68-0",
+  "nome": "Hydroxyatrazine",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "2163-68-0"
+ },
+ {
+  "_id": "CAS_1918-00-9",
+  "nome": "Dicamba",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1918-00-9",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-03-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Dicamba"
+  ]
+ },
+ {
+  "_id": "CAS_55-38-9",
+  "nome": "Fenthion",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "55-38-9",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0002,
+   "massima_ug_l": 0.002
+  },
+  "nomi_usa": [
+   "Fenthion"
+  ]
+ },
+ {
+  "_id": "CAS_138261-41-3",
+  "nome": "Imidacloprid",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "138261-41-3",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2020-12-01T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0083,
+   "massima_ug_l": 0.1
+  },
+  "nomi_usa": [
+   "Imidacloprid"
+  ]
+ },
+ {
+  "_id": "CAS_22224-92-6",
+  "nome": "Fenamiphos",
+  "usi": [
+   "Nematicide"
+  ],
+  "classe": "nematicida",
+  "insetticida": false,
+  "cas": "22224-92-6",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2020-09-23T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.012,
+   "massima_ug_l": 0.027
+  },
+  "nomi_usa": [
+   "Fenamiphos"
+  ]
+ },
+ {
+  "_id": "CAS_74-90-8",
+  "nome": "Hydrogen cyanide",
+  "usi": [
+   "Biocide",
+   "insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": false,
+  "cas": "74-90-8",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.0
+  }
+ },
+ {
+  "_id": "CAS_42576-02-3",
+  "nome": "Bifenox",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "42576-02-3",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-03-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.012,
+   "massima_ug_l": 0.04
+  }
+ },
+ {
+  "_id": "CAS_5598-13-0",
+  "nome": "Chlorpyrifos-methyl",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "5598-13-0",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2020-01-16T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.03
+  },
+  "nomi_usa": [
+   "Chlorpyrifos-methyl"
+  ]
+ },
+ {
+  "_id": "CAS_111-44-4",
+  "nome": "Bis(2-chloroethyl)ether",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "111-44-4",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Bis(2-chloroethyl) ether"
+  ]
+ },
+ {
+  "_id": "CAS_465-73-6",
+  "nome": "Isodrin",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "465-73-6",
+  "nomi_usa": [
+   "Isodrin"
+  ]
+ },
+ {
+  "_id": "CAS_137641-05-5",
+  "nome": "Picolinafen",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "137641-05-5",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2031-06-30T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.007
+  }
  },
  {
   "_id": "CAS_108-62-3",
@@ -3138,6 +4173,39 @@
   ]
  },
  {
+  "_id": "CAS_319-84-6",
+  "nome": "Alpha-HCH",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "319-84-6",
+  "eqs": {
+   "media_annua_ug_l": 0.02,
+   "massima_ug_l": 0.04
+  },
+  "nomi_usa": [
+   ".alpha.-Hexachlorocyclohexane"
+  ]
+ },
+ {
+  "_id": "CAS_3337-71-1",
+  "nome": "Asulam",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "3337-71-1",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Asulam"
+  ]
+ },
+ {
   "_id": "CAS_96489-71-3",
   "nome": "Pyridaben",
   "usi": [
@@ -3162,159 +4230,142 @@
   ]
  },
  {
-  "_id": "CAS_122-39-4",
-  "nome": "Diphenylamine",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "122-39-4",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.6,
-   "massima_ug_l": 31.0
-  },
-  "nomi_usa": [
-   "Diphenylamine"
-  ]
- },
- {
-  "_id": "CAS_18181-70-9",
-  "nome": "Iodofenphos",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "18181-70-9",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_36734-19-7",
-  "nome": "Iprodione",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "36734-19-7",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2017-10-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.35
-  },
-  "nomi_usa": [
-   "Iprodione"
-  ]
- },
- {
-  "_id": "EEA_32-03-1",
-  "nome": "Total DDT (DDT, p,p' + DDT, o,p' + DDE, p,p' + DDD, p,p')",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.025
-  }
- },
- {
-  "_id": "CAS_1014-69-3",
-  "nome": "Desmetryn",
+  "_id": "CAS_999-81-5",
+  "nome": "Chlormequat chloride",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "1014-69-3",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_52315-07-8",
-  "nome": "Cypermethrin",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "52315-07-8",
+  "cas": "999-81-5",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2029-01-31T00:00:00Z"
+    "$date": "2027-02-28T00:00:00Z"
    }
-  },
-  "eqs": {
-   "media_annua_ug_l": 8e-05,
-   "massima_ug_l": 0.0006
   }
  },
  {
-  "_id": "CAS_34123-59-6",
-  "nome": "Isoproturon",
+  "_id": "CAS_87820-88-0",
+  "nome": "Tralkoxydim",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "34123-59-6",
+  "cas": "87820-88-0",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2015-12-31T00:00:00Z"
+    "$date": "2019-04-30T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Tralkoxydim"
+  ]
+ },
+ {
+  "_id": "CAS_3397-62-4",
+  "nome": "Deisopropyldeethylatrazine",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "3397-62-4"
+ },
+ {
+  "_id": "CAS_15972-60-8",
+  "nome": "Alachlor",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "15972-60-8",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2007-06-18T00:00:00Z"
    }
   },
   "eqs": {
    "media_annua_ug_l": 0.3,
-   "massima_ug_l": 1.0
+   "massima_ug_l": 0.7
+  },
+  "nomi_usa": [
+   "Alachlor"
+  ]
+ },
+ {
+  "_id": "CAS_634-66-2",
+  "nome": "1,2,3,4-tetrachlorophene",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "634-66-2",
+  "eqs": {
+   "media_annua_ug_l": 0.32
   }
  },
  {
-  "_id": "CAS_1746-81-2",
-  "nome": "Monolinuron",
+  "_id": "CAS_86209-51-0",
+  "nome": "Primisulfuron-methyl",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "1746-81-2",
+  "cas": "86209-51-0",
   "ue": {
-   "approvata": false
+   "approvata": false,
+   "fino_a": {
+    "$date": "2022-07-31T00:00:00Z"
+   }
   },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 0.15
-  }
+  "nomi_usa": [
+   "Primisulfuron-methyl"
+  ]
  },
  {
-  "_id": "CAS_22781-23-3",
-  "nome": "Bendiocarb",
+  "_id": "CAS_333-41-5",
+  "nome": "Diazinon",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "22781-23-3",
+  "cas": "333-41-5",
   "ue": {
    "approvata": false
   },
+  "eqs": {
+   "media_annua_ug_l": 0.01,
+   "massima_ug_l": 0.02
+  },
   "nomi_usa": [
-   "Bendiocarb"
+   "Diazinon"
+  ]
+ },
+ {
+  "_id": "CAS_314-40-9",
+  "nome": "Bromacil",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "314-40-9",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.6
+  },
+  "nomi_usa": [
+   "Bromacil"
   ]
  },
  {
@@ -3341,257 +4392,82 @@
   ]
  },
  {
-  "_id": "CAS_139968-49-3",
-  "nome": "Metaflumizone",
+  "_id": "CAS_28159-98-0",
+  "nome": "Cybutryne",
   "usi": [
-   "Insecticide",
-   "Veterinary substance"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "139968-49-3",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2024-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.065
-  }
- },
- {
-  "_id": "CAS_3397-62-4",
-  "nome": "Deisopropyldeethylatrazine",
-  "usi": [
-   "Herbicide"
+   "Algistat",
+   "Herbicide",
+   "Biocide",
+   "Antifoulant"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "3397-62-4"
+  "cas": "28159-98-0",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0025,
+   "massima_ug_l": 0.016
+  }
  },
  {
-  "_id": "CAS_288-88-0",
-  "nome": "1H-1,2,4-triazole",
+  "_id": "CAS_1113-02-6",
+  "nome": "Omethoate",
   "usi": [
-   "Metabolite"
+   "Insecticide"
   ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "288-88-0",
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "1113-02-6",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2003-12-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0008,
+   "massima_ug_l": 0.22
+  },
   "nomi_usa": [
-   "1H-1,2,4-Triazole"
+   "Omethoate"
   ]
  },
  {
-  "_id": "CAS_82-68-8",
-  "nome": "Quintozene",
+  "_id": "CAS_143390-89-0",
+  "nome": "Kresoxim-methyl",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "82-68-8",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.4
-  }
- },
- {
-  "_id": "CAS_60-57-1",
-  "nome": "Dieldrin",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "60-57-1",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2004-04-29T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Dieldrin"
-  ]
- },
- {
-  "_id": "CAS_106700-29-2",
-  "nome": "Pethoxamid",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "106700-29-2",
+  "cas": "143390-89-0",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2033-11-30T00:00:00Z"
+    "$date": "2027-05-31T00:00:00Z"
    }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.12,
-   "massima_ug_l": 0.12
-  }
- },
- {
-  "_id": "CAS_1912-24-9",
-  "nome": "Atrazine",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1912-24-9",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2007-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.6,
-   "massima_ug_l": 2.0
   },
   "nomi_usa": [
-   "Atrazine"
+   "Kresoxim-methyl"
   ]
  },
  {
-  "_id": "CAS_52918-63-5",
-  "nome": "Deltamethrin",
+  "_id": "CAS_201668-32-8",
+  "nome": "Flufenacet ESA",
   "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "52918-63-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-08-15T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 3.1e-06,
-   "massima_ug_l": 0.00031
-  },
-  "nomi_usa": [
-   "Deltamethrin"
-  ]
- },
- {
-  "_id": "CAS_297-78-9",
-  "nome": "Isobenzane",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "297-78-9"
- },
- {
-  "_id": "CAS_53-19-0",
-  "nome": "o,p'-DDD",
-  "usi": [
-   "Insecticide",
    "Metabolite"
   ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "53-19-0",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 6.25
-  },
-  "nomi_usa": [
-   "o,p'-DDD"
-  ]
- },
- {
-  "_id": "CAS_61-82-5",
-  "nome": "Aminotriazole",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
+  "classe": "metabolita",
   "insetticida": false,
-  "cas": "61-82-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2016-06-30T00:00:00Z"
-   }
-  },
+  "cas": "201668-32-8",
   "eqs": {
-   "media_annua_ug_l": 0.08
-  }
- },
- {
-  "_id": "CAS_2310-17-0",
-  "nome": "Phosalone",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "2310-17-0",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1
+   "media_annua_ug_l": 760.0,
+   "massima_ug_l": 980.0
   },
   "nomi_usa": [
-   "Phosalone"
-  ]
- },
- {
-  "_id": "CAS_182636-13-1",
-  "nome": "Imazamox",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "182636-13-1",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-06-30T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Imazamox"
-  ]
- },
- {
-  "_id": "CAS_101-21-3",
-  "nome": "Chlorpropham",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "101-21-3",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2019-07-08T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.8,
-   "massima_ug_l": 4.3
-  },
-  "nomi_usa": [
-   "Chlorpropham"
+   "Flufenacet ESA"
   ]
  },
  {
@@ -3615,434 +4491,79 @@
   }
  },
  {
-  "_id": "CAS_107534-96-3",
-  "nome": "Tebuconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "107534-96-3",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-08-15T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.24
-  },
-  "nomi_usa": [
-   "Tebuconazole"
-  ]
- },
- {
-  "_id": "CAS_2227-13-6",
-  "nome": "Tetrasul",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "2227-13-6",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_85509-19-9",
-  "nome": "Flusilazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "85509-19-9",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Flusilazole"
-  ]
- },
- {
-  "_id": "CAS_26225-79-6",
-  "nome": "Ethofumesate",
+  "_id": "CAS_330-54-1",
+  "nome": "Diuron",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "26225-79-6",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2031-10-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 6.4,
-   "massima_ug_l": 50.0
-  },
-  "nomi_usa": [
-   "Ethofumesate"
-  ]
- },
- {
-  "_id": "CAS_14816-18-3",
-  "nome": "Phoxim",
-  "usi": [
-   "Insecticide",
-   "Veterinary substance"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "14816-18-3",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.008
-  }
- },
- {
-  "_id": "CAS_122-88-3",
-  "nome": "4-chlorophenoxyacetic acid (CPA 4)",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "122-88-3",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_76674-21-0",
-  "nome": "Flutriafol",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "76674-21-0",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 31.0,
-   "massima_ug_l": 31.0
-  },
-  "nomi_usa": [
-   "Flutriafol"
-  ]
- },
- {
-  "_id": "CAS_133855-98-8",
-  "nome": "Epoxiconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "133855-98-8",
+  "cas": "330-54-1",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2020-04-30T00:00:00Z"
+    "$date": "2020-09-30T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.18,
-   "massima_ug_l": 0.24
-  }
- },
- {
-  "_id": "CAS_67129-08-2",
-  "nome": "Metazachlor",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "67129-08-2",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-10-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.008,
-   "massima_ug_l": 0.048
-  }
- },
- {
-  "_id": "CAS_111991-09-4",
-  "nome": "Nicosulfuron",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "111991-09-4",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-03-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0087,
-   "massima_ug_l": 0.23
+   "media_annua_ug_l": 0.2,
+   "massima_ug_l": 1.8
   },
   "nomi_usa": [
-   "Nicosulfuron"
+   "Diuron"
   ]
  },
  {
-  "_id": "CAS_72-20-8",
-  "nome": "Endrin",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "72-20-8",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2004-04-29T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Endrin"
-  ]
- },
- {
-  "_id": "CAS_23560-59-0",
-  "nome": "Heptenophos",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "23560-59-0",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0002,
-   "massima_ug_l": 0.02
-  }
- },
- {
-  "_id": "CAS_25154-52-3",
-  "nome": "Nonylphenol",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "25154-52-3",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.3,
-   "massima_ug_l": 2.0
-  }
- },
- {
-  "_id": "CAS_13356-08-6",
-  "nome": "Fenbutatin oxide",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "13356-08-6",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2014-06-02T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Fenbutatin-oxide"
-  ]
- },
- {
-  "_id": "CAS_136426-54-5",
-  "nome": "Fluquinconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "136426-54-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2021-12-31T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_68694-11-1",
-  "nome": "Triflumizole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "68694-11-1",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Triflumizole"
-  ]
- },
- {
-  "_id": "CAS_15545-48-9",
-  "nome": "Chlortoluron",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "15545-48-9",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-08-15T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.04,
-   "massima_ug_l": 0.23
-  }
- },
- {
-  "_id": "CAS_555-37-3",
-  "nome": "Neburon",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "555-37-3",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Neburon"
-  ]
- },
- {
-  "_id": "CAS_201668-32-8",
-  "nome": "Flufenacet ESA",
+  "_id": "CAS_1646-88-4",
+  "nome": "Aldoxycarb",
   "usi": [
    "Metabolite"
   ],
   "classe": "metabolita",
   "insetticida": false,
-  "cas": "201668-32-8",
-  "eqs": {
-   "media_annua_ug_l": 760.0,
-   "massima_ug_l": 980.0
-  },
-  "nomi_usa": [
-   "Flufenacet ESA"
-  ]
+  "cas": "1646-88-4"
  },
  {
-  "_id": "CAS_3813-05-6",
-  "nome": "Benazolin",
+  "_id": "CAS_95-16-9",
+  "nome": "Benzosulfonazole",
   "usi": [
-   "Herbicide"
+   "Metabolite"
   ],
-  "classe": "erbicida",
+  "classe": "metabolita",
   "insetticida": false,
-  "cas": "3813-05-6",
-  "ue": {
-   "approvata": false
+  "cas": "95-16-9",
+  "eqs": {
+   "media_annua_ug_l": 2.0
   }
  },
  {
-  "_id": "CAS_112281-77-3",
-  "nome": "Tetraconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "112281-77-3",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-03-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.9
-  },
-  "nomi_usa": [
-   "Tetraconazole"
-  ]
- },
- {
-  "_id": "CAS_148-79-8",
-  "nome": "Thiabendazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "148-79-8",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2032-03-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.2
-  },
-  "nomi_usa": [
-   "Thiabendazole"
-  ]
- },
- {
-  "_id": "CAS_86209-51-0",
-  "nome": "Primisulfuron-methyl",
+  "_id": "CAS_61-82-5",
+  "nome": "Aminotriazole",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "86209-51-0",
+  "cas": "61-82-5",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2022-07-31T00:00:00Z"
+    "$date": "2016-06-30T00:00:00Z"
    }
   },
-  "nomi_usa": [
-   "Primisulfuron-methyl"
-  ]
+  "eqs": {
+   "media_annua_ug_l": 0.08
+  }
  },
  {
-  "_id": "CAS_160430-64-8",
-  "nome": "Acetamiprid",
+  "_id": "CAS_135410-20-7",
+  "nome": "Ethanimidamide",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "160430-64-8",
+  "cas": "135410-20-7",
   "ue": {
    "approvata": true,
    "fino_a": {
@@ -4052,211 +4573,26 @@
   "eqs": {
    "media_annua_ug_l": 0.0074,
    "massima_ug_l": 0.16
-  },
-  "nomi_usa": [
-   "Acetamiprid"
-  ]
+  }
  },
  {
-  "_id": "CAS_3766-60-7",
-  "nome": "Buturon",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "3766-60-7"
- },
- {
-  "_id": "CAS_106-93-4",
-  "nome": "1,2-dibromoethane",
+  "_id": "CAS_60-57-1",
+  "nome": "Dieldrin",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "106-93-4",
+  "cas": "60-57-1",
   "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.002,
-   "massima_ug_l": 0.02
-  },
-  "nomi_usa": [
-   "Ethylene dibromide"
-  ]
- },
- {
-  "_id": "CAS_29232-93-7",
-  "nome": "Pirimiphos-methyl",
-  "usi": [
-   "Insecticide",
-   "Acaricide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "29232-93-7",
-  "ue": {
-   "approvata": true,
+   "approvata": false,
    "fino_a": {
-    "$date": "2025-06-15T00:00:00Z"
+    "$date": "2004-04-29T00:00:00Z"
    }
   },
-  "eqs": {
-   "media_annua_ug_l": 0.0005,
-   "massima_ug_l": 0.0016
-  }
- },
- {
-  "_id": "CAS_3424-82-6",
-  "nome": "o,p'-DDE",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "3424-82-6",
   "nomi_usa": [
-   "o,p'-DDE"
+   "Dieldrin"
   ]
- },
- {
-  "_id": "CAS_298-04-4",
-  "nome": "Disulfoton",
-  "usi": [
-   "Insecticide",
-   "Acaricide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "298-04-4",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.004
-  },
-  "nomi_usa": [
-   "Disulfoton"
-  ]
- },
- {
-  "_id": "CAS_29973-13-5",
-  "nome": "Ethiofencarb",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "29973-13-5",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_709-98-8",
-  "nome": "Propanil",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "709-98-8",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 2.0
-  },
-  "nomi_usa": [
-   "Propanil"
-  ]
- },
- {
-  "_id": "CAS_72-55-9",
-  "nome": "p,p'-DDE",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "72-55-9",
-  "nomi_usa": [
-   "p,p'-DDE"
-  ]
- },
- {
-  "_id": "CAS_33213-65-9",
-  "nome": "Beta-Endosulfan",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "33213-65-9",
-  "nomi_usa": [
-   ".beta.-Endosulfan"
-  ]
- },
- {
-  "_id": "CAS_2164-08-1",
-  "nome": "Lenacil",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "2164-08-1",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2025-08-15T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_1417782-03-6",
-  "nome": "Mefentrifluconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "1417782-03-6",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2029-03-20T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.6
-  },
-  "nomi_usa": [
-   "Mefentrifluconazole"
-  ]
- },
- {
-  "_id": "CAS_57018-04-9",
-  "nome": "Tolclofos methyl",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "57018-04-9",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2034-08-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.2,
-   "massima_ug_l": 7.1
-  }
  },
  {
   "_id": "CAS_115-29-7",
@@ -4282,340 +4618,378 @@
   ]
  },
  {
-  "_id": "CAS_133-06-2",
-  "nome": "Captan",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "133-06-2",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2039-10-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.34,
-   "massima_ug_l": 0.34
-  },
-  "nomi_usa": [
-   "Captan"
-  ]
- },
- {
-  "_id": "CAS_41483-43-6",
-  "nome": "Bupirimate",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "41483-43-6",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-01-31T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_1897-45-6",
-  "nome": "Chlorothalonil",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "1897-45-6",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2019-05-20T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.035,
-   "massima_ug_l": 1.2
-  },
-  "nomi_usa": [
-   "Chlorothalonil"
-  ]
- },
- {
-  "_id": "CAS_79241-46-6",
-  "nome": "Fluazifop-P-butyl",
+  "_id": "CAS_3813-05-6",
+  "nome": "Benazolin",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "79241-46-6",
+  "cas": "3813-05-6",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_35554-44-0",
+  "nome": "Imazalil",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "35554-44-0",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2026-05-31T00:00:00Z"
+    "$date": "2027-05-31T00:00:00Z"
    }
   },
+  "eqs": {
+   "media_annua_ug_l": 0.8
+  },
   "nomi_usa": [
-   "Fluazifop-P-butyl"
+   "Imazalil"
   ]
  },
  {
-  "_id": "CAS_87-86-5",
-  "nome": "Pentachlorophenol",
+  "_id": "CAS_131807-57-3",
+  "nome": "Famoxadone",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "131807-57-3",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2021-09-09T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0085
+  },
+  "nomi_usa": [
+   "Famoxadone"
+  ]
+ },
+ {
+  "_id": "CAS_298-04-4",
+  "nome": "Disulfoton",
   "usi": [
    "Insecticide",
-   "Herbicide",
-   "Fungicide",
-   "Molluscicide"
+   "Acaricide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "87-86-5",
+  "cas": "298-04-4",
   "ue": {
    "approvata": false
   },
   "eqs": {
-   "media_annua_ug_l": 0.4,
-   "massima_ug_l": 1.0
+   "media_annua_ug_l": 0.004
   },
   "nomi_usa": [
-   "Pentachlorophenol"
+   "Disulfoton"
   ]
  },
  {
-  "_id": "CAS_76-44-8",
-  "nome": "Heptachlor",
+  "_id": "CAS_10265-92-6",
+  "nome": "Methamidophos",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "76-44-8",
+  "cas": "10265-92-6",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2004-04-29T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Heptachlor"
-  ]
- },
- {
-  "_id": "CAS_210880-92-5",
-  "nome": "Clothianidin",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "210880-92-5",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2019-01-31T00:00:00Z"
+    "$date": "2008-06-30T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.0083
+   "media_annua_ug_l": 0.1
   },
   "nomi_usa": [
-   "Clothianidin"
+   "Methamidophos"
   ]
  },
  {
-  "_id": "CAS_1066-51-9",
-  "nome": "Aminomethylphosphonic acid (AMPA)",
+  "_id": "CAS_68694-11-1",
+  "nome": "Triflumizole",
   "usi": [
-   "Metabolite"
+   "Fungicide"
   ],
-  "classe": "metabolita",
+  "classe": "fungicida",
   "insetticida": false,
-  "cas": "1066-51-9",
-  "eqs": {
-   "media_annua_ug_l": 250.0
-  },
-  "nomi_usa": [
-   "Aminomethylphosphonic acid"
-  ]
- },
- {
-  "_id": "CAS_542-75-6",
-  "nome": "1,3-dichloropropene",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "542-75-6",
+  "cas": "68694-11-1",
   "ue": {
    "approvata": false
   },
-  "eqs": {
-   "media_annua_ug_l": 2.0,
-   "massima_ug_l": 2.0
-  },
   "nomi_usa": [
-   "1,3-Dichloropropene"
+   "Triflumizole"
   ]
  },
  {
-  "_id": "CAS_13684-56-5",
-  "nome": "Desmedipham",
+  "_id": "CAS_16672-87-0",
+  "nome": "2-chloroethylphosphonic acid",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "13684-56-5",
+  "cas": "16672-87-0",
   "ue": {
-   "approvata": false,
+   "approvata": true,
    "fino_a": {
-    "$date": "2019-07-01T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.0,
-   "massima_ug_l": 15.0
-  },
-  "nomi_usa": [
-   "Desmedipham"
-  ]
- },
- {
-  "_id": "CAS_55179-31-2",
-  "nome": "Bitertanol",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "55179-31-2",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2013-08-29T00:00:00Z"
+    "$date": "2039-01-31T00:00:00Z"
    }
   }
  },
  {
-  "_id": "CAS_133-07-3",
-  "nome": "Folpet",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "133-07-3",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2039-10-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Folpet"
-  ]
- },
- {
-  "_id": "CAS_907204-31-3",
-  "nome": "Fluxapyroxad",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "907204-31-3",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2025-05-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Fluxapyroxad"
-  ]
- },
- {
-  "_id": "CAS_121552-61-2",
-  "nome": "Cyprodinil",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "121552-61-2",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2025-03-15T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.026,
-   "massima_ug_l": 3.3
-  },
-  "nomi_usa": [
-   "Cyprodinil"
-  ]
- },
- {
-  "_id": "CAS_76-03-9",
-  "nome": "Trichloroacetic acid",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "76-03-9",
-  "nomi_usa": [
-   "Trichloroacetic acid"
-  ]
- },
- {
-  "_id": "CAS_118-74-1",
-  "nome": "Hexachlorobenzene",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "118-74-1",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2004-04-29T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.01,
-   "massima_ug_l": 0.05
-  },
-  "nomi_usa": [
-   "Hexachlorobenzene"
-  ]
- },
- {
-  "_id": "CAS_135410-20-7",
-  "nome": "Ethanimidamide",
+  "_id": "CAS_297-78-9",
+  "nome": "Isobenzane",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "135410-20-7",
+  "cas": "297-78-9"
+ },
+ {
+  "_id": "CAS_88671-89-0",
+  "nome": "Myclobutanil",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "88671-89-0",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2021-05-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Myclobutanil"
+  ]
+ },
+ {
+  "_id": "CAS_106700-29-2",
+  "nome": "Pethoxamid",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "106700-29-2",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2033-02-28T00:00:00Z"
+    "$date": "2033-11-30T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.0074,
-   "massima_ug_l": 0.16
+   "media_annua_ug_l": 0.12,
+   "massima_ug_l": 0.12
+  }
+ },
+ {
+  "_id": "CAS_205939-58-8",
+  "nome": "Dimethenamid ESA",
+  "usi": [
+   "Metabolite"
+  ],
+  "classe": "metabolita",
+  "insetticida": false,
+  "cas": "205939-58-8",
+  "nomi_usa": [
+   "Dimethenamid ESA"
+  ]
+ },
+ {
+  "_id": "CAS_161326-34-7",
+  "nome": "Fenamidone",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "161326-34-7",
+  "ue": {
+   "approvata": false
+  },
+  "nomi_usa": [
+   "Fenamidone"
+  ]
+ },
+ {
+  "_id": "CAS_2164-08-1",
+  "nome": "Lenacil",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "2164-08-1",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-08-15T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_81406-37-3",
+  "nome": "Fluroxypyr-meptyl",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "81406-37-3",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-02-15T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_57018-04-9",
+  "nome": "Tolclofos methyl",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "57018-04-9",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2034-08-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.2,
+   "massima_ug_l": 7.1
+  }
+ },
+ {
+  "_id": "CAS_959-98-8",
+  "nome": "Alpha-Endosulfan",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "959-98-8",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.005,
+   "massima_ug_l": 0.005
+  },
+  "nomi_usa": [
+   ".alpha.-Endosulfan"
+  ]
+ },
+ {
+  "_id": "CAS_74070-46-5",
+  "nome": "Aclonifen",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "74070-46-5",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2026-10-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.12,
+   "massima_ug_l": 0.12
+  }
+ },
+ {
+  "_id": "CAS_110488-70-5",
+  "nome": "Dimethomorph",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "110488-70-5",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2025-02-15T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Dimethomorph"
+  ]
+ },
+ {
+  "_id": "CAS_122-14-5",
+  "nome": "Fenitrothion",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "122-14-5",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2008-11-25T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.0009,
+   "massima_ug_l": 0.002
+  },
+  "nomi_usa": [
+   "Fenitrothion"
+  ]
+ },
+ {
+  "_id": "CAS_94361-06-5",
+  "nome": "Cyproconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "94361-06-5",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2021-05-31T00:00:00Z"
+   }
+  },
+  "nomi_usa": [
+   "Cyproconazole"
+  ]
+ },
+ {
+  "_id": "CAS_7286-69-3",
+  "nome": "Sebuthylazine",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "7286-69-3",
+  "eqs": {
+   "media_annua_ug_l": 0.01
   }
  },
  {
@@ -4642,397 +5016,150 @@
   ]
  },
  {
-  "_id": "CAS_8065-48-3",
-  "nome": "Demeton-O and Demeton-S (mixture)",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "8065-48-3",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.05
-  }
- },
- {
-  "_id": "CAS_51218-45-2",
-  "nome": "Metolachlor",
+  "_id": "CAS_75-99-0",
+  "nome": "Dalapon",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "51218-45-2",
+  "cas": "75-99-0",
   "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2003-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.07,
-   "massima_ug_l": 0.3
+   "approvata": false
   },
   "nomi_usa": [
-   "Metolachlor"
+   "Dalapon"
   ]
  },
  {
-  "_id": "CAS_116255-48-2",
-  "nome": "Bromuconazole",
+  "_id": "CAS_1610-18-0",
+  "nome": "Prometon",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "1610-18-0",
+  "eqs": {
+   "media_annua_ug_l": 1.0
+  },
+  "nomi_usa": [
+   "Prometon"
+  ]
+ },
+ {
+  "_id": "CAS_137-26-8",
+  "nome": "Thiram",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "116255-48-2",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-04-30T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.015
-  }
- },
- {
-  "_id": "CAS_919-86-8",
-  "nome": "Demeton-S-methyl",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "919-86-8",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.05
-  }
- },
- {
-  "_id": "CAS_2599-11-3",
-  "nome": "Hydroxysimazine",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "2599-11-3",
-  "nomi_usa": [
-   "Hydroxysimazine"
-  ]
- },
- {
-  "_id": "CAS_139528-85-1",
-  "nome": "Metosulam",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "139528-85-1",
+  "cas": "137-26-8",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2021-04-30T00:00:00Z"
+    "$date": "2018-10-30T00:00:00Z"
    }
   }
  },
  {
-  "_id": "CAS_26259-45-0",
-  "nome": "Secbumeton",
+  "_id": "CAS_64902-72-3",
+  "nome": "Chlorsulfuron",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "26259-45-0",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Secbumeton"
-  ]
- },
- {
-  "_id": "CAS_319-86-8",
-  "nome": "Delta-HCH",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "319-86-8",
-  "eqs": {
-   "media_annua_ug_l": 0.02,
-   "massima_ug_l": 0.04
-  }
- },
- {
-  "_id": "CAS_55-38-9",
-  "nome": "Fenthion",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "55-38-9",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.0002,
-   "massima_ug_l": 0.002
-  },
-  "nomi_usa": [
-   "Fenthion"
-  ]
- },
- {
-  "_id": "CAS_36756-79-3",
-  "nome": "Tiocarbazil",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "36756-79-3",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_21087-64-9",
-  "nome": "Metribuzin",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "21087-64-9",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2025-05-24T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.058,
-   "massima_ug_l": 0.87
-  },
-  "nomi_usa": [
-   "Metribuzin"
-  ]
- },
- {
-  "_id": "CAS_1668-54-8",
-  "nome": "2-methyl-4-amino-6-methoxy-s-triazine",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "1668-54-8"
- },
- {
-  "_id": "CAS_178928-70-6",
-  "nome": "Prothioconazole",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "178928-70-6",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2025-08-15T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Prothioconazole"
-  ]
- },
- {
-  "_id": "CAS_57837-19-1",
-  "nome": "Metalaxyl",
-  "usi": [
-   "Fungicide"
-  ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "57837-19-1",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-09-30T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Metalaxyl"
-  ]
- },
- {
-  "_id": "CAS_1689-84-5",
-  "nome": "Bromoxynil",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1689-84-5",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.5
-  },
-  "nomi_usa": [
-   "Bromoxynil"
-  ]
- },
- {
-  "_id": "CAS_2385-85-5",
-  "nome": "Mirex",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "2385-85-5",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Mirex"
-  ]
- },
- {
-  "_id": "CAS_534-52-1",
-  "nome": "Dinitro-o-cresol (DNOC)",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "534-52-1",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_205939-58-8",
-  "nome": "Dimethenamid ESA",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "205939-58-8",
-  "nomi_usa": [
-   "Dimethenamid ESA"
-  ]
- },
- {
-  "_id": "CAS_2921-88-2",
-  "nome": "Chlorpyrifos",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "2921-88-2",
+  "cas": "64902-72-3",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2020-01-16T00:00:00Z"
+    "$date": "2019-12-31T00:00:00Z"
    }
   },
-  "eqs": {
-   "media_annua_ug_l": 0.03,
-   "massima_ug_l": 0.1
-  },
   "nomi_usa": [
-   "Chlorpyrifos"
+   "Chlorsulfuron"
   ]
  },
  {
-  "_id": "CAS_57-74-9",
-  "nome": "Chlordane",
+  "_id": "CAS_95617-09-7",
+  "nome": "Fenoxaprop",
   "usi": [
-   "Insecticide"
+   "Herbicide"
   ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "57-74-9",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2004-04-29T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.002
-  },
-  "nomi_usa": [
-   "Chlordane"
-  ]
- },
- {
-  "_id": "CAS_22224-92-6",
-  "nome": "Fenamiphos",
-  "usi": [
-   "Nematicide"
-  ],
-  "classe": "nematicida",
+  "classe": "erbicida",
   "insetticida": false,
-  "cas": "22224-92-6",
+  "cas": "95617-09-7",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_34123-59-6",
+  "nome": "Isoproturon",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "34123-59-6",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2020-09-23T00:00:00Z"
+    "$date": "2015-12-31T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.012,
-   "massima_ug_l": 0.027
-  },
-  "nomi_usa": [
-   "Fenamiphos"
-  ]
+   "media_annua_ug_l": 0.3,
+   "massima_ug_l": 1.0
+  }
  },
  {
-  "_id": "CAS_108-60-1",
-  "nome": "Bis(2-chloro-1-methylethyl) ether",
+  "_id": "CAS_123-33-1",
+  "nome": "Maleinhydrazid",
   "usi": [
-   "Nematicide",
-   "Insecticide"
+   "Herbicide"
   ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "108-60-1",
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "123-33-1",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2032-10-31T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_709-98-8",
+  "nome": "Propanil",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "709-98-8",
   "ue": {
    "approvata": false
   },
   "eqs": {
-   "media_annua_ug_l": 10.0
-  }
+   "media_annua_ug_l": 0.1,
+   "massima_ug_l": 2.0
+  },
+  "nomi_usa": [
+   "Propanil"
+  ]
  },
  {
-  "_id": "CAS_66246-88-6",
-  "nome": "Penconazole",
+  "_id": "CAS_50563-36-5",
+  "nome": "Dimethachlor",
   "usi": [
-   "Fungicide"
+   "Herbicide"
   ],
-  "classe": "fungicida",
+  "classe": "erbicida",
   "insetticida": false,
-  "cas": "66246-88-6",
+  "cas": "50563-36-5",
   "ue": {
    "approvata": true,
    "fino_a": {
@@ -5040,165 +5167,191 @@
    }
   },
   "eqs": {
-   "media_annua_ug_l": 1.7
-  }
- },
- {
-  "_id": "CAS_8001-35-2",
-  "nome": "Toxaphene",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "8001-35-2",
-  "nomi_usa": [
-   "Toxaphene"
-  ]
- },
- {
-  "_id": "CAS_1646-87-3",
-  "nome": "Aldicarb sulfoxide",
-  "usi": [
-   "Metabolite"
-  ],
-  "classe": "metabolita",
-  "insetticida": false,
-  "cas": "1646-87-3",
-  "ue": {
-   "approvata": false
+   "media_annua_ug_l": 0.09
   },
   "nomi_usa": [
-   "Aldicarb sulfoxide"
+   "Dimethachlor"
   ]
  },
  {
-  "_id": "CAS_1689-83-4",
-  "nome": "Ioxynil",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "1689-83-4",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2015-02-28T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Ioxynil"
-  ]
- },
- {
-  "_id": "CAS_125116-23-6",
-  "nome": "Metconazole",
+  "_id": "CAS_107534-96-3",
+  "nome": "Tebuconazole",
   "usi": [
    "Fungicide"
   ],
   "classe": "fungicida",
   "insetticida": false,
-  "cas": "125116-23-6",
+  "cas": "107534-96-3",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2031-08-31T00:00:00Z"
+    "$date": "2026-08-15T00:00:00Z"
    }
   },
   "eqs": {
-   "media_annua_ug_l": 0.029
+   "media_annua_ug_l": 0.24
   },
   "nomi_usa": [
-   "Metconazole"
+   "Tebuconazole"
   ]
  },
  {
-  "_id": "CAS_74223-64-6",
-  "nome": "Metsulfuronmethyl",
+  "_id": "CAS_88-85-7",
+  "nome": "Dinoseb",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "74223-64-6",
+  "cas": "88-85-7",
   "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2026-08-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.01,
-   "massima_ug_l": 0.03
+   "approvata": false
   },
   "nomi_usa": [
-   "Metsulfuron-methyl"
+   "Dinoseb"
   ]
  },
  {
-  "_id": "CAS_959-98-8",
-  "nome": "Alpha-Endosulfan",
+  "_id": "CAS_41483-43-6",
+  "nome": "Bupirimate",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "41483-43-6",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2027-01-31T00:00:00Z"
+   }
+  }
+ },
+ {
+  "_id": "CAS_124495-18-7",
+  "nome": "Quinoxyfen",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "124495-18-7",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2018-12-27T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.15,
+   "massima_ug_l": 2.7
+  },
+  "nomi_usa": [
+   "Quinoxyfen"
+  ]
+ },
+ {
+  "_id": "CAS_23560-59-0",
+  "nome": "Heptenophos",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "959-98-8",
+  "cas": "23560-59-0",
   "ue": {
    "approvata": false
   },
   "eqs": {
-   "media_annua_ug_l": 0.005,
-   "massima_ug_l": 0.005
-  },
-  "nomi_usa": [
-   ".alpha.-Endosulfan"
-  ]
+   "media_annua_ug_l": 0.0002,
+   "massima_ug_l": 0.02
+  }
  },
  {
-  "_id": "CAS_19666-30-9",
-  "nome": "Oxadiazon",
+  "_id": "CAS_52315-07-8",
+  "nome": "Cypermethrin",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "52315-07-8",
+  "ue": {
+   "approvata": true,
+   "fino_a": {
+    "$date": "2029-01-31T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 8e-05,
+   "massima_ug_l": 0.0006
+  }
+ },
+ {
+  "_id": "CAS_28249-77-6",
+  "nome": "Thiobencarb",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "19666-30-9",
+  "cas": "28249-77-6",
   "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2018-12-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.088
+   "approvata": false
   },
   "nomi_usa": [
-   "Oxadiazon"
+   "Thiobencarb"
   ]
  },
  {
-  "_id": "CAS_122-34-9",
-  "nome": "Simazine",
+  "_id": "CAS_60207-90-1",
+  "nome": "Propiconazole",
+  "usi": [
+   "Fungicide"
+  ],
+  "classe": "fungicida",
+  "insetticida": false,
+  "cas": "60207-90-1",
+  "ue": {
+   "approvata": false,
+   "fino_a": {
+    "$date": "2018-12-19T00:00:00Z"
+   }
+  },
+  "eqs": {
+   "media_annua_ug_l": 1.0
+  },
+  "nomi_usa": [
+   "Propiconazole"
+  ]
+ },
+ {
+  "_id": "CAS_1912-26-1",
+  "nome": "Trietazine",
   "usi": [
    "Herbicide"
   ],
   "classe": "erbicida",
   "insetticida": false,
-  "cas": "122-34-9",
+  "cas": "1912-26-1",
   "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2005-09-10T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 1.0,
-   "massima_ug_l": 4.0
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_72178-02-0",
+  "nome": "Fomesafen",
+  "usi": [
+   "Herbicide"
+  ],
+  "classe": "erbicida",
+  "insetticida": false,
+  "cas": "72178-02-0",
+  "ue": {
+   "approvata": false
   },
   "nomi_usa": [
-   "Simazine"
+   "Fomesafen"
   ]
  },
  {
@@ -5215,14 +5368,43 @@
   }
  },
  {
-  "_id": "CAS_72459-58-6",
-  "nome": "Triazoxide",
+  "_id": "CAS_17040-19-6",
+  "nome": "Demeton-S-methylsulfon",
   "usi": [
-   "Fungicide"
+   "Insecticide"
   ],
-  "classe": "fungicida",
-  "insetticida": false,
-  "cas": "72459-58-6",
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "17040-19-6",
+  "ue": {
+   "approvata": false
+  },
+  "eqs": {
+   "media_annua_ug_l": 0.1
+  }
+ },
+ {
+  "_id": "CAS_534-52-1",
+  "nome": "Dinitro-o-cresol (DNOC)",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "534-52-1",
+  "ue": {
+   "approvata": false
+  }
+ },
+ {
+  "_id": "CAS_2227-13-6",
+  "nome": "Tetrasul",
+  "usi": [
+   "Insecticide"
+  ],
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "2227-13-6",
   "ue": {
    "approvata": false
   }
@@ -5250,220 +5432,38 @@
   ]
  },
  {
-  "_id": "CAS_123-33-1",
-  "nome": "Maleinhydrazid",
+  "_id": "CAS_16752-77-5",
+  "nome": "Methomyl",
   "usi": [
-   "Herbicide"
+   "Insecticide"
   ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "123-33-1",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2032-10-31T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_50-31-7",
-  "nome": "2,3,6-trichlorobenzoic acid",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "50-31-7",
-  "ue": {
-   "approvata": false
-  }
- },
- {
-  "_id": "CAS_185119-76-0",
-  "nome": "Iodosulfuron-methyl",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "185119-76-0"
- },
- {
-  "_id": "CAS_16118-49-3",
-  "nome": "Carbetamide",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "16118-49-3",
+  "classe": "insetticida",
+  "insetticida": true,
+  "cas": "16752-77-5",
   "ue": {
    "approvata": false,
    "fino_a": {
-    "$date": "2021-05-31T00:00:00Z"
+    "$date": "2019-08-31T00:00:00Z"
    }
-  }
+  },
+  "nomi_usa": [
+   "Methomyl"
+  ]
  },
  {
-  "_id": "CAS_81406-37-3",
-  "nome": "Fluroxypyr-meptyl",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "81406-37-3",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-02-15T00:00:00Z"
-   }
-  }
- },
- {
-  "_id": "CAS_2642-71-9",
-  "nome": "Azinphos-ethyl",
+  "_id": "CAS_120928-09-8",
+  "nome": "Fenazaquin",
   "usi": [
    "Insecticide"
   ],
   "classe": "insetticida",
   "insetticida": true,
-  "cas": "2642-71-9",
-  "ue": {
-   "approvata": false
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.00011,
-   "massima_ug_l": 0.0011
-  },
-  "nomi_usa": [
-   "Azinphos-ethyl"
-  ]
- },
- {
-  "_id": "CAS_23103-98-2",
-  "nome": "Pirimicarb",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "23103-98-2",
+  "cas": "120928-09-8",
   "ue": {
    "approvata": true,
    "fino_a": {
-    "$date": "2026-10-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.09,
-   "massima_ug_l": 1.8
-  }
- },
- {
-  "_id": "CAS_13071-79-9",
-  "nome": "Terbufos",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "13071-79-9",
-  "ue": {
-   "approvata": false
-  },
-  "nomi_usa": [
-   "Terbufos"
-  ]
- },
- {
-  "_id": "CAS_112410-23-8",
-  "nome": "Tebufenozide",
-  "usi": [
-   "Insecticide"
-  ],
-  "classe": "insetticida",
-  "insetticida": true,
-  "cas": "112410-23-8",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2027-01-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Tebufenozide"
-  ]
- },
- {
-  "_id": "CAS_23950-58-5",
-  "nome": "Propyzamide",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "23950-58-5",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2025-06-30T00:00:00Z"
+    "$date": "2026-08-31T00:00:00Z"
    }
   }
- },
- {
-  "_id": "CAS_141112-29-0",
-  "nome": "Isoxaflutole",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "141112-29-0",
-  "ue": {
-   "approvata": true,
-   "fino_a": {
-    "$date": "2034-07-31T00:00:00Z"
-   }
-  },
-  "nomi_usa": [
-   "Isoxaflutole"
-  ]
- },
- {
-  "_id": "CAS_7286-69-3",
-  "nome": "Sebuthylazine",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "7286-69-3",
-  "eqs": {
-   "media_annua_ug_l": 0.01
-  }
- },
- {
-  "_id": "CAS_7085-19-0",
-  "nome": "Mecoprop",
-  "usi": [
-   "Herbicide"
-  ],
-  "classe": "erbicida",
-  "insetticida": false,
-  "cas": "7085-19-0",
-  "ue": {
-   "approvata": false,
-   "fino_a": {
-    "$date": "2017-01-31T00:00:00Z"
-   }
-  },
-  "eqs": {
-   "media_annua_ug_l": 0.1,
-   "massima_ug_l": 40.0
-  },
-  "nomi_usa": [
-   "Mecoprop"
-  ]
  }
 ]

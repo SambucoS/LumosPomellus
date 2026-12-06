@@ -9,9 +9,10 @@ schema/<collezione>.json (se esiste), inserisce i documenti e ricrea gli indici 
 sample/indici.json (gli stessi del database completo, scritti da genera_campione.py).
 Si puo' rilanciare: ogni volta riparte da zero.
 
-Per sicurezza rifiuta di toccare una collezione con piu' di 2000 documenti:
+Per sicurezza rifiuta di toccare una collezione con piu' di 5000 documenti:
 vuol dire che il database di destinazione e' quello completo e non il campione.
-(Il limite e' il doppio del campione perche' le prove delle CRUD aggiungono qualche documento.)
+(Il limite supera il campione perche' `pixel` ha i pixel in piu' delle celle di P3 e le prove delle CRUD aggiungono qualche documento;
+il database completo ha centinaia di migliaia di pixel.)
 
 Si usa Python e non `mongoimport` perche' il JSON viene letto con bson.json_util:
 i tipi restano quelli originali (per esempio `peso` resta double anche quando
@@ -28,7 +29,7 @@ from pymongo.errors import BulkWriteError
 RADICE = Path(__file__).resolve().parent.parent
 CAMPIONE = RADICE / "sample"
 SCHEMA = RADICE / "schema"
-MAX_DOCUMENTI = 2000  # il doppio del campione: lascia spazio alle prove delle CRUD, ma ferma il DB completo
+MAX_DOCUMENTI = 5000  # lascia spazio ai pixel in piu' del campione e alle prove delle CRUD, ma ferma il DB completo
 
 
 def leggi_validatore(nome):

@@ -17,7 +17,11 @@ avrebbero dati su cui lavorare. Quindi:
     pixel a caso fino a 1000;
   - misure_annuali: 1000 a caso; poi le stazioni a cui appartengono (campo `stazione_id`),
     completate con stazioni a caso fino a 1000;
-  - le altre collezioni: 1000 a caso (le piu' piccole per intero).
+  - le altre collezioni: 1000 a caso (le piu' piccole per intero; zone_turistiche e
+    regioni_turismo hanno meno di 1000 documenti e restano complete);
+  - pixel: in piu', tutti i pixel delle 7 celle usate dalla pipeline P3 (CELLE_P3), altrimenti
+    nel campione non ci sarebbe nessun pixel per il confronto tra una cella e i suoi vicini.
+    Per questo `pixel` puo' avere piu' di 1000 documenti.
 """
 from pathlib import Path
 
@@ -28,6 +32,15 @@ MONGO_URI = "mongodb://localhost:27017"
 MONGO_DB = "lucciole"
 N = 1000
 CARTELLA = Path(__file__).resolve().parent
+
+# Cella H3 usata da queries/P3_pressioni_confronto.js e i suoi 6 vicini (h3.grid_ring):
+# in un'applicazione li calcolerebbe l'interfaccia, qui sono fissi come esempio.
+# La cella centrale (8544ca03fffffff) cade nel Great Smoky Mountains NP.
+CELLE_P3 = ["8544ca03fffffff", "8544ca07fffffff", "8544ca0bfffffff", "8544ca0ffffffff",
+            "8544ca13fffffff", "8544ca17fffffff", "8544ca1bfffffff"]
+
+# documenti che entrano sempre nel campione, per collezione (oltre a quelli a caso o collegati)
+SEMPRE = {"pixel": {"cella_h3": {"$in": CELLE_P3}}}
 
 # collezione figlia: (campo che punta al genitore, collezione genitore)
 COLLEGAMENTI = {
@@ -59,6 +72,9 @@ def estrai(db, n=N):
         campioni[figlio] = documenti
         richiesti = {d[campo] for d in documenti if d.get(campo) is not None}
         genitori = list(db[genitore].find({"_id": {"$in": list(richiesti)}}))
+        if genitore in SEMPRE:
+            presenti = [g["_id"] for g in genitori]
+            genitori += list(db[genitore].find({"$and": [SEMPRE[genitore], {"_id": {"$nin": presenti}}]}))
         mancano = n - len(genitori)
         if mancano > 0:
             genitori += a_caso(db[genitore], mancano, escludi=[g["_id"] for g in genitori])
@@ -104,6 +120,11 @@ def main():
     (CARTELLA / "indici.json").write_text(
         json_util.dumps(indici, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"indici.json: {sum(len(v) for v in indici.values())} indici in {len(indici)} collezioni")
+
+    # verifica: i pixel delle celle di P3 sono nel campione
+    pixel = json_util.loads((CARTELLA / "pixel.json").read_text(encoding="utf-8"))
+    nelle_celle = sum(1 for d in pixel if d.get("cella_h3") in CELLE_P3)
+    print(f"pixel nelle {len(CELLE_P3)} celle di P3: {nelle_celle} (su {len(pixel)})")
 
     # verifica dei collegamenti nel campione appena scritto
     for figlio, (campo, genitore) in COLLEGAMENTI.items():

@@ -401,7 +401,7 @@ L'ordine influisce? Dentro ogni `$lookup` sì: il filtro per cella (sul campo in
 | `$set`                        | visite e notti della cella in due campi separati (`null` se nessuna zona o regione la copre: non misurato) |
 | `$sort`                       | dalla cella con più luce media                                                                             |
 
-L'ordine influisce? Sì: il `$match` iniziale usa l'indice su `cella_h3`; i due `$lookup` dopo il `$group` girano una volta per cella e tipo (al più 14) invece che per ogni pixel.
+I due `$lookup` girano dopo il `$group`, quindi una volta per cella e tipo (al più 14) e non per ogni pixel.
 
 ## 7. Riflessione critica e uso dell'AI (max 250 parole)
 

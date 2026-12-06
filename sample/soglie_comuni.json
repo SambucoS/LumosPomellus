@@ -1,30 +1,174 @@
 [
  {
-  "_id": "CAS_55-38-9",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.4,
-  "soglia_ug_l": 0.4,
+  "_id": "CAS_15972-60-8",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.025,
+  "soglia_ug_l": 0.025,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_26225-79-6",
-  "loq_mediano_europa_ug_l": 0.005,
+  "_id": "CAS_138261-41-3",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.016,
+  "soglia_ug_l": 0.016,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_74-83-9",
+  "loq_mediano_europa_ug_l": 0.03,
+  "loq_mediano_usa_ug_l": 0.605,
+  "soglia_ug_l": 0.605,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_21725-46-2",
+  "loq_mediano_europa_ug_l": 0.01,
   "loq_mediano_usa_ug_l": 0.05,
   "soglia_ug_l": 0.05,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_115-29-7",
-  "loq_mediano_europa_ug_l": 0.003,
+  "_id": "CAS_1024-57-3",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.021,
+  "soglia_ug_l": 0.021,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_78-87-5",
+  "loq_mediano_europa_ug_l": 0.1,
+  "loq_mediano_usa_ug_l": 0.5,
+  "soglia_ug_l": 0.5,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_43121-43-3",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0217,
+  "soglia_ug_l": 0.0217,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_959-98-8",
+  "loq_mediano_europa_ug_l": 0.001,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_19666-30-9",
+  "loq_mediano_europa_ug_l": 0.01,
   "loq_mediano_usa_ug_l": 0.05,
   "soglia_ug_l": 0.05,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_298-04-4",
+  "_id": "CAS_288-88-0",
+  "loq_mediano_europa_ug_l": 0.03,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_33213-65-9",
+  "loq_mediano_europa_ug_l": 0.001,
+  "loq_mediano_usa_ug_l": 0.0213,
+  "soglia_ug_l": 0.0213,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_2642-71-9",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.033,
+  "soglia_ug_l": 0.033,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_28249-77-6",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.004200000000000001,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_608-73-1",
+  "loq_mediano_europa_ug_l": 0.006,
+  "loq_mediano_usa_ug_l": 0.1,
+  "soglia_ug_l": 0.1,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_60207-90-1",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_96489-71-3",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.003,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_114369-43-6",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.005200000000000001,
+  "soglia_ug_l": 0.005200000000000001,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_93-76-5",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_94-74-6",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.095,
+  "soglia_ug_l": 0.095,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_111991-09-4",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.014,
+  "soglia_ug_l": 0.014,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1646-87-3",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.005,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_153719-23-4",
   "loq_mediano_europa_ug_l": 0.01,
   "loq_mediano_usa_ug_l": 0.02,
   "soglia_ug_l": 0.02,
@@ -32,15 +176,55 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_22781-23-3",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.04,
-  "soglia_ug_l": 0.04,
+  "_id": "CAS_139-40-2",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.00461,
+  "soglia_ug_l": 0.02,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_50471-44-8",
+  "_id": "CAS_709-98-8",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.011,
+  "soglia_ug_l": 0.011,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1194-65-6",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.0213,
+  "soglia_ug_l": 0.0213,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_125225-28-7",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0078,
+  "soglia_ug_l": 0.0078,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_22224-92-6",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0046,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_786-19-6",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_120068-37-3",
   "loq_mediano_europa_ug_l": 0.005,
   "loq_mediano_usa_ug_l": 0.004,
   "soglia_ug_l": 0.005,
@@ -48,58 +232,26 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_1610-18-0",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.012,
-  "soglia_ug_l": 0.012,
+  "_id": "CAS_118-74-1",
+  "loq_mediano_europa_ug_l": 0.002,
+  "loq_mediano_usa_ug_l": 0.1,
+  "soglia_ug_l": 0.1,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_110488-70-5",
+  "_id": "CAS_2303-17-5",
   "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0016,
-  "soglia_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.016,
+  "soglia_ug_l": 0.016,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_16752-77-5",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.003,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_56-72-4",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.0058,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1918-00-9",
-  "loq_mediano_europa_ug_l": 0.03,
-  "loq_mediano_usa_ug_l": 0.5,
-  "soglia_ug_l": 0.5,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_52918-63-5",
+  "_id": "CAS_10605-21-7",
   "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0064,
-  "soglia_ug_l": 0.0064,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_106-93-4",
-  "loq_mediano_europa_ug_l": 0.05,
-  "loq_mediano_usa_ug_l": 0.5,
-  "soglia_ug_l": 0.5,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
@@ -112,18 +264,234 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_30560-19-1",
+  "_id": "CAS_119446-68-3",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.025,
+  "soglia_ug_l": 0.025,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_83055-99-6",
   "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0167,
   "soglia_ug_l": 0.02,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_121-75-5",
+  "_id": "CAS_1689-83-4",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.062,
+  "soglia_ug_l": 0.062,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_74223-64-6",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.0233,
+  "soglia_ug_l": 0.0233,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_79241-46-6",
+  "loq_mediano_europa_ug_l": 0.03,
+  "loq_mediano_usa_ug_l": 0.00041,
+  "soglia_ug_l": 0.03,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1582-09-8",
   "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.033,
+  "soglia_ug_l": 0.033,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_210880-92-5",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_122-39-4",
+  "loq_mediano_europa_ug_l": 0.03,
+  "loq_mediano_usa_ug_l": 0.651,
+  "soglia_ug_l": 0.651,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_94361-06-5",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0047,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1897-45-6",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.034,
+  "soglia_ug_l": 0.034,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_82097-50-5",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0233,
+  "soglia_ug_l": 0.0233,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_131983-72-7",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.006900000000000001,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_148-79-8",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0040999999999999995,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_470-90-6",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0303,
+  "soglia_ug_l": 0.0303,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_131860-33-8",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.003,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_22781-23-3",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.04,
+  "soglia_ug_l": 0.04,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_380412-59-9",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.025,
+  "soglia_ug_l": 0.025,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1071-83-6",
+  "loq_mediano_europa_ug_l": 0.025,
+  "loq_mediano_usa_ug_l": 0.2,
+  "soglia_ug_l": 0.2,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_16655-82-6",
+  "loq_mediano_europa_ug_l": 0.02,
   "loq_mediano_usa_ug_l": 0.016,
-  "soglia_ug_l": 0.016,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_64902-72-3",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_60-57-1",
+  "loq_mediano_europa_ug_l": 0.002,
+  "loq_mediano_usa_ug_l": 0.0213,
+  "soglia_ug_l": 0.0213,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_2032-65-7",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.008,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_80844-07-1",
+  "loq_mediano_europa_ug_l": 0.03,
+  "loq_mediano_usa_ug_l": 0.0022,
+  "soglia_ug_l": 0.03,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_182636-13-1",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.028,
+  "soglia_ug_l": 0.028,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_834-12-8",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.00387,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_141776-32-1",
+  "loq_mediano_europa_ug_l": 0.006,
+  "loq_mediano_usa_ug_l": 0.011,
+  "soglia_ug_l": 0.011,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_57-74-9",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.2,
+  "soglia_ug_l": 0.2,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_5915-41-3",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0036000000000000003,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_50563-36-5",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
@@ -136,23 +504,39 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_7786-34-7",
+  "_id": "CAS_50471-44-8",
   "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0218,
-  "soglia_ug_l": 0.0218,
+  "loq_mediano_usa_ug_l": 0.004,
+  "soglia_ug_l": 0.005,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_1689-84-5",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.062,
-  "soglia_ug_l": 0.062,
+  "_id": "CAS_35554-44-0",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0033,
+  "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_907204-31-3",
+  "_id": "CAS_1918-00-9",
+  "loq_mediano_europa_ug_l": 0.03,
+  "loq_mediano_usa_ug_l": 0.5,
+  "soglia_ug_l": 0.5,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_39765-80-5",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0221,
+  "soglia_ug_l": 0.0221,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_60-51-5",
   "loq_mediano_europa_ug_l": 0.01,
   "loq_mediano_usa_ug_l": 0.01,
   "soglia_ug_l": 0.01,
@@ -168,34 +552,170 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_330-54-1",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.008,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1024-57-3",
+  "_id": "CAS_7786-34-7",
   "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.021,
-  "soglia_ug_l": 0.021,
+  "loq_mediano_usa_ug_l": 0.0218,
+  "soglia_ug_l": 0.0218,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_76-03-9",
-  "loq_mediano_europa_ug_l": 10.0,
-  "loq_mediano_usa_ug_l": 1.0,
-  "soglia_ug_l": 10.0,
+  "_id": "CAS_72-43-5",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_139-40-2",
+  "_id": "CAS_88671-89-0",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.008,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_106-93-4",
+  "loq_mediano_europa_ug_l": 0.05,
+  "loq_mediano_usa_ug_l": 0.5,
+  "soglia_ug_l": 0.5,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_542-75-6",
+  "loq_mediano_europa_ug_l": 0.1,
+  "loq_mediano_usa_ug_l": 0.5,
+  "soglia_ug_l": 0.5,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_2310-17-0",
   "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.00461,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_106-46-7",
+  "loq_mediano_europa_ug_l": 0.1,
+  "loq_mediano_usa_ug_l": 0.5,
+  "soglia_ug_l": 0.5,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_125116-23-6",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.005,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_122-34-9",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_950-37-8",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_16752-77-5",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.003,
   "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1007-28-9",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_52918-63-5",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0064,
+  "soglia_ug_l": 0.0064,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_30560-19-1",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_333-41-5",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0109,
+  "soglia_ug_l": 0.0109,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_555-37-3",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.00564,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_53112-28-0",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_465-73-6",
+  "loq_mediano_europa_ug_l": 0.002,
+  "loq_mediano_usa_ug_l": 0.0016,
+  "soglia_ug_l": 0.002,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_122-14-5",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.04,
+  "soglia_ug_l": 0.04,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_124495-18-7",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0033,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_131807-57-3",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.06,
+  "soglia_ug_l": 0.06,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
@@ -208,40 +728,120 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_13071-79-9",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.018,
-  "soglia_ug_l": 0.018,
+  "_id": "CAS_205939-58-8",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.079,
+  "soglia_ug_l": 0.079,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_88-85-7",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.3,
-  "soglia_ug_l": 0.3,
+  "_id": "CAS_3424-82-6",
+  "loq_mediano_europa_ug_l": 0.002,
+  "loq_mediano_usa_ug_l": 0.033,
+  "soglia_ug_l": 0.033,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_786-19-6",
-  "loq_mediano_europa_ug_l": 0.005,
+  "_id": "CAS_1066-51-9",
+  "loq_mediano_europa_ug_l": 0.025,
   "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.02,
+  "soglia_ug_l": 0.025,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_2385-85-5",
+  "_id": "CAS_126-75-0",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.002,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_62-73-7",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.052000000000000005,
+  "soglia_ug_l": 0.052000000000000005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_309-00-2",
+  "loq_mediano_europa_ug_l": 0.002,
+  "loq_mediano_usa_ug_l": 0.0219,
+  "soglia_ug_l": 0.0219,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_298-03-3",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0949,
+  "soglia_ug_l": 0.0949,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_85509-19-9",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0045000000000000005,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_34256-82-1",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.019,
+  "soglia_ug_l": 0.019,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_26259-45-0",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 10.0,
+  "soglia_ug_l": 10.0,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_94-82-6",
   "loq_mediano_europa_ug_l": 0.05,
-  "loq_mediano_usa_ug_l": 0.021500000000000002,
+  "loq_mediano_usa_ug_l": 0.063,
+  "soglia_ug_l": 0.063,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_72178-02-0",
+  "loq_mediano_europa_ug_l": 0.05,
+  "loq_mediano_usa_ug_l": 0.05,
   "soglia_ug_l": 0.05,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_10605-21-7",
+  "_id": "CAS_134098-61-6",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.005200000000000001,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_31218-83-4",
   "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.1,
+  "soglia_ug_l": 0.1,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_107534-96-3",
+  "loq_mediano_europa_ug_l": 0.01,
   "loq_mediano_usa_ug_l": 0.01,
   "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
@@ -256,337 +856,9 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_1563-66-2",
+  "_id": "CAS_5598-13-0",
   "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.008,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_40487-42-1",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0216,
-  "soglia_ug_l": 0.0216,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1689-83-4",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.062,
-  "soglia_ug_l": 0.062,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_94-81-5",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_85509-19-9",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0045000000000000005,
-  "soglia_ug_l": 0.005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_141776-32-1",
-  "loq_mediano_europa_ug_l": 0.006,
-  "loq_mediano_usa_ug_l": 0.011,
-  "soglia_ug_l": 0.011,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_2642-71-9",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.033,
-  "soglia_ug_l": 0.033,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_33213-65-9",
-  "loq_mediano_europa_ug_l": 0.001,
-  "loq_mediano_usa_ug_l": 0.0213,
-  "soglia_ug_l": 0.0213,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1897-45-6",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.034,
-  "soglia_ug_l": 0.034,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_36734-19-7",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.014,
-  "soglia_ug_l": 0.014,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_118-74-1",
-  "loq_mediano_europa_ug_l": 0.002,
-  "loq_mediano_usa_ug_l": 0.1,
-  "soglia_ug_l": 0.1,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1582-09-8",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.033,
-  "soglia_ug_l": 0.033,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_5915-41-3",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0036000000000000003,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_2310-17-0",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_64902-72-3",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_333-41-5",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0109,
-  "soglia_ug_l": 0.0109,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_330-55-2",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.016,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_88671-89-0",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.008,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_87820-88-0",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.0051,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_120116-88-3",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0040999999999999995,
-  "soglia_ug_l": 0.005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1417782-03-6",
-  "loq_mediano_europa_ug_l": 0.03,
-  "loq_mediano_usa_ug_l": 0.025,
-  "soglia_ug_l": 0.03,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_75-99-0",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 5.0,
-  "soglia_ug_l": 5.0,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_2008-58-4",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0217,
-  "soglia_ug_l": 0.0217,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_107534-96-3",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_60-57-1",
-  "loq_mediano_europa_ug_l": 0.002,
-  "loq_mediano_usa_ug_l": 0.0213,
-  "soglia_ug_l": 0.0213,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_28249-77-6",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.004200000000000001,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_542-75-6",
-  "loq_mediano_europa_ug_l": 0.1,
-  "loq_mediano_usa_ug_l": 0.5,
-  "soglia_ug_l": 0.5,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_19666-30-9",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_7287-19-6",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.004200000000000001,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_74-83-9",
-  "loq_mediano_europa_ug_l": 0.03,
-  "loq_mediano_usa_ug_l": 0.605,
-  "soglia_ug_l": 0.605,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_959-98-8",
-  "loq_mediano_europa_ug_l": 0.001,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_94361-06-5",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0047,
-  "soglia_ug_l": 0.005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_94125-34-5",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_60-51-5",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_7085-19-0",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_470-90-6",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0303,
-  "soglia_ug_l": 0.0303,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_2032-65-7",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.008,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_72-20-8",
-  "loq_mediano_europa_ug_l": 0.002,
-  "loq_mediano_usa_ug_l": 0.024,
-  "soglia_ug_l": 0.024,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_15972-60-8",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.025,
-  "soglia_ug_l": 0.025,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_106-46-7",
-  "loq_mediano_europa_ug_l": 0.1,
-  "loq_mediano_usa_ug_l": 0.5,
-  "soglia_ug_l": 0.5,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_119446-68-3",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.025,
-  "soglia_ug_l": 0.025,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_950-37-8",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.004980000000000001,
   "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
@@ -600,122 +872,26 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_21087-64-9",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_74223-64-6",
+  "_id": "CAS_1113-02-6",
   "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.0233,
-  "soglia_ug_l": 0.0233,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_205939-58-8",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.079,
-  "soglia_ug_l": 0.079,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_80844-07-1",
-  "loq_mediano_europa_ug_l": 0.03,
-  "loq_mediano_usa_ug_l": 0.0022,
-  "soglia_ug_l": 0.03,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_39765-80-5",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0221,
-  "soglia_ug_l": 0.0221,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_3337-71-1",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_16655-82-6",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.016,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_126-75-0",
-  "loq_mediano_europa_ug_l": 0.01,
   "loq_mediano_usa_ug_l": 0.002,
-  "soglia_ug_l": 0.01,
+  "soglia_ug_l": 0.02,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_834-12-8",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.00387,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_288-88-0",
-  "loq_mediano_europa_ug_l": 0.03,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_86-50-0",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_60207-90-1",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_148-79-8",
+  "_id": "CAS_55-38-9",
   "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0040999999999999995,
-  "soglia_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.4,
+  "soglia_ug_l": 0.4,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_35554-44-0",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0033,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_298-03-3",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0949,
-  "soglia_ug_l": 0.0949,
+  "_id": "CAS_76-03-9",
+  "loq_mediano_europa_ug_l": 10.0,
+  "loq_mediano_usa_ug_l": 1.0,
+  "soglia_ug_l": 10.0,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
@@ -728,570 +904,42 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_111991-09-4",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.014,
-  "soglia_ug_l": 0.014,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_6190-65-4",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.011,
-  "soglia_ug_l": 0.011,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_134098-61-6",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.005200000000000001,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_2599-11-3",
+  "_id": "CAS_75-99-0",
   "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.1,
-  "soglia_ug_l": 0.1,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_53112-28-0",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_72-55-9",
-  "loq_mediano_europa_ug_l": 0.002,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_57837-19-1",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.006,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_52-68-6",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_82097-50-5",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0233,
-  "soglia_ug_l": 0.0233,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_78-87-5",
-  "loq_mediano_europa_ug_l": 0.1,
-  "loq_mediano_usa_ug_l": 0.5,
-  "soglia_ug_l": 0.5,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_21725-46-2",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_56-38-2",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0219,
-  "soglia_ug_l": 0.0219,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_53-19-0",
-  "loq_mediano_europa_ug_l": 0.001,
-  "loq_mediano_usa_ug_l": 0.033,
-  "soglia_ug_l": 0.033,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_131860-33-8",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.003,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_143390-89-0",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.005,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_112410-23-8",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.002,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1861-40-1",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.025,
-  "soglia_ug_l": 0.025,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_50563-36-5",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_210880-92-5",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_124495-18-7",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0033,
-  "soglia_ug_l": 0.005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_555-37-3",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.00564,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_2212-67-1",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.0218,
-  "soglia_ug_l": 0.0218,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_79241-46-6",
-  "loq_mediano_europa_ug_l": 0.03,
-  "loq_mediano_usa_ug_l": 0.00041,
-  "soglia_ug_l": 0.03,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1071-83-6",
-  "loq_mediano_europa_ug_l": 0.025,
-  "loq_mediano_usa_ug_l": 0.2,
-  "soglia_ug_l": 0.2,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_465-73-6",
-  "loq_mediano_europa_ug_l": 0.002,
-  "loq_mediano_usa_ug_l": 0.0016,
-  "soglia_ug_l": 0.002,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_122-34-9",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_380412-59-9",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.025,
-  "soglia_ug_l": 0.025,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_131983-72-7",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.006900000000000001,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_153719-23-4",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1702-17-6",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_201668-32-8",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_120068-37-3",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.004,
-  "soglia_ug_l": 0.005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_31218-83-4",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.1,
-  "soglia_ug_l": 0.1,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_101-21-3",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0219,
-  "soglia_ug_l": 0.0219,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_57-74-9",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.2,
-  "soglia_ug_l": 0.2,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1113-02-6",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.002,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_886-50-0",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.00442,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_76674-21-0",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1194-65-6",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.0213,
-  "soglia_ug_l": 0.0213,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_115-32-2",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.092,
-  "soglia_ug_l": 0.092,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_137-30-4",
-  "loq_mediano_europa_ug_l": 100.0,
   "loq_mediano_usa_ug_l": 5.0,
-  "soglia_ug_l": 100.0,
+  "soglia_ug_l": 5.0,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_94-82-6",
-  "loq_mediano_europa_ug_l": 0.05,
-  "loq_mediano_usa_ug_l": 0.063,
-  "soglia_ug_l": 0.063,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1066-51-9",
-  "loq_mediano_europa_ug_l": 0.025,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.025,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_76-44-8",
+  "_id": "CAS_94125-34-5",
   "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.021,
-  "soglia_ug_l": 0.021,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1912-24-9",
-  "loq_mediano_europa_ug_l": 0.01,
   "loq_mediano_usa_ug_l": 0.01,
   "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_72-43-5",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_72178-02-0",
-  "loq_mediano_europa_ug_l": 0.05,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_125225-28-7",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0078,
-  "soglia_ug_l": 0.0078,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_182636-13-1",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.028,
-  "soglia_ug_l": 0.028,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_122-39-4",
-  "loq_mediano_europa_ug_l": 0.03,
-  "loq_mediano_usa_ug_l": 0.651,
-  "soglia_ug_l": 0.651,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1982-47-4",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.4,
-  "soglia_ug_l": 0.4,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1646-87-3",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.005,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_72-54-8",
-  "loq_mediano_europa_ug_l": 0.001,
-  "loq_mediano_usa_ug_l": 0.0216,
-  "soglia_ug_l": 0.0216,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_22224-92-6",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0046,
-  "soglia_ug_l": 0.005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_125116-23-6",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.005,
-  "soglia_ug_l": 0.005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_709-98-8",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.011,
-  "soglia_ug_l": 0.011,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_138261-41-3",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.016,
-  "soglia_ug_l": 0.016,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_10265-92-6",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_131807-57-3",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.06,
-  "soglia_ug_l": 0.06,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_62-73-7",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.052000000000000005,
-  "soglia_ug_l": 0.052000000000000005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_114-26-1",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.004,
-  "soglia_ug_l": 0.005,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_2303-17-5",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.016,
-  "soglia_ug_l": 0.016,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_51235-04-2",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.02,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_34256-82-1",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.019,
-  "soglia_ug_l": 0.019,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_141112-29-0",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.04,
-  "soglia_ug_l": 0.04,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_608-73-1",
-  "loq_mediano_europa_ug_l": 0.006,
-  "loq_mediano_usa_ug_l": 0.1,
-  "soglia_ug_l": 0.1,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_13356-08-6",
-  "loq_mediano_europa_ug_l": 0.0217,
-  "loq_mediano_usa_ug_l": 0.02,
-  "soglia_ug_l": 0.0217,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_51218-45-2",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.012,
-  "soglia_ug_l": 0.012,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_114369-43-6",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.005200000000000001,
-  "soglia_ug_l": 0.005200000000000001,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_319-84-6",
+  "_id": "CAS_115-29-7",
   "loq_mediano_europa_ug_l": 0.003,
-  "loq_mediano_usa_ug_l": 0.0216,
-  "soglia_ug_l": 0.0216,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_93-76-5",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
+  "_id": "CAS_120116-88-3",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0040999999999999995,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_86-50-0",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
@@ -1304,63 +952,7 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_122-14-5",
-  "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.04,
-  "soglia_ug_l": 0.04,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_111988-49-9",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.05,
-  "soglia_ug_l": 0.05,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_87-86-5",
-  "loq_mediano_europa_ug_l": 0.03,
-  "loq_mediano_usa_ug_l": 0.4,
-  "soglia_ug_l": 0.4,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_94-74-6",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.095,
-  "soglia_ug_l": 0.095,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_2921-88-2",
-  "loq_mediano_europa_ug_l": 0.009,
-  "loq_mediano_usa_ug_l": 0.01,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_5598-13-0",
-  "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 0.004980000000000001,
-  "soglia_ug_l": 0.01,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_94-75-7",
-  "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.062,
-  "soglia_ug_l": 0.062,
-  "periodo": "2012-2023",
-  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
- },
- {
-  "_id": "CAS_1007-28-9",
+  "_id": "CAS_201668-32-8",
   "loq_mediano_europa_ug_l": 0.01,
   "loq_mediano_usa_ug_l": 0.02,
   "soglia_ug_l": 0.02,
@@ -1376,34 +968,274 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_309-00-2",
-  "loq_mediano_europa_ug_l": 0.002,
+  "_id": "CAS_94-81-5",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_57837-19-1",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.006,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_21087-64-9",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_6190-65-4",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.011,
+  "soglia_ug_l": 0.011,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_51235-04-2",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_319-84-6",
+  "loq_mediano_europa_ug_l": 0.003,
+  "loq_mediano_usa_ug_l": 0.0216,
+  "soglia_ug_l": 0.0216,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_298-04-4",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_330-54-1",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.008,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_51218-45-2",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.012,
+  "soglia_ug_l": 0.012,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_101-21-3",
+  "loq_mediano_europa_ug_l": 0.005,
   "loq_mediano_usa_ug_l": 0.0219,
   "soglia_ug_l": 0.0219,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_96489-71-3",
+  "_id": "CAS_1982-47-4",
   "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.003,
-  "soglia_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.4,
+  "soglia_ug_l": 0.4,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_43121-43-3",
+  "_id": "CAS_26225-79-6",
   "loq_mediano_europa_ug_l": 0.005,
-  "loq_mediano_usa_ug_l": 0.0217,
-  "soglia_ug_l": 0.0217,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_3424-82-6",
+  "_id": "CAS_1417782-03-6",
+  "loq_mediano_europa_ug_l": 0.03,
+  "loq_mediano_usa_ug_l": 0.025,
+  "soglia_ug_l": 0.03,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_2212-67-1",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0218,
+  "soglia_ug_l": 0.0218,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_56-72-4",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.0058,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_111988-49-9",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_72-55-9",
   "loq_mediano_europa_ug_l": 0.002,
-  "loq_mediano_usa_ug_l": 0.033,
-  "soglia_ug_l": 0.033,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_10265-92-6",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_143390-89-0",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.005,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_76674-21-0",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1702-17-6",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1610-18-0",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.012,
+  "soglia_ug_l": 0.012,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_87-86-5",
+  "loq_mediano_europa_ug_l": 0.03,
+  "loq_mediano_usa_ug_l": 0.4,
+  "soglia_ug_l": 0.4,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_2599-11-3",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.1,
+  "soglia_ug_l": 0.1,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_7287-19-6",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.004200000000000001,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_88-85-7",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.3,
+  "soglia_ug_l": 0.3,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_36734-19-7",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.014,
+  "soglia_ug_l": 0.014,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_110488-70-5",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0016,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_56-38-2",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0219,
+  "soglia_ug_l": 0.0219,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_40487-42-1",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.0216,
+  "soglia_ug_l": 0.0216,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_3337-71-1",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_141112-29-0",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.04,
+  "soglia_ug_l": 0.04,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_94-75-7",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.062,
+  "soglia_ug_l": 0.062,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1912-24-9",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
@@ -1416,18 +1248,186 @@
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_83055-99-6",
+  "_id": "CAS_121-75-5",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.016,
+  "soglia_ug_l": 0.016,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_72-54-8",
+  "loq_mediano_europa_ug_l": 0.001,
+  "loq_mediano_usa_ug_l": 0.0216,
+  "soglia_ug_l": 0.0216,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_7085-19-0",
   "loq_mediano_europa_ug_l": 0.02,
-  "loq_mediano_usa_ug_l": 0.0167,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_2385-85-5",
+  "loq_mediano_europa_ug_l": 0.05,
+  "loq_mediano_usa_ug_l": 0.021500000000000002,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_112410-23-8",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.002,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_114-26-1",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.004,
+  "soglia_ug_l": 0.005,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1563-66-2",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.008,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1689-84-5",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.062,
+  "soglia_ug_l": 0.062,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_2921-88-2",
+  "loq_mediano_europa_ug_l": 0.009,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_52-68-6",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.05,
+  "soglia_ug_l": 0.05,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_330-55-2",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.016,
   "soglia_ug_l": 0.02,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  },
  {
-  "_id": "CAS_26259-45-0",
+  "_id": "CAS_137-30-4",
+  "loq_mediano_europa_ug_l": 100.0,
+  "loq_mediano_usa_ug_l": 5.0,
+  "soglia_ug_l": 100.0,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_886-50-0",
   "loq_mediano_europa_ug_l": 0.01,
-  "loq_mediano_usa_ug_l": 10.0,
-  "soglia_ug_l": 10.0,
+  "loq_mediano_usa_ug_l": 0.00442,
+  "soglia_ug_l": 0.01,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_115-32-2",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.092,
+  "soglia_ug_l": 0.092,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_72-20-8",
+  "loq_mediano_europa_ug_l": 0.002,
+  "loq_mediano_usa_ug_l": 0.024,
+  "soglia_ug_l": 0.024,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_87820-88-0",
+  "loq_mediano_europa_ug_l": 0.02,
+  "loq_mediano_usa_ug_l": 0.0051,
+  "soglia_ug_l": 0.02,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_2008-58-4",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.0217,
+  "soglia_ug_l": 0.0217,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_53-19-0",
+  "loq_mediano_europa_ug_l": 0.001,
+  "loq_mediano_usa_ug_l": 0.033,
+  "soglia_ug_l": 0.033,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_76-44-8",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.021,
+  "soglia_ug_l": 0.021,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_1861-40-1",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.025,
+  "soglia_ug_l": 0.025,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_13071-79-9",
+  "loq_mediano_europa_ug_l": 0.005,
+  "loq_mediano_usa_ug_l": 0.018,
+  "soglia_ug_l": 0.018,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_13356-08-6",
+  "loq_mediano_europa_ug_l": 0.0217,
+  "loq_mediano_usa_ug_l": 0.02,
+  "soglia_ug_l": 0.0217,
+  "periodo": "2012-2023",
+  "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
+ },
+ {
+  "_id": "CAS_907204-31-3",
+  "loq_mediano_europa_ug_l": 0.01,
+  "loq_mediano_usa_ug_l": 0.01,
+  "soglia_ug_l": 0.01,
   "periodo": "2012-2023",
   "criterio": "il piu' alto dei due limiti di quantificazione mediani (Europa, USA); limiti <= 0 esclusi"
  }
