@@ -113,20 +113,19 @@ def props_pixel(d):
     cop = d.get("copertura") or {}
     if cop.get("fonte") is not None:
         props["copertura_fonte"] = cop["fonte"]
+    
     for nome, val in (cop.get("gruppi") or {}).items():
         props[f"uso_{nome}"] = val
-    anni = sorted(d.get("anni") or [], key=lambda a: a.get("anno", 0))
-    if anni:
-        props["anni"] = [a.get("anno") for a in anni]
-        props["luce_nw"] = [a.get("luce_nw_cm2_sr") for a in anni]
-        props["qualita_luce"] = [a.get("qualita_luce") for a in anni]
-        props["passaggi"] = [a.get("passaggi") for a in anni]
-        props["perdita_pct"] = [a.get("perdita_pct") for a in anni]
-        props["perdita_cum_pct"] = [a.get("perdita_cumulata_pct") for a in anni]
-        # le liste di Neo4j non accettano valori nulli: si scartano le serie incomplete
-        for k in ("luce_nw", "qualita_luce", "passaggi", "perdita_pct", "perdita_cum_pct"):
-            if any(v is None for v in props[k]):
-                del props[k]
+        for a in d.get("anni") or []:
+            y = a.get("anno")
+            if y is None:
+                continue
+            for campo, nome in (("luce_nw_cm2_sr", "luce_nw"), ("qualita_luce", "qualita_luce"),
+                                ("passaggi", "passaggi"), ("perdita_pct", "perdita_pct"),
+                                ("perdita_cumulata_pct", "perdita_cum_pct")):
+                if a.get(campo) is not None:
+                    props[f"{nome}_{y}"] = a[campo]
+    
     return props
 
 
