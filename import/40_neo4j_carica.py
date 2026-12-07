@@ -22,7 +22,7 @@ Uso (con MongoDB e Neo4j accesi):
   export NEO4J_PASSWORD=la_tua_password
   python import/40_neo4j_carica.py
   python import/40_neo4j_carica.py --senza-vicine      # salta le relazioni VICINA tra celle
-  python import/40_neo4j_carica.py --db lucciole_sample
+  python import/40_neo4j_carica.py --db lucciole_sample #caricamento del sample 
        - export NEO4J_PASSWORD=la_password_del_sample
        - export NEO4J_URI=bolt://localhost:LA_PORTA
 Lo script si puo' rilanciare: usa MERGE sulle chiavi con vincolo di unicita', quindi non crea duplicati.
