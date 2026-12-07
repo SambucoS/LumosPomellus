@@ -22,7 +22,9 @@ Uso (con MongoDB e Neo4j accesi):
   export NEO4J_PASSWORD=la_tua_password
   python import/40_neo4j_carica.py
   python import/40_neo4j_carica.py --senza-vicine      # salta le relazioni VICINA tra celle
-
+  python import/40_neo4j_carica.py --db lucciole_sample
+       - export NEO4J_PASSWORD=la_password_del_sample
+       - export NEO4J_URI=bolt://localhost:LA_PORTA
 Lo script si puo' rilanciare: usa MERGE sulle chiavi con vincolo di unicita', quindi non crea duplicati.
 """
 import argparse
@@ -34,7 +36,7 @@ from neo4j import GraphDatabase
 
 MONGO_URI = "mongodb://localhost:27017"
 MONGO_DB = "lucciole"
-NEO4J_URI = "bolt://localhost:7687"
+NEO4J_URI = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
 NEO4J_USER = "neo4j"
 BATCH = 5000
 LIMITE = None   # con --prova N si leggono solo N documenti per collezione
@@ -403,11 +405,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--senza-vicine", action="store_true")
     ap.add_argument("--prova", type=int, metavar="N", help="carica solo N documenti per collezione (per provare)")
+
+    ap.add_argument("--db", default=MONGO_DB, help="database MongoDB da leggere (per il sample: lucciole_sample)")
+    ap.add_argument("--svuota", action="store_true", help="cancella prima tutto il grafo")
+
     args = ap.parse_args()
     global LIMITE
     LIMITE = args.prova
 
-    db = MongoClient(MONGO_URI)[MONGO_DB]
+    db = MongoClient(MONGO_URI)[args.db]
     # senza NEO4J_PASSWORD ci si collega senza autenticazione (utile se in neo4j.conf auth e' disabilitata)
     password = os.environ.get("NEO4J_PASSWORD")
     driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, password) if password else None)
@@ -416,6 +422,8 @@ def main():
     except Exception as e:
         raise SystemExit(f"Neo4j non raggiungibile o credenziali errate ({NEO4J_URI}, utente {NEO4J_USER}): {e}")
     with driver.session() as s:
+        if args.svuota:
+            s.run("MATCH (n) DETACH DELETE n").consume()
         for v in VINCOLI:
             s.run(v).consume()
         carica_sostanze(db, s)
