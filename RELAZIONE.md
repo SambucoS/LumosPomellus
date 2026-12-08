@@ -1,6 +1,10 @@
 # Relazione – Lumos
 
-Componenti: Salvatore Sambuco, [matricola]; Gioia Iannuzzi, [matricola]
+Componenti:
+
+Salvatore Sambuco, [matricola];
+
+Gioia Iannuzzi, IE22700036
 
 ## Dominio e applicazione (max 150 parole)
 
@@ -8,32 +12,32 @@ Le lucciole sono in calo in Europa e Nord America. Le cause ipotizzate sono la l
 
 ## 1. Operazioni e workload
 
-| ID  | Operazione                                                                                                                                                                                                                                                        | Tipo (R/W) | Frequenza stimata (A/M/B) | Dati coinvolti                                                                                                                                                                     | Campi di filtro/ordinamento                                                                                                                                              | Motivazione della stima (1-2 righe)                                                                                                                                |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| OP1 | **Scheda di un'area**: per un esagono e un anno mostra le lucciole osservate e le pressioni che vi agiscono                                                                                                                                                       | R          | A                         | osservazioni di lucciole; luce notturna e uso del suolo dei punti dell'esagono; misure di pesticidi delle stazioni nell'esagono, con le sostanze sopra soglia; presenze turistiche | esagono (uguaglianza), anno (uguaglianza o intervallo)                                                                                                                   | È la schermata principale dell'atlante: ogni consultazione della mappa apre la scheda di uno o più esagoni.                                                        |
-| OP2 | **Lucciole vicino a me**: le osservazioni più recenti entro pochi km da un punto                                                                                                                                                                                  | R          | A                         | osservazioni di lucciole (luogo, data, presenza, fonte)                                                                                                                            | posizione (distanza da un punto), data (ordinamento decrescente), primi N risultati                                                                                      | La usano volontari e visitatori prima di uscire, soprattutto nelle sere d'estate. È la più frequente lato pubblico.                                                |
-| OP3 | **Profilo di una sostanza**: dove e quante volte un pesticida è stato rilevato e ha superato la soglia, Europa e USA a confronto                                                                                                                                  | R          | M                         | misure annuali delle stazioni; sostanza, con soglia e classe; area                                                                                                                 | sostanza (uguaglianza), superamento della soglia (sì/no), anno (intervallo); raggruppamento per area                                                                     | Analisi mirate dei ricercatori, qualche volta a settimana. Non la usa il pubblico.                                                                                 |
-| OP4 | **Pressioni a confronto**: per un esagono e quelli adiacenti, luce, suolo e turismo dove ci sono lucciole e dove no                                                                                                                                               | R          | M                         | punti con e senza lucciole: luce notturna, uso del suolo, perdita di alberi; presenze turistiche per esagono                                                                       | esagono e suoi vicini (insieme di codici), presenza di lucciole (uguaglianza), luce (intervallo), uso del suolo (insieme di valori); ordinamento per pressione turistica | Serve agli enti parco per relazioni e piani di gestione, periodici ma non quotidiani. Include i vicini perché luce e pesticidi agiscono anche dalle celle intorno. |
-| OP5 | **Aggiornamento annuale dei dati**: arriva l'anno di misure di una stazione (se la stazione è nuova la si registra prima; l'anno si crea, o si aggiorna se c'è già); arrivano le presenze turistiche di un nuovo anno per una zona, o un anno rivisto dalla fonte | W          | B                         | stazione e suoi dati descrittivi; misure annuali (elenco delle sostanze con i valori, riepilogo dell'anno); zona turistica e serie annuale delle visite                            | stazione + anno (uguaglianza, identifica un solo anno); zona (uguaglianza) e anno dentro la serie delle visite                                                           | Misure delle acque e statistiche turistiche vengono pubblicate una volta l'anno; nuove stazioni e revisioni sono sporadiche.                                       |
-| OP6 | **Invio di un rilievo serale**: un volontario registra luogo, data e lucciole contate (anche zero), collegati al punto in cui cadono; un rilievo sbagliato si ritira                                                                                              | W          | A d'estate, B d'inverno   | rilievo di lucciole; punto ed esagono in cui cade                                                                                                                                  | inserimento; ritiro per identificativo del rilievo                                                                                                                       | I rilievi si fanno ogni settimana da giugno ad agosto, da migliaia di volontari. Fuori stagione quasi nulla. I ritiri sono rari.                                   |
-| OP7 | **Correzione delle celle di una stazione**: si toglie una cella assegnata per errore e si ricalcolano i pesi                                                                                                                                                      | W          | B                         | stazione e celle con pesi; misure annuali che ne copiano le celle                                                                                                                  | stazione (uguaglianza), cella (uguaglianza)                                                                                                                              | Capita quando si rivede il collegamento al corpo idrico: raro, ma obbliga a riallineare le copie.                                                                  |
+| ID  | Operazione                                                                                                                                                              | Tipo (R/W) | Frequenza stimata (A/M/B) | Dati coinvolti                                                                                                                                                                     | Campi di filtro/ordinamento                                                                                                                                     | Motivazione della stima (1-2 righe)                                                                                                                                |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| OP1 | **Scheda di un'area**: per un esagono e un anno mostra le lucciole osservate e le pressioni che vi agiscono                                                             | R          | A                         | osservazioni di lucciole; luce notturna e uso del suolo dei punti dell'esagono; misure di pesticidi delle stazioni nell'esagono, con le sostanze sopra soglia; presenze turistiche | esagono (uguaglianza), anno (uguaglianza o intervallo)                                                                                                          | È la schermata principale dell'atlante: ogni consultazione della mappa apre la scheda di uno o più esagoni.                                                        |
+| OP2 | **Lucciole vicino a me**: le osservazioni più vicine a un punto                                                                                                         | R          | A                         | osservazioni di lucciole (luogo, fonte)                                                                                                                                            | posizione (distanza da un punto, ordinamento per distanza crescente), primi N risultati                                                                         | La usano volontari e visitatori prima di uscire, soprattutto nelle sere d'estate. È la più frequente lato pubblico.                                                |
+| OP3 | **Profilo di una sostanza**: dove e quante volte un pesticida è stato rilevato e ha superato la soglia, Europa e USA a confronto                                        | R          | M                         | misure annuali delle stazioni; sostanza, con soglia e classe; area                                                                                                                 | sostanza (uguaglianza), superamento della soglia (sì/no), anno (intervallo); raggruppamento per area                                                            | Analisi mirate dei ricercatori, qualche volta a settimana. Non la usa il pubblico.                                                                                 |
+| OP4 | **Pressioni a confronto**: per un esagono e quelli adiacenti, luce, suolo e turismo dove ci sono lucciole e dove no                                                     | R          | M                         | punti con e senza lucciole: luce notturna, uso del suolo, perdita di alberi; presenze turistiche per esagono                                                                       | esagono e suoi vicini (insieme di codici), presenza di lucciole (uguaglianza), luce (intervallo), uso del suolo (insieme di valori); ordinamento per luce media | Serve agli enti parco per relazioni e piani di gestione, periodici ma non quotidiani. Include i vicini perché luce e pesticidi agiscono anche dalle celle intorno. |
+| OP5 | **Aggiornamento annuale delle misure**: arriva l'anno di misure di una stazione (se la stazione è nuova la si registra prima; l'anno si crea, o si aggiorna se c'è già) | W          | B                         | stazione e suoi dati descrittivi; misure annuali (elenco delle sostanze con i valori, riepilogo dell'anno)                                                                         | stazione + anno (uguaglianza, identifica un solo anno)                                                                                                          | Le misure delle acque vengono pubblicate una volta l'anno; nuove stazioni e revisioni sono sporadiche.                                                             |
+| OP6 | **Invio di un rilievo serale**: un volontario registra luogo, data e lucciole contate (anche zero), collegati al punto in cui cadono; un rilievo sbagliato si ritira    | W          | A d'estate, B d'inverno   | rilievo di lucciole; punto ed esagono in cui cade                                                                                                                                  | inserimento; ritiro per identificativo del rilievo                                                                                                              | I rilievi si fanno ogni settimana da giugno ad agosto, da migliaia di volontari. Fuori stagione quasi nulla. I ritiri sono rari.                                   |
+| OP7 | **Correzione delle celle di una stazione**: si toglie una cella assegnata per errore e si ricalcolano i pesi                                                            | W          | B                         | stazione e celle con pesi; misure annuali che ne copiano le celle                                                                                                                  | stazione (uguaglianza), cella (uguaglianza)                                                                                                                     | Capita quando si rivede il collegamento al corpo idrico: raro, ma obbliga a riallineare le copie.                                                                  |
 
 ## 2. Modellazione (max 120 parole per relazione)
 
 Relazione 1: stazione → misure annuali
 
-**Cardinalità:** 1:N (una stazione ha da 1 a 12 anni di misure nel 2012–2023).
+**Cardinalità:** 1:N (da 1 a 12 anni di misure per stazione nel 2012–2023).
 
-**Scelta:** referencing con riferimento esteso: ogni anno è un documento con `stazione_id` e una copia dei campi della stazione usati nei filtri (area, paese, categoria d'acqua, posizione, celle H3).
+**Scelta:** referencing esteso: ogni anno è un documento con `stazione_id` e una copia dei campi della stazione usati nei filtri (area, paese, categoria d'acqua, posizione, celle H3).
 
 **Alternative scartate:**
 
-- (1) Incorporare le misure annuali nella stazione. Sono entità distinte: la stazione esiste a prescindere e chi la consulta non vuole sempre le sue misure, né il contrario. Inoltre OP5 scrive un solo anno e OP1 e OP3 filtrano per anno su tutte le stazioni.
-- (2) Riferimento puro, senza copiare i campi della stazione: richiederebbe un `$lookup` sulle stazioni a ogni filtro per area o cella.
+- (1) Misure nella stazione: entità distinte; OP5 scrive un solo anno e OP1 e OP3 filtrano per anno su tutte le stazioni.
+- (2) Riferimento puro: servirebbe un `$lookup` a ogni filtro per area o cella.
 
 **Operazioni che motivano la scelta:** OP1, OP3, OP5.
 
-**Rischio al crescere dei dati:** crescono i documenti, non la loro dimensione. Se una stazione cambia (OP7, correzione delle celle), i campi copiati vanno riallineati con un `updateMany` su `stazione_id`.
+**Rischio al crescere dei dati:** crescono i documenti, non la dimensione. Se una stazione cambia (OP7), un `updateMany` su `stazione_id` riallinea le copie.
 
 Esempio (`stazioni`):
 
@@ -70,13 +74,13 @@ Relazione 2: anno di misure ↔ sostanze
 
 **Cardinalità:** N:M.
 
-**Scelta:** ibrido. I risultati per sostanza sono un array nel documento della misura annuale; ogni elemento rimanda a `sostanze` con il solo `id` (le sostanze USA fuori elenco EEA hanno solo il `nome`). Soglie e classe restano in `sostanze`, la soglia comune di rilevamento in `soglie_comuni`. Un `riepilogo` riassume l'array, e il validatore rifiuta le scritture in cui non coincide con le sostanze.
+**Scelta:** ibrido. I risultati per sostanza sono un array nella misura annuale; ogni elemento rimanda a `sostanze` con il solo `id` (le sostanze USA fuori elenco EEA hanno solo il `nome`). Soglie e classe restano in `sostanze`, la soglia comune in `soglie_comuni`. Il `riepilogo` dell'array è controllato dal validatore.
 
 **Alternativa scartata:** un documento per stazione-anno-sostanza (milioni di documenti), mentre OP1 e OP5 trattano un anno intero in un accesso.
 
 **Operazioni che motivano la scelta:** OP1, OP3, OP5.
 
-**Rischio al crescere dei dati:** l'array è limitato dalle sostanze misurate, quindi i documenti restano lontani dai 16 MB. Se cambia una soglia va ricalcolato `supera_eqs_media`.
+**Rischio al crescere dei dati:** l'array è limitato dalle sostanze misurate, lontano dai 16 MB. Se cambia una soglia va ricalcolato `supera_eqs_media`.
 
 Esempio (`sostanze`):
 
@@ -91,12 +95,12 @@ Relazione 2b: sostanza ↔ soglie
 
 **Cardinalità:** 1:1 (una soglia comune per sostanza).
 
-**Scelta:** referencing. Soglia e classe restano nel documento della sostanza (`sostanze`), la soglia comune di rilevamento in `soglie_comuni`, con lo stesso `_id`. Le misure rimandano alla sostanza con il solo `id`.
+**Scelta:** referencing. Soglia e classe restano in `sostanze`, la soglia comune di rilevamento in `soglie_comuni`, con lo stesso `_id`. Le misure rimandano alla sostanza con il solo `id`.
 
-**Alternativa scartata:**
+**Alternative scartate:**
 
-- (1) copiare soglia e classe in ogni elemento delle misure annuali, perché un cambio di legge obbligherebbe a riscriverle ovunque.
-- (2) modellare campioni e misure singole come documenti separati, che moltiplicherebbe i documenti ben oltre le misure annuali
+- (1) Copiare soglia e classe in ogni elemento delle misure annuali: un cambio di legge obbligherebbe a riscriverle ovunque.
+- (2) Campioni e misure singole come documenti separati: i documenti si moltiplicherebbero ben oltre le misure annuali.
 
 **Operazioni che motivano la scelta:** OP3.
 
@@ -114,18 +118,18 @@ Esempio (`soglie_comuni`):
 
 Relazione 3: osservazione → pixel
 
-**Cardinalità:** N:1 (molte osservazioni, anche moltissime, nello stesso pixel; i pixel di controllo non ne hanno).
+**Cardinalità:** N:1 (moltissime osservazioni nello stesso pixel; i pixel di controllo non ne hanno).
 
-**Scelta:** referencing. `osservazioni.pixel` contiene l'`_id` del pixel; il pixel conserva il conteggio `lucciole`. Sono due entità che vivono separate, e da un'osservazione si raggiungono luce e suolo tramite il suo pixel. Tenerle separate permette di seguire negli anni l'andamento del pixel (luce, perdita di alberi) e delle osservazioni collegate. In un rapporto 1:N con N potenzialmente molto grande la regola standard è riferire dal lato N.
+**Scelta:** referencing. `osservazioni.pixel` contiene l'`_id` del pixel, che conserva il conteggio `lucciole`; da un'osservazione si raggiungono luce e suolo tramite il pixel. Con N molto grande si riferisce dal lato N.
 
 **Alternative scartate:**
 
-- (1) Incorporare luce e suolo in ogni osservazione: duplicherebbe i dati del pixel per tutte le osservazioni che vi cadono, e i pixel di controllo resterebbero senza documento, mentre OP4 li confronta proprio con quelli con lucciole.
-- (2) Incorporare le osservazioni nel pixel: l'array crescerebbe a ogni rilievo inviato (OP6) e diventerebbe sempre più pesante con gli anni.
+- (1) Luce e suolo nelle osservazioni: duplicherebbero i dati del pixel, e i pixel di controllo (confrontati in OP4) resterebbero senza documento.
+- (2) Osservazioni nel pixel: l'array crescerebbe a ogni rilievo (OP6).
 
 **Operazioni che motivano la scelta:** OP1, OP4, OP6.
 
-**Rischio al crescere dei dati:** nessun array senza limite. OP6 deve trovare il pixel del nuovo rilievo e aggiornarne `lucciole`; senza transazioni il conteggio si ricalcola dalle osservazioni.
+**Rischio al crescere dei dati:** nessun array senza limite. OP6 aggiorna `lucciole` sul pixel; senza transazioni il conteggio si ricalcola dalle osservazioni.
 
 Esempio (`osservazioni`):
 
@@ -162,15 +166,15 @@ Esempio (`pixel`, 2 anni su 12 mostrati):
 
 Relazione 4: pixel, zone, regioni e sforzo → dati per anno
 
-**Cardinalità:** 1:N limitata. Ogni pixel, zona o regione ha un valore per ciascun anno (ad esempio la luce di un pixel o le visite di una zona): al massimo 12 anni per pixel e sforzo, 30 per zone e regioni.
+**Cardinalità:** 1:N limitata: un valore per anno (luce di un pixel, visite di una zona), al massimo 12 anni per pixel e sforzo, 30 per zone e regioni.
 
-**Scelta:** embedding. I dati anno per anno stanno in un array dentro il documento dell'entità (`anni` per pixel e sforzo, `visite` per le zone, `notti` per le regioni). Gli anni sono pochi e sempre letti insieme all'entità, quindi un solo documento contiene tutta la serie.
+**Scelta:** embedding. I dati per anno stanno in un array nell'entità (`anni` per pixel e sforzo, `visite` per le zone, `notti` per le regioni): pochi, letti sempre insieme.
 
-**Alternativa scartata:** un documento per ogni entità e anno (fino a 12 volte i documenti dei pixel), mentre OP1 e OP4 leggono sempre tutta la serie di un pixel o di una zona: servirebbero molte letture invece di una.
+**Alternativa scartata:** un documento per entità e anno (fino a 12 volte i pixel), mentre OP1 e OP4 leggono sempre tutta la serie.
 
-**Operazioni che motivano la scelta:** OP1, OP4, OP5.
+**Operazioni che motivano la scelta:** OP1, OP4.
 
-**Rischio al crescere dei dati:** gli array non crescono senza limite, perché `maxItems` nel validatore li ferma (vale anche per `anni` di `pixel`, relazione 3). Un anno nuovo si aggiunge con `$push`, e succede di rado perché i dati sono annuali.
+**Rischio al crescere dei dati:** array limitati da `maxItems` (validatore, anche per `anni` di `pixel`). Un anno nuovo si aggiunge con `$push`, di rado.
 
 Esempio (`sforzo_insetti`):
 
@@ -211,15 +215,15 @@ Esempio (`regioni_turismo`, senza il poligono `confine`; 2 celle e 2 anni mostra
 
 Relazione 5: osservazioni, pixel, stazioni, zone e regioni ↔ cella H3
 
-**Cardinalità:** N:1 per osservazioni, pixel e zone senza confine (ognuno cade in una sola cella, ma in una cella ne cadono molti). N:M per le stazioni (il corpo idrico attraversa più celle) e per i confini di zone e regioni (coprono più celle, e una cella può essere coperta da più zone).
+**Cardinalità:** N:1 per osservazioni, pixel e zone senza confine; N:M per le stazioni e per i confini di zone e regioni (coprono più celle).
 
 **Scelta:** la cella non è una collezione: il suo codice è incorporato (`cella_h3`) o, per N:M, in un array `celle` di {h3, h3_r3, peso}, con pesi che nelle stazioni sommano a 1 (`$expr`).
 
-**Alternativa scartata:** una collezione `celle`, o un confronto geometrico (`$geoIntersects`) a ogni consultazione: OP1 diventerebbe un join spaziale invece di un'uguaglianza su un codice indicizzato.
+**Alternativa scartata:** una collezione `celle` o un confronto `$geoIntersects` a ogni consultazione: OP1 sarebbe un join spaziale, non un'uguaglianza su un codice indicizzato.
 
 **Operazioni che motivano la scelta:** OP1, OP4, OP7.
 
-**Rischio al crescere dei dati:** array fissi, perché la griglia non cambia (per le stazioni al massimo 49 celle). Togliere una cella a una stazione (OP7) obbliga a rinormalizzare i pesi e a riallineare la copia delle celle nelle misure annuali.
+**Rischio al crescere dei dati:** array fissi, la griglia non cambia (al massimo 49 celle per stazione). Togliere una cella (OP7) obbliga a rinormalizzare i pesi.
 
 Esempio (la stessa cella vista dalle diverse collezioni; documenti completi nelle relazioni 1, 3 e 4):
 
@@ -237,16 +241,9 @@ Esempio (la stessa cella vista dalle diverse collezioni; documenti completi nell
 
 ## 3. Validazione (max 100 parole)
 
-Le 8 collezioni caricate hanno un `$jsonSchema` (`strict`, `error`) con una `description` per campo (`schema/`); non `soglie_comuni`, derivata.
+Le 8 collezioni caricate hanno un `$jsonSchema` (`strict`, `error`) con `description` per campo (`schema/`); non `soglie_comuni`, derivata. Regole: tipi e campi obbligatori; `enum` (evita varianti come "EU"); range (anni, percentuali, concentrazioni ≥ 0); pattern su identificativi e celle H3; `maxItems` sulle serie annuali; `$expr` per pesi che sommano a 1 e riepilogo coerente.
 
-- **tipi e campi obbligatori**: un documento incompleto sparirebbe dai conteggi;
-- **enum** (area, fonte, classe…): varianti come "EU" spezzerebbero i raggruppamenti;
-- **range** (anni, percentuali, concentrazioni ≥ 0): niente valori impossibili;
-- **pattern** su identificativi e celle H3: OP1 confronta codici esatti;
-- **`maxItems`** sulle serie annuali;
-- **`$expr`**: pesi delle celle che sommano a 1 (anche dopo la correzione di OP7), riepilogo coerente con le sostanze;
-
-Esempio di inserimento rifiutato: `schema/test_rifiuti.js`, prova 1 → `classe: "pesticida"` non è nell'`enum` →
+Rifiuti (`schema/test_rifiuti.js`). Prova 1, `classe: "pesticida"` fuori dall'`enum`:
 
 ```
 Document failed validation
@@ -260,7 +257,7 @@ Document failed validation
           reason: 'value was not found in enum', consideredValue: 'pesticida' } ] } ] } ] } }
 ```
 
-Prova 4 → `riepilogo.n_rilevate: 2` con una sola sostanza rilevata, regola `$expr` →
+Prova 4, `riepilogo.n_rilevate: 2` con una sola sostanza (`$expr`, che non indica la condizione fallita):
 
 ```
 Document failed validation
@@ -270,9 +267,7 @@ Document failed validation
                reason: 'expression did not match', expressionResult: false } } ] } }
 ```
 
-Con `$expr` MongoDB non dice quale condizione fallisce: le regole esprimibili in `$jsonSchema` restano lì.
-
-Vincoli NON imposti e motivo: `posizione` obbligatoria: 6.568 stazioni e 4.437 osservazioni senza coordinate restano utili (celle dal corpo idrico). Esistenza di pixel, stazione e sostanze referenziati: MongoDB non ha chiavi esterne, quindi li controllano le operazioni di inserimento (OP5, OP6).
+Non imposti: `posizione` obbligatoria (6.568 stazioni e 4.437 osservazioni senza coordinate restano utili) ed esistenza dei riferimenti (senza chiavi esterne li controllano OP5 e OP6).
 
 ## 4. CRUD (max 80 parole)
 
@@ -287,30 +282,27 @@ Vincoli NON imposti e motivo: `posizione` obbligatoria: 6.568 stazioni e 4.437 o
 | Delete: ritiro di un rilievo sbagliato (con correzione di `lucciole`)                                                  | `crud/D1_ritiro_rilievo.js`         | OP6                           |
 | Delete: rimozione di una cella da una stazione (con rinormalizzazione dei pesi)                                        | `crud/D2_rimuovi_cella.js`          | OP7                           |
 
-Coerenza dei dati duplicati. Alcuni dati sono copiati in più punti e vanno tenuti allineati:
+Dati duplicati da tenere allineati:
 
-- **Dati della stazione** (area, paese, categoria d'acqua, posizione, celle) copiati in `misure_annuali`: la Create della misura li legge dalla stazione. Se la stazione cambia (OP7), un `updateMany` su `stazione_id` aggiorna tutti i suoi anni.
-- **`riepilogo`** (conteggi sulle sostanze) dentro la misura: si aggiorna nello stesso update che modifica `sostanze`. Il validatore rifiuta i valori incoerenti.
-- **`lucciole`** sul pixel: `$inc` a ogni invio o ritiro di un rilievo (OP6). Il server è singolo e non ha transazioni, ma il contatore si può ricalcolare dalle osservazioni.
+- **Dati della stazione** in `misure_annuali`: la Create li legge dalla stazione; se cambia (OP7), un `updateMany` su `stazione_id` li aggiorna.
+- **`riepilogo`**: si aggiorna nello stesso update di `sostanze`.
+- **`lucciole`** sul pixel: `$inc` a ogni invio o ritiro (OP6); senza transazioni si ricalcola dalle osservazioni.
 
-Nota: `sforzo_insetti` è una collezione di supporto, non usata dalle operazioni.
-
-- **Cosa contiene:** un documento per esagono H3, con lo sforzo di osservazione sugli insetti per anno (numero di osservazioni e quadrati da 1 km coperti).
-- **A cosa serve:** a controllare, a parità di condizioni di osservazione, se i problemi delle lucciole si vedono anche negli altri insetti. È un'analisi statistica fatta una volta, non una funzione dell'applicazione.
+`sforzo_insetti` è di supporto, non usata dalle operazioni: lo sforzo di osservazione sugli insetti per esagono e anno, per un'analisi statistica fatta una volta.
 
 ## 5. Indici (max 100 parole per indice)
 
-| Indice                                                   | OP servite | Stage prima → dopo            | docsExamined prima → dopo | keysExamined prima → dopo | nReturned | ms prima → dopo | File explain                                                                            |
-| -------------------------------------------------------- | ---------- | ----------------------------- | ------------------------- | ------------------------- | --------- | --------------- | --------------------------------------------------------------------------------------- |
-| `stazioni._id` (predefinito)                             | OP5, OP7   | `COLLSCAN` → `EXPRESS_IXSCAN` | 109.591 → 1               | 0 → 1                     | 1         | ≈70 → 0,2       | `explain/stazioni_id_prima.json`, `explain/stazioni_id_dopo.json`                       |
-| `misure_annuali {stazione_id, anno}` (unico)             | OP7, OP5   | `COLLSCAN` → `IXSCAN`         | 165.833 → 1               | 0 → 1                     | 1         | 2.734 → 2,2     | `explain/misure_stazione_prima.json`, `explain/misure_stazione_dopo.json`               |
-| `misure_annuali {celle.h3, anno}`                        | OP1        | `COLLSCAN` → `IXSCAN`         | 165.833 → 3               | 0 → 3                     | 3         | 1.162 → 5,2     | `explain/misure_cella_prima.json`, `explain/misure_cella_dopo.json`                     |
-| `misure_annuali {sostanze.id, anno}` (sostanza rara, 7%) | OP3        | `COLLSCAN` → `IXSCAN`         | 165.833 → 12.104          | 0 → 12.104                | 12.104    | ≈1.690 → 25     | `explain/misure_sostanza_rara_prima.json`, `explain/misure_sostanza_rara_dopo.json`     |
-| `zone_turistiche.celle.h3_1`                             | OP1, OP4   | `COLLSCAN` → `IXSCAN`         | 367 → 1                   | 0 → 1                     | 1         | 1,3 → 0,35      | `explain/zone_h3_prima.json`, `explain/zone_h3_dopo.json`                               |
-| `regioni_turismo.celle.h3_1`                             | OP1        | `COLLSCAN` → `IXSCAN`         | 343 → 2                   | 0 → 2                     | 2         | 19,4 → 1,7      | `explain/regioni_h3_prima.json`, `explain/regioni_h3_dopo.json`                         |
-| `osservazioni.posizione_2dsphere`                        | OP2        | `COLLSCAN` → `IXSCAN`         | 193.610 → 189             | 0 → 197                   | 20        | ≈255 → 2        | `explain/osservazioni_posizione_prima.json`, `explain/osservazioni_posizione_dopo.json` |
-| `osservazioni {cella_h3, anno}`                          | OP1        | `COLLSCAN` → `IXSCAN`         | 193.610 → 1               | 0 → 1                     | 1         | ≈81 → 0,26      | `explain/osservazioni_cella_prima.json`, `explain/osservazioni_cella_dopo.json`         |
-| `pixel.cella_h3`                                         | OP4        | `COLLSCAN` → `IXSCAN`         | 575.654 → 265             | 0 → 265                   | 265       | ≈343 → 0,7      | `explain/pixel_cella_prima.json`, `explain/pixel_cella_dopo.json`                       |
+| Indice                                                   | OP servite | Stage prima → dopo               | docsExamined prima → dopo | keysExamined prima → dopo | nReturned | ms prima → dopo | File explain                                                                            |
+| -------------------------------------------------------- | ---------- | -------------------------------- | ------------------------- | ------------------------- | --------- | --------------- | --------------------------------------------------------------------------------------- |
+| `stazioni._id` (predefinito)                             | OP5, OP7   | `COLLSCAN` → `EXPRESS_IXSCAN`    | 109.591 → 1               | 0 → 1                     | 1         | ≈70 → 0,2       | `explain/stazioni_id_prima.json`, `explain/stazioni_id_dopo.json`                       |
+| `misure_annuali {stazione_id, anno}` (unico)             | OP7, OP5   | `COLLSCAN` → `IXSCAN`            | 165.833 → 1               | 0 → 1                     | 1         | 2.734 → 2,2     | `explain/misure_stazione_prima.json`, `explain/misure_stazione_dopo.json`               |
+| `misure_annuali {celle.h3, anno}`                        | OP1        | `COLLSCAN` → `IXSCAN`            | 165.833 → 3               | 0 → 3                     | 3         | 1.162 → 5,2     | `explain/misure_cella_prima.json`, `explain/misure_cella_dopo.json`                     |
+| `misure_annuali {sostanze.id, anno}` (sostanza rara, 7%) | OP3        | `COLLSCAN` → `IXSCAN`            | 165.833 → 12.104          | 0 → 12.104                | 12.104    | ≈1.690 → 25     | `explain/misure_sostanza_rara_prima.json`, `explain/misure_sostanza_rara_dopo.json`     |
+| `zone_turistiche.celle.h3_1`                             | OP1, OP4   | `COLLSCAN` → `IXSCAN`            | 367 → 1                   | 0 → 1                     | 1         | 1,3 → 0,35      | `explain/zone_h3_prima.json`, `explain/zone_h3_dopo.json`                               |
+| `regioni_turismo.celle.h3_1`                             | OP1        | `COLLSCAN` → `IXSCAN`            | 343 → 2                   | 0 → 2                     | 2         | 19,4 → 1,7      | `explain/regioni_h3_prima.json`, `explain/regioni_h3_dopo.json`                         |
+| `osservazioni.posizione_2dsphere`                        | OP2        | `COLLSCAN` → `GEO_NEAR_2DSPHERE` | 193.610 → 39              | 0 → 161                   | 41 → 10   | 1.559 → 18      | `explain/osservazioni_posizione_prima.json`, `explain/osservazioni_posizione_dopo.json` |
+| `osservazioni {cella_h3, anno}`                          | OP1        | `COLLSCAN` → `IXSCAN`            | 193.610 → 1               | 0 → 1                     | 1         | ≈81 → 0,26      | `explain/osservazioni_cella_prima.json`, `explain/osservazioni_cella_dopo.json`         |
+| `pixel.cella_h3`                                         | OP1, OP4   | `COLLSCAN` → `IXSCAN`            | 575.654 → 265             | 0 → 265                   | 265       | ≈343 → 0,7      | `explain/pixel_cella_prima.json`, `explain/pixel_cella_dopo.json`                       |
 
 **Indici composti – ordine dei campi (se ESR)**
 
@@ -337,7 +329,7 @@ Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{ce
    - **Test:** stessa ricerca (cella + tipo `osservazione`) sulla cella più grande provata, 265 pixel.
      - Solo `cella_h3`: legge 265 pixel e ne restituisce 247 (circa 0,8 ms). File: `explain/pixel_cella_tipo_solo_h3.json`.
      - Composto `{cella_h3, tipo}`: ne legge 247 su 247 (circa 0,7-0,9 ms). File: `explain/pixel_cella_tipo_composto.json`.
-   - `tipo` scarta poco, perché in quella cella 247 pixel su 265 sono di tipo `osservazione`. Una cella ha pochi pixel, quindi filtrarli a mano costa quasi niente.
+   - **Scarta poco:** 247 pixel su 265 sono di tipo `osservazione`, e filtrare i pochi pixel di una cella a mano costa quasi niente.
    - **Differenza da `osservazioni`:** lì una cella contiene migliaia di documenti e il secondo campo serve; qui no.
 4. `pixel {area, tipo, lucciole}`
    - **Chi lo userebbe:** nessuna operazione: i pixel si leggono sempre per cella (indice `cella_h3`), mai per area, tipo e numero di lucciole insieme.
@@ -355,8 +347,8 @@ Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{ce
 
 | Query                                                                                                                                         | OP  | File                                     | Operatori                                                                                                                                |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | --- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1: le 20 osservazioni con lucciole più recenti entro 25 km da un punto                                                                       | OP2 | `queries/Q1_lucciole_vicine.js`          | `$geoWithin`/`$centerSphere`, confronto (`$gte`), proiezione, `sort`, `limit`                                                            |
-| Q2: stazioni-anno con una sostanza sopra la soglia di media annua, dove il laboratorio poteva giudicarlo                                      | OP3 | `queries/Q2_sostanza_sopra_soglia.js`    | array (`$elemMatch` con tre condizioni sullo stesso elemento), confronto (`$gte`, `$lte`), proiezione posizionale (`sostanze.$`), `sort` |
+| Q1: le 10 osservazioni più vicine a un punto, entro 10 km (se non ce ne sono, il raggio si allarga fino a 250 km)                             | OP2 | `queries/Q1_lucciole_vicine.js`          | `$near` (`$geometry`, `$maxDistance`), confronto (`$ne`), proiezione, limit                                                              |
+| Q2: stazioni-anno con una sostanza sopra la soglia di media annua                                                                             | OP3 | `queries/Q2_sostanza_sopra_soglia.js`    | array (`$elemMatch` con due condizioni sullo stesso elemento), confronto (`$gte`, `$lte`), proiezione posizionale (`sostanze.$`), `sort` |
 | Q3: punti di controllo bui e verdi (senza lucciole) in una cella e nei vicini, in uno degli anni con la luce dei controlli (2012, 2017, 2023) | OP4 | `queries/Q3_punti_bui_senza_lucciole.js` | `$in`, logico (`$or`), array (`$elemMatch`), confronto, proiezione `$elemMatch`, `sort`                                                  |
 
 **P1 — profilo di una sostanza (OP3)**, `queries/P1_profilo_sostanza.js`
@@ -364,8 +356,8 @@ Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{ce
 | Stage     | Ruolo (1 riga)                                                                                          |
 | --------- | ------------------------------------------------------------------------------------------------------- |
 | `$match`  | stazioni-anno 2012–2023 nel perimetro che contengono la sostanza                                        |
-| `$unwind` | un documento per ogni sostanza misurata                                                                 |
-| `$match`  | tiene solo l'elemento della sostanza cercata                                                            |
+| `$set`    | tiene nell'array solo l'elemento della sostanza cercata (`$filter`)                                     |
+| `$unwind` | un documento per ogni stazione-anno, con il solo elemento della sostanza                                |
 | `$group`  | comprime per area, limite di quantificazione ed esito: da decine di migliaia di elementi a pochi gruppi |
 | `$lookup` | prende soglia e nome da `sostanze`                                                                      |
 | `$set`    | porta soglia e nome al primo livello e segna i gruppi giudicabili (limite ≤ soglia)                     |
@@ -382,7 +374,7 @@ L'ordine influisce? Sì: il primo `$match` usa l'indice; il `$group` di compress
 | `$documents`                  | crea il documento di partenza con cella e anno richiesti                                                  |
 | `$lookup` (`osservazioni`)    | osservazioni della cella nell'anno, per fonte, con e senza lucciole                                       |
 | `$lookup` (`pixel`)           | luce (ultimo anno disponibile), perdita di alberi e uso del suolo medi, con e senza lucciole              |
-| `$lookup` (`misure_annuali`)  | stazioni misurate nella cella e sostanze sopra soglia, con nome, soglia e se il superamento è giudicabile |
+| `$lookup` (`misure_annuali`)  | stazioni misurate nella cella e sostanze sopra soglia, con nome e soglia (da `sostanze`) e se giudicabili |
 | `$lookup` (`zone_turistiche`) | visite delle zone NPS, ripartite sulla cella con il peso                                                  |
 | `$lookup` (`regioni_turismo`) | notti delle regioni NUTS 2, ripartite sulla cella con il peso                                             |
 | `$project`                    | compone la scheda                                                                                         |
@@ -405,6 +397,12 @@ I due `$lookup` girano dopo il `$group`, quindi una volta per cella e tipo (al p
 
 ## 7. Riflessione critica e uso dell'AI (max 250 parole)
 
-Parti in cui è stata usata l'AI:
-Un suggerimento rifiutato e perché:
-La decisione di cui siamo meno convinti:
+**Parti in cui è stata usata l'AI**
+
+- Script di importazione e di calcolo (celle H3 delle stazioni, pixel, luce e suolo) e primo generatore del sample, rifiniti in conversazione. Riformattazione della relazione.
+- Decisioni progettuali: la ripartizione delle stazioni su più celle con dei pesi e i pixel di controllo sono idee nostre, messe in pratica dall'AI. Il problema dello sforzo di osservazione l'ha segnalato l'AI: le osservazioni crescono negli ultimi anni perché sono aumentati i mezzi per osservare (smartphone, iNaturalist), non le lucciole, e vanno rapportate a quanto si osserva in generale.
+- Query: provate da noi nella shell di MongoDB, con l'AI che segnalava gli errori, poi scritte dall'AI come script. È stata utile per comporre query con operatori non visti a lezione ($near, $elemMatch, $set, $filter, $map, $let, $lookup con pipeline, $documents), fondamentali per il nostro ambito: dati geospaziali, serie annuali dentro array e confronti tra collezioni. Ogni query l'abbiamo verificata sui dati.
+
+**La decisione di cui siamo meno convinti**
+
+Il turismo. I dati sono totali annuali per zona (visite per i parchi USA, notti per le regioni europee) e nei parchi cambiano poco da un anno all'altro, quindi spiegano poco il calo nel tempo. Li ripartiamo sulle celle in proporzione all'area coperta, con rischio di doppio conteggio (parco e sentiero sulla stessa cella) e `null` dove nessuna zona copre la cella. Visite e notti sono misure diverse e non si confrontano.
