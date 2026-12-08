@@ -4,14 +4,25 @@ Progetto di Data Management Systems: presenza delle lucciole (famiglia Lampyrida
 negli **USA** e in **Europa** e relazione con inquinamento luminoso, pesticidi e uso del suolo,
 modellata con MongoDB e Neo4j.
 
-- Periodo di analisi: **2012–2023**, solo dati reali .
+- Periodo di analisi: **2012–2023**, solo dati reali.
 - Perimetro: **48 stati contigui degli USA** (più il Distretto di Columbia) ed **Europa**. Il Canada è stato
   escluso il 22/10/2026 per mancanza di dati; Alaska e Hawaii il 04/11/2026.
 
 ## Struttura
 
+Il repository ha una cartella per consegna: `homework1/` (MongoDB, questa) e `homework2/` (Neo4j e confronto con
+MongoDB, con il suo README). Questo file descrive `homework1/`.
+
 ```
 LumosPomellus/
+├── homework1/
+└── homework2/              vedi homework2/README.md
+```
+
+Contenuto di `homework1/`:
+
+```
+homework1/
 ├── RELAZIONE.md            relazione di progetto
 ├── README.md               questo file
 ├── requirements.txt        librerie Python (pip install -r requirements.txt)
@@ -25,7 +36,7 @@ LumosPomellus/
 │   ├── 20–26               luce notturna, copertura del suolo, sforzo, pixel di controllo
 │   ├── 30–36               caricamento in MongoDB, una collezione per script
 │   ├── 37                  esporta gli schemi in schema/ e il dizionario dei dati
-│   └── 40                  caricamento in Neo4j
+│   └── 40                  primo caricamento in Neo4j (usato poi nell'HW2: vedi homework2/)
 ├── schema/                 validatori $jsonSchema (un .json per collezione) e test degli inserimenti rifiutati
 ├── crud/                   operazioni di scrittura (inserimento, modifica, cancellazione)
 ├── indexes/                crea_indici.js: gli indici del database
@@ -75,7 +86,7 @@ Licenza complessiva dei download GBIF: CC BY-NC 4.0. Firefly Watch: licenza non 
 
 ## Come riprodurre
 
-Tutti i comandi si lanciano dalla cartella principale del progetto.
+Tutti i comandi si lanciano dalla cartella `homework1/` (i percorsi sono relativi a quella cartella).
 
 1. Installare le librerie: `pip install -r requirements.txt`
 2. Download GBIF delle lucciole, in uno di questi modi:
@@ -128,6 +139,3 @@ Tutti i comandi si lanciano dalla cartella principale del progetto.
     Per caricarlo in MongoDB con i validatori di `schema/` (database `lucciole_sample`):
     `python sample/carica_sample.py`; su un computer senza il database completo, nel database
     che gli script di `crud/` si aspettano: `python sample/carica_sample.py --db lucciole`.
-16. Neo4j (facoltativo, istanza locale su `neo4j://127.0.0.1:7687`): `export NEO4J_PASSWORD='…'` e
-    `python import/40_neo4j_carica.py` (con `--prova 1000` per un controllo rapido); crea nodi `Cella`
-    collegati dalle relazioni `VICINA`.

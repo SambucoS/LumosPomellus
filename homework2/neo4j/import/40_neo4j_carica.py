@@ -79,6 +79,12 @@ def semplici(doc, escludi=()):
     return out
 
 
+def piatti(doc, campo):
+    """Appiattisce un oggetto annidato di valori semplici: eqs.media_annua_ug_l -> eqs_media_annua_ug_l."""
+    return {f"{campo}_{k}": pulisci(v) for k, v in (doc.get(campo) or {}).items()
+            if v is not None and not isinstance(v, (dict, list))}
+
+
 def punto(doc):
     """Coordinate GeoJSON [lon, lat] -> (lon, lat), oppure None."""
     p = doc.get("posizione")
@@ -116,18 +122,17 @@ def props_pixel(d):
     if cop.get("fonte") is not None:
         props["copertura_fonte"] = cop["fonte"]
     
-    for nome, val in (cop.get("gruppi") or {}).items():
-        props[f"uso_{nome}"] = val
-        for a in d.get("anni") or []:
-            y = a.get("anno")
-            if y is None:
-                continue
-            for campo, nome in (("luce_nw_cm2_sr", "luce_nw"), ("qualita_luce", "qualita_luce"),
-                                ("passaggi", "passaggi"), ("perdita_pct", "perdita_pct"),
-                                ("perdita_cumulata_pct", "perdita_cum_pct")):
-                if a.get(campo) is not None:
-                    props[f"{nome}_{y}"] = a[campo]
-    
+    for gruppo, val in (cop.get("gruppi") or {}).items():
+        props[f"uso_{gruppo}"] = val
+    for a in d.get("anni") or []:
+        y = a.get("anno")
+        if y is None:
+            continue
+        for campo, nome in (("luce_nw_cm2_sr", "luce_nw"), ("qualita_luce", "qualita_luce"),
+                            ("passaggi", "passaggi"), ("perdita_pct", "perdita_pct"),
+                            ("perdita_cumulata_pct", "perdita_cum_pct")):
+            if a.get(campo) is not None:
+                props[f"{nome}_{y}"] = a[campo]
     return props
 
 
@@ -161,7 +166,7 @@ def carica_celle_e_pixel(db, s):
 def carica_sostanze(db, s):
     print("sostanze ...")
     q = "UNWIND $rows AS r MERGE (x:Sostanza {id: r.id}) SET x += r.props"
-    righe = [{"id": str(d["_id"]), "props": semplici(d)} for d in db.sostanze.find()]
+    righe = [{"id": str(d["_id"]), "props": {**semplici(d), **piatti(d, "eqs")}} for d in db.sostanze.find()]
     esegui(s, q, righe)
     print(f"  {len(righe)} sostanze")
 
@@ -268,7 +273,7 @@ def carica_misure(db, s):
                     sostanze.append({"id": str(e), "props": {}})
             righe.append({
                 "id": str(d["_id"]), "stazione": str(d.get("stazione_id")),
-                "props": semplici(d, escludi=("stazione_id",)),
+                "props": {**semplici(d, escludi=("stazione_id",)), **piatti(d, "riepilogo")},
                 "sostanze": sostanze,
             })
         esegui(s, q, righe)
