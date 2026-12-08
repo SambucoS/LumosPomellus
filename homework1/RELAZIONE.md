@@ -8,7 +8,7 @@ Gioia Iannuzzi, IE22700036
 
 ## Dominio e applicazione (max 150 parole)
 
-Le lucciole sono in calo in Europa e Nord America. Le cause ipotizzate sono la luce artificiale notturna, i pesticidi, la perdita di habitat e la pressione turistica, ma i dati che le misurano vengono da fonti pubbliche diverse, con unità spaziali e temporali diverse. Il database li riunisce per il periodo 2012–2023 su una griglia esagonale comune (H3): osservazioni di lucciole, misure di pesticidi nelle acque, luce notturna da satellite, uso del suolo e perdita di alberi, presenze turistiche e, come misura dello sforzo di osservazione, le segnalazioni degli altri insetti. L'applicazione è un atlante per ricercatori ed enti parco: per un'area o un punto mostra nello stesso esagono le lucciole e le pressioni che vi agiscono, confronta sostanze e territori tra Europa e USA e raccoglie i rilievi dei volontari. Mostra coincidenze, non dimostra cause. Fonti e preprocessing sono descritti nel README.
+Le lucciole sono in calo in Europa e Nord America. Le cause ipotizzate sono la luce artificiale notturna, i pesticidi, la perdita di habitat e la pressione turistica, ma i dati che le misurano vengono da fonti pubbliche diverse, con unità spaziali e temporali diverse. Il database li riunisce per il periodo 2012–2023 su una griglia esagonale comune (H3): osservazioni di lucciole, misure di pesticidi nelle acque, luce notturna da satellite, uso del suolo e perdita di alberi, presenze turistiche e, come misura dello sforzo di osservazione, le segnalazioni degli altri insetti. L'applicazione è un atlante per ricercatori ed enti parco: per un'area o un punto mostra nello stesso esagono le lucciole e le pressioni che vi agiscono, confronta sostanze e territori tra Europa e USA e raccoglie i rilievi dei volontari. Mostra coincidenze, non dimostra cause. Fonti e preprocessing sono descritti in `homework1/README.md`.
 
 ## 1. Operazioni e workload
 
@@ -241,9 +241,9 @@ Esempio (la stessa cella vista dalle diverse collezioni; documenti completi nell
 
 ## 3. Validazione (max 100 parole)
 
-Le 8 collezioni caricate hanno un `$jsonSchema` (`strict`, `error`) con `description` per campo (`schema/`); non `soglie_comuni`, derivata. Regole: tipi e campi obbligatori; `enum` (evita varianti come "EU"); range (anni, percentuali, concentrazioni ≥ 0); pattern su identificativi e celle H3; `maxItems` sulle serie annuali; `$expr` per pesi che sommano a 1 e riepilogo coerente.
+Le 8 collezioni caricate hanno un `$jsonSchema` (`strict`, `error`) con `description` per campo (`homework1/schema/`); non `soglie_comuni`, derivata. Regole: tipi e campi obbligatori; `enum` (evita varianti come "EU"); range (anni, percentuali, concentrazioni ≥ 0); pattern su identificativi e celle H3; `maxItems` sulle serie annuali; `$expr` per pesi che sommano a 1 e riepilogo coerente.
 
-Rifiuti (`schema/test_rifiuti.js`). Prova 1, `classe: "pesticida"` fuori dall'`enum`:
+Rifiuti (`homework1/schema/test_rifiuti.js`). Prova 1, `classe: "pesticida"` fuori dall'`enum`:
 
 ```
 Document failed validation
@@ -271,16 +271,16 @@ Non imposti: `posizione` obbligatoria (6.568 stazioni e 4.437 osservazioni senza
 
 ## 4. CRUD (max 80 parole)
 
-| Operazione                                                                                                             | File                                | OP di riferimento (sezione 1) |
-| ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------- |
-| Create: invio di un rilievo (osservazione in un pixel esistente, con `$inc` su `lucciole`)                             | `crud/C1_invio_rilievo.js`          | OP6                           |
-| Create o aggiornamento: misura annuale di una stazione (se l'anno c'è già viene sostituito: `replaceOne` con `upsert`) | `crud/C2_misura_annuale_upsert.js`  | OP5                           |
-| Create: nuova stazione che copre più celle                                                                             | `crud/C3_nuova_stazione.js`         | OP5                           |
-| Read: lucciole vicino a me                                                                                             | `queries/Q1_lucciole_vicine.js`     | OP2                           |
-| Read: pressioni a confronto in una cella e nei 6 vicini (`$in` sui codici H3)                                          | `queries/P3_pressioni_confronto.js` | OP4                           |
-| Update: aggiunta di una sostanza a una misura annuale esistente (`$push`, `$inc`)                                      | `crud/U1_aggiungi_sostanza.js`      | OP5                           |
-| Delete: ritiro di un rilievo sbagliato (con correzione di `lucciole`)                                                  | `crud/D1_ritiro_rilievo.js`         | OP6                           |
-| Delete: rimozione di una cella da una stazione (con rinormalizzazione dei pesi)                                        | `crud/D2_rimuovi_cella.js`          | OP7                           |
+| Operazione                                                                                                             | File                                          | OP di riferimento (sezione 1) |
+| ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ----------------------------- |
+| Create: invio di un rilievo (osservazione in un pixel esistente, con `$inc` su `lucciole`)                             | `homework1/crud/C1_invio_rilievo.js`          | OP6                           |
+| Create o aggiornamento: misura annuale di una stazione (se l'anno c'è già viene sostituito: `replaceOne` con `upsert`) | `homework1/crud/C2_misura_annuale_upsert.js`  | OP5                           |
+| Create: nuova stazione che copre più celle                                                                             | `homework1/crud/C3_nuova_stazione.js`         | OP5                           |
+| Read: lucciole vicino a me                                                                                             | `homework1/queries/Q1_lucciole_vicine.js`     | OP2                           |
+| Read: pressioni a confronto in una cella e nei 6 vicini (`$in` sui codici H3)                                          | `homework1/queries/P3_pressioni_confronto.js` | OP4                           |
+| Update: aggiunta di una sostanza a una misura annuale esistente (`$push`, `$inc`)                                      | `homework1/crud/U1_aggiungi_sostanza.js`      | OP5                           |
+| Delete: ritiro di un rilievo sbagliato (con correzione di `lucciole`)                                                  | `homework1/crud/D1_ritiro_rilievo.js`         | OP6                           |
+| Delete: rimozione di una cella da una stazione (con rinormalizzazione dei pesi)                                        | `homework1/crud/D2_rimuovi_cella.js`          | OP7                           |
 
 Dati duplicati da tenere allineati:
 
@@ -292,17 +292,17 @@ Dati duplicati da tenere allineati:
 
 ## 5. Indici (max 100 parole per indice)
 
-| Indice                                                   | OP servite | Stage prima → dopo               | docsExamined prima → dopo | keysExamined prima → dopo | nReturned | ms prima → dopo | File explain                                                                            |
-| -------------------------------------------------------- | ---------- | -------------------------------- | ------------------------- | ------------------------- | --------- | --------------- | --------------------------------------------------------------------------------------- |
-| `stazioni._id` (predefinito)                             | OP5, OP7   | `COLLSCAN` → `EXPRESS_IXSCAN`    | 109.591 → 1               | 0 → 1                     | 1         | ≈70 → 0,2       | `explain/stazioni_id_prima.json`, `explain/stazioni_id_dopo.json`                       |
-| `misure_annuali {stazione_id, anno}` (unico)             | OP7, OP5   | `COLLSCAN` → `IXSCAN`            | 165.833 → 1               | 0 → 1                     | 1         | 2.734 → 2,2     | `explain/misure_stazione_prima.json`, `explain/misure_stazione_dopo.json`               |
-| `misure_annuali {celle.h3, anno}`                        | OP1        | `COLLSCAN` → `IXSCAN`            | 165.833 → 3               | 0 → 3                     | 3         | 1.162 → 5,2     | `explain/misure_cella_prima.json`, `explain/misure_cella_dopo.json`                     |
-| `misure_annuali {sostanze.id, anno}` (sostanza rara, 7%) | OP3        | `COLLSCAN` → `IXSCAN`            | 165.833 → 12.104          | 0 → 12.104                | 12.104    | ≈1.690 → 25     | `explain/misure_sostanza_rara_prima.json`, `explain/misure_sostanza_rara_dopo.json`     |
-| `zone_turistiche.celle.h3_1`                             | OP1, OP4   | `COLLSCAN` → `IXSCAN`            | 367 → 1                   | 0 → 1                     | 1         | 1,3 → 0,35      | `explain/zone_h3_prima.json`, `explain/zone_h3_dopo.json`                               |
-| `regioni_turismo.celle.h3_1`                             | OP1        | `COLLSCAN` → `IXSCAN`            | 343 → 2                   | 0 → 2                     | 2         | 19,4 → 1,7      | `explain/regioni_h3_prima.json`, `explain/regioni_h3_dopo.json`                         |
-| `osservazioni.posizione_2dsphere`                        | OP2        | `COLLSCAN` → `GEO_NEAR_2DSPHERE` | 193.610 → 39              | 0 → 161                   | 41 → 10   | 1.559 → 18      | `explain/osservazioni_posizione_prima.json`, `explain/osservazioni_posizione_dopo.json` |
-| `osservazioni {cella_h3, anno}`                          | OP1        | `COLLSCAN` → `IXSCAN`            | 193.610 → 1               | 0 → 1                     | 1         | ≈81 → 0,26      | `explain/osservazioni_cella_prima.json`, `explain/osservazioni_cella_dopo.json`         |
-| `pixel.cella_h3`                                         | OP1, OP4   | `COLLSCAN` → `IXSCAN`            | 575.654 → 265             | 0 → 265                   | 265       | ≈343 → 0,7      | `explain/pixel_cella_prima.json`, `explain/pixel_cella_dopo.json`                       |
+| Indice                                                   | OP servite | Stage prima → dopo               | docsExamined prima → dopo | keysExamined prima → dopo | nReturned | ms prima → dopo | File explain                                                                                                |
+| -------------------------------------------------------- | ---------- | -------------------------------- | ------------------------- | ------------------------- | --------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
+| `stazioni._id` (predefinito)                             | OP5, OP7   | `COLLSCAN` → `EXPRESS_IXSCAN`    | 109.591 → 1               | 0 → 1                     | 1         | ≈70 → 0,2       | `homework1/explain/stazioni_id_prima.json`, `homework1/explain/stazioni_id_dopo.json`                       |
+| `misure_annuali {stazione_id, anno}` (unico)             | OP7, OP5   | `COLLSCAN` → `IXSCAN`            | 165.833 → 1               | 0 → 1                     | 1         | 2.734 → 2,2     | `homework1/explain/misure_stazione_prima.json`, `homework1/explain/misure_stazione_dopo.json`               |
+| `misure_annuali {celle.h3, anno}`                        | OP1        | `COLLSCAN` → `IXSCAN`            | 165.833 → 3               | 0 → 3                     | 3         | 1.162 → 5,2     | `homework1/explain/misure_cella_prima.json`, `homework1/explain/misure_cella_dopo.json`                     |
+| `misure_annuali {sostanze.id, anno}` (sostanza rara, 7%) | OP3        | `COLLSCAN` → `IXSCAN`            | 165.833 → 12.104          | 0 → 12.104                | 12.104    | ≈1.690 → 25     | `homework1/explain/misure_sostanza_rara_prima.json`, `homework1/explain/misure_sostanza_rara_dopo.json`     |
+| `zone_turistiche.celle.h3_1`                             | OP1, OP4   | `COLLSCAN` → `IXSCAN`            | 367 → 1                   | 0 → 1                     | 1         | 1,3 → 0,35      | `homework1/explain/zone_h3_prima.json`, `homework1/explain/zone_h3_dopo.json`                               |
+| `regioni_turismo.celle.h3_1`                             | OP1        | `COLLSCAN` → `IXSCAN`            | 343 → 2                   | 0 → 2                     | 2         | 19,4 → 1,7      | `homework1/explain/regioni_h3_prima.json`, `homework1/explain/regioni_h3_dopo.json`                         |
+| `osservazioni.posizione_2dsphere`                        | OP2        | `COLLSCAN` → `GEO_NEAR_2DSPHERE` | 193.610 → 39              | 0 → 161                   | 41 → 10   | 1.559 → 18      | `homework1/explain/osservazioni_posizione_prima.json`, `homework1/explain/osservazioni_posizione_dopo.json` |
+| `osservazioni {cella_h3, anno}`                          | OP1        | `COLLSCAN` → `IXSCAN`            | 193.610 → 1               | 0 → 1                     | 1         | ≈81 → 0,26      | `homework1/explain/osservazioni_cella_prima.json`, `homework1/explain/osservazioni_cella_dopo.json`         |
+| `pixel.cella_h3`                                         | OP1, OP4   | `COLLSCAN` → `IXSCAN`            | 575.654 → 265             | 0 → 265                   | 265       | ≈343 → 0,7      | `homework1/explain/pixel_cella_prima.json`, `homework1/explain/pixel_cella_dopo.json`                       |
 
 **Indici composti – ordine dei campi (se ESR)**
 
@@ -317,8 +317,8 @@ Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{ce
 
 1. `osservazioni.cella_h3` da solo
    - **Test:** stessa ricerca (cella + anno) con l'indice singolo e con il composto `{cella_h3, anno}`.
-     - Solo `cella_h3`: legge 3.289 documenti per restituirne 353 (8,0 ms), perché poi deve filtrare per anno. File: `explain/osservazioni_cella_solo_h3.json`.
-     - Composto `{cella_h3, anno}`: ne legge 353 su 353 (0,9 ms). File: `explain/osservazioni_cella_composto.json`.
+     - Solo `cella_h3`: legge 3.289 documenti per restituirne 353 (8,0 ms), perché poi deve filtrare per anno. File: `homework1/explain/osservazioni_cella_solo_h3.json`.
+     - Composto `{cella_h3, anno}`: ne legge 353 su 353 (0,9 ms). File: `homework1/explain/osservazioni_cella_composto.json`.
    - **Ridondante:** il composto serve già anche le ricerche per sola cella.
 2. `osservazioni.pixel`
    - **Nessuno cerca le osservazioni per pixel:** il flusso va sempre dall'osservazione al pixel, mai al contrario.
@@ -327,8 +327,8 @@ Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{ce
    - **Ricalcolo del contatore:** manutenzione rara che legge comunque tutta la collezione.
 3. `pixel {cella_h3, tipo}` (si tiene solo `cella_h3`)
    - **Test:** stessa ricerca (cella + tipo `osservazione`) sulla cella più grande provata, 265 pixel.
-     - Solo `cella_h3`: legge 265 pixel e ne restituisce 247 (circa 0,8 ms). File: `explain/pixel_cella_tipo_solo_h3.json`.
-     - Composto `{cella_h3, tipo}`: ne legge 247 su 247 (circa 0,7-0,9 ms). File: `explain/pixel_cella_tipo_composto.json`.
+     - Solo `cella_h3`: legge 265 pixel e ne restituisce 247 (circa 0,8 ms). File: `homework1/explain/pixel_cella_tipo_solo_h3.json`.
+     - Composto `{cella_h3, tipo}`: ne legge 247 su 247 (circa 0,7-0,9 ms). File: `homework1/explain/pixel_cella_tipo_composto.json`.
    - **Scarta poco:** 247 pixel su 265 sono di tipo `osservazione`, e filtrare i pochi pixel di una cella a mano costa quasi niente.
    - **Differenza da `osservazioni`:** lì una cella contiene migliaia di documenti e il secondo campo serve; qui no.
 4. `pixel {area, tipo, lucciole}`
@@ -345,13 +345,13 @@ Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{ce
 
 ## 6. Query e aggregation
 
-| Query                                                                                                                                         | OP  | File                                     | Operatori                                                                                                                                |
-| --------------------------------------------------------------------------------------------------------------------------------------------- | --- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1: le 10 osservazioni più vicine a un punto, entro 10 km (se non ce ne sono, il raggio si allarga fino a 250 km)                             | OP2 | `queries/Q1_lucciole_vicine.js`          | `$near` (`$geometry`, `$maxDistance`), confronto (`$ne`), proiezione, limit                                                              |
-| Q2: stazioni-anno con una sostanza sopra la soglia di media annua                                                                             | OP3 | `queries/Q2_sostanza_sopra_soglia.js`    | array (`$elemMatch` con due condizioni sullo stesso elemento), confronto (`$gte`, `$lte`), proiezione posizionale (`sostanze.$`), `sort` |
-| Q3: punti di controllo bui e verdi (senza lucciole) in una cella e nei vicini, in uno degli anni con la luce dei controlli (2012, 2017, 2023) | OP4 | `queries/Q3_punti_bui_senza_lucciole.js` | `$in`, logico (`$or`), array (`$elemMatch`), confronto, proiezione `$elemMatch`, `sort`                                                  |
+| Query                                                                                                                                         | OP  | File                                               | Operatori                                                                                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | --- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1: le 10 osservazioni più vicine a un punto, entro 10 km (se non ce ne sono, il raggio si allarga fino a 250 km)                             | OP2 | `homework1/queries/Q1_lucciole_vicine.js`          | `$near` (`$geometry`, `$maxDistance`), confronto (`$ne`), proiezione, limit                                                              |
+| Q2: stazioni-anno con una sostanza sopra la soglia di media annua                                                                             | OP3 | `homework1/queries/Q2_sostanza_sopra_soglia.js`    | array (`$elemMatch` con due condizioni sullo stesso elemento), confronto (`$gte`, `$lte`), proiezione posizionale (`sostanze.$`), `sort` |
+| Q3: punti di controllo bui e verdi (senza lucciole) in una cella e nei vicini, in uno degli anni con la luce dei controlli (2012, 2017, 2023) | OP4 | `homework1/queries/Q3_punti_bui_senza_lucciole.js` | `$in`, logico (`$or`), array (`$elemMatch`), confronto, proiezione `$elemMatch`, `sort`                                                  |
 
-**P1 — profilo di una sostanza (OP3)**, `queries/P1_profilo_sostanza.js`
+**P1 — profilo di una sostanza (OP3)**, `homework1/queries/P1_profilo_sostanza.js`
 
 | Stage     | Ruolo (1 riga)                                                                                          |
 | --------- | ------------------------------------------------------------------------------------------------------- |
@@ -367,7 +367,7 @@ Vale per `{stazione_id, anno}`, `{celle.h3, anno}`, `{sostanze.id, anno}` e `{ce
 
 L'ordine influisce? Sì: il primo `$match` usa l'indice; il `$group` di compressione prima del `$lookup` fa leggere la soglia per pochi gruppi invece che per ogni elemento.
 
-**P2 — scheda di un'area (OP1)**, `queries/P2_scheda_area.js`
+**P2 — scheda di un'area (OP1)**, `homework1/queries/P2_scheda_area.js`
 
 | Stage                         | Ruolo (1 riga)                                                                                            |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -381,7 +381,7 @@ L'ordine influisce? Sì: il primo `$match` usa l'indice; il `$group` di compress
 
 L'ordine influisce? Dentro ogni `$lookup` sì: il filtro per cella (sul campo indicizzato) viene prima dei raggruppamenti; l'ordine dei `$lookup` tra loro no, sono indipendenti.
 
-**P3 — pressioni a confronto, cella e vicini (OP4)**, `queries/P3_pressioni_confronto.js`
+**P3 — pressioni a confronto, cella e vicini (OP4)**, `homework1/queries/P3_pressioni_confronto.js`
 
 | Stage                         | Ruolo (1 riga)                                                                                             |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
