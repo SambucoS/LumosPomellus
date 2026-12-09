@@ -1,6 +1,6 @@
 // OP8 (a) — Da una cella con lucciole, le stazioni con una sostanza sopra soglia (dove giudicabile) entro 3 celle,
 // distanza per distanza (pattern a lunghezza variabile).
-// Equivalente MongoDB: homework2/mongodb/OP8.js (l'applicazione calcola gli anelli con h3.grid_disk e usa $in)
+// Equivalente MongoDB: homework2/mongodb/OP8.py (l'applicazione calcola gli anelli con h3.grid_ring e usa $in)
 WITH '851ea20bfffffff' AS h3, 2019 AS anno          // Firenze
 MATCH path = (:Cella {h3: h3})-[:VICINA*0..3]->(c:Cella)
 WITH c, anno, min(length(path)) AS distanza

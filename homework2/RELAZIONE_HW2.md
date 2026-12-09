@@ -1,7 +1,10 @@
 # Relazione HW2 – Lumos
 
-Componenti: Salvatore Sambuco, [matricola]; Gioia Iannuzzi, [matricola]
+Componenti:
 
+Salvatore Sambuco, IE22700305;
+
+Gioia Iannuzzi, IE22700036
 ## 1. Workload esteso
 
 | ID  | Operazione                                                                                                                                                                 | Tipo (R/W) | Frequenza stimata | Campi di filtro/ordinamento                                                                                   | Motivazione della stima (1 riga)                                                                                                                                        |
@@ -13,7 +16,7 @@ Componenti: Salvatore Sambuco, [matricola]; Gioia Iannuzzi, [matricola]
 
 ## 2. Modellazione a grafo (max 120 parole per elemento)
 
-Diagramma: `diagramma.png` [da produrre]
+Diagramma: ![Modello a grafo](diagramma.png) (da `CALL db.schema.visualization()`)
 
 Elemento del dominio 1 (Cella H3 e vicinanza):
 

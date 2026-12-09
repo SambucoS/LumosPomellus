@@ -33,5 +33,9 @@ $E $Q/OP8a_entro_3_celle.cypher --profile $P/OP8a_contiene_supera_prima.txt
 $E -c "CREATE INDEX contiene_supera IF NOT EXISTS FOR ()-[r:CONTIENE]-() ON (r.supera_eqs_media)" -c "CALL db.awaitIndexes(600)"
 $E $Q/OP8a_entro_3_celle.cypher --profile $P/OP8a_contiene_supera_dopo.txt
 
+echo "## 5. Indici scartati: si tolgono (vedi relazione, sezione 4)"
+$E -c "DROP INDEX misura_anno IF EXISTS" -c "DROP INDEX osservazione_anno IF EXISTS" -c "DROP INDEX contiene_supera IF EXISTS"
+$E -c "SHOW INDEXES YIELD name, type, entityType, labelsOrTypes, properties"
+
 echo "## Fatto. Riepilogo:"
 for f in "$P"/*.txt; do echo "-- $(basename "$f")"; sed -n '2,5p' "$f"; done

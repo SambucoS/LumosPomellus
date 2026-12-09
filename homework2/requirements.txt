@@ -1,0 +1,4 @@
+# Librerie Python dell'homework 2 (installare con: pip install -r homework2/requirements.txt)
+neo4j>=5.0         # driver Neo4j: import (neo4j/import/40_neo4j_carica.py) ed esecuzione delle query (neo4j/esegui.py)
+pymongo>=4.0       # lettura da MongoDB: import in Neo4j e OP8 in MongoDB (mongodb/OP8.py)
+h3>=4.0            # celle H3, API della versione 4 (grid_ring, grid_distance): relazione VICINA e anelli di OP8
