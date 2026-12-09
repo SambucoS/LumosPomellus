@@ -154,11 +154,13 @@ Indici finali: gli 11 creati dai vincoli più i 2 `LOOKUP` di sistema (13 in `SH
 | OP1 | `homework1/queries/P2_scheda_area.js`         | `homework2/neo4j/queries/OP1.cypher`                                                                  | Cypher: ogni pressione è un percorso che parte dalla cella (un `CALL` per ramo); in MongoDB servono sei `$lookup` su collezioni diverse.         |
 | OP3 | `homework1/queries/P1_profilo_sostanza.js`    | `homework2/neo4j/queries/OP3.cypher`                                                                  | Pari: in entrambi è un raggruppamento sugli esiti di una sostanza; in Cypher la soglia arriva dal nodo `Sostanza` senza `$lookup`.               |
 | OP4 | `homework1/queries/P3_pressioni_confronto.js` | `homework2/neo4j/queries/OP4.cypher`                                                                  | Cypher: i vicini sono nel grafo (`VICINA*0..1`); in MongoDB li calcola l'applicazione e li passa con `$in`.                                      |
-| OP8 | `mongodb/OP8.py`                              | `homework2/neo4j/queries/OP8a_entro_3_celle.cypher`, `homework2/neo4j/queries/OP8b_piu_vicina.cypher` | Cypher più corto `(VICINA*0..3, SHORTEST 1)` ma `SHORTEST` è fragile; MongoDB calcola gli anelli H3 nell'applicazione, più codice ma prevedibile |
+| OP8 | `homework2/mongodb/OP8.py`                    | `homework2/neo4j/queries/OP8a_entro_3_celle.cypher`, `homework2/neo4j/queries/OP8b_piu_vicina.cypher` | Cypher più corto `(VICINA*0..3, SHORTEST 1)` ma `SHORTEST` è fragile; MongoDB calcola gli anelli H3 nell'applicazione, più codice ma prevedibile |
 
 ## 6. Analisi comparativa (max 600 parole)
 
 ### Somiglianze
+
+Su `OP3` (profilo di una sostanza) MongoDB e Neo4j danno lo stesso risultato: per Imidacloprid, 446 stazioni-anno in Europa e 223 negli USA, con 205 e 37 giudicabili e 2 e 7 superamenti. In entrambi è un raggruppamento per area con le stesse regole (anni 2012-2023, solo nel perimetro, limite mancante giudicabile): il grafo qui non offre un vantaggio.
 
 ### Differenze
 
