@@ -2,7 +2,7 @@
 
 Componenti:
 
-Salvatore Sambuco, [matricola];
+Salvatore Sambuco, IE22700305;
 
 Gioia Iannuzzi, IE22700036
 
