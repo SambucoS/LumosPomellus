@@ -1,0 +1,11 @@
+Database: lucciole  (2026-12-09)
+collezione        documenti  dim. media (B)  dati (MB)  su disco (MB)  indici  indici (MB)
+sostanze                302             212        0.1            0.0       1          0.0
+soglie_comuni           179             239        0.0            0.0       1          0.0
+stazioni             110345             719       75.7           19.0       1          1.9
+misure_annuali       165834            8868     1402.6          218.7       4         56.8
+osservazioni         193610             824      152.2           45.2       3          7.2
+pixel                575964            1480      813.1          106.9       2         12.8
+sforzo_insetti        70969             474       32.1            6.8       1          1.4
+zone_turistiche         367            7033        2.5            1.3       2          0.1
+regioni_turismo         343           19385        6.3            2.9       2          0.4
