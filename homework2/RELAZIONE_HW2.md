@@ -1,60 +1,156 @@
-# Relazione HW2 – [nome gruppo]
+# Relazione HW2 – Lumos
 
-Componenti: [nome cognome, matricola]
+Componenti: Salvatore Sambuco, [matricola]; Gioia Iannuzzi, [matricola]
 
 ## 1. Workload esteso
 
-| ID | Operazione | Tipo (R/W) | Frequenza stimata | Campi di filtro/ordinamento | Motivazione della stima (1 riga) |
-|----|------------|------------|-------------------|-----------------------------|----------------------------------|
-| OP1 | | | | | |
+| ID  | Operazione                                                                                                                                                                 | Tipo (R/W) | Frequenza stimata | Campi di filtro/ordinamento                                                                                   | Motivazione della stima (1 riga)                                                                                                                                        |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OP1 | **Scheda di un'area** (da HW1): per una cella e un anno, le lucciole osservate e le pressioni che vi agiscono (luce, suolo, sostanze sopra soglia, turismo)                | R          | A                 | cella (uguaglianza), anno (uguaglianza)                                                                       | È la schermata principale dell'atlante: ogni consultazione della mappa apre la scheda di una o più celle.                                                               |
+| OP3 | **Profilo di una sostanza** (da HW1): dove e quante volte un pesticida è stato rilevato e ha superato la soglia, Europa e USA a confronto                                  | R          | M                 | sostanza (uguaglianza), superamento della soglia (sì/no), anno (intervallo); raggruppamento per area          | Analisi mirate dei ricercatori, qualche volta a settimana.                                                                                                              |
+| OP4 | **Pressioni a confronto** (da HW1): per una cella e le sue 6 adiacenti, luce, suolo e turismo dove ci sono lucciole e dove no                                              | R          | M                 | cella e suoi vicini (insieme di codici), presenza di lucciole (uguaglianza), anno; ordinamento per luce media | Relazioni e piani di gestione degli enti parco, periodici. In MongoDB i 6 vicini li calcola l'applicazione e li passa con `$in`; in Neo4j sono relazioni già nel grafo. |
+| OP8 | **Pressione più vicina** (nuova, grafo): da una cella con lucciole, le stazioni con un superamento giudicabile entro 3 celle di distanza, e la più vicina (cammino più breve, in celle) | R          | M                 | cella di partenza (uguaglianza), distanza in celle (0–3), anno (uguaglianza), superamento della soglia (sì), LOQ ≤ soglia   | Estende OP4: i pesticidi agiscono anche da più lontano, e gli enti parco vogliono sapere da dove arrivano e a che distanza.                                             |
 
 ## 2. Modellazione a grafo (max 120 parole per elemento)
 
-Diagramma: [file]
+Diagramma: `diagramma.png` [da produrre]
 
-<!-- Ripetere la scheda seguente per ogni elemento del dominio. -->
+Elemento del dominio 1 (Cella H3 e vicinanza):
 
-Elemento del dominio 1 (es. Prodotto – Categoria):
+Scelta (nodo / relazione / proprietà / label): nodo `:Cella {h3}`, con `(:Cella)-[:VICINA]->(:Cella)` tra celle adiacenti, salvata nei due sensi. Pixel, osservazioni, stazioni, zone e regioni si agganciano alla cella con `IN_CELLA` e `COPRE`.
 
-Scelta (nodo / relazione / proprietà / label):
+Alternativa scartata: il codice H3 come proprietà di ogni nodo (come in MongoDB), con i 6 vicini calcolati dall'applicazione e passati con `$in`: non permette attraversamenti a più salti (OP8).
 
-Alternativa scartata:
+Operazioni che motivano la scelta: OP4, OP8.
 
-Operazioni che motivano la scelta:
+Rischio al crescere dei dati (supernodi): una cella ha migliaia di `IN_CELLA` entranti (osservazioni), mentre `VICINA` ha al massimo 6 archi. Espandere tutte le `IN_CELLA` di una cella piena è costoso: le query partono dal lato selettivo (stazioni, anno) e filtrano il tipo di relazione.
 
-Rischio al crescere dei dati (supernodi):
+---
 
--------------------------------------------
+Elemento del dominio 2 (Osservazione – Pixel):
+
+Scelta (nodo / relazione / proprietà / label): nodi `:Osservazione` e `:Pixel`, con `(:Osservazione)-[:SU_PIXEL]->(:Pixel)` e `IN_CELLA` diretta da entrambi alla cella (un'osservazione senza pixel resta comunque legata alla cella). Luce e suolo sono proprietà del pixel, con una proprietà per anno (`luce_nw_2019`, `perdita_cum_pct_2019`, …): Neo4j non ammette sottodocumenti come proprietà.
+
+Alternativa scartata: un nodo per pixel e anno (fino a 12 volte i pixel, circa 7 milioni di nodi). OP1 e OP4 leggono un solo anno, che con una proprietà per anno si raggiunge per nome, senza un salto in più.
+
+Operazioni che motivano la scelta: OP1, OP4, OP8.
+
+Rischio al crescere dei dati (supernodi): un pixel può avere moltissime `SU_PIXEL` entranti, ma nessuna operazione le attraversa: OP4 distingue i pixel con lucciole dalla proprietà `tipo`.
+
+---
+
+Elemento del dominio 3 (Stazione – Misura – Sostanza):
+
+Scelta (nodo / relazione / proprietà / label): `(:Stazione)-[:HA_MISURA]->(:Misura {anno})-[:CONTIENE {n, rilevate, media_ug_l, supera_eqs_media, …}]->(:Sostanza)` e `(:Stazione)-[:COPRE {peso, origine}]->(:Cella)`. I risultati per sostanza stanno sulla relazione `CONTIENE`; le soglie sono proprietà della sostanza.
+
+Alternativa scartata: una relazione diretta Stazione → Sostanza con l'anno come proprietà, senza nodo `Misura`: si perderebbe l'unità stazione-anno su cui lavorano OP1 e OP8 (le misure di una stazione in un anno) e il filtro per anno di OP3.
+
+Operazioni che motivano la scelta: OP1, OP3, OP8.
+
+Rischio al crescere dei dati (supernodi): le sostanze più comuni hanno decine di migliaia di `CONTIENE` entranti e OP3 le percorre tutte, anche per gli anni esclusi dal filtro, perché l'anno sta sulla `Misura`.
+
+---
+
+Elemento del dominio 4 (Zona turistica / Regione – Visite / Notti):
+
+Scelta (nodo / relazione / proprietà / label): nodi `:ZonaTuristica` (USA) e `:RegioneTurismo` (Europa) con `COPRE {peso}` verso le celle; i dati annuali sono nodi `:Visite {anno}` e `:Notti {anno}`, collegati da `HA_VISITE` e `HA_NOTTI`. Il poligono del confine non c'è: bastano le relazioni `COPRE`.
+
+Alternativa scartata: una proprietà per anno sulla zona, come per i pixel. Qui gli anni arrivano fino a 30 e ogni anno ha più valori: un nodo per anno tiene insieme i valori dell'anno e la quota `peso × visite` si calcola con un solo salto.
+
+Operazioni che motivano la scelta: OP1, OP4.
+
+Rischio al crescere dei dati (supernodi): nessuno: una zona ha al massimo 30 anni e una cella è coperta da poche zone.
+
+---
+
+Elemento del dominio 5 (Sforzo di osservazione):
+
+Scelta (nodo / relazione / proprietà / label): nodi `:Sforzo {anno, osservazioni, quadrati_1km}` con `(:Cella)-[:HA_SFORZO]->(:Sforzo)`; i totali sono proprietà della cella.
+
+Alternativa scartata: liste di proprietà sulla cella. Nessuna operazione del workload lo usa: è un'analisi statistica fatta una volta, quindi il modello segue gli altri dati annuali.
+
+Operazioni che motivano la scelta: nessuna.
+
+Rischio al crescere dei dati (supernodi): nessuno: al massimo 12 nodi per cella.
+
+---
 
 Corrispondenza tra i modelli:
 
-| Elemento MongoDB | Elemento Neo4j | Cosa cambia |
-|------------------|----------------|-------------|
-| | | |
+| Elemento MongoDB                               | Elemento Neo4j                                                         | Cosa cambia                                                                                                                                                                        |
+| ---------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documento `osservazioni`                       | Nodo `:Osservazione`                                                   | `cella_h3` e `pixel` (campi) diventano le relazioni `IN_CELLA` e `SU_PIXEL`; `posizione` diventa una proprietà `point`; `uso` e `rilievo` sono appiattiti in `uso_*` e `rilievo_*` |
+| Documento `pixel` con array `anni`             | Nodo `:Pixel`                                                          | I sottodocumenti per anno diventano una proprietà per anno (`luce_nw_2019`, `perdita_cum_pct_2019`, …); `copertura.gruppi` diventa `uso_*`                                       |
+| Documento `stazioni` con array `celle`         | Nodo `:Stazione` e relazioni `COPRE {peso, origine}`                   | L'array incorporato diventa una relazione per cella: i pesi stanno sull'arco                                                                                                       |
+| Documento `misure_annuali`                     | Nodo `:Misura` e relazione `HA_MISURA`                                 | `stazione_id` diventa una relazione; la copia di `posizione` e `celle` non serve più (si arriva dalla stazione); area e paese restano proprietà                                    |
+| Array `sostanze` della misura                  | Relazioni `CONTIENE` verso `:Sostanza`                                 | Ogni elemento diventa un arco con le sue proprietà (`n`, `rilevate`, `media_ug_l`, …); il riferimento per `id` è un vero collegamento. Gli elementi senza `id` (fuori dall'elenco EEA) non si caricano |
+| Documenti `sostanze` e `soglie_comuni`         | Nodo `:Sostanza`                                                       | Due collezioni in un nodo: le soglie sono proprietà                                                                                                                                |
+| Documento `zone_turistiche` con array `visite` | Nodo `:ZonaTuristica`, nodi `:Visite`, relazioni `COPRE` e `HA_VISITE` | L'array per anno diventa un nodo per anno; i `celle` diventano archi con `peso`                                                                                                    |
+| Documento `regioni_turismo` con array `notti`  | Nodo `:RegioneTurismo`, nodi `:Notti`, relazioni `COPRE` e `HA_NOTTI`  | Come le zone turistiche                                                                                                                                                            |
+| Documento `sforzo_insetti`                     | Proprietà della `:Cella` e nodi `:Sforzo`                              | Il documento con `_id` = cella si divide in cella e un nodo per anno                                                                                                               |
+| (non esiste: lo calcola l'applicazione)        | Relazione `VICINA` tra celle                                           | I 6 vicini non si passano più con `$in`: sono nel grafo                                                                                                                            |
 
 ## 3. Import (max 100 parole)
 
-| Nodo/relazione | Numero di nodi/relazioni |
-|----------------|--------------------------|
-| | |
+| Nodo/relazione    | Numero di nodi/relazioni |
+| ----------------- | ------------------------ |
+| `:Cella`          | 72.755                   |
+| `:Pixel`          | 575.964                  |
+| `:Osservazione`   | 181.188                  |
+| `:Stazione`       | 110.345                  |
+| `:Misura`         | 165.834                  |
+| `:Sostanza`       | 302                      |
+| `:ZonaTuristica`  | 367                      |
+| `:RegioneTurismo` | 343                      |
+| `:Visite`         | 4.136                    |
+| `:Notti`          | 3.059                    |
+| `:Sforzo`         | 460.561                  |
+| `VICINA`          | 376.866                  |
+| `IN_CELLA`        | 757.152                  |
+| `SU_PIXEL`        | 130.627                  |
+| `COPRE`           | 209.305                  |
+| `HA_MISURA`       | 165.834                  |
+| `CONTIENE`        | 8.312.410                |
+| `HA_VISITE`       | 4.136                    |
+| `HA_NOTTI`        | 3.059                    |
+| `HA_SFORZO`       | 460.561                  |
+| **Totale**        | 1.574.854 nodi, 10.419.950 relazioni |
 
-Eventuali trasformazioni e dati persi o duplicati:
+Trasformazioni e dati persi o duplicati: lo script (`neo4j/import/40_neo4j_carica.py`: driver Python che legge da MongoDB, `MERGE` sulle chiavi uniche, quindi rilanciabile; 9 minuti) trasforma i documenti in nodi, i riferimenti (`stazione_id`, `pixel`, `cella_h3`) in relazioni, gli array (`celle`, `sostanze`, `visite`, `notti`) in relazioni o nodi; `VICINA` è nuova, calcolata con H3. Persi: 12.422 osservazioni senza cella (incertezza oltre 10 km o senza coordinate); 1.747.394 risultati di sostanze fuori dall'elenco EEA, senza `id` né soglia; poligoni `confine`, sottodocumenti `gbif` e `contea`, `riepilogo` (si ricalcola con `count`). Duplicati: `area` e `paese` sulla misura.
 
 ## 4. Vincoli e indici
 
-Vincoli definiti:
+Vincoli definiti: 11 vincoli di unicità, uno per label sulla chiave (`Cella.h3`; `id` per `Pixel`, `Osservazione`, `Stazione`, `Misura`, `Sostanza`, `ZonaTuristica`, `RegioneTurismo`, `Visite`, `Notti`, `Sforzo`) in `neo4j/schema/`. Ognuno crea anche un indice sulla chiave, usato da `MERGE` e dalle partenze delle query.
 
-Cosa garantiva $jsonSchema e ora non è più garantito, e come lo si compensa:
+Cosa garantiva $jsonSchema e ora non è più garantito, e come lo si compensa: tipi, `enum`, range, pattern, `maxItems` e pesi delle celle che sommano a 1. Si compensa nello script di import e con query di controllo da lanciare dopo ogni carico (es. stazioni con somma dei `peso` ≠ 1).
 
-| Indice | OP che lo usano | Neo4j Operatore prima → dopo | db hits prima → dopo | ms prima → dopo | File PROFILE |
-|--------|-----------------|------------------------------|----------------------|-----------------|--------------|
-| | | | | | |
+| Indice                                     | OP misurata | Neo4j Operatore prima → dopo                              | db hits prima → dopo | ms prima → dopo | File PROFILE                                                                          |
+| ------------------------------------------ | ----------- | --------------------------------------------------------- | -------------------- | --------------- | ------------------------------------------------------------------------------------- |
+| `:Cella(h3)` (dal vincolo; tenuto)         | OP1         | `NodeByLabelScan` → `NodeUniqueIndexSeek`                 | 150.063 → 4.554      | 34 → 7          | `neo4j/profile/OP1_cella_h3_prima.txt`, `…_dopo.txt`                                  |
+| `:Misura(anno)` (candidato; scartato)      | OP3         | invariati → si aggiunge `NodeIndexSeekByRange`            | 787.049 → 863.309    | 196 → 3.177     | `neo4j/profile/OP3_misura_anno_prima.txt`, `…_dopo.txt`                               |
+| `:Osservazione(anno)` (candidato; scartato) | OP1        | invariati (indice non usato)                              | 4.554 → 4.554        | 12 → 14         | `neo4j/profile/OP1_osservazione_anno_prima.txt`, `…_dopo.txt`                         |
+| `CONTIENE(supera_eqs_media)` (candidato; scartato) | OP8a | invariati (indice non usato)                              | 224.619 → 224.619    | 40 → 42         | `neo4j/profile/OP8a_contiene_supera_prima.txt`, `…_dopo.txt`                          |
+
+Misure con `PROFILE`, terza esecuzione di tre (cache calda), riproducibili con `neo4j/profile.sh`.
+
+`:Cella(h3)`: tutte le operazioni sul territorio partono da una cella. Senza indice Neo4j scorre le 72.755 celle per trovarla (`NodeByLabelScan`); con l'indice creato dal vincolo di unicità la trova subito (`NodeUniqueIndexSeek`): db hits −97%, tempo da 34 a 7 ms. Da lì prosegue lungo le relazioni senza altri indici: in un grafo l'indice serve a trovare il punto di partenza, non a filtrare.
+
+`:Misura(anno)`: candidato per il filtro sugli anni di OP3. Con l'indice il pianificatore aggiunge una seconda partenza (le misure 2012–2023 lette dall'indice) e unisce i due rami: db hits +10%, tempo da 196 a 3.177 ms, 16 volte peggio. Scartato: le misure si raggiungono già dalla sostanza, e controllare l'anno su quelle costa meno che leggerle tutte dall'indice.
+
+`:Osservazione(anno)`: candidato per le osservazioni della cella nell'anno (OP1). Il piano non cambia e l'indice non viene usato: si arriva alle osservazioni dalla cella e l'anno si controlla solo su quelle. Scartato: occuperebbe spazio e rallenterebbe le scritture senza beneficio.
+
+`CONTIENE(supera_eqs_media)`: candidato per i superamenti di OP8. Non viene usato: le misure si raggiungono dalle celle vicine e il superamento si controlla sulle loro relazioni `CONTIENE`. Un indice su 8,3 milioni di relazioni per un valore vero/falso, poco selettivo, non aiuta a scegliere il punto di partenza. Scartato.
+
+Indici finali: gli 11 creati dai vincoli più i 2 `LOOKUP` di sistema (13 in `SHOW INDEXES`).
 
 ## 5. Query in Cypher
 
-| OP | File MongoDB | File Cypher | Più semplice da scrivere e perché (1 riga) |
-|----|--------------|-------------|--------------------------------------------|
-| | | | |
+| OP  | File MongoDB                                  | File Cypher                                                            | Più semplice da scrivere e perché (1 riga) |
+| --- | --------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------ |
+| OP1 | `homework1/queries/P2_scheda_area.js`         | `neo4j/queries/OP1.cypher`                                             | Cypher: ogni pressione è un percorso che parte dalla cella (un `CALL` per ramo); in MongoDB servono sei `$lookup` su collezioni diverse. |
+| OP3 | `homework1/queries/P1_profilo_sostanza.js`    | `neo4j/queries/OP3.cypher`                                             | Pari: in entrambi è un raggruppamento sugli esiti di una sostanza; in Cypher la soglia arriva dal nodo `Sostanza` senza `$lookup`. |
+| OP4 | `homework1/queries/P3_pressioni_confronto.js` | `neo4j/queries/OP4.cypher`                                             | Cypher: i vicini sono nel grafo (`VICINA*0..1`); in MongoDB li calcola l'applicazione e li passa con `$in`. |
+| OP8 | `mongodb/OP8.py`                              | `neo4j/queries/OP8a_entro_3_celle.cypher`, `neo4j/queries/OP8b_piu_vicina.cypher` | Cypher è più corto (`VICINA*0..3`, `SHORTEST 1`), ma fragile: con un altro filtro o un'altra partenza `SHORTEST` non termina; in MongoDB gli anelli H3 si calcolano nell'applicazione, codice più lungo ma prevedibile. |
 
 ## 6. Analisi comparativa (max 600 parole)
 
