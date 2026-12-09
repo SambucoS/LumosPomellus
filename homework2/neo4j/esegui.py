@@ -5,8 +5,11 @@ Uso (dalla cartella principale del repository, con Neo4j acceso):
   python homework2/neo4j/esegui.py homework2/neo4j/queries/OP1.cypher
   python homework2/neo4j/esegui.py homework2/neo4j/queries/*.cypher
   python homework2/neo4j/esegui.py homework2/neo4j/queries/OP3.cypher --profile homework2/neo4j/profile/OP3_dopo.txt
+  python homework2/neo4j/esegui.py homework2/neo4j/schema/vincoli.cypher          # piu' istruzioni separate da ;
+  python homework2/neo4j/esegui.py -c "DROP INDEX misura_anno IF EXISTS"         # un'istruzione al volo
 
-Ogni file contiene una sola istruzione Cypher (i commenti // sono ammessi).
+Un file puo' contenere piu' istruzioni, ciascuna chiusa da ; a fine riga (i commenti // sono ammessi);
+con --profile il file deve contenerne una sola.
 Con --profile la query viene eseguita --ripeti volte (default 3, per avere la cache calda): il file riporta il piano
 dell'ultima esecuzione, con operatore, db hits e righe per ogni passo, e i tempi di tutte le esecuzioni.
 """
@@ -22,9 +25,19 @@ URI = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
 UTENTE = os.environ.get("NEO4J_USER", "neo4j")
 
 
-def leggi(percorso):
-    testo = Path(percorso).read_text(encoding="utf-8").strip()
-    return testo[:-1] if testo.endswith(";") else testo
+def istruzioni(testo):
+    """Divide il testo in istruzioni: ognuna finisce con ; a fine riga."""
+    blocchi, corrente = [], []
+    for riga in testo.splitlines():
+        corrente.append(riga)
+        if riga.rstrip().endswith(";"):
+            blocchi.append("\n".join(corrente).rstrip()[:-1])
+            corrente = []
+    if "\n".join(corrente).strip():
+        blocchi.append("\n".join(corrente))
+    # tiene solo i blocchi con qualcosa oltre ai commenti
+    return [b.strip() for b in blocchi
+            if any(r.strip() and not r.strip().startswith("//") for r in b.splitlines())]
 
 
 def db_hits_totali(nodo):
@@ -55,28 +68,36 @@ def operatori_di_accesso(nodo, trovati=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("file", nargs="+")
+    ap.add_argument("file", nargs="*")
+    ap.add_argument("-c", "--comando", action="append", default=[], help="istruzione Cypher da eseguire (ripetibile)")
     ap.add_argument("--profile", metavar="USCITA", help="esegue con PROFILE e salva il piano in questo file")
     ap.add_argument("--ripeti", type=int, default=3, help="esecuzioni con --profile (si riporta l'ultima)")
     args = ap.parse_args()
-    if args.profile and len(args.file) != 1:
+    if args.profile and (len(args.file) != 1 or args.comando):
         sys.exit("--profile vuole un solo file .cypher")
+    lavori = [(f"-c {c}", [c.rstrip().rstrip(";")]) for c in args.comando]
+    lavori += [(f, istruzioni(Path(f).read_text(encoding="utf-8"))) for f in args.file]
+    if not lavori:
+        sys.exit("indicare almeno un file .cypher o un --comando")
 
     password = os.environ.get("NEO4J_PASSWORD")
     driver = GraphDatabase.driver(URI, auth=(UTENTE, password) if password else None)
     with driver.session() as s:
-        for f in args.file:
-            query = leggi(f)
+        for f, elenco in lavori:
             print(f"==== {f}")
             if not args.profile:
-                res = s.run(query)
-                righe = [r.data() for r in res]
-                somm = res.consume()
-                for r in righe:
-                    print(json.dumps(r, ensure_ascii=False, default=str))
-                ms = somm.result_available_after + somm.result_consumed_after
-                print(f"-- {len(righe)} righe, {ms} ms")
+                for query in elenco:
+                    res = s.run(query)
+                    righe = [r.data() for r in res]
+                    somm = res.consume()
+                    for r in righe:
+                        print(json.dumps(r, ensure_ascii=False, default=str))
+                    ms = somm.result_available_after + somm.result_consumed_after
+                    print(f"-- {len(righe)} righe, {ms} ms")
                 continue
+            if len(elenco) != 1:
+                sys.exit("--profile vuole un file con una sola istruzione")
+            query = elenco[0]
             tempi = []
             for _ in range(max(1, args.ripeti)):
                 res = s.run("PROFILE " + query)

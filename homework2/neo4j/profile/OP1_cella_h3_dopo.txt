@@ -1,0 +1,53 @@
+File: homework2/neo4j/queries/OP1.cypher
+Righe restituite: 1
+db hits totali: 4554
+Operatori di accesso: NodeUniqueIndexSeek
+Tempi (ms) delle 3 esecuzioni: [397, 7, 7]  -> riportato: 7
+
+Piano (PROFILE, ultima esecuzione):
++ProduceResults@neo4j  [righe 1, db hits 0]  cella, anno, lucciole, luce_e_suolo, pesticidi, turismo
+  +Projection@neo4j  [righe 1, db hits 0]  cache[c.h3] AS cella, {zone: zone, regioni: regioni} AS turismo
+    +Apply@neo4j  [righe 1, db hits 0]  
+      +Apply@neo4j  [righe 1, db hits 0]  
+        +Projection@neo4j  [righe 1, db hits 0]  {stazioni: stazioni, sostanze_sopra_soglia: sopra} AS pesticidi
+          +Apply@neo4j  [righe 1, db hits 0]  
+            +Apply@neo4j  [righe 1, db hits 0]  
+              +Apply@neo4j  [righe 1, db hits 0]  
+                +Apply@neo4j  [righe 1, db hits 0]  
+                  +Projection@neo4j  [righe 1, db hits 0]  $autostring_0 AS h3, $autoint_1 AS anno
+                  +NodeUniqueIndexSeek@neo4j  [righe 1, db hits 2]  UNIQUE c:Cella(h3) WHERE h3 = h3, cache[c.h3]
+                +EagerAggregation@neo4j  [righe 1, db hits 0]  collect({fonte: fonte, record: record, con_lucciole: con_lucciole}) AS lucciole
+                  +Filter@neo4j  [righe 1, db hits 0]  fonte IS NOT NULL
+                    +EagerAggregation@neo4j  [righe 1, db hits 379]  o.fonte AS fonte, count(o) AS record, sum(CASE
+  WHEN o.presente THEN $autoint_2
+  ELSE $autoint_3
+END) AS con_lucciole
+                      +OptionalExpand(All)@neo4j  [righe 8, db hits 1355]  (c)<-[:IN_CELLA]-(o) WHERE o:Osservazione AND o.anno = anno
+                        +Argument@neo4j  [righe 1, db hits 0]  c, anno
+              +EagerAggregation@neo4j  [righe 1, db hits 0]  collect({tipo: tipo, pixel: pixel, anno_luce: anno_luce, luce_media: luce_media, perdita_cumulata_media_pct: perdita_cumulata_media_pct, bosco_medio_pct: bosco_medio_pct, urbano_medio_pct: urbano_medio_pct}) AS luce_e_suolo
+                +EagerAggregation@neo4j  [righe 2, db hits 220]  cache[p.tipo] AS tipo, avg(p[$autostring_8 + toString(anno_luce)]) AS luce_media, max(anno_luce) AS anno_luce, avg(cache[p.uso_bosco]) AS bosco_medio_pct, avg(p[$autostring_9 + toString(anno)]) AS perdita_cumulata_media_pct, avg(cache[p.uso_urbano]) AS urbano_medio_pct, count(p) AS pixel
+                  +CacheProperties@neo4j  [righe 55, db hits 220]  cache[p.tipo], cache[p.uso_bosco], cache[p.uso_urbano]
+                    +Projection@neo4j  [righe 55, db hits 760]  [y IN range(anno, $autoint_5, $autoint_6) WHERE p[$autostring_4 + toString(y)] IS NOT NULL][$autoint_7] AS anno_luce
+                      +Filter@neo4j  [righe 55, db hits 728]  p:Pixel
+                        +Expand(All)@neo4j  [righe 364, db hits 365]  (c)<-[:IN_CELLA]-(p)
+                          +Argument@neo4j  [righe 1, db hits 0]  c, anno
+            +EagerAggregation@neo4j  [righe 1, db hits 220]  count(DISTINCT st) AS stazioni, collect_distinct(CaseExpression(None,ArraySeq((IsNotNull(Variable(x)),MapExpression(ArraySeq((PropertyKeyName(nome),Property(Variable(x),PropertyKeyName(nome))), (PropertyKeyName(limite_ug_l),Property(Variable(r),PropertyKeyName(loq_mediano_ug_l))), (PropertyKeyName(soglia_ug_l),Property(Variable(x),PropertyKeyName(eqs_media_annua_ug_l))), (PropertyKeyName(giudicabile),GreaterThanOrEqual(Property(Variable(x),PropertyKeyName(eqs_media_annua_ug_l)),FunctionInvocation(FunctionName(Namespace(List()),coalesce),false,ArraySeq(Property(Variable(r),PropertyKeyName(loq_mediano_ug_l)), AutoExtractedParameter(autodouble_10,Any,UnknownSize)),ArgumentUnordered,false,false,None))))))),None)) AS sopra
+              +OptionalExpand(All)@neo4j  [righe 2, db hits 217]  (m)-[r:CONTIENE]->(x) WHERE r.supera_eqs_media = true AND x:Sostanza
+                +Optional@neo4j  [righe 2, db hits 0]  c, anno
+                  +Filter@neo4j  [righe 2, db hits 8]  m.anno = anno AND m:Misura
+                    +Expand(All)@neo4j  [righe 2, db hits 4]  (st)-[:HA_MISURA]->(m)
+                      +Filter@neo4j  [righe 2, db hits 6]  st:Stazione
+                        +Expand(All)@neo4j  [righe 3, db hits 4]  (c)<-[:COPRE]-(st)
+                          +Argument@neo4j  [righe 1, db hits 0]  c, anno
+        +EagerAggregation@neo4j  [righe 1, db hits 15]  collect(CASE
+  WHEN z IS NOT NULL THEN {zona: z.id, nota_per_lucciole: z.nota_per_lucciole, visite_nella_cella: round(v.visite * k.peso)}
+END) AS zone
+          +OptionalExpand(All)@neo4j  [righe 1, db hits 31]  (z)-[:HA_VISITE]->(v) WHERE v.anno = anno AND v:Visite
+            +OptionalExpand(All)@neo4j  [righe 1, db hits 10]  (c)<-[k:COPRE]-(z) WHERE z:ZonaTuristica
+              +Argument@neo4j  [righe 1, db hits 0]  c, anno
+      +EagerAggregation@neo4j  [righe 1, db hits 0]  collect(CASE
+  WHEN g IS NOT NULL THEN {regione: g.id, notti_nella_cella: round(n.notti * k.peso)}
+END) AS regioni
+        +OptionalExpand(All)@neo4j  [righe 1, db hits 0]  (g)-[:HA_NOTTI]->(n) WHERE n.anno = anno AND n:Notti
+          +OptionalExpand(All)@neo4j  [righe 1, db hits 10]  (c)<-[k:COPRE]-(g) WHERE g:RegioneTurismo
+            +Argument@neo4j  [righe 1, db hits 0]  c, anno
