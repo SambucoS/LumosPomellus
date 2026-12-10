@@ -5,7 +5,7 @@
 WITH 'CAS_138261-41-3' AS sid
 MATCH (x:Sostanza {id: sid})<-[r:CONTIENE]-(m:Misura)
 WHERE 2012 <= m.anno <= 2023 AND m.nel_perimetro
-WITH x, m.area AS area, r, coalesce(r.loq_mediano_ug_l, 1e9) <= x.eqs_media_annua_ug_l AS giudicabile
+WITH x, m.area AS area, r, coalesce(r.loq_mediano_ug_l, 0) <= x.eqs_media_annua_ug_l AS giudicabile
 WITH x, area,
      count(*) AS stazioni_anno,
      sum(CASE WHEN giudicabile THEN 1 ELSE 0 END) AS giudicabili,

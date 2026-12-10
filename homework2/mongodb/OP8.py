@@ -41,8 +41,8 @@ def superamenti(distanze):
         {"$match": {"sostanze.supera_eqs_media": True}},
         {"$lookup": {"from": "sostanze", "localField": "sostanze.id", "foreignField": "_id", "as": "s"}},
         {"$set": {"s": {"$first": "$s"}}},
-        # come in homework 1 (P1, P2, Q2): conta solo se il limite del laboratorio e' sotto la soglia
-        {"$match": {"$expr": {"$lte": [{"$ifNull": ["$sostanze.loq_mediano_ug_l", 1e9]},
+        # come in homework 1 (P1, P2): conta solo se il limite del laboratorio e' sotto la soglia
+        {"$match": {"$expr": {"$lte": [{"$ifNull": ["$sostanze.loq_mediano_ug_l", 0]},
                                        "$s.eqs.media_annua_ug_l"]}}},
         {"$set": {"distanza": {"$arrayElemAt": [list(distanze.values()),
                                                 {"$indexOfArray": [codici, "$celle.h3"]}]}}},

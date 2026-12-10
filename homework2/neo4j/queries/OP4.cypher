@@ -1,18 +1,27 @@
 // OP4 — Pressioni a confronto in una cella e nelle 6 adiacenti, con e senza lucciole.
 // Equivalente MongoDB: homework1/queries/P3_pressioni_confronto.js
-// In MongoDB i vicini li calcola l'applicazione (h3.grid_disk) e li passa con $in; qui sono le relazioni VICINA.
-WITH '8544ca17fffffff' AS h3, 2023 AS anno
+WITH '8544ca03fffffff' AS h3, 2023 AS anno
 MATCH (:Cella {h3: h3})-[:VICINA*0..1]->(c:Cella)
 MATCH (p:Pixel)-[:IN_CELLA]->(c)
-WITH c, anno, p.tipo = 'osservazione' AS con_lucciole,
-     count(p) AS pixel,
+WITH c, anno, p.tipo AS tipo,
+     count(p) AS n,
+     sum(p.lucciole) AS lucciole,
+     avg(p.chioma_2000_pct) AS chioma_media,
+     avg(p.uso_bosco) AS bosco_medio,
      avg(p['luce_nw_' + toString(anno)]) AS luce_media,
-     avg(p['perdita_cum_pct_' + toString(anno)]) AS perdita_cumulata_media_pct,
-     avg(p.uso_bosco) AS bosco_medio_pct
+     avg(p['perdita_cum_pct_' + toString(anno)]) AS perdita_media
 CALL (c, anno) {
-  OPTIONAL MATCH (z:ZonaTuristica)-[k:COPRE]->(c)
+  OPTIONAL MATCH (c)<-[k:COPRE]-(z:ZonaTuristica)
   OPTIONAL MATCH (z)-[:HA_VISITE]->(v:Visite {anno: anno})
-  RETURN round(coalesce(sum(v.visite * k.peso), 0)) AS visite_nella_cella
+  RETURN collect(CASE WHEN z IS NOT NULL THEN {_id: z.id, quota: v.visite * k.peso} END) AS zone_USA,
+         CASE WHEN count(z) > 0 THEN sum(v.visite * k.peso) END AS visite_cella
 }
-RETURN c.h3 AS cella, con_lucciole, pixel, luce_media, perdita_cumulata_media_pct, bosco_medio_pct, visite_nella_cella
-ORDER BY visite_nella_cella DESC, cella, con_lucciole DESC
+CALL (c, anno) {
+  OPTIONAL MATCH (c)<-[k:COPRE]-(rg:RegioneTurismo)
+  OPTIONAL MATCH (rg)-[:HA_NOTTI]->(nt:Notti {anno: anno})
+  RETURN collect(CASE WHEN rg IS NOT NULL THEN {_id: rg.nome, quota: nt.notti * k.peso} END) AS regioni_UE,
+         CASE WHEN count(rg) > 0 THEN sum(nt.notti * k.peso) END AS notti_cella
+}
+RETURN c.h3 AS cella, tipo, n, lucciole, chioma_media, bosco_medio, luce_media, perdita_media,
+       zone_USA, regioni_UE, visite_cella, notti_cella
+ORDER BY luce_media DESC;
