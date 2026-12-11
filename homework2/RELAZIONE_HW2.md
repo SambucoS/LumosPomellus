@@ -173,11 +173,18 @@ Con OP4 (P3_pressioni_confronto.js contro OP4.cypher), su lucciole_sample, per l
 - in MongoDB richiede due $lookup con $filter sugli array visite e notti (una pipeline di circa 120 righe);
 - in Cypher è un OPTIONAL MATCH in una sottoquery per ramo.
 
+Con `OP1` (`P2_scheda_area.js` contro `OP1.cypher`), per la cella `851fb013fffffff` e l'anno 2023, la scheda coincide in ogni campo.
+
+- MongoDB la costruisce con cinque `$lookup`;
+- Cypher con cinque blocchi `CALL` che partono dalla stessa cella, ognuno con la sua aggregazione e la sua colonna.
+
 ### Vantaggi e limiti
 
 **Vantaggio di Neo4j.** Le relazioni sono esplicite e si percorrono direttamente: in OP4 le sette celle si ottengono con [:VICINA*0..1] e il turismo con COPRE e HA_VISITE, tutto dentro la query. In MongoDB l'applicazione deve prima calcolare le celle con h3.grid_disk e passarle con $in, e ogni collegamento tra collezioni richiede un $lookup.
 
-**Limite di Neo4j.** Nel grafo le serie annuali di Pixel sono proprietà con l'anno nel nome (luce*nw_2023): per un anno solo bastano p['luce_nw*' + anno], ma per ragionare su più anni insieme bisogna elencare le proprietà o ricavarle da keys(p), e ogni anno nuovo è una proprietà nuova. In MongoDB l'anno è un valore dell'array anni, quindi si filtra con $filter o si scorre con $unwind come qualsiasi altro dato.
+**Limite di Neo4j.** Nel grafo le serie annuali di `Pixel` sono proprietà con l'anno nel nome (`luce_nw_2023`): per un anno solo basta `p['luce_nw_' + anno]`, ma per ragionare su più anni insieme bisogna elencare le proprietà o ricavarle da `keys(p)`, e ogni anno nuovo è una proprietà nuova. In MongoDB l'anno è un valore dell'array `anni`, quindi si filtra con `$filter` o si scorre con `$unwind` come qualsiasi altro dato.
+
+Lo stesso vale in `OP1`: per l'ultimo anno disponibile di ogni pixel si costruiscono i nomi delle proprietà (`range` e `luce_nw_<anno>`), mentre in MongoDB basta filtrare l'array `anni`.
 
 ### Prestazioni delle query
 
@@ -185,8 +192,11 @@ Con OP4 (P3_pressioni_confronto.js contro OP4.cypher), su lucciole_sample, per l
 | ----- | -----------: | ---------: | ------------------------------------: | -------------: |
 | `OP3` |          250 |          7 |                             672 / 672 |          7.606 |
 | `OP4` |           47 |         13 |                             220 / 221 |          3.336 |
+| `OP1` |           55 |          5 |                          non rilevati |            913 |
 
 Su `lucciole_sample`, mediana di cinque esecuzioni dopo una di riscaldamento. I tempi oscillano molto tra le esecuzioni (per `OP4` in Neo4j da 5 a 126 ms) e il campione è piccolo: sono ordini di grandezza, non un vantaggio dimostrato. Documenti e db hits sono unità diverse e non si confrontano.
+
+In `OP1` 718 dei 913 db hits sono la lettura delle relazioni `CONTIENE`: `supera_eqs_media` si controlla sulla relazione dopo averla letta. Per `OP1` MongoDB non ha documenti esaminati da riportare, perché la pipeline parte da `$documents`. I tempi non sono presi nello stesso punto (Compass per MongoDB, Browser per Neo4j).
 
 ### Un'idea diffusa smentita o ridimensionata dai nostri dati
 
