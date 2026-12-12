@@ -7,8 +7,8 @@ attorno alla cella di partenza) e le passa alla pipeline con $in sul campo indic
   (a) entro 3 celle, distanza per distanza: un'unica pipeline sugli anelli 0..3;
   (b) la stazione piu' vicina: si allarga un anello alla volta (0, 1, 2, ...) finche' si trova qualcosa.
 
-I tempi della relazione (sez. 6) sono presi con OP8.js (stesse pipeline, anelli di celle gia' calcolati con H3):
-qui il calcolo degli anelli si aggiunge a ogni esecuzione.
+I tempi della relazione (sez. 6) sono presi con homework2/misure_tempi.py, che esegue questo script e legge il
+profiler di MongoDB: contano solo le pipeline, non il calcolo degli anelli con H3 (i ms stampati qui sotto lo includono).
 
 Parametri (tutti opzionali; i valori di default sono quelli usati per i confronti con Neo4j):
   --db         database MongoDB (default: lucciole_sample, lo stesso dataset di Neo4j)

@@ -11,7 +11,10 @@ homework2/
 ├── README.md                    questo file
 ├── RELAZIONE_HW2.md             relazione
 ├── diagramma.png                modello del grafo (da CALL db.schema.visualization())
+├── misure_tempi.py              tempi lato server di OP1, OP3, OP4, OP8a, OP8b nei due database
+├── misure_tempi.txt             risultati di misure_tempi.py (sezione 6 della relazione)
 ├── requirements.txt             librerie Python (neo4j, pymongo, h3)
+├── slides.pptx                  presentazione (12 slide)
 ├── mongodb/
 │   └── OP8.py                   OP8 in MongoDB (anelli H3 calcolati in Python, poi $in)
 └── neo4j/
@@ -26,8 +29,9 @@ homework2/
     │   ├── OP8a_entro_3_celle.cypher   stazioni sopra soglia entro 3 celle
     │   └── OP8b_piu_vicina.cypher      stazione sopra soglia più vicina
     ├── esegui.py                esegue file .cypher o istruzioni singole; con --profile salva il piano
+    ├── indaga_op8b.py           quattro formulazioni del cammino minimo di OP8b, con limite di 30 s
     ├── profile.sh               misure di PROFILE prima e dopo ogni indice
-    └── profile/                 piani salvati da profile.sh
+    └── profile/                 piani salvati da profile.sh e indagine_op8b.txt
 ```
 
 Le versioni MongoDB di OP1, OP3 e OP4 sono quelle dell'homework 1:
@@ -121,3 +125,29 @@ Per una misura singola:
 ```bash
 python homework2/neo4j/esegui.py homework2/neo4j/queries/OP3.cypher --profile homework2/neo4j/profile/OP3_prova.txt
 ```
+
+## Tempi delle query nei due database
+
+Con MongoDB e Neo4j accesi e il campione caricato in entrambi:
+
+```bash
+python homework2/misure_tempi.py
+```
+
+Per ogni operazione: un'esecuzione di riscaldamento e cinque misurate (`--ripeti` per cambiarle), di cui si
+riporta la mediana con minimo e massimo. MongoDB: tempo del profiler (`system.profile.millis`, risoluzione 1 ms)
+e documenti/chiavi esaminati, eseguendo i file consegnati (`homework1/queries/P*.js` con `mongosh`, `OP8.py`;
+il calcolo H3 di `OP8.py` è fuori dal tempo). Neo4j: tempo del server (`result_available_after` +
+`result_consumed_after`) e db hits da un'esecuzione con `PROFILE`. Il livello del profiler viene ripristinato alla
+fine. Risultati in `homework2/misure_tempi.txt`; la sintesi è nella sezione 6 della relazione.
+
+## Indagine sul cammino minimo di OP8b
+
+```bash
+python homework2/neo4j/indaga_op8b.py
+```
+
+Confronta quattro formulazioni (`SHORTEST 1` con la condizione nel pattern, `SHORTEST 1` verso arrivi già raccolti,
+`shortestPath` verso ogni arrivo, distanze con `VICINA*0..15` e minimo) da Firenze e da Elkmont, anno 2019: per
+ognuna stampa gli operatori di espansione dell'`EXPLAIN` e la esegue con un limite di 30 s. Risultati in
+`homework2/neo4j/profile/indagine_op8b.txt`; sono citati nelle sezioni 6 e 7 della relazione.

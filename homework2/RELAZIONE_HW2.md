@@ -13,7 +13,8 @@ Gioia Iannuzzi, IE22700036
 | OP1 | **Scheda di un'area** (da HW1): per una cella e un anno, le lucciole osservate e le pressioni che vi agiscono (luce, suolo, sostanze sopra soglia, turismo)                             | R          | A                 | cella (uguaglianza), anno (uguaglianza)                                                                                   | È la schermata principale dell'atlante: ogni consultazione della mappa apre la scheda di una o più celle.                                                               |
 | OP3 | **Profilo di una sostanza** (da HW1): dove e quante volte un pesticida è stato rilevato e ha superato la soglia, Europa e USA a confronto                                               | R          | M                 | sostanza (uguaglianza), superamento della soglia (sì/no), anno (intervallo); raggruppamento per area                      | Analisi mirate dei ricercatori, qualche volta a settimana.                                                                                                              |
 | OP4 | **Pressioni a confronto** (da HW1): per una cella e le sue 6 adiacenti, luce, suolo e turismo dove ci sono lucciole e dove no                                                           | R          | M                 | cella e suoi vicini (insieme di codici), presenza di lucciole (uguaglianza), anno; ordinamento per luce media             | Relazioni e piani di gestione degli enti parco, periodici. In MongoDB i 6 vicini li calcola l'applicazione e li passa con `$in`; in Neo4j sono relazioni già nel grafo. |
-| OP8 | **Pressione più vicina** (nuova, grafo): da una cella con lucciole, le stazioni con un superamento giudicabile entro 3 celle di distanza, e la più vicina (cammino più breve, in celle) | R          | M                 | cella di partenza (uguaglianza), distanza in celle (0–3), anno (uguaglianza), superamento della soglia (sì), LOQ ≤ soglia | Estende OP4: i pesticidi agiscono anche da più lontano, e gli enti parco vogliono sapere da dove arrivano e a che distanza.                                             |
+| OP8a | **Pressione entro 3 celle** (nuova, grafo): da una cella con lucciole, le stazioni con un superamento giudicabile entro 3 celle di distanza | R | M | cella di partenza (uguaglianza), distanza in celle (0–3), anno (uguaglianza), superamento della soglia (sì), LOQ ≤ soglia | Estende OP4: i pesticidi agiscono anche da più lontano, e gli enti parco vogliono sapere da dove arrivano e a che distanza. |
+| OP8b | **Pressione più vicina** (nuova, grafo): da una cella con lucciole, la cella più vicina con un superamento giudicabile (cammino più breve, in celle) | R | M | cella di partenza (uguaglianza), distanza in celle (minima, fino a 15), anno (uguaglianza), superamento della soglia (sì), LOQ ≤ soglia | Completa OP8a: dà la distanza della fonte più vicina anche oltre le 3 celle. |
 
 ## 2. Modellazione a grafo (max 120 parole per elemento)
 
@@ -45,13 +46,13 @@ Rischio al crescere dei dati (supernodi): un pixel può avere moltissime `SU_PIX
 
 Elemento del dominio 3 (Stazione – Misura – Sostanza):
 
-Scelta (nodo / relazione / proprietà / label): `(:Stazione)-[:HA_MISURA]->(:Misura {anno})-[:CONTIENE {n, rilevate, media_ug_l, supera_eqs_media, …}]->(:Sostanza)` e `(:Stazione)-[:COPRE {peso, origine}]->(:Cella)`. I risultati per sostanza stanno sulla relazione `CONTIENE`; le soglie sono proprietà della sostanza.
+Scelta (nodo / relazione / proprietà / label): `(:Stazione)-[:HA_MISURA]->(:Misura {anno})-[:CONTIENE {n, rilevate, media_ug_l, supera_eqs_media, …}]->(:Sostanza)` e `(:Stazione)-[:COPRE {peso, origine}]->(:Cella)`, con le celle prese dalla posizione o, senza coordinate, dal corpo idrico. I risultati per sostanza stanno su `CONTIENE`; le soglie sono proprietà della sostanza.
 
-Alternativa scartata: una relazione diretta Stazione → Sostanza con l'anno come proprietà, senza nodo Misura. La stazione-anno, che è l'unità su cui lavorano OP1 e OP8, non sarebbe più un nodo ma un valore ripetuto su più relazioni, e in OP3 l'anno si filtrerebbe su una proprietà di relazione invece che sul nodo Misura. Nei nostri dati, alcune misure annuali non contengono sostanze: con quel modello non sarebbero più rappresentabili. Rispecchia inoltre meno bene misure_annuali di MongoDB, che ha un documento per stazione e anno.
+Alternativa scartata: una relazione diretta Stazione → Sostanza con l'anno come proprietà. La stazione-anno, unità di OP1 e OP8, diventerebbe un valore ripetuto su più relazioni, OP3 filtrerebbe l'anno su una relazione e le misure annuali senza sostanze non sarebbero rappresentabili.
 
 Operazioni che motivano la scelta: OP1, OP3, OP8.
 
-Rischio al crescere dei dati (supernodi): le sostanze più comuni hanno decine di migliaia di `CONTIENE` entranti e OP3 le percorre tutte, anche per gli anni esclusi dal filtro, perché l'anno sta sulla `Misura`.
+Rischio al crescere dei dati (supernodi): le sostanze più comuni hanno decine di migliaia di `CONTIENE` entranti e OP3 le percorre tutte, anche per gli anni esclusi, perché l'anno sta sulla `Misura`.
 
 ---
 
@@ -128,16 +129,16 @@ Vincoli definiti: 11 vincoli di unicità, uno per label sulla chiave (`Cella.h3`
 
 Cosa garantiva $jsonSchema e ora non è più garantito, e come lo si compensa: tipi, `enum`, range, pattern, `maxItems` e pesi delle celle che sommano a 1. Si compensa nello script di import e con query di controllo da lanciare dopo ogni carico (es. stazioni con somma dei `peso` ≠ 1).
 
-| Indice                                             | OP misurata | Neo4j Operatore prima → dopo                   | db hits prima → dopo | ms prima → dopo | File PROFILE                                                            |
+| Indice                                             | OP che lo usano | Neo4j Operatore prima → dopo                   | db hits prima → dopo | ms prima → dopo | File PROFILE                                                            |
 | -------------------------------------------------- | ----------- | ---------------------------------------------- | -------------------- | --------------- | ----------------------------------------------------------------------- |
-| `:Cella(h3)` (dal vincolo; tenuto)                 | OP1         | `NodeByLabelScan` → `NodeUniqueIndexSeek`      | 51.046 → 913         | 30 → 44         | `homework2/neo4j/profile/OP1_cella_h3_prima.txt`, `…_dopo.txt`          |
+| `:Cella(h3)` (dal vincolo; tenuto)                 | OP1, OP4, OP8 (misurato su OP1) | `NodeByLabelScan` → `NodeUniqueIndexSeek`      | 51.046 → 913         | 30 → 44         | `homework2/neo4j/profile/OP1_cella_h3_prima.txt`, `…_dopo.txt`          |
 | `:Misura(anno)` (candidato; scartato)              | OP3         | invariati → si aggiunge `NodeIndexSeekByRange` | 7.606 → 6.572        | 11 → 22         | `homework2/neo4j/profile/OP3_misura_anno_prima.txt`, `…_dopo.txt`       |
 | `:Osservazione(anno)` (candidato; scartato)        | OP1         | invariati (indice non usato)                   | 913 → 913            | 3 → 3           | `homework2/neo4j/profile/OP1_osservazione_anno_prima.txt`, `…_dopo.txt` |
-| `CONTIENE(supera_eqs_media)` (candidato; scartato) | OP8a        | invariati (indice non usato)                   | 1.426 → 1.426        | 2 → 3           | `homework2/neo4j/profile/OP8a_contiene_supera_prima.txt`, `…_dopo.txt`  |
+| `CONTIENE(supera_eqs_media)` (candidato; scartato) | OP1, OP8 (misurato su OP8a) | invariati (indice non usato)                   | 1.426 → 1.426        | 2 → 3           | `homework2/neo4j/profile/OP8a_contiene_supera_prima.txt`, `…_dopo.txt`  |
 
-Misure con `PROFILE`, terza esecuzione di tre (cache calda), riproducibili con `homework2/neo4j/profile.sh`.
+Misure con `PROFILE` su `lucciole_sample` (sezione 6), terza esecuzione di tre (cache calda), riproducibili con `homework2/neo4j/profile.sh`.
 
-`:Cella(h3)`: tutte le operazioni sul territorio partono da una cella. Senza indice Neo4j scorre le 72.755 celle per trovarla (`NodeByLabelScan`); con l'indice creato dal vincolo di unicità la trova subito (`NodeUniqueIndexSeek`): db hits −98% (da 51.046 a 913); il tempo non migliora (30 e 44 ms, entro il rumore delle misure): con 72.755 celle la scansione costa pochi millisecondi, e il vantaggio dell'indice sta negli accessi, che crescerebbero con il numero di celle. Da lì prosegue lungo le relazioni senza altri indici: in un grafo l'indice serve a trovare il punto di partenza, non a filtrare.
+`:Cella(h3)`: tutte le operazioni sul territorio partono da una cella. Senza indice Neo4j scorre tutte le celle (`NodeByLabelScan`); con l'indice del vincolo la trova subito (`NodeUniqueIndexSeek`): db hits da 51.046 a 913 (−98%). Il tempo non migliora (30 e 44 ms, entro il rumore): con queste dimensioni la scansione costa poco, ma gli accessi crescono con le celle. In un grafo l'indice serve a trovare il punto di partenza, non a filtrare.
 
 `:Misura(anno)`: candidato per il filtro sugli anni di OP3. Con l'indice il pianificatore aggiunge una lettura per intervallo (`NodeIndexSeekByRange`): db hits −14%, ma il tempo raddoppia, da 11 a 22 ms. Scartato: le misure si raggiungono già dalla sostanza, e controllare l'anno su quelle costa meno che leggerle tutte dall'indice.
 
@@ -151,64 +152,59 @@ Indici finali: gli 11 creati dai vincoli più i 2 `LOOKUP` di sistema (13 in `SH
 
 | OP  | File MongoDB                                  | File Cypher                                                                                           | Più semplice da scrivere e perché (1 riga)                                                                                                                                                                                            |
 | --- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OP1 | `homework1/queries/P2_scheda_area.js`         | `homework2/neo4j/queries/OP1.cypher`                                                                  | Cypher: ogni pressione è un percorso che parte dalla cella (un `CALL` per ramo); in MongoDB servono sei `$lookup` su collezioni diverse.                                                                                              |
+| OP1 | `homework1/queries/P2_scheda_area.js`         | `homework2/neo4j/queries/OP1.cypher`                                                                  | Cypher: ogni pressione è un percorso dalla cella (un `CALL` per ramo), fino a 3 livelli (`Cella ← Stazione → Misura → Sostanza`); in MongoDB cinque `$lookup` (più uno annidato per le sostanze).                                                                                              |
 | OP3 | `homework1/queries/P1_profilo_sostanza.js`    | `homework2/neo4j/queries/OP3.cypher`                                                                  | Pari: in entrambi è un raggruppamento sugli esiti di una sostanza; in Cypher la soglia arriva dal nodo `Sostanza` senza `$lookup`.                                                                                                    |
 | OP4 | `homework1/queries/P3_pressioni_confronto.js` | `homework2/neo4j/queries/OP4.cypher`                                                                  | Cypher: i vicini sono nel grafo (`VICINA*0..1`); in MongoDB li calcola l'applicazione e li passa con `$in`.                                                                                                                           |
-| OP8 | `homework2/mongodb/OP8.py`                    | `homework2/neo4j/queries/OP8a_entro_3_celle.cypher`, `homework2/neo4j/queries/OP8b_piu_vicina.cypher` | Cypher più corto: `VICINA*0..3` e `min(size(v))` in una query; MongoDB calcola gli anelli H3 fuori e li passa con `$in`. Il percorso più breve con `SHORTEST 1` non termina: in `OP8b` si calcolano le distanze e si tiene il minimo. |
+| OP8 | `homework2/mongodb/OP8.py`                    | `homework2/neo4j/queries/OP8a_entro_3_celle.cypher`, `homework2/neo4j/queries/OP8b_piu_vicina.cypher` | Cypher: `VICINA*0..3` (OP8a) e `VICINA*0..15` con `min(size(v))` (OP8b); MongoDB calcola gli anelli H3 nell'applicazione e li passa con `$in`. |
 
 ## 6. Analisi comparativa (max 600 parole)
 
 ### Somiglianze
 
-Somiglianze. A volte il numero di $lookup di MongoDB coincide con quello dei blocchi `CALL` di Cypher: in OP1 abbiamo N `$lookup`e 5`CALL (c, anno)`, uno per ogni fonte da cui raccogliere un dato per cella. I due strumenti arrivano alla stessa struttura per ragioni diverse: in MongoDB il `$lookup`porta i dati collegati, in Cypher il`CALL` evita che i percorsi moltiplichino le righe e dà una riga sola per cella.
+In `OP1` i `$lookup` di MongoDB corrispondono ai blocchi `CALL` di Cypher: cinque `$lookup` (più uno annidato per le sostanze) e cinque `CALL (c, anno)`, uno per ogni fonte da cui raccogliere un dato per cella. Ci si arriva per ragioni diverse: in MongoDB il `$lookup` porta i dati collegati, in Cypher il `CALL` evita che i percorsi moltiplichino le righe e dà una riga sola per cella.
 
 ### Differenze
 
-In MongoDB i collegamenti tra raccolte si ricostruiscono a ogni query (`$lookup`, celle calcolate dall'applicazione); in Neo4j sono relazioni già presenti nel grafo.
+In MongoDB i collegamenti tra raccolte si ricostruiscono a ogni query (`$lookup`, celle vicine calcolate dall'applicazione con H3); in Neo4j sono relazioni già presenti nel grafo.
 
 ### Esempi
 
-Con `OP4` (cella `8544ca03fffffff`, anno 2023) le due versioni restituiscono le stesse 14 righe. Il turismo:
-
-- in MongoDB richiede due `$lookup` con `$filter` (una pipeline di circa 120 righe);
-- in Cypher è un `OPTIONAL MATCH` in una sottoquery per ramo.
-
-Con `OP1` (cella `851fb013fffffff`, anno 2023) la scheda coincide in ogni campo: MongoDB usa cinque `$lookup`, Cypher cinque blocchi `CALL` dalla stessa cella.
-
-Con `OP8` (stazioni sopra soglia attorno a Firenze, 2019) le versioni coincidono: la (a), entro 3 celle, dà distanza 3, una cella, una stazione, Azoxystrobin e Imidacloprid; la (b), la stazione più vicina, la stessa cella a distanza 3.
-
-- In MongoDB l'applicazione calcola gli anelli di celle con H3, li passa con `$in` e assegna la distanza con `$indexOfArray`; la (b) allarga un anello alla volta (4 pipeline);
-- in Cypher bastano `[:VICINA*0..15]` e `min(size(v))`.
+- `OP4` (cella `8544ca03fffffff`, 2023): stesse 14 righe. Il turismo in MongoDB richiede due `$lookup` con `$filter` (circa 120 righe), in Cypher un `OPTIONAL MATCH` in una sottoquery per ramo.
+- `OP1` (cella `851fb013fffffff`, 2023): la scheda coincide in ogni campo.
+- `OP8` (Firenze, 2019): `OP8a` dà distanza 3, una cella, una stazione, Azoxystrobin e Imidacloprid; `OP8b` la stessa cella a distanza 3. In MongoDB l'applicazione calcola gli anelli H3, li passa con `$in` e assegna la distanza con `$indexOfArray` (`OP8b` allarga un anello alla volta, 4 pipeline); in Cypher bastano `[:VICINA*0..15]` e `min(size(v))`.
 
 ### Vantaggi e limiti
 
-**Vantaggio di Neo4j.** Le relazioni si percorrono direttamente (`VICINA`, `COPRE`, `HA_VISITE`). In MongoDB ogni collegamento richiede un `$lookup` e le celle vicine si calcolano fuori dal database. Ma il costo si sposta nel caricamento: le `VICINA` sono precalcolate e collegano solo celle presenti nel grafo, quindi celle mancanti possono cambiare la distanza.
+**MongoDB.** Vantaggi: il validatore (`$jsonSchema`, `$expr`) garantisce tipi, `enum`, range e pesi che sommano a 1; le serie annuali sono array filtrabili con `$filter`; meno spazio. Limiti: ogni collegamento è un `$lookup`; i vicini si calcolano fuori dal database.
 
-**Limite di Neo4j.** Le serie annuali di `Pixel` sono proprietà con l'anno nel nome (`luce_nw_2023`): per un anno basta `p['luce_nw_' + anno]`, per più anni bisogna elencarle o ricavarle da `keys(p)`, e ogni anno nuovo è una proprietà nuova. In MongoDB l'anno è un valore dell'array `anni`, che si filtra con `$filter` o `$unwind`.
+**Neo4j.** Vantaggi: relazioni percorse direttamente (`VICINA`, `COPRE`, `HA_VISITE`), vicinati di lunghezza variabile in una riga. Limiti: solo vincoli di unicità, il resto si controlla nell'import; le serie di `Pixel` sono proprietà con l'anno nel nome (`luce_nw_2023`); le `VICINA` collegano solo celle presenti, quindi celle mancanti possono cambiare la distanza.
+
+**Scenari.** MongoDB per documenti con serie annuali e dati in ingresso da validare; Neo4j per vicinati e distanze tra celle (`OP4`, `OP8`).
 
 ### Prestazioni delle query
 
 | Query  | MongoDB (ms) | Neo4j (ms) | MongoDB: documenti / chiavi esaminati | Neo4j: db hits |
 | ------ | -----------: | ---------: | ------------------------------------: | -------------: |
-| `OP3`  |          250 |          7 |                             672 / 672 |          7.606 |
-| `OP4`  |           47 |         13 |                             220 / 221 |          3.336 |
-| `OP1`  |           55 |          5 |                          non rilevati |            913 |
-| `OP8a` |           99 |          2 |                                 3 / 7 |          1.426 |
-| `OP8b` |           54 |         10 |                          non rilevati |         13.095 |
+| `OP1`  |            2 |          3 |                                 5 / 5 |            913 |
+| `OP3`  |           41 |          6 |                             735 / 735 |          7.606 |
+| `OP4`  |            5 |          4 |                             236 / 237 |          3.336 |
+| `OP8a` | 1 (senza H3) |          1 |                                 5 / 9 |          1.426 |
+| `OP8b` | 0 (senza H3) |          4 |                   5 / 16 (4 pipeline) |         13.095 |
 
-Su `lucciole_sample`, mediana di cinque esecuzioni dopo una di riscaldamento (`OP1` e `OP8a` in MongoDB: otto e quindici esecuzioni). I tempi oscillano (`OP8a` in MongoDB da 67 a 361 ms) e il campione è piccolo. Documenti e db hits non si confrontano; per `OP8a` l'explain copre solo il primo stadio.
+Su `lucciole_sample`: 1000 documenti per collezione con i documenti collegati (`homework1/sample/`), 25.067 celle in Neo4j. Tempi del server con `homework2/misure_tempi.py`: mediana di cinque esecuzioni dopo una di riscaldamento, risoluzione 1 ms. Le prime misure da Compass e Browser contavano i client (fino a 250 ms). Documenti e db hits non si confrontano.
 
-Il tempo di MongoDB per `OP8` viene da `OP8.js` (anelli già calcolati) ed esclude il calcolo con H3, che `OP8.py` ripete a ogni esecuzione. Per `OP8b` Neo4j calcola la distanza di tutte le celle entro 15 salti (422 raggiunte su 721 possibili), MongoDB si ferma al primo anello con risultato; la versione con `SHORTEST 1` non è terminata e non è stata misurata. In `OP1` 718 dei 913 db hits leggono `CONTIENE`, perché `supera_eqs_media` si controlla dopo la lettura. Compass per MongoDB, Browser per Neo4j.
+Tutto è sotto i 10 ms tranne `OP3` in MongoDB, dove Neo4j è circa 7 volte più veloce. In `OP8b` MongoDB si ferma al primo anello con risultato, Neo4j calcola la distanza di tutte le celle entro 15 salti (422 raggiunte su 721); gli anelli H3 li calcola `OP8.py`, fuori dal tempo misurato. In `OP1` 718 dei 913 db hits leggono `CONTIENE`: `supera_eqs_media` si controlla dopo la lettura.
 
-### Un'idea diffusa ridimensionata dai nostri dati
+Risorse, sul database completo: 10,4 milioni di relazioni (8,3 di `CONTIENE`, al posto degli array), import in 9 minuti; il grafo occupa 2,4 GB più 1,3 GB di log, MongoDB 401 MB.
 
-«Un grafo è più veloce quando si attraversano relazioni.» Neo4j è più veloce anche in `OP3`, un raggruppamento con un solo salto e nessun percorso (7 contro 250 ms): il vantaggio non dipende dai percorsi. E il percorso più breve, il caso favorevole al grafo, con `SHORTEST 1` non è terminato, mentre MongoDB, anello per anello, ha risposto in 54 ms. Quello che abbiamo visto è un vantaggio di forma: il dominio è fatto di legami (celle vicine, stazioni che coprono celle, sostanze nelle misure) e in Cypher si scrivono in modo più diretto e più corto.
+### Un'idea diffusa smentita o ridimensionata dai nostri dati
+
+«Un grafo è più veloce quando si attraversano relazioni.» Neo4j è nettamente più veloce solo in `OP3` (6 contro 41 ms), un raggruppamento senza percorsi; nelle operazioni sui percorsi i tempi sono pari, o a favore di MongoDB (`OP8b`). E il percorso più breve con `SHORTEST 1` non è terminato in 30 s: con l'arrivo libero cerca un cammino minimo per ogni coppia di partenza e arrivo, cioè verso tutte le celle candidate (`homework2/neo4j/profile/indagine_op8b.txt`). Il vantaggio visto è di forma: il dominio è fatto di legami, e in Cypher si scrivono in modo più diretto e corto.
 
 ## 7. Riflessione critica e uso dell'AI (max 250 parole)
 
-Parti in cui è stata usata l'AI: per capire e correggere operatori Cypher non visti a lezione (`CALL` con sottoquery, `CASE WHEN … THEN`, `coalesce`);
-per la stesura dello script `profile.sh` che automatizza le misure di PROFILE della sezione 4; per la stesura della relazione.
+Parti in cui è stata usata l'AI: per capire e correggere operatori Cypher non visti a lezione (`CALL` con sottoquery, `CASE WHEN … THEN`, `coalesce`); per la stesura degli script `profile.sh` (misure di PROFILE della sezione 4), `misure_tempi.py` (tempi della sezione 6) e `neo4j/indaga_op8b.py`; per la stesura e la revisione della relazione.
 
-Un suggerimento rifiutato e perché: per OP8b l'AI ha indicato `SHORTEST 1` come la forma naturale del cammino minimo, con la condizione sulla cella di arrivo dentro il pattern. L'abbiamo provata, ma su `lucciole_sample` non è terminata. L'abbiamo sostituita con il calcolo della distanza di tutte le celle entro 15 salti e il filtro sul minimo: stesso risultato di MongoDB, 10 ms.
+Un suggerimento rifiutato e perché: per OP8b l'AI ha indicato `SHORTEST 1` come la forma naturale del cammino minimo, con la condizione sulla cella di arrivo dentro il pattern. L'abbiamo provata, ma su `lucciole_sample` non è terminata. Con `indaga_op8b.py` abbiamo confrontato quattro formulazioni con un limite di 30 s: anche raccogliendo prima le celle di arrivo `SHORTEST 1` non termina, mentre `shortestPath` verso arrivi già noti risponde in 51 ms. Il motivo è che `SHORTEST 1` cerca un cammino minimo per ogni cella di arrivo possibile, non solo per la più vicina. L'abbiamo sostituita con il calcolo della distanza di tutte le celle entro 15 salti e il filtro sul minimo: stesso risultato di MongoDB, 4 ms.
 
 Cosa cambieremmo nel modello MongoDB dell'homework 1: abbiamo valutato di salvare i vicini di ogni cella, così OP4 e OP8 non dipenderebbero da H3 nell'applicazione, ma ogni operazione avrebbe comunque richiesto un `$lookup` per leggerli, e il costo si sposterebbe soltanto.

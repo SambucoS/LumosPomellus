@@ -428,7 +428,9 @@ def main():
         raise SystemExit(f"Neo4j non raggiungibile o credenziali errate ({NEO4J_URI}, utente {NEO4J_USER}): {e}")
     with driver.session() as s:
         if args.svuota:
-            s.run("MATCH (n) DETACH DELETE n").consume()
+            # a blocchi: un'unica transazione sul grafo completo supera dbms.memory.transaction.total.max
+            s.run("MATCH ()-[r]->() CALL (r) { DELETE r } IN TRANSACTIONS OF 50000 ROWS").consume()
+            s.run("MATCH (n) CALL (n) { DELETE n } IN TRANSACTIONS OF 50000 ROWS").consume()
         for v in VINCOLI:
             s.run(v).consume()
         carica_sostanze(db, s)

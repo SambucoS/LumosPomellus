@@ -63,6 +63,12 @@ python homework2/mongodb/OP8.py                                                 
 
 # 5. (facoltativo) misure di PROFILE prima e dopo gli indici
 bash homework2/neo4j/profile.sh
+
+# 6. (facoltativo) tempi della sezione 6 della relazione, lato server, nei due database
+python homework2/misure_tempi.py                 # scrive homework2/misure_tempi.txt
+
+# 7. (facoltativo) le quattro formulazioni del cammino minimo di OP8b (sezioni 6 e 7)
+python homework2/neo4j/indaga_op8b.py            # scrive homework2/neo4j/profile/indagine_op8b.txt
 ```
 
 Se Neo4j contiene già dati, aggiungere `--svuota` al passo 2. Dettagli e opzioni: `homework2/README.md`.

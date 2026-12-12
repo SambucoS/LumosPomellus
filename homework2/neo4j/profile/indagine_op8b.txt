@@ -1,0 +1,24 @@
+[Firenze] V1 SHORTEST + EXISTS nel pattern
+    piano: StatefulShortestPath(All, Trail) > NodeUniqueIndexSeek
+    esito: NON TERMINATA entro 30 s
+[Firenze] V2 SHORTEST + arrivi gia' calcolati
+    piano: StatefulShortestPath(All, Trail) > Expand(All) > NodeByLabelScan > NodeUniqueIndexSeek
+    esito: NON TERMINATA entro 30 s
+[Firenze] V3 shortestPath verso ogni arrivo
+    piano: ShortestPath > Expand(All) > NodeByLabelScan > NodeUniqueIndexSeek
+    esito: 51 ms, [{'arrivo': '851eb527fffffff', 'distanza': 3}]
+[Firenze] V4 *0..15 + min(size(v)) (consegnata)
+    piano: VarLengthExpand(Pruning,BFS,All) > NodeUniqueIndexSeek > Expand(All)
+    esito: 65 ms, [{'arrivo': '851eb527fffffff', 'distanza': 3}]
+[Elkmont] V1 SHORTEST + EXISTS nel pattern
+    piano: StatefulShortestPath(All, Trail) > NodeUniqueIndexSeek
+    esito: 36 ms, nessun arrivo
+[Elkmont] V2 SHORTEST + arrivi gia' calcolati
+    piano: StatefulShortestPath(All, Trail) > Expand(All) > NodeByLabelScan > NodeUniqueIndexSeek
+    esito: 23 ms, nessun arrivo
+[Elkmont] V3 shortestPath verso ogni arrivo
+    piano: ShortestPath > Expand(All) > NodeByLabelScan > NodeUniqueIndexSeek
+    esito: 14 ms, nessun arrivo
+[Elkmont] V4 *0..15 + min(size(v)) (consegnata)
+    piano: VarLengthExpand(Pruning,BFS,All) > NodeUniqueIndexSeek > Expand(All)
+    esito: 3 ms, nessun arrivo
