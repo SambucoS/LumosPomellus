@@ -1,26 +1,26 @@
 File: homework2/neo4j/queries/OP3.cypher
 Righe restituite: 2
-db hits totali: 787049
+db hits totali: 7606
 Operatori di accesso: NodeUniqueIndexSeek
-Tempi (ms) delle 3 esecuzioni: [384, 194, 196]  -> riportato: 196
+Tempi (ms) delle 3 esecuzioni: [190, 11, 11]  -> riportato: 11
 
 Piano (PROFILE, ultima esecuzione):
 +ProduceResults@neo4j  [righe 2, db hits 0]  area, nome, soglia_ug_l, stazioni_anno, giudicabili, sopra_soglia, n_sc, rilevate_sc, freq_soglia_comune, quota_sopra_tra_giudicabili
   +Projection@neo4j  [righe 2, db hits 0]  cache[x.nome] AS nome, cache[x.eqs_media_annua_ug_l] AS soglia_ug_l, round(toFloat(sopra_soglia) / giudicabili, $autoint_11) AS quota_sopra_tra_giudicabili, round(toFloat(rilevate_sc) / n_sc, $autoint_10) AS freq_soglia_comune
     +CacheProperties@neo4j  [righe 2, db hits 6]  cache[x.nome], cache[x.eqs_media_annua_ug_l]
       +Sort@neo4j  [righe 2, db hits 0]  area ASC
-        +EagerAggregation@neo4j  [righe 2, db hits 3970]  x, area, sum(CASE
+        +EagerAggregation@neo4j  [righe 2, db hits 31]  x, area, sum(CASE
   WHEN giudicabile AND r.supera_eqs_media THEN $autoint_6
   ELSE $autoint_7
 END) AS sopra_soglia, sum(coalesce(cache[r.rilevate_sc], $autoint_9)) AS rilevate_sc, sum(CASE
   WHEN giudicabile THEN $autoint_4
   ELSE $autoint_5
 END) AS giudicabili, sum(coalesce(cache[r.n_sc], $autoint_8)) AS n_sc, count(*) AS stazioni_anno
-          +CacheProperties@neo4j  [righe 69766, db hits 84208]  cache[r.rilevate_sc], cache[r.n_sc]
-            +Projection@neo4j  [righe 69766, db hits 208542]  m.area AS area, cache[x.eqs_media_annua_ug_l] >= coalesce(r.loq_mediano_ug_l, $autodouble_3) AS giudicabile
-              +Filter@neo4j  [righe 69766, db hits 420108]  (cache[m.anno] >= $autoint_1 AND cache[m.anno] <= $autoint_2) AND CoerceToPredicate(m.nel_perimetro) AND m:Misura
-                +Expand(All)@neo4j  [righe 70144, db hits 70144]  (x)<-[r:CONTIENE]-(m)
-                  +CacheProperties@neo4j  [righe 1, db hits 69]  cache[x.eqs_media_annua_ug_l]
+          +CacheProperties@neo4j  [righe 669, db hits 860]  cache[r.rilevate_sc], cache[r.n_sc]
+            +Projection@neo4j  [righe 669, db hits 2003]  m.area AS area, cache[x.eqs_media_annua_ug_l] >= coalesce(r.loq_mediano_ug_l, $autoint_3) AS giudicabile
+              +Filter@neo4j  [righe 669, db hits 4026]  (cache[m.anno] >= $autoint_1 AND cache[m.anno] <= $autoint_2) AND CoerceToPredicate(m.nel_perimetro) AND m:Misura
+                +Expand(All)@neo4j  [righe 672, db hits 672]  (x)<-[r:CONTIENE]-(m)
+                  +CacheProperties@neo4j  [righe 1, db hits 6]  cache[x.eqs_media_annua_ug_l]
                     +Apply@neo4j  [righe 1, db hits 0]  
                       +Projection@neo4j  [righe 1, db hits 0]  $autostring_0 AS sid
                       +NodeUniqueIndexSeek@neo4j  [righe 1, db hits 2]  UNIQUE x:Sostanza(id) WHERE id = sid

@@ -1,22 +1,22 @@
 File: homework2/neo4j/queries/OP8a_entro_3_celle.cypher
-Righe restituite: 4
-db hits totali: 224619
+Righe restituite: 1
+db hits totali: 1426
 Operatori di accesso: NodeUniqueIndexSeek
-Tempi (ms) delle 3 esecuzioni: [278, 54, 42]  -> riportato: 42
+Tempi (ms) delle 3 esecuzioni: [197, 2, 3]  -> riportato: 3
 
 Piano (PROFILE, ultima esecuzione):
-+ProduceResults@neo4j  [righe 4, db hits 0]  distanza, celle, stazioni, sostanze
-  +Sort@neo4j  [righe 4, db hits 0]  distanza ASC
-    +EagerAggregation@neo4j  [righe 4, db hits 214]  distanza, count(DISTINCT c) AS celle, count(DISTINCT st) AS stazioni, collect_distinct(x.nome) AS sostanze
-      +Filter@neo4j  [righe 107, db hits 173019]  r.supera_eqs_media = true AND x.eqs_media_annua_ug_l >= coalesce(r.loq_mediano_ug_l, $autodouble_2) AND x:Sostanza
-        +Expand(All)@neo4j  [righe 37709, db hits 38288]  (anon_4)-[r:CONTIENE]->(x)
-          +Filter@neo4j  [righe 579, db hits 6268]  anon_4.anno = anno AND anon_4:Misura
-            +Expand(All)@neo4j  [righe 2555, db hits 3530]  (st)-[:HA_MISURA]->(anon_4)
-              +Filter@neo4j  [righe 975, db hits 2036]  st:Stazione
-                +Expand(All)@neo4j  [righe 1018, db hits 1055]  (c)<-[:COPRE]-(st)
-                  +EagerAggregation@neo4j  [righe 37, db hits 0]  c, anno, min(anon_8) AS distanza
-                    +Filter@neo4j  [righe 37, db hits 74]  c:Cella
-                      +VarLengthExpand(Pruning,BFS,All)@neo4j  [righe 37, db hits 133]  (anon_0)-[:VICINA*0..3]->(c) anon_8
++ProduceResults@neo4j  [righe 1, db hits 0]  distanza, celle, stazioni, sostanze
+  +Sort@neo4j  [righe 1, db hits 0]  distanza ASC
+    +EagerAggregation@neo4j  [righe 1, db hits 4]  distanza, count(DISTINCT c1) AS celle, count(DISTINCT st) AS stazioni, collect_distinct(sost.nome) AS sostanze
+      +Filter@neo4j  [righe 2, db hits 825]  cont.supera_eqs_media = true AND sost.eqs_media_annua_ug_l >= coalesce(cont.loq_mediano_ug_l, $autoint_2) AND sost:Sostanza
+        +Expand(All)@neo4j  [righe 192, db hits 195]  (m)-[cont:CONTIENE]->(sost)
+          +Filter@neo4j  [righe 3, db hits 12]  m.anno = anno AND m:Misura
+            +Expand(All)@neo4j  [righe 3, db hits 6]  (st)-[:HA_MISURA]->(m)
+              +Filter@neo4j  [righe 3, db hits 92]  st:Stazione
+                +Expand(All)@neo4j  [righe 46, db hits 83]  (c1)<-[:COPRE]-(st)
+                  +EagerAggregation@neo4j  [righe 37, db hits 0]  c1, anno, min(anon_5) AS distanza
+                    +Filter@neo4j  [righe 37, db hits 74]  c1:Cella
+                      +VarLengthExpand(Pruning,BFS,All)@neo4j  [righe 37, db hits 133]  (c)-[:VICINA*0..3]->(c1) anon_5
                         +Apply@neo4j  [righe 1, db hits 0]  
                           +Projection@neo4j  [righe 1, db hits 0]  $autostring_0 AS h3, $autoint_1 AS anno
-                          +NodeUniqueIndexSeek@neo4j  [righe 1, db hits 2]  UNIQUE anon_0:Cella(h3) WHERE h3 = h3
+                          +NodeUniqueIndexSeek@neo4j  [righe 1, db hits 2]  UNIQUE c:Cella(h3) WHERE h3 = h3

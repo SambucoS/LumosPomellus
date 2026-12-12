@@ -7,19 +7,42 @@ attorno alla cella di partenza) e le passa alla pipeline con $in sul campo indic
   (a) entro 3 celle, distanza per distanza: un'unica pipeline sugli anelli 0..3;
   (b) la stazione piu' vicina: si allarga un anello alla volta (0, 1, 2, ...) finche' si trova qualcosa.
 
+I tempi della relazione (sez. 6) sono presi con OP8.js (stesse pipeline, anelli di celle gia' calcolati con H3):
+qui il calcolo degli anelli si aggiunge a ogni esecuzione.
+
+Parametri (tutti opzionali; i valori di default sono quelli usati per i confronti con Neo4j):
+  --db         database MongoDB (default: lucciole_sample, lo stesso dataset di Neo4j)
+  --anno       anno delle misure (default: 2019)
+  --partenza-a cella di partenza di (a) (default: Firenze, 851ea20bfffffff)
+  --partenza-b cella di partenza di (b) (default: Firenze; con Elkmont, 8544ca03fffffff, nel campione
+               non c'e' nessuna stazione sopra soglia entro 15 celle)
+  --max-anello numero massimo di anelli di (b) (default: 15)
+
 Uso (dalla cartella principale del repository, con MongoDB acceso):
   python homework2/mongodb/OP8.py
+  python homework2/mongodb/OP8.py --db lucciole --partenza-b 8544ca03fffffff
 """
+import argparse
 import time
 
 import h3
 from pymongo import MongoClient
 
-db = MongoClient("mongodb://localhost:27017")["lucciole"]
-ANNO = 2019
-FIRENZE = "851ea20bfffffff"   # OP8a, come in Cypher
-ELKMONT = "8544ca03fffffff"   # OP8b, come in Cypher
-MAX_ANELLO = 15
+FIRENZE = "851ea20bfffffff"   # partenza di default di (a) e (b), come in Cypher
+ELKMONT = "8544ca03fffffff"
+
+parser = argparse.ArgumentParser(description="OP8 in MongoDB (confronto con OP8a/OP8b di Neo4j)")
+parser.add_argument("--uri", default="mongodb://localhost:27017")
+parser.add_argument("--db", default="lucciole_sample")
+parser.add_argument("--anno", type=int, default=2019)
+parser.add_argument("--partenza-a", default=FIRENZE)
+parser.add_argument("--partenza-b", default=FIRENZE)
+parser.add_argument("--max-anello", type=int, default=15)
+args = parser.parse_args()
+
+db = MongoClient(args.uri)[args.db]
+ANNO = args.anno
+MAX_ANELLO = args.max_anello
 
 
 def anello(cella, k):
@@ -57,18 +80,18 @@ def superamenti(distanze):
     ]
 
 
-print("==== OP8 (a) — Firenze, entro 3 celle")
+print(f"==== OP8 (a) - partenza {args.partenza_a}, entro 3 celle (db {args.db}, anno {ANNO})")
 t0 = time.perf_counter()
-distanze = {c: k for k in range(4) for c in anello(FIRENZE, k)}
+distanze = {c: k for k in range(4) for c in anello(args.partenza_a, k)}
 for r in db.misure_annuali.aggregate(superamenti(distanze)):
     print({"distanza": r["distanza"], "celle": r["celle"], "stazioni": r["stazioni"], "sostanze": sorted(r["sostanze"])})
 print(f"-- {round((time.perf_counter() - t0) * 1000)} ms (anelli calcolati con H3 + pipeline)")
 
-print("==== OP8 (b) — Elkmont, la stazione piu' vicina")
+print(f"==== OP8 (b) - partenza {args.partenza_b}, la stazione piu' vicina (db {args.db}, anno {ANNO})")
 t0 = time.perf_counter()
 trovato = None
 for k in range(MAX_ANELLO + 1):
-    risultato = list(db.misure_annuali.aggregate(superamenti({c: k for c in anello(ELKMONT, k)})))
+    risultato = list(db.misure_annuali.aggregate(superamenti({c: k for c in anello(args.partenza_b, k)})))
     if risultato:
         trovato = (k, risultato[0])
         break
@@ -77,7 +100,7 @@ if trovato:
     k, r = trovato
     for cella in r["celle_elenco"]:
         print({"cella_piu_vicina": cella, "distanza_in_celle": k,
-               "percorso": list(h3.grid_path_cells(ELKMONT, cella)),
+               "percorso": list(h3.grid_path_cells(args.partenza_b, cella)),
                "stazioni": r["stazioni_elenco"], "sostanze": sorted(r["sostanze"])})
 else:
     print(f"nessuna stazione entro {MAX_ANELLO} celle")

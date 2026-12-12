@@ -1,14 +1,24 @@
 // OP8 (b) — La stazione piu' vicina, in celle, con una sostanza sopra soglia (dove giudicabile), e il percorso.
-// SHORTEST 1 e' la forma GQL/Cypher 25 di shortestPath: cerca il percorso piu' corto fino a una cella
-// che soddisfa la condizione, senza fissare prima la cella di arrivo.
-// Attenzione: con la cella di arrivo non fissata il pianificatore puo' scegliere di partire dalle celle candidate;
-// con un filtro diverso (solo insetticidi, partenza da Firenze) la stessa forma non terminava (vedi relazione, sez. 7).
-WITH '8544ca03fffffff' AS h3, 2019 AS anno          // Great Smoky Mountains (Elkmont)
-MATCH p = SHORTEST 1 (:Cella {h3: h3})-[:VICINA]->{0,15}
-          (c:Cella WHERE EXISTS {
-             (c)<-[:COPRE]-(:Stazione)-[:HA_MISURA]->(:Misura {anno: anno})-[r:CONTIENE {supera_eqs_media: true}]->(x:Sostanza)
-             WHERE coalesce(r.loq_mediano_ug_l, 1e9) <= x.eqs_media_annua_ug_l })
-MATCH (st:Stazione)-[:COPRE]->(c), (st)-[:HA_MISURA]->(:Misura {anno: anno})-[r:CONTIENE {supera_eqs_media: true}]->(x:Sostanza)
-WHERE coalesce(r.loq_mediano_ug_l, 1e9) <= x.eqs_media_annua_ug_l
-RETURN c.h3 AS cella_piu_vicina, length(p) AS distanza_in_celle, [n IN nodes(p) | n.h3] AS percorso,
-       st.id AS stazione, collect(DISTINCT x.nome) AS sostanze
+WITH '851ea20bfffffff' AS h3, 2019 AS anno
+
+MATCH (c:Cella {h3: h3})-[v:VICINA*0..15]->(c1:Cella)
+
+ WITH c1, anno, min(size(v)) AS distanza
+MATCH (c1)<-[:COPRE]-(st:Stazione)-[:HA_MISURA]->(m:Misura {anno: anno})
+MATCH (m)-[cont:CONTIENE {supera_eqs_media: true}]->(sost:Sostanza)
+WHERE coalesce(cont.loq_mediano_ug_l, 0) <= sost.eqs_media_annua_ug_l
+
+WITH c1, distanza,
+     collect(DISTINCT st.id) AS stazioni,
+     collect(DISTINCT sost.nome) AS sostanze
+
+WITH min(distanza) AS dmin,
+     collect({cella: c1.h3, distanza: distanza, stazioni: stazioni, sostanze: sostanze}) AS righe
+
+UNWIND righe AS r
+WITH r, dmin
+WHERE r.distanza = dmin
+RETURN r.cella AS cella_piu_vicina,
+       r.distanza AS distanza_in_celle,
+       r.stazioni AS stazioni,
+       r.sostanze AS sostanze;
