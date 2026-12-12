@@ -47,7 +47,7 @@ Elemento del dominio 3 (Stazione – Misura – Sostanza):
 
 Scelta (nodo / relazione / proprietà / label): `(:Stazione)-[:HA_MISURA]->(:Misura {anno})-[:CONTIENE {n, rilevate, media_ug_l, supera_eqs_media, …}]->(:Sostanza)` e `(:Stazione)-[:COPRE {peso, origine}]->(:Cella)`. I risultati per sostanza stanno sulla relazione `CONTIENE`; le soglie sono proprietà della sostanza.
 
-Alternativa scartata: una relazione diretta Stazione → Sostanza con l'anno come proprietà, senza nodo `Misura`: si perderebbe l'unità stazione-anno su cui lavorano OP1 e OP8 (le misure di una stazione in un anno) e il filtro per anno di OP3.
+Alternativa scartata: una relazione diretta Stazione → Sostanza con l'anno come proprietà, senza nodo Misura. La stazione-anno, che è l'unità su cui lavorano OP1 e OP8, non sarebbe più un nodo ma un valore ripetuto su più relazioni, e in OP3 l'anno si filtrerebbe su una proprietà di relazione invece che sul nodo Misura. Nei nostri dati, alcune misure annuali non contengono sostanze: con quel modello non sarebbero più rappresentabili. Rispecchia inoltre meno bene misure_annuali di MongoDB, che ha un documento per stazione e anno.
 
 Operazioni che motivano la scelta: OP1, OP3, OP8.
 
@@ -73,9 +73,9 @@ Scelta (nodo / relazione / proprietà / label): nodi `:Sforzo {anno, osservazion
 
 Alternativa scartata: liste di proprietà sulla cella. Nessuna operazione del workload lo usa: è un'analisi statistica fatta una volta, quindi il modello segue gli altri dati annuali.
 
-Operazioni che motivano la scelta: nessuna.
+Operazioni che motivano la scelta: Nessuna operazione del workload usa lo sforzo, che serve a un'analisi statistica fatta una sola volta.
 
-Rischio al crescere dei dati (supernodi): nessuno: al massimo 12 nodi per cella.
+Rischio al crescere dei dati (supernodi): nessuno: ogni cella ha al massimo 12 nodi Sforzo, uno per anno (2012–2023)
 
 ---
 
@@ -86,7 +86,7 @@ Corrispondenza tra i modelli:
 | Documento `osservazioni`                       | Nodo `:Osservazione`                                                   | `cella_h3` e `pixel` (campi) diventano le relazioni `IN_CELLA` e `SU_PIXEL`; `posizione` diventa una proprietà `point`; `uso` e `rilievo` sono appiattiti in `uso_*` e `rilievo_*`                     |
 | Documento `pixel` con array `anni`             | Nodo `:Pixel`                                                          | I sottodocumenti per anno diventano una proprietà per anno (`luce_nw_2019`, `perdita_cum_pct_2019`, …); `copertura.gruppi` diventa `uso_*`                                                             |
 | Documento `stazioni` con array `celle`         | Nodo `:Stazione` e relazioni `COPRE {peso, origine}`                   | L'array incorporato diventa una relazione per cella: i pesi stanno sull'arco                                                                                                                           |
-| Documento `misure_annuali`                     | Nodo `:Misura` e relazione `HA_MISURA`                                 | `stazione_id` diventa una relazione; la copia di `posizione` e `celle` non serve più (si arriva dalla stazione); area e paese restano proprietà                                                        |
+| Documento `misure_annuali`                     | Nodo `:Misura` e relazione `HA_MISURA`                                 | `stazione_id` non è più un campo: il collegamento alla stazione è la relazione `HA_MISURA`; la copia di `posizione` e `celle` non serve più (si arriva dalla stazione); area e paese restano proprietà |
 | Array `sostanze` della misura                  | Relazioni `CONTIENE` verso `:Sostanza`                                 | Ogni elemento diventa un arco con le sue proprietà (`n`, `rilevate`, `media_ug_l`, …); il riferimento per `id` è un vero collegamento. Gli elementi senza `id` (fuori dall'elenco EEA) non si caricano |
 | Documenti `sostanze` e `soglie_comuni`         | Nodo `:Sostanza`                                                       | Due collezioni in un nodo: le soglie sono proprietà                                                                                                                                                    |
 | Documento `zone_turistiche` con array `visite` | Nodo `:ZonaTuristica`, nodi `:Visite`, relazioni `COPRE` e `HA_VISITE` | L'array per anno diventa un nodo per anno; i `celle` diventano archi con `peso`                                                                                                                        |
@@ -160,7 +160,7 @@ Indici finali: gli 11 creati dai vincoli più i 2 `LOOKUP` di sistema (13 in `SH
 
 ### Somiglianze
 
-Su `OP3` MongoDB e Neo4j danno lo stesso risultato: per Imidacloprid, 446 stazioni-anno in Europa e 223 negli USA, con 205 e 37 giudicabili e 2 e 7 superamenti. In entrambi è un raggruppamento per area con le stesse regole: il grafo qui non offre un vantaggio.
+Somiglianze. A volte il numero di $lookup di MongoDB coincide con quello dei blocchi `CALL` di Cypher: in OP1 abbiamo N `$lookup`e 5`CALL (c, anno)`, uno per ogni fonte da cui raccogliere un dato per cella. I due strumenti arrivano alla stessa struttura per ragioni diverse: in MongoDB il `$lookup`porta i dati collegati, in Cypher il`CALL` evita che i percorsi moltiplichino le righe e dà una riga sola per cella.
 
 ### Differenze
 
@@ -202,7 +202,7 @@ Il tempo di MongoDB per `OP8` viene da `OP8.js` (anelli già calcolati) ed esclu
 
 ### Un'idea diffusa ridimensionata dai nostri dati
 
-«Un grafo è più veloce quando si attraversano relazioni.» Neo4j è più veloce anche in `OP3`, un raggruppamento con un solo salto e nessun percorso (7 contro 250 ms): il vantaggio non dipende dai percorsi. E il percorso più breve, il caso favorevole al grafo, con `SHORTEST 1` non è terminato, mentre MongoDB, anello per anello, ha risposto in 54 ms.
+«Un grafo è più veloce quando si attraversano relazioni.» Neo4j è più veloce anche in `OP3`, un raggruppamento con un solo salto e nessun percorso (7 contro 250 ms): il vantaggio non dipende dai percorsi. E il percorso più breve, il caso favorevole al grafo, con `SHORTEST 1` non è terminato, mentre MongoDB, anello per anello, ha risposto in 54 ms. Quello che abbiamo visto è un vantaggio di forma: il dominio è fatto di legami (celle vicine, stazioni che coprono celle, sostanze nelle misure) e in Cypher si scrivono in modo più diretto e più corto.
 
 ## 7. Riflessione critica e uso dell'AI (max 250 parole)
 
