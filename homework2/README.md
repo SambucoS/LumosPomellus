@@ -38,8 +38,8 @@ Le versioni MongoDB di OP1, OP3 e OP4 sono quelle dell'homework 1:
 
 ```bash
 pip install -r homework2/requirements.txt
-export NEO4J_PASSWORD=la_password      # nello stesso terminale di tutti i comandi seguenti
-export NEO4J_URI=bolt://localhost:7687 # solo se diverso dal default
+export NEO4J_PASSWORD=la_password      # solo se l'istanza ha l'autenticazione attiva
+export NEO4J_URI=bolt://localhost:7687 # solo se la porta è diversa da 7687
 ```
 
 `esegui.py` e `40_neo4j_carica.py` leggono `NEO4J_URI` e `NEO4J_PASSWORD` dall'ambiente; senza password
@@ -101,10 +101,10 @@ descritti in testa a `OP8.py`.
 
 ## Misure di PROFILE
 
-Con Neo4j acceso e il campione caricato, nello stesso terminale in cui è stata esportata `NEO4J_PASSWORD`:
+Con Neo4j acceso e il campione caricato, nello stesso terminale in cui sono state esportate `NEO4J_PASSWORD` e
+`NEO4J_URI` (se servono):
 
 ```bash
-export NEO4J_PASSWORD=la_password
 bash homework2/neo4j/profile.sh
 ```
 

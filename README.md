@@ -43,7 +43,8 @@ serve scaricare nulla oltre al repository stesso. Dalla cartella principale, con
 
 ```bash
 pip install -r homework2/requirements.txt
-export NEO4J_PASSWORD=la_password
+export NEO4J_PASSWORD=la_password        # solo se l'istanza Neo4j ha l'autenticazione attiva
+export NEO4J_URI=bolt://localhost:7687   # solo se la porta è diversa da 7687
 
 # 1. campione in MongoDB (database lucciole_sample)
 python homework1/sample/carica_sample.py
