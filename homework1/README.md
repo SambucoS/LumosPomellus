@@ -1,23 +1,8 @@
-# LumosPomellus — Lucciole e pressioni ambientali
+# Homework 1 — MongoDB
 
-Progetto di Data Management Systems: presenza delle lucciole (famiglia Lampyridae)
-negli **USA** e in **Europa** e relazione con inquinamento luminoso, pesticidi e uso del suolo,
-modellata con MongoDB e Neo4j.
-
-- Periodo di analisi: **2012–2023**, solo dati reali.
-- Perimetro: **48 stati contigui degli USA** (più il Distretto di Columbia) ed **Europa**. Il Canada è stato
-  escluso il 22/10/2026 per mancanza di dati; Alaska e Hawaii il 04/11/2026.
+Perimetro, periodo e autori: `README.md` nella radice del repository. Relazione: `RELAZIONE.md`.
 
 ## Struttura
-
-Il repository ha una cartella per consegna: `homework1/` (MongoDB, questa) e `homework2/` (Neo4j e confronto con
-MongoDB, con il suo README). Questo file descrive `homework1/`.
-
-```
-LumosPomellus/
-├── homework1/
-└── homework2/              vedi homework2/README.md
-```
 
 Contenuto di `homework1/`:
 
@@ -35,8 +20,7 @@ homework1/
 │   ├── 14, 15              celle H3 delle stazioni e del turismo
 │   ├── 20–26               luce notturna, copertura del suolo, sforzo, pixel di controllo
 │   ├── 30–36               caricamento in MongoDB, una collezione per script
-│   ├── 37                  esporta gli schemi in schema/ e il dizionario dei dati
-│   └── 40                  primo caricamento in Neo4j (usato poi nell'HW2: vedi homework2/)
+│   └── 37                  esporta gli schemi in schema/ e il dizionario dei dati
 ├── schema/                 validatori $jsonSchema (un .json per collezione) e test degli inserimenti rifiutati
 ├── crud/                   operazioni di scrittura (inserimento, modifica, cancellazione)
 ├── indexes/                crea_indici.js: gli indici del database
